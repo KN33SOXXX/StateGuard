@@ -23,6 +23,7 @@ from mm_agents.structagent.core.actor.burst_controller import ActorBurstControll
 from mm_agents.structagent.core.actor.burst_state import ActorBurstState
 from mm_agents.structagent.core.recovery import Recovery, RecoveryState
 from mm_agents.structagent.config import CAConfig
+from mm_agents.structagent.task_state import TaskState
 
 logger = None
 
@@ -46,6 +47,14 @@ class _StepContext:
 
 class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                   Planner, LedgerOrchestrator, Recovery):
+
+    @property
+    def ledger(self):
+        return self.task_state.ledger
+
+    @ledger.setter
+    def ledger(self, value):
+        self.task_state.ledger = value
 
     def __init__(
         self,
@@ -153,6 +162,7 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
         """Initialize / clear ALL per-task mutable state. Called by both __init__
         and reset() so a fresh agent and a reset agent never drift. Reads (never
         writes) the config attrs set by _init_runtime_config()."""
+        self.task_state = TaskState()
         self.thoughts = []
         self.actions = []
         self.observations = []
@@ -176,6 +186,8 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
         # the planner's self-assessment against expected_post_state.
         self.subgoal_targets: List[List[str]] = []
         self.current_subgoal_targets: List[str] = []
+        self.subgoal_purposes: List[str] = []
+        self.current_subgoal_purpose: str = 'progress'
         # {app_id: file_path} observed at task start via a wmctrl/lsof env probe (NOT
         # the task spec). Lets open_app re-open the right file by path. Step 0 only;
         # empty for single-app tasks.
@@ -193,7 +205,6 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
         self.current_subgoal_feedbacks: List[str] = []
         self.actor_history: List[dict] = []
         self._actor_burst_state: ActorBurstState = ActorBurstState()
-        self._pending_planner_verifier_report: Optional[str] = None
         self.planner_history: List[tuple] = []
         # One-sentence WHY force_replan should fire next turn. Set by the DONE-acceptance
         # gate on rejection (or other pre-staged stuck signals). Consumed + cleared by
@@ -781,50 +792,49 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
             snapshot=self._current_snapshot,
             check_recipe_block=check_recipe_block,
         )
+        was_verified = {o.id: o.is_verified() for o in outcomes}
         verdicts = verify_milestone(
             outcomes, ctx, self.call_llm, self.verifier_model,
             env=env, logger=logger)
+        native_verdicts = [{
+            'outcome_id': v.outcome_id, 'judgement': v.judgement,
+            'verified': v.verified, 'method': v.method, 'reason': v.reason,
+            'evidence': v.evidence, 'error': v.error,
+        } for v in verdicts]
         for v in verdicts:
-            if v.verified:
-                o = self.ledger.get(v.outcome_id)
-                if o is not None:
-                    o.state = OUTCOME_VERIFIED
-                    o.last_satisfy_step = step_idx
-                    authored_check = None
-                    if getattr(v, "authored_check", None) is not None:
-                        try:
-                            from dataclasses import asdict as _asdict
-                            authored_check = _asdict(v.authored_check)
-                        except Exception:  # noqa: BLE001
-                            authored_check = dict(
-                                getattr(v.authored_check, "__dict__", {}) or {})
-                    trace = {
-                        "source": "boundary_verify",
-                        "verified": True,
-                        "method": getattr(v, "method", "") or "obs",
-                        "reason": getattr(v, "reason", "") or "",
-                        "evidence": getattr(v, "evidence", "") or "",
-                        "confidence": (
-                            "high"
-                            if str(getattr(v, "method", "")).startswith("probe:")
-                            else "medium"
-                        ),
-                        "step_idx": step_idx,
-                    }
-                    if authored_check is not None:
-                        trace["authored_check"] = authored_check
-                    if hasattr(o, "record_verifier_trace"):
-                        o.record_verifier_trace(trace)
-                    else:
-                        o.last_verifier_trace = trace
+            o = self.ledger.get(v.outcome_id)
+            if o is not None:
+                from dataclasses import asdict
+                trace = {
+                    'source': 'boundary_verify', 'method': v.method,
+                    'verdict_reason': v.reason, 'evidence': v.evidence,
+                    'confidence': 'high' if v.method.startswith('probe:') else 'medium',
+                }
+                if v.authored_check is not None:
+                    trace['authored_check'] = asdict(v.authored_check)
+                self.task_state.commit_outcome(o, v.judgement, step_idx, trace)
         if os.environ.get("FUSION_PROGRESSIVE") == "1":
             from mm_agents.structagent.core.final_audit.progressive import recover_pending
-            unresolved = [self.ledger.get(v.outcome_id) for v in verdicts if not v.verified]
+            unresolved = [self.ledger.get(v.outcome_id) for v in verdicts if v.judgement == 'unknown']
             unresolved = [o for o in unresolved if o is not None]
             recover_pending(self, env, {}, step_idx, unresolved, 'boundary_insufficient')
             if logger:
                 logger.info("[Progressive] boundary step=%d recovered=%d/%d", step_idx,
                             sum(o.state == OUTCOME_VERIFIED for o in unresolved), len(unresolved))
+        # Project the committed result, including progressive recovery, back to
+        # every consumer. The raw native verdict must not override this receipt.
+        for v in verdicts:
+            o = self.ledger.get(v.outcome_id)
+            if o is not None:
+                trace = o.last_verifier_trace
+                v.verified = o.is_verified()
+                v.judgement = trace['judgement']
+                v.error = v.judgement == 'technical_error'
+                v.reason = trace.get('verdict_reason', '')
+                v.evidence = str(trace.get('evidence', trace.get('evidence_ids', '')))
+                v.method = trace.get('method', trace.get('source', ''))
+        if any(v.verified and not was_verified[v.outcome_id] for v in verdicts):
+            self._replans_since_last_progress = 0
         try:
             results_dir = getattr(self, "_results_dir", None)
             if results_dir:
@@ -836,8 +846,10 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                     "subgoal": self.current_subgoal,
                     "targets": dump_targets,
                     "allowed_probes": sorted(allowed_probes_for_domain(dom)),
+                    "native_verdicts": native_verdicts,
                     "verdicts": [{
                         "outcome_id": v.outcome_id, "verified": v.verified,
+                        "judgement": v.judgement,
                         "method": v.method, "reason": v.reason,
                         "evidence": v.evidence, "error": v.error,
                         "probe": (v.authored_check.kind
@@ -863,6 +875,9 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
             leaf_ids = {o.id for o in led.required_outcomes}
         pending = [o for o in led.required_outcomes
                    if o.id in leaf_ids and not o.is_verified()]
+        pending = [o for o in pending if not (
+            o.last_verifier_trace.get('step_idx') == step_idx
+            and o.last_verifier_trace.get('source') in ('boundary_verify', 'progressive_verification'))]
         if not pending:
             return
         verdicts = self._run_boundary_verify(
@@ -876,9 +891,7 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                 "now verified", step_idx, nv, len(pending))
 
     def _verify_actor_loop_exit_for_planner(self, ctx, exit_reason: str) -> None:
-        """Run milestone verification after actor control returns to the planner
-        (replaces the old per-step KeyNode gate). Updates verified ledger outcomes and
-        writes a one-shot report. Never advances/rejects the subgoal or stages replan."""
+        """Record execution progress, verifying only claimed outcome boundaries."""
         step_idx = ctx.step_idx
         env = ctx.env
         targets = list(self.current_subgoal_targets or [])
@@ -886,64 +899,26 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
         low_level_status = getattr(state, "last_verdict", None) or "unknown"
         low_level_reason = getattr(state, "last_reason", None) or ""
 
-        lines = [
-            f"actor_loop_exit_reason: {exit_reason}",
-            f"low_level_status: {low_level_status}",
-        ]
-        if low_level_reason:
-            lines.append(f"low_level_reason: {low_level_reason[:500]}")
-        lines.append(f"current_subgoal: {(self.current_subgoal or '')[:500]}")
-
         if self.ledger is None:
-            lines.append("milestone_check: skipped because ledger is unavailable")
-            self._pending_planner_verifier_report = "\n".join(lines)
             return
-        if not targets:
-            lines.append(
-                "milestone_check: skipped because the current subgoal has no "
-                "explicit target outcome id")
-            self._pending_planner_verifier_report = "\n".join(lines)
+        route = 'recovery_feedback'
+        if low_level_status == 'complete':
+            route = ('outcome_check' if targets and
+                     self.current_subgoal_purpose == 'outcome' else 'progress_only')
+        self.task_state.record_execution(
+            step=step_idx, route=route, status=low_level_status,
+            reason=low_level_reason, exit_reason=exit_reason,
+            subgoal=self.current_subgoal or '', targets=targets)
+        if route != 'outcome_check':
             return
-
         outcomes = [o for o in self.ledger.required_outcomes if o.id in targets]
         pending = [o for o in outcomes if not o.is_verified()]
-        already = [o for o in outcomes if o.is_verified()]
-        if already:
-            lines.append("already_verified_targets:")
-            for o in already:
-                lines.append(f"  - {o.id}: {getattr(o, 'description', '')[:180]}")
         if not pending:
-            lines.append("milestone_check: all current targets were already verified")
-            self._pending_planner_verifier_report = "\n".join(lines)
             return
-
-        verdicts = self._run_boundary_verify(
+        self._run_boundary_verify(
             pending, step_idx, env,
             dump_name=f"step_{step_idx:03d}_actor_burst_exit.json",
             dump_targets=targets)
-
-        if any(getattr(v, "error", False) for v in verdicts):
-            lines.append("milestone_check: verifier unavailable or partially failed")
-        verified = [v for v in verdicts if v.verified]
-        unverified = [v for v in verdicts if not v.verified]
-        if verified:
-            lines.append("verified_targets:")
-            for v in verified:
-                lines.append(
-                    f"  - {v.outcome_id}: {v.reason[:220]} | "
-                    f"evidence: {v.evidence[:220]}")
-        if unverified:
-            lines.append("unverified_or_uncertain_targets:")
-            for v in unverified:
-                lines.append(
-                    f"  - {v.outcome_id}: {v.reason[:220]} | "
-                    f"evidence: {v.evidence[:220]}")
-        if logger:
-            nv = sum(1 for v in verdicts if v.verified)
-            logger.info(
-                "[BoundaryVerify] actor-loop-exit report step=%d: %d/%d "
-                "pending target(s) verified", step_idx, nv, len(pending))
-        self._pending_planner_verifier_report = "\n".join(lines)
 
     def _post_actor(
         self,
@@ -1539,6 +1514,7 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                     s.get("app") for s in parsed_steps]
                 self.subgoal_targets = [
                     s.get("targets") or [] for s in parsed_steps]
+                self.subgoal_purposes = [s['purpose'] for s in parsed_steps]
                 self._commit_strategy_change(step_idx)
             popped, _ = self._pop_next_subgoal(step_idx=step_idx)
             self._pa_reset_actor_burst_state()
@@ -1624,9 +1600,6 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                         self._force_replan_category_pending = (
                             "done_audit_failed")
                         self._done_audit_reject_count += 1
-                        # Mirror into the legacy counter some downstream consumers read.
-                        self._done_rejected_count = (
-                            getattr(self, "_done_rejected_count", 0) + 1)
                     elif audit_verdict == "PARTIAL" and logger:
                         logger.info(
                             "[DoneAuditor] step=%d PARTIAL is inconclusive; "
@@ -1636,13 +1609,20 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                     from mm_agents.structagent.core.final_audit.progressive import completion_gate
                     accepted, exhausted, reject_reason = completion_gate(
                         self, env, obs, step_idx, accepted, reject_reason)
+                    if (not accepted and self.ledger is not None
+                            and self.ledger.task_verification.last_result.get('step') == step_idx):
+                        self._force_replan_category_pending = 'done_audit_failed'
                     if exhausted:
                         # UNKNOWN is not an infeasibility prediction: FAIL would
                         # incorrectly earn credit on OSWorld infeasible tasks.
                         from lib_episode_budget import EpisodeStopped
                         raise EpisodeStopped('verification_budget', explanation=reject_reason,
-                                             audit_id=getattr(self, '_fusion_previous_audit', None))
+                                             audit_id=self.task_state.last_audit_id)
                 if not accepted:
+                    self._done_rejected_count += 1
+                    self._ledger_last_done_reason = reject_reason
+                    if self.ledger is not None:
+                        self.ledger.can_accept_done_claim()
                     self._force_replan_reason = reject_reason
                     plan2, decision2 = self._pa_call_planner(
                         instruction, obs, step_idx, env=env,
@@ -1670,6 +1650,7 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                                 ["WAIT"])
 
             if planner_decision == "DONE":
+                self._ledger_last_done_reason = None
                 self.all_done_after_step = True
                 # Fallback: planner emits DONE without the actor hitting the sentinel
                 # above — scan planner_response so the runner still has an answer to score.
@@ -1726,6 +1707,7 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
                     s.get("app") for s in parsed_steps]
                 self.subgoal_targets = [
                     s.get("targets") or [] for s in parsed_steps]
+                self.subgoal_purposes = [s['purpose'] for s in parsed_steps]
                 self._pop_next_subgoal(step_idx=step_idx)
                 self._pa_reset_actor_burst_state()
                 self._ledger_subgoal_plan_step = self.current_subgoal or ""
@@ -2187,6 +2169,4 @@ class StructAgent(LLMClient, ActionCompile, Actor, ActorBurstController,
         logger = (_logger if _logger is not None else
                   logging.getLogger("desktopenv.qwen25vl_agent"))
 
-        self._fusion_semantic_id = None
-        self._fusion_boundary_checks = set()
         self._reset_task_state()

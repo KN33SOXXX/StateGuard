@@ -3,6 +3,16 @@
 Verified task state, evidence-guided recovery, dependency-aware invalidation,
 and local repair/replanning for long-horizon GUI agents.
 
+## Unified TaskState branch
+
+This branch publishes the November 16, 2026 unified-TaskState version of the
+original 26/60 StructAgent fusion baseline. It keeps the existing overlay
+distribution and adds the shared ledger, verification debt, evidence stages and
+budgets, with frozen regression tests. It does not include later stagnation
+detector integration, trained adapters or DAgger changes.
+See [version scope and provenance](docs/STRUCTAGENT_UNIFIED_TASKSTATE_20261116.md).
+The historical follow-up scored 28/60, but did not establish a cost improvement.
+
 ## Current publication snapshot
 
 This update includes the v10 natural-failure runtime, adaptive verification,
@@ -12,7 +22,7 @@ combines the StructAgent workflow with StateGuard evidence management and
 progressive verification; it is an experimental integration, not a claim of
 improved aggregate benchmark performance.
 
-The audited local 60-task comparison has 26 confirmed full scores versus 32
+The earlier audited local 60-task comparison has 26 confirmed full scores versus 32
 for the baseline; 26 fusion tasks ended on verification budgets without a
 native score. See [the paired analysis](docs/LOCAL60_VERIFICATION_BUDGET_ANALYSIS_20261104.md).
 Historical runbook paths have been anonymized and are illustrative. Configure

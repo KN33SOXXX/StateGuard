@@ -8,6 +8,7 @@ import os
 import sys
 from types import SimpleNamespace
 from unittest.mock import patch
+from state_test_support import Outcome, ProgressLedger, InitialContext, boundary, StateAgent, audit_stub
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib_episode_budget import EpisodeStopped
 
@@ -40,7 +41,7 @@ class ProgressiveTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             snapshot = snapshot or SimpleNamespace(task_instruction='Complete the task',
                 recent_screenshots_b64=[])
-            agent = SimpleNamespace(_results_dir=directory, verifier_model='test')
+            agent = StateAgent(_results_dir=directory, verifier_model='test')
             agent.__dict__.update(attributes or {})
             replies = iter(responses)
             agent.call_llm = lambda *args: next(replies)
@@ -116,10 +117,9 @@ class ProgressiveTests(unittest.TestCase):
 
     def test_pending_ledger_uses_structure_and_then_final_audit(self):
         with tempfile.TemporaryDirectory() as directory:
-            outcome=SimpleNamespace(id='spacing',description='Double line spacing',state='pending')
-            ledger=SimpleNamespace(required_outcomes=[outcome],
-                can_accept_done_claim=lambda: (outcome.state=='verified', 'pending'))
-            agent=SimpleNamespace(_results_dir=directory, verifier_model='test',ledger=ledger,
+            outcome=Outcome('spacing', 'Double line spacing', '')
+            ledger=ProgressLedger(InitialContext(), [outcome])
+            agent=StateAgent(_results_dir=directory, verifier_model='test',ledger=ledger,
                 _doc_inspect_block='paragraph 0 lh=200',_doc_inspect_step=2,_doc_inspect_dirty=False)
             prompts=[]
             def model(payload, model):
@@ -142,9 +142,9 @@ class ProgressiveTests(unittest.TestCase):
             self.assertEqual([x['trigger'] for x in prompts],['done_rejected','task_done'])
 
     def test_contradicted_outcome_is_not_promoted(self):
-        outcome=SimpleNamespace(id='a',description='target',state='reverted')
+        outcome=Outcome('a', 'target', '', state='reverted')
         with patch.object(p,'audit') as audit:
-            p.recover_pending(SimpleNamespace(),None,{},1,[outcome],'test')
+            p.recover_pending(StateAgent(),None,{},1,[outcome],'test')
         audit.assert_not_called()
         self.assertEqual(outcome.state,'reverted')
 
@@ -154,9 +154,9 @@ class ProgressiveTests(unittest.TestCase):
         self.assertTrue(results[1][0])
 
     def test_failed_native_gate_not_bypassed_by_final_audit(self):
-        ledger=SimpleNamespace(required_outcomes=[],can_accept_done_claim=lambda:(False,'unresolved contradiction'))
+        ledger=ProgressLedger(InitialContext(), [Outcome('a', 'target', '', state='reverted')])
         with patch.object(p,'audit') as audit:
-            result=p.completion_gate(SimpleNamespace(ledger=ledger),None,{},0,False,'rejected')
+            result=p.completion_gate(StateAgent(ledger=ledger),None,{},0,False,'rejected')
         self.assertFalse(result[0])
         audit.assert_not_called()
 
@@ -180,13 +180,13 @@ class ProgressiveTests(unittest.TestCase):
         method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_run_boundary_verify')
         namespace={'os':os,'json':json,'logger':None}
         exec(compile(ast.Module(body=[method],type_ignores=[]),'loop.py','exec'),namespace)
-        outcome=SimpleNamespace(id='a',state='pending')
-        verdict=SimpleNamespace(outcome_id='a',verified=False)
-        self_obj=SimpleNamespace(_candidate_step=SimpleNamespace(a11y='',screenshot_b64='image'),
+        outcome=Outcome('a', 'target', '')
+        verdict=boundary.MilestoneVerdict('a', False)
+        self_obj=StateAgent(_candidate_step=SimpleNamespace(a11y='',screenshot_b64='image'),
             _current_domain='os',_physical_domain=None,current_subgoal='target',timeline=[],
             _verifier_memory_on=False,instruction='task',current_subgoal_expected_post_state='done',
             actor_history=[],_current_snapshot=None,call_llm=None,verifier_model='test',
-            ledger=SimpleNamespace(get=lambda _:outcome))
+            ledger=ProgressLedger(InitialContext(), [outcome]))
         recovery=Mock()
         modules={
             'mm_agents.structagent.core.verifier.boundary_verify':SimpleNamespace(
@@ -195,16 +195,20 @@ class ProgressiveTests(unittest.TestCase):
             'mm_agents.structagent.ledger.core.ledger':SimpleNamespace(OUTCOME_VERIFIED='verified'),
             'mm_agents.structagent.ledger.support.a11y_prefilter':SimpleNamespace(prefilter_linearized_a11y=lambda **k:''),
             'mm_agents.structagent.core.final_audit.progressive':SimpleNamespace(recover_pending=recovery)}
-        with patch.dict(sys.modules,modules),patch.dict(os.environ,{'FUSION_PROGRESSIVE':'1'}):
+        with patch.dict('sys.modules',modules),patch.dict(os.environ,{'FUSION_PROGRESSIVE':'1'}):
             namespace['_run_boundary_verify'](self_obj,[outcome],3,None,dump_name='test.json',dump_targets=[])
         self.assertEqual(recovery.call_args.args[-1],'boundary_insufficient')
         self.assertEqual(recovery.call_args.args[-2],[outcome])
 
     def test_exhausted_boundary_verification_escapes_legacy_exception_handlers(self):
         for judgement in ['contradicted','unknown']:
-            agent=SimpleNamespace(_fusion_last_result={'judgement':judgement},_fusion_previous_audit='audit1')
-            outcome=SimpleNamespace(id='a',description='target',state='pending')
-            with patch.object(p,'audit',return_value=(False,True,'no evidence')):
+            agent=StateAgent()
+            outcome=Outcome('a', 'target', '')
+            receipt = audit_stub(agent, {'judgement': judgement}, 'audit1')
+            def exhausted(*args, **kwargs):
+                receipt(*args, **kwargs)
+                return False, True, 'no evidence'
+            with patch.object(p,'audit',side_effect=exhausted):
                 with self.assertRaises(EpisodeStopped) as stopped:
                     try:
                         p.recover_pending(agent,None,{},3,[outcome],'boundary_insufficient')
