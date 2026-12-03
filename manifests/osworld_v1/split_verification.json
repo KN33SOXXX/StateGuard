@@ -1,0 +1,73 @@
+{
+  "assertions": {
+    "all_static_assets_present_and_verified": true,
+    "all_task_definitions_present_and_hashed": true,
+    "all_task_files_offline_executable_preflight": true,
+    "all_task_private_caches_bound_to_native_setup_and_getters": true,
+    "all_tasks_pass_offline_setup_and_scorer_review": true,
+    "cal_detector_disjoint": true,
+    "cal_domain_coverage": true,
+    "cal_size_unique": true,
+    "cal_unseen_zero": true,
+    "native_gui_registry_and_metric_source_preflight": true,
+    "prior_b2_used_only_in_test": true,
+    "test_cal_disjoint": true,
+    "test_detector_disjoint": true,
+    "test_domain_coverage": true,
+    "test_size_unique": true,
+    "test_train_disjoint": true,
+    "test_unseen_at_least_8": true,
+    "train_cal_disjoint": true,
+    "train_detector_disjoint": true,
+    "train_domain_coverage": true,
+    "train_size_unique": true,
+    "train_unseen_zero": true
+  },
+  "detector_exclusion_sha256": "4110dbdcd212878888408682f137dcd8c79b6dc7b979dd263943d5ddd9431daa",
+  "eligible_by_domain": {
+    "chrome": 7,
+    "gimp": 15,
+    "libreoffice_calc": 43,
+    "libreoffice_impress": 44,
+    "libreoffice_writer": 20,
+    "multi_apps": 37,
+    "os": 16,
+    "thunderbird": 9,
+    "vlc": 10,
+    "vs_code": 12
+  },
+  "eligible_tasks": 213,
+  "excluded_reasons": {
+    "detector_exclusion": 28,
+    "multi-app objective lacks reviewed offline workflow": 31,
+    "network flag or FAIL-only scorer": 70,
+    "objective needs a service or separate review": 4,
+    "scorer initializes a model or runs dynamically loaded task code on host": 3,
+    "setup calls an outside service": 4,
+    "setup capability not reviewed": 5,
+    "unsupported asset URL or destination": 2
+  },
+  "historical_task_roles_sha256": "29fdfd2d956015dfc32daa8123b42edb12f3c2beb862ca6eb24180fa528dd929",
+  "manifest_sha256": {
+    "cal": "afe685d5f2248ca1f565bb5936896e9b03e56de78302a0ed329b77cc638a23af",
+    "test": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+    "train": "13eb6f2d3167fce2fee2aef8ceaed0f7447288df041ed277c5acf41090b9f841"
+  },
+  "native_preflight_sha256": "6669b7edf98b8a85697952de3d094e2d2dab6a5acfddd62bdfcdff6237172c9f",
+  "pool_tasks": 360,
+  "schema_version": 1,
+  "source_status": "Static readiness verified; per-task VM replay is outside this preflight.",
+  "split_counts": {
+    "cal": 15,
+    "test": 80,
+    "train": 54
+  },
+  "unseen_app": "gimp",
+  "unseen_counts": {
+    "cal": 0,
+    "test": 8,
+    "train": 0
+  },
+  "verified_distinct_asset_bytes": 396968249,
+  "verified_distinct_assets": 287
+}

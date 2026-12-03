@@ -1,0 +1,451 @@
+{
+  "benchmark_pool": "evaluation_examples/test_nogdrive.json",
+  "calibration_domain_target": "15 tasks over nine seen domains, one or two per domain.",
+  "detector_exclusion_sha256": "4110dbdcd212878888408682f137dcd8c79b6dc7b979dd263943d5ddd9431daa",
+  "domain_counts": {
+    "chrome": 2,
+    "libreoffice_calc": 1,
+    "libreoffice_impress": 2,
+    "libreoffice_writer": 2,
+    "multi_apps": 2,
+    "os": 1,
+    "thunderbird": 2,
+    "vlc": 2,
+    "vs_code": 1
+  },
+  "hf_index_sha256": "732f600a4db82c20105a7a1a4908b864294669d868aece51c3521b329b2dca4c",
+  "hf_revision": "e28460ae734cb1b33901d232cef8747c20ccd677",
+  "history_scope": "Prior exposure is a within-stratum preference, separate from the 28 hard exclusions.",
+  "macro_counts": {
+    "Daily": 6,
+    "Multi-Apps": 2,
+    "OS": 1,
+    "Office": 5,
+    "Prof.": 1
+  },
+  "offline_basis": "Reviewed local task objectives, native setup and scorer registrations, task definition hashes, and pinned static inputs.",
+  "pool_sha256": "abcf34ecf622d965d2f01de6d1d0483fb13dd59c84393a0135604ddbe63b85e0",
+  "schema_version": 1,
+  "seed": "osworld_v1_20261203",
+  "split": "cal",
+  "task_count": 15,
+  "task_ids": [
+    "12086550-11c0-466b-b367-1d9e75b3910e",
+    "99146c54-4f37-4ab8-9327-5f3291665e1e",
+    "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+    "15aece23-a215-4579-91b4-69eec72e18da",
+    "a53f80cd-4a90-4490-8310-097b011433f6",
+    "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+    "ecc2413d-8a48-416e-a3a2-d30106ca36cb",
+    "51f5801c-18b3-4f25-b0c3-02f85507a078",
+    "5df7b33a-9f77-4101-823e-02f863e1c1ae",
+    "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+    "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+    "a10b69e1-6034-4a2b-93e1-571d45194f75",
+    "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+    "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+    "70745df8-f2f5-42bd-8074-fbc10334fcc5"
+  ],
+  "tasks": [
+    {
+      "domain": "chrome",
+      "history_memberships": [],
+      "id": "12086550-11c0-466b-b367-1d9e75b3910e",
+      "instruction": "Computer, please navigate to the area in my browser settings where my passwords are stored. I want to check my login information for Etsy without revealing it just yet.",
+      "macro_category": "Daily",
+      "offline_assets": [],
+      "related_apps": [
+        "chrome"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "12086550-11c0-466b-b367-1d9e75b3910e",
+      "task_path": "evaluation_examples/examples/chrome/12086550-11c0-466b-b367-1d9e75b3910e.json",
+      "task_sha256": "d49a951cda03a0d286f7c26a07938ce328ff9940ca18c18a1214d14dfa75d3b0"
+    },
+    {
+      "domain": "chrome",
+      "history_memberships": [],
+      "id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+      "instruction": "Please help me set Chrome to delete my browsing data automatically every time I close the browser.",
+      "macro_category": "Daily",
+      "offline_assets": [],
+      "related_apps": [
+        "chrome"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+      "task_path": "evaluation_examples/examples/chrome/99146c54-4f37-4ab8-9327-5f3291665e1e.json",
+      "task_sha256": "3d6c3d0f0a429844a78ce13f0bd18a79c7a1eb1768287121999267a409ff6071"
+    },
+    {
+      "domain": "libreoffice_calc",
+      "history_memberships": [],
+      "id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+      "instruction": "I want to work out the maturity date for all the loans. Please do it for me in a new column with header \"Maturity Date\".",
+      "macro_category": "Office",
+      "offline_assets": [
+        {
+          "asset_path": "libreoffice_calc/4172ea6e-6b77-4edb-a9cc-c0014bd1603b/MaturityDate.xlsx",
+          "cache_name": "14b6a9eb-ccd1-59a4-a9e6-dc26e9362a85_MaturityDate.xlsx",
+          "role": "setup",
+          "sha256": "7e36c0099cf96f45ef92d59b6a8441541700d467e9af5fa7c33318df3e09ef83",
+          "size": 9001
+        },
+        {
+          "asset_path": "libreoffice_calc/4172ea6e-6b77-4edb-a9cc-c0014bd1603b/1_MaturityDate_gt1.xlsx",
+          "cache_name": "1_MaturityDate_gt1.xlsx",
+          "role": "evaluator_reference",
+          "sha256": "1d8dcd321143af4e1ea20e1901184c400de05989a403653b35d48a6396710bca",
+          "size": 8995
+        }
+      ],
+      "related_apps": [
+        "libreoffice_calc"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+      "task_path": "evaluation_examples/examples/libreoffice_calc/4172ea6e-6b77-4edb-a9cc-c0014bd1603b.json",
+      "task_sha256": "86801cc3a630515a4651d20ebe7b7b76b8b71da559f1d6319d131ba729957e31"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "history_memberships": [],
+      "id": "15aece23-a215-4579-91b4-69eec72e18da",
+      "instruction": "Move the title of page 2 to the bottom of the slide.",
+      "macro_category": "Office",
+      "offline_assets": [
+        {
+          "asset_path": "libreoffice_impress/15aece23-a215-4579-91b4-69eec72e18da/134_2.pptx",
+          "cache_name": "ed2f3902-ac67-5a78-8c9a-17492d5784e7_134_2.pptx",
+          "role": "setup",
+          "sha256": "1c427fbc84bddf1354e1d9a4e48155ce0a90a30398d7eb3040ffce8f07cae285",
+          "size": 26026
+        },
+        {
+          "asset_path": "libreoffice_impress/15aece23-a215-4579-91b4-69eec72e18da/134_2_Original.pptx",
+          "cache_name": "134_2_Original.pptx",
+          "role": "evaluator_reference",
+          "sha256": "6aad86ec248c9e374114819f1fc8e4a4a8e410335a19fab533cd9cdb0eeb1acf",
+          "size": 26025
+        }
+      ],
+      "related_apps": [
+        "libreoffice_impress"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "15aece23-a215-4579-91b4-69eec72e18da",
+      "task_path": "evaluation_examples/examples/libreoffice_impress/15aece23-a215-4579-91b4-69eec72e18da.json",
+      "task_sha256": "a71e654afd833327a5875d4ac2d8e364b16858cdf137e73cff5308c012017e9d"
+    },
+    {
+      "domain": "libreoffice_impress",
+      "history_memberships": [],
+      "id": "a53f80cd-4a90-4490-8310-097b011433f6",
+      "instruction": "Set the font color of the title in slides 2 to 3 as black and bold the title. Also, delete the personal information (including the icons)in slide 4.",
+      "macro_category": "Office",
+      "offline_assets": [
+        {
+          "asset_path": "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0.pptx",
+          "cache_name": "24d8ea74-ee76-54d4-b7cb-1a4353761cdf_21_0.pptx",
+          "role": "setup",
+          "sha256": "ad783898cd02f817ddc9628718d8ac3a4a323a56db88bf7862d1390a2ae9ca5a",
+          "size": 12807433
+        },
+        {
+          "asset_path": "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0_Gold.pptx",
+          "cache_name": "21_0_Gold.pptx",
+          "role": "evaluator_reference",
+          "sha256": "dec4e7f1337adac36e9f7cc977513c40829ba7483254830dc142301ec06daadb",
+          "size": 9929606
+        },
+        {
+          "asset_path": "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0_Gold_all_fonts_3.pptx",
+          "cache_name": "21_0_Gold_all_fonts_3.pptx",
+          "role": "evaluator_reference",
+          "sha256": "8fabaeb3d0f4208f823391a69d8022447d4f62997d6f076cbd040089c642c859",
+          "size": 9929661
+        }
+      ],
+      "related_apps": [
+        "libreoffice_impress"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "a53f80cd-4a90-4490-8310-097b011433f6",
+      "task_path": "evaluation_examples/examples/libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6.json",
+      "task_sha256": "a685adb41a2a5240b9284db5c8406f5785a7b61bcc6bcc86cedbd570c31cb578"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "history_memberships": [
+        "main60"
+      ],
+      "id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+      "instruction": "Add page number for every page at the bottom left",
+      "macro_category": "Office",
+      "offline_assets": [
+        {
+          "asset_path": "libreoffice_writer/0e47de2a-32e0-456c-a366-8c607ef7a9d2/LibreOffice_Open_Source_Word_Processing.docx",
+          "cache_name": "97d7ee2a-dea5-5494-a872-bda52c6853d5_LibreOffice_Open_Source_Word_Processing.docx",
+          "role": "setup",
+          "sha256": "14bf1830fe564811f847eb688fc36ae5c64317481f7aaad7473965d035cd2b28",
+          "size": 789110
+        }
+      ],
+      "related_apps": [
+        "libreoffice_writer"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+      "task_path": "evaluation_examples/examples/libreoffice_writer/0e47de2a-32e0-456c-a366-8c607ef7a9d2.json",
+      "task_sha256": "4395cc3300da919051c2a318f0000db1d5c5de32af616abda99df7a284bed61d"
+    },
+    {
+      "domain": "libreoffice_writer",
+      "history_memberships": [
+        "main60"
+      ],
+      "id": "ecc2413d-8a48-416e-a3a2-d30106ca36cb",
+      "instruction": "Hey, can you throw in a blank page right after this one?",
+      "macro_category": "Office",
+      "offline_assets": [
+        {
+          "asset_path": "libreoffice_writer/ecc2413d-8a48-416e-a3a2-d30106ca36cb/Sample_Statutory_Declaration.docx",
+          "cache_name": "8e97e911-b31e-554d-9c0b-79330ade31a2_Sample_Statutory_Declaration.docx",
+          "role": "setup",
+          "sha256": "82f131afdd70eff51751bdb433846f9fcd62728c5293bec7c962836eab7ec2db",
+          "size": 298375
+        }
+      ],
+      "related_apps": [
+        "libreoffice_writer"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "ecc2413d-8a48-416e-a3a2-d30106ca36cb",
+      "task_path": "evaluation_examples/examples/libreoffice_writer/ecc2413d-8a48-416e-a3a2-d30106ca36cb.json",
+      "task_sha256": "1e16f271cdec21560263cdb42eff7ac1712a4497482aacdd4a6313c8253ac563"
+    },
+    {
+      "domain": "multi_apps",
+      "history_memberships": [],
+      "id": "51f5801c-18b3-4f25-b0c3-02f85507a078",
+      "instruction": "I've been working on this presentation in LibreOffice Impress and I've added a bunch of speaker notes for my upcoming talk. I'd like to have those notes handy in a separate document when I rehearse. Could you assist me in extracting all the presenter notes from the Impress file and saving them as a Word document? Just keep the text of the notes, do not add any formatting or page number information. I'd like the file to be named 'notes.docx' and placed on my Desktop for easy access.",
+      "macro_category": "Multi-Apps",
+      "offline_assets": [
+        {
+          "asset_path": "multi_apps/51f5801c-18b3-4f25-b0c3-02f85507a078/Dickinson_Slides.pptx",
+          "cache_name": "c476c4fe-7920-51bc-b52d-a49b6977fc66_Dickinson_Slides.pptx",
+          "role": "setup",
+          "sha256": "5ffcdc41c55a68224e9ef39dc9dc1b328c6ea577b1e91a5e538b90ad24a3ed5c",
+          "size": 653019
+        },
+        {
+          "asset_path": "multi_apps/51f5801c-18b3-4f25-b0c3-02f85507a078/notes_gold.docx",
+          "cache_name": "notes_gold.docx",
+          "role": "evaluator_reference",
+          "sha256": "184938c001aa31191fef4859698273f73a4c3ab3c3f105d44c02962a453a1eab",
+          "size": 12858
+        }
+      ],
+      "related_apps": [
+        "libreoffice_impress",
+        "libreoffice_writer",
+        "multi_apps"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "51f5801c-18b3-4f25-b0c3-02f85507a078",
+      "task_path": "evaluation_examples/examples/multi_apps/51f5801c-18b3-4f25-b0c3-02f85507a078.json",
+      "task_sha256": "1edf2e9713675e3b5eb6007d6dc6645a79ca3e072bf8db4240daea2c6560ae63"
+    },
+    {
+      "domain": "multi_apps",
+      "history_memberships": [],
+      "id": "5df7b33a-9f77-4101-823e-02f863e1c1ae",
+      "instruction": "I enjoy reading during my spare time, but this book is too bulky. Each time I open it, I have to find where I left off, which is a hassle. I'd like to divide the book into several PDFs, each containing a different chapter, and name them following the example I set with chapter one.",
+      "macro_category": "Multi-Apps",
+      "offline_assets": [
+        {
+          "asset_path": "multi_apps/5df7b33a-9f77-4101-823e-02f863e1c1ae/raw_book.zip",
+          "cache_name": "6e91ae6e-a46f-54fd-a524-83fc07c5876c_book.zip",
+          "role": "setup",
+          "sha256": "f4c410119a88653225d8016d2594ae395d5b020e7b40067af0e72f0754b3c22e",
+          "size": 1091801
+        },
+        {
+          "asset_path": "multi_apps/5df7b33a-9f77-4101-823e-02f863e1c1ae/book.zip",
+          "cache_name": "gold_book.zip",
+          "role": "evaluator_reference",
+          "sha256": "5d028f5cb57e8f04fd8e5a65370959da91e7c873601bc1fcff9dc8ff5b72005f",
+          "size": 2935633
+        }
+      ],
+      "related_apps": [
+        "libreoffice_writer",
+        "multi_apps",
+        "os"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "5df7b33a-9f77-4101-823e-02f863e1c1ae",
+      "task_path": "evaluation_examples/examples/multi_apps/5df7b33a-9f77-4101-823e-02f863e1c1ae.json",
+      "task_sha256": "0f7240b14418a71e36f08a8423762c54381f558b0c358561110a57386d484d3c"
+    },
+    {
+      "domain": "os",
+      "history_memberships": [
+        "main60"
+      ],
+      "id": "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+      "instruction": "Can you remove vim from favorite app in 'favorites'?",
+      "macro_category": "OS",
+      "offline_assets": [],
+      "related_apps": [
+        "os"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+      "task_path": "evaluation_examples/examples/os/ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3.json",
+      "task_sha256": "c8cdfd9262dd8ae38e6b4d7db6f1e1818896b3bdd0296e6a55c2dea5806f8305"
+    },
+    {
+      "domain": "thunderbird",
+      "history_memberships": [
+        "main60"
+      ],
+      "id": "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+      "instruction": "Set up a plain text signature for my email account in Thunderbird. The first line is my name \"Anonym\" and the second line is my affiliation \"XYZ Lab\".",
+      "macro_category": "Daily",
+      "offline_assets": [
+        {
+          "asset_path": "thunderbird/dd84e895-72fd-4023-a336-97689ded257c/thunderbird-profile.tar.gz",
+          "cache_name": "951cf1e8-ec72-5e19-9d5a-31be0fd4b3df_thunderbird-profile.tar.gz",
+          "role": "setup",
+          "sha256": "8a714a4102d6f3aa604c0fd2bb96e63ba51594485977ed5c8dd19af846ae07e8",
+          "size": 2125862
+        }
+      ],
+      "related_apps": [
+        "thunderbird"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+      "task_path": "evaluation_examples/examples/thunderbird/3f28fe4f-5d9d-4994-a456-efd78cfae1a3.json",
+      "task_sha256": "d47ced9d6f815349f2d268679649883fc567af340484b4e39108c72c0f842666"
+    },
+    {
+      "domain": "thunderbird",
+      "history_memberships": [
+        "main60"
+      ],
+      "id": "a10b69e1-6034-4a2b-93e1-571d45194f75",
+      "instruction": "Create two local folders in Thunderbird for me: COMPANY and UNIVERSITY.",
+      "macro_category": "Daily",
+      "offline_assets": [
+        {
+          "asset_path": "thunderbird/dd84e895-72fd-4023-a336-97689ded257c/thunderbird-profile.tar.gz",
+          "cache_name": "951cf1e8-ec72-5e19-9d5a-31be0fd4b3df_thunderbird-profile.tar.gz",
+          "role": "setup",
+          "sha256": "8a714a4102d6f3aa604c0fd2bb96e63ba51594485977ed5c8dd19af846ae07e8",
+          "size": 2125862
+        }
+      ],
+      "related_apps": [
+        "thunderbird"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "a10b69e1-6034-4a2b-93e1-571d45194f75",
+      "task_path": "evaluation_examples/examples/thunderbird/a10b69e1-6034-4a2b-93e1-571d45194f75.json",
+      "task_sha256": "55ba72bff154a1192339c038a37887dfeeb78829e72c9c1867c07cb91bfa2b02"
+    },
+    {
+      "domain": "vlc",
+      "history_memberships": [
+        "initial_direct6",
+        "pilot16_test"
+      ],
+      "id": "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+      "instruction": "I am reading lecture note in PDF while a music video is running in VLC media player. But I find I need to switch to the player every time I need to pause/start.Could you help me change the setting to allow pausing the video using keyboard shortcut without minimizing the PDF reader? I want to focus on the lecture note and don't be disturbed by the app switching.",
+      "macro_category": "Daily",
+      "offline_assets": [
+        {
+          "asset_path": "vlc/386dbd0e-0241-4a0a-b6a2-6704fba26b1c/lecture_pdf.pdf",
+          "cache_name": "4830bfe9-7c78-5e54-bad2-28e8a548fd05_lecture.pdf",
+          "role": "setup",
+          "sha256": "8a4659725b3f91ace2590603449a656fdc7b66bd344f1aaaf8004f8be550cb50",
+          "size": 221904
+        },
+        {
+          "asset_path": "vlc/386dbd0e-0241-4a0a-b6a2-6704fba26b1c/Colorful-Flowers(chosic.com).mp3",
+          "cache_name": "b671d936-d6bf-5aa5-a267-75deee572b56_Colorful-Flowers.mp3",
+          "role": "setup",
+          "sha256": "cefefd45ff84762fc8cc43c37a8b8288c06d03bcad0f60fc91b927c1eadde0d6",
+          "size": 9749988
+        }
+      ],
+      "related_apps": [
+        "vlc"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+      "task_path": "evaluation_examples/examples/vlc/386dbd0e-0241-4a0a-b6a2-6704fba26b1c.json",
+      "task_sha256": "66f6de9bb895308bd20e7febe76d41786f58e51c964d2b8d8f261da3cf3ca37c"
+    },
+    {
+      "domain": "vlc",
+      "history_memberships": [
+        "main60"
+      ],
+      "id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+      "instruction": "Help me modify the folder used to store my recordings to Desktop",
+      "macro_category": "Daily",
+      "offline_assets": [],
+      "related_apps": [
+        "vlc"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+      "task_path": "evaluation_examples/examples/vlc/8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89.json",
+      "task_sha256": "c748047afac228978e7d4549977a85c26ac2532d9ad356c9c72cdb8924fe082c"
+    },
+    {
+      "domain": "vs_code",
+      "history_memberships": [
+        "pilot16_train"
+      ],
+      "id": "70745df8-f2f5-42bd-8074-fbc10334fcc5",
+      "instruction": "Please help me open the autosave feature of VS Code and delay AutoSave operations for 500 milliseconds in the VS Code setting.",
+      "macro_category": "Prof.",
+      "offline_assets": [
+        {
+          "asset_path": "vs_code/70745df8-f2f5-42bd-8074-fbc10334fcc5/HW-8-main-20240320T121653Z-001.zip",
+          "cache_name": "52ef08c9-12d8-5589-b652-018b46ad3aa1_HW-8-main-20240207T164539Z-001.zip",
+          "role": "setup",
+          "sha256": "aa1beb5f2d74bb06dd8c2ca21b7a47315de13cfa373c5ea53b09e32f0eaba38b",
+          "size": 4544
+        }
+      ],
+      "related_apps": [
+        "vs_code"
+      ],
+      "split": "cal",
+      "step_b2_holdout": false,
+      "task_id": "70745df8-f2f5-42bd-8074-fbc10334fcc5",
+      "task_path": "evaluation_examples/examples/vs_code/70745df8-f2f5-42bd-8074-fbc10334fcc5.json",
+      "task_sha256": "5af38cbd737ca11bfab65017e9fabd7189311510ecea6db214600ddd8d38104e"
+    }
+  ],
+  "unseen_app": "gimp",
+  "unseen_scope": "Official DAgger train and calibration only; includes secondary apps. Frozen detector training used this app."
+}

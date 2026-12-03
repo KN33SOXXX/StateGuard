@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "record_type": "detector_train_exclude",
+  "status": "frozen",
+  "freeze_date": "2026-12-03",
+  "benchmark": "OSWorld",
+  "head": {
+    "repository": "https://github.com/Xiz233/StateGuard",
+    "commit": "8aa1e722a09651502b14ff8ac9accdbc82205ab3",
+    "file": "integrations/structagent/heads/modernbert_large__causal_actions_and_observed_controls__embedding.npz",
+    "sha256": "74d06072aab2dcc6a907e9509e4c14003472a68c4168c0e7e68d2bea6e0b89f3",
+    "bytes": 70405
+  },
+  "scope": {
+    "complete_for_osworld_task_ids": true,
+    "unit": "OSWorld task UUID",
+    "covered_uses": [
+      "PCA fitting",
+      "classifier fitting",
+      "validation",
+      "model or hyperparameter selection"
+    ],
+    "basis": "Project owner directly confirmed both the association of the 28 training task IDs with the frozen head and the absence of other OSWorld task IDs used to generate, validate or select this head.",
+    "per_use_assignment": "unknown beyond the reported train split; membership of individual IDs in validation and selection was not recorded in the supplied evidence",
+    "applies_to": "Exclude every listed ID from official OSWorld train, calibration and test manifests."
+  },
+  "project_owner_confirmations": [
+    {
+      "date": "2026-12-03",
+      "confirmed": "The task IDs in the 28-row training table were used to generate the classifier head identified by head.sha256."
+    },
+    {
+      "date": "2026-12-03",
+      "confirmed": "No OSWorld task outside those 28 was used in the scope above."
+    }
+  ],
+  "sources": {
+    "project_supplied_summary": {
+      "filename": "训练任务汇总(1).md",
+      "sha256": "62eeb16ae22c98870c35ddce86103b906c0ec002e2b38fbc528f9ba9a8512be0",
+      "date": "2026-12-03",
+      "source_table": "28 training tasks; no validation/test rows in this table",
+      "candidate_window_source": "../local_frontier/review_v2.jsonl",
+      "candidate_window_filter": "split == train",
+      "reported_pool_statistics": "../local_frontier/corpus_v2_summary.json",
+      "raw_source_files_independently_verified": false
+    }
+  },
+  "task_count": 28,
+  "domain_task_counts": {
+    "chrome": 3,
+    "gimp": 2,
+    "libreoffice_calc": 3,
+    "libreoffice_impress": 3,
+    "libreoffice_writer": 3,
+    "multi_apps": 3,
+    "os": 2,
+    "thunderbird": 3,
+    "vlc": 3,
+    "vs_code": 3
+  },
+  "candidate_window_count": 175,
+  "effective_training_window_count": null,
+  "historical_uuid_crosscheck": {
+    "main60": {
+      "pool_size": 60,
+      "intersection_count": 28,
+      "manifest_sha256": "711bdb76854802cb848216dcbdbcf4bb9c1a75c6245cb1a36bd5d16c6f820065"
+    },
+    "step_b2_12": {
+      "pool_size": 12,
+      "intersection_count": 0,
+      "manifest_sha256": "8d7150734fd85a1487f55ba2624ac70f22c2c3ce3208df4cfb0d72fd3081c81c"
+    },
+    "step_b3_7": {
+      "pool_size": 7,
+      "intersection_count": 0,
+      "manifest_sha256": "e2377eca98e4245251e2dc17f15d474d91b715c1ad6660117a80c793b3379d1b"
+    }
+  },
+  "task_ids": [
+    "04d9aeaf-7bed-4024-bedb-e10e6f00eb7f",
+    "0810415c-bde4-4443-9047-d5f70165a697",
+    "0a211154-fda0-48d0-9274-eaac4ce5486d",
+    "0ed39f63-6049-43d4-ba4d-5fa2fe04a951",
+    "10a730d5-d414-4b40-b479-684bed1ae522",
+    "1d17d234-e39d-4ed7-b46f-4417922a4e7c",
+    "1e8df695-bd1b-45b3-b557-e7d599cf7597",
+    "215dfd39-f493-4bc3-a027-8a97d72c61bf",
+    "358aa0a7-6677-453f-ae35-e440f004c31e",
+    "3680a5ee-6870-426a-a997-eba929a0d25c",
+    "368d9ba4-203c-40c1-9fa3-da2f1430ce63",
+    "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+    "53ad5833-3455-407b-bbc6-45b4c79ab8fb",
+    "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+    "7b1e1ff9-bb85-49be-b01d-d6424be18cd0",
+    "7c4cc09e-7a92-40dd-8338-b2286535c4ed",
+    "7ff48d5b-2df2-49da-b500-a5150ffc7f18",
+    "a1af9f1c-50d5-4bc3-a51e-4d9b425ff638",
+    "a669ef01-ded5-4099-9ea9-25e99b569840",
+    "b21acd93-60fd-4127-8a43-2f5178f4a830",
+    "bb8ccc78-479f-4a2f-a71e-d565e439436b",
+    "da46d875-6b82-4681-9284-653b0c7ae241",
+    "ee9a3c83-f437-4879-8918-be5efbb9fac7",
+    "f3977615-2b45-4ac5-8bba-80c17dbe2a37",
+    "f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce",
+    "f9be0997-4b7c-45c5-b05c-4612b44a6118",
+    "fba2c100-79e8-42df-ae74-b592418d54f4",
+    "fbb548ca-c2a6-4601-9204-e39a2efc507b"
+  ],
+  "tasks": [
+    {
+      "task_id": "04d9aeaf-7bed-4024-bedb-e10e6f00eb7f",
+      "domain": "libreoffice_calc",
+      "candidate_window_count": 8,
+      "source": "project_supplied_summary",
+      "source_table_row": 1
+    },
+    {
+      "task_id": "0810415c-bde4-4443-9047-d5f70165a697",
+      "domain": "libreoffice_writer",
+      "candidate_window_count": 9,
+      "source": "project_supplied_summary",
+      "source_table_row": 2
+    },
+    {
+      "task_id": "0a211154-fda0-48d0-9274-eaac4ce5486d",
+      "domain": "libreoffice_impress",
+      "candidate_window_count": 6,
+      "source": "project_supplied_summary",
+      "source_table_row": 3
+    },
+    {
+      "task_id": "0ed39f63-6049-43d4-ba4d-5fa2fe04a951",
+      "domain": "vs_code",
+      "candidate_window_count": 6,
+      "source": "project_supplied_summary",
+      "source_table_row": 4
+    },
+    {
+      "task_id": "10a730d5-d414-4b40-b479-684bed1ae522",
+      "domain": "thunderbird",
+      "candidate_window_count": 8,
+      "source": "project_supplied_summary",
+      "source_table_row": 5
+    },
+    {
+      "task_id": "1d17d234-e39d-4ed7-b46f-4417922a4e7c",
+      "domain": "libreoffice_calc",
+      "candidate_window_count": 5,
+      "source": "project_supplied_summary",
+      "source_table_row": 6
+    },
+    {
+      "task_id": "1e8df695-bd1b-45b3-b557-e7d599cf7597",
+      "domain": "libreoffice_calc",
+      "candidate_window_count": 1,
+      "source": "project_supplied_summary",
+      "source_table_row": 7
+    },
+    {
+      "task_id": "215dfd39-f493-4bc3-a027-8a97d72c61bf",
+      "domain": "vlc",
+      "candidate_window_count": 8,
+      "source": "project_supplied_summary",
+      "source_table_row": 8
+    },
+    {
+      "task_id": "358aa0a7-6677-453f-ae35-e440f004c31e",
+      "domain": "libreoffice_impress",
+      "candidate_window_count": 8,
+      "source": "project_supplied_summary",
+      "source_table_row": 9
+    },
+    {
+      "task_id": "3680a5ee-6870-426a-a997-eba929a0d25c",
+      "domain": "multi_apps",
+      "candidate_window_count": 2,
+      "source": "project_supplied_summary",
+      "source_table_row": 10
+    },
+    {
+      "task_id": "368d9ba4-203c-40c1-9fa3-da2f1430ce63",
+      "domain": "chrome",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 11
+    },
+    {
+      "task_id": "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+      "domain": "os",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 12
+    },
+    {
+      "task_id": "53ad5833-3455-407b-bbc6-45b4c79ab8fb",
+      "domain": "vs_code",
+      "candidate_window_count": 2,
+      "source": "project_supplied_summary",
+      "source_table_row": 13
+    },
+    {
+      "task_id": "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+      "domain": "chrome",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 14
+    },
+    {
+      "task_id": "7b1e1ff9-bb85-49be-b01d-d6424be18cd0",
+      "domain": "thunderbird",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 15
+    },
+    {
+      "task_id": "7c4cc09e-7a92-40dd-8338-b2286535c4ed",
+      "domain": "vs_code",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 16
+    },
+    {
+      "task_id": "7ff48d5b-2df2-49da-b500-a5150ffc7f18",
+      "domain": "multi_apps",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 17
+    },
+    {
+      "task_id": "a1af9f1c-50d5-4bc3-a51e-4d9b425ff638",
+      "domain": "thunderbird",
+      "candidate_window_count": 8,
+      "source": "project_supplied_summary",
+      "source_table_row": 18
+    },
+    {
+      "task_id": "a669ef01-ded5-4099-9ea9-25e99b569840",
+      "domain": "libreoffice_impress",
+      "candidate_window_count": 4,
+      "source": "project_supplied_summary",
+      "source_table_row": 19
+    },
+    {
+      "task_id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+      "domain": "libreoffice_writer",
+      "candidate_window_count": 8,
+      "source": "project_supplied_summary",
+      "source_table_row": 20
+    },
+    {
+      "task_id": "bb8ccc78-479f-4a2f-a71e-d565e439436b",
+      "domain": "libreoffice_writer",
+      "candidate_window_count": 6,
+      "source": "project_supplied_summary",
+      "source_table_row": 21
+    },
+    {
+      "task_id": "da46d875-6b82-4681-9284-653b0c7ae241",
+      "domain": "chrome",
+      "candidate_window_count": 9,
+      "source": "project_supplied_summary",
+      "source_table_row": 22
+    },
+    {
+      "task_id": "ee9a3c83-f437-4879-8918-be5efbb9fac7",
+      "domain": "multi_apps",
+      "candidate_window_count": 1,
+      "source": "project_supplied_summary",
+      "source_table_row": 23
+    },
+    {
+      "task_id": "f3977615-2b45-4ac5-8bba-80c17dbe2a37",
+      "domain": "vlc",
+      "candidate_window_count": 9,
+      "source": "project_supplied_summary",
+      "source_table_row": 24
+    },
+    {
+      "task_id": "f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce",
+      "domain": "gimp",
+      "candidate_window_count": 7,
+      "source": "project_supplied_summary",
+      "source_table_row": 25
+    },
+    {
+      "task_id": "f9be0997-4b7c-45c5-b05c-4612b44a6118",
+      "domain": "os",
+      "candidate_window_count": 3,
+      "source": "project_supplied_summary",
+      "source_table_row": 26
+    },
+    {
+      "task_id": "fba2c100-79e8-42df-ae74-b592418d54f4",
+      "domain": "vlc",
+      "candidate_window_count": 6,
+      "source": "project_supplied_summary",
+      "source_table_row": 27
+    },
+    {
+      "task_id": "fbb548ca-c2a6-4601-9204-e39a2efc507b",
+      "domain": "gimp",
+      "candidate_window_count": 9,
+      "source": "project_supplied_summary",
+      "source_table_row": 28
+    }
+  ]
+}

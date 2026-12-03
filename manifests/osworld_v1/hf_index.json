@@ -1,0 +1,3246 @@
+{
+  "files": {
+    ".gitattributes": {
+      "git_blob_sha1": "75ff0f2cb98638b521c638136a8c3700fa85eb94",
+      "size": 24839
+    },
+    "44ee5668-ecd5-4366-a6ce-c1c9b8d4e938/history_empty.sqlite": {
+      "git_blob_sha1": "d6a35325510f9f96e95f160b6dac6dd0cbc98eec",
+      "lfs_sha256": "d897fca3c9a8f6ca76362bbc60d75ea78189240c082e1f588cbfb556dd468232",
+      "size": 196608
+    },
+    "README.md": {
+      "git_blob_sha1": "c11840266659d9eca8140f8a5d2a4fa8f50818f9",
+      "size": 5173
+    },
+    "chrome/44ee5668-ecd5-4366-a6ce-c1c9b8d4e938/history_empty.sqlite": {
+      "git_blob_sha1": "d6a35325510f9f96e95f160b6dac6dd0cbc98eec",
+      "lfs_sha256": "d897fca3c9a8f6ca76362bbc60d75ea78189240c082e1f588cbfb556dd468232",
+      "size": 196608
+    },
+    "chrome/6766f2b8-8a72-417f-a9e5-56fcaa735837/helloExtension.zip": {
+      "git_blob_sha1": "b5e7f3471bd31217099c742f2f270e43947cb274",
+      "lfs_sha256": "2e6de0ae59acb3f54949e0777a0263584261ecc3f08c09192160a2e814cb6809",
+      "size": 4025
+    },
+    "fonts_20250608_fixed.zip": {
+      "git_blob_sha1": "122459ddc048292c43f56ba85bc01505b8b833a2",
+      "lfs_sha256": "3c6c9d4cea35bc755f6e2bc20078c035db3ecefa4ece8f16c58e06566014875c",
+      "size": 82301614
+    },
+    "gimp/045bf3ff-9077-4b86-b483-a1040a949cff/gate.jpeg": {
+      "git_blob_sha1": "6f5bc0e2cb9908cf615bf00546a707b4a9ec25c3",
+      "lfs_sha256": "2f1f826c512fab955cc88de83793bc3670a851947e311411c93956f078fdaef6",
+      "size": 957983
+    },
+    "gimp/06ca5602-62ca-47f6-ad4f-da151cde54cc/computer.png": {
+      "git_blob_sha1": "3117abb92c65518e2a69dfb08a815bc5037a51e4",
+      "lfs_sha256": "86abbfa5cc068d9ed1ea21c15d7a31a72130ec6c6d3e3832355f3bd3f53e015b",
+      "size": 3684162
+    },
+    "gimp/2a729ded-3296-423d-aec4-7dd55ed5fbb3/dog_cutout_gold.png": {
+      "git_blob_sha1": "01fd5714c8e790f5063dbff7b0d4f7746e400e4f",
+      "lfs_sha256": "8be70fdebe02f0a5d54aeecfcc37baa0cc381019cc9770a0c347db491748ddc4",
+      "size": 957253
+    },
+    "gimp/2a729ded-3296-423d-aec4-7dd55ed5fbb3/dog_with_background.png": {
+      "git_blob_sha1": "26db1b02d5095a7b40dbc7cfd7162c00217c51b6",
+      "lfs_sha256": "e08ef7f647e9394682f3ee4858137c69cc931d2ace8b7bc618e25da83618d581",
+      "size": 1139372
+    },
+    "gimp/2e6f678f-472d-4c55-99cc-8e7c5c402a71/heron.jpeg": {
+      "git_blob_sha1": "077fa8e43850f88f624a052142c1a4ac033ba1ab",
+      "lfs_sha256": "a3c283ebeca79ea52bd4d02ec944312508eeaf8e55da1743d69ff9fe99b28c5c",
+      "size": 181651
+    },
+    "gimp/2e6f678f-472d-4c55-99cc-8e7c5c402a71/panda.jpeg": {
+      "git_blob_sha1": "606f1c205ac5df4758518f8217d323bc635653db",
+      "lfs_sha256": "f0c598f958ea0b4b2b64a62b7ec740843359dd813a3eef3abfe6fff65d22c23f",
+      "size": 962427
+    },
+    "gimp/2e6f678f-472d-4c55-99cc-8e7c5c402a71/squirrel.jpeg": {
+      "git_blob_sha1": "ccba4a921826af9242defa3b2f6a57be925188f6",
+      "lfs_sha256": "44049ab454c0681e39637a936b30e74f670e1b59438e6a835357644fb4b7e2af",
+      "size": 671691
+    },
+    "gimp/38f48d40-764e-4e77-a7cf-51dfce880291/fullvideo.mp4": {
+      "git_blob_sha1": "490a0d8445092228469d8f85b5689c1810df8731",
+      "lfs_sha256": "3f7aaf40489e623a8879847b5951461ce9507d23ea866fe7c213a4d436209fa5",
+      "size": 379411
+    },
+    "gimp/554785e9-4523-4e7a-b8e1-8016f565f56a/woman_sitting_by_the_tree2.png": {
+      "git_blob_sha1": "4e0c776c24191ebd968b4b2a17fd8458379952da",
+      "lfs_sha256": "4acbf30f243b4098fe571534d67f3b71f3aa17fe0abebbeba27db9fc79c52367",
+      "size": 1038965
+    },
+    "gimp/58d3eeeb-e9d0-499f-962e-fd0db2a744d8/heron.jpeg": {
+      "git_blob_sha1": "077fa8e43850f88f624a052142c1a4ac033ba1ab",
+      "lfs_sha256": "a3c283ebeca79ea52bd4d02ec944312508eeaf8e55da1743d69ff9fe99b28c5c",
+      "size": 181651
+    },
+    "gimp/62f7fd55-0687-4a43-b6e1-3eda16fc6252/logo.png": {
+      "git_blob_sha1": "902f25d7e44cd5c03f51c415ba38774779394b26",
+      "lfs_sha256": "e2fc0d83cc3ad2aa463b808bce9bafb9b248697fe48fd2d3a7ed8b5c7f7e7c37",
+      "size": 90355
+    },
+    "gimp/72f83cdc-bf76-4531-9a1b-eb893a13f8aa/berry.jpeg": {
+      "git_blob_sha1": "0e35b48c2c07a14abbaf17fef09e58b9a6695eeb",
+      "lfs_sha256": "1ec94535c02ac32c5a492f1277312c28ab6567ba6cf1783c01721eba5b914b0b",
+      "size": 266836
+    },
+    "gimp/734d6579-c07d-47a8-9ae2-13339795476b/white_background_with_object.png": {
+      "git_blob_sha1": "077dba8d1ce5ba0d0a6922ffde257ce1f525270f",
+      "lfs_sha256": "ffa7c94ac7307394e62a6c7a37c9d6718a9b24bd05d31e519250bb9609f2b806",
+      "size": 25070
+    },
+    "gimp/734d6579-c07d-47a8-9ae2-13339795476b/white_background_with_object.xcf": {
+      "git_blob_sha1": "a325e5035599d488d76a4a6209e4eb52fc097b21",
+      "size": 16935
+    },
+    "gimp/77b8ab4d-994f-43ac-8930-8ca087d7c4b4/The_Lost_River_Of_Dreams.jpg": {
+      "git_blob_sha1": "fdcfd9e3d8035b9b27a93c5e213afc1a88afc4df",
+      "lfs_sha256": "884c9747c1e21ccdfc6663121758f1dbe358a1852483868fd76b6401ba349496",
+      "size": 129365
+    },
+    "gimp/7a4deb26-d57d-4ea9-9a73-630f66a7b568/woman_sitting_by_the_tree.png": {
+      "git_blob_sha1": "4e0c776c24191ebd968b4b2a17fd8458379952da",
+      "lfs_sha256": "4acbf30f243b4098fe571534d67f3b71f3aa17fe0abebbeba27db9fc79c52367",
+      "size": 1038965
+    },
+    "gimp/8ea73f6f-9689-42ad-8c60-195bbf06a7ba/low_resolution.jpeg": {
+      "git_blob_sha1": "b13029df443acc464661c7b55b1b4c5f3339a5ad",
+      "lfs_sha256": "81d7952786a5a079c4534bdc11349b9914ad6197ad66bfc5fc444f5f95955add",
+      "size": 49993
+    },
+    "gimp/a746add2-cab0-4740-ac36-c3769d9bfb46/dog_with_background.png": {
+      "git_blob_sha1": "26db1b02d5095a7b40dbc7cfd7162c00217c51b6",
+      "lfs_sha256": "e08ef7f647e9394682f3ee4858137c69cc931d2ace8b7bc618e25da83618d581",
+      "size": 1139372
+    },
+    "gimp/b148e375-fe0b-4bec-90e7-38632b0d73c2/white_background.xcf": {
+      "git_blob_sha1": "47e27c00b19bb46883a2944d0621f31554e663c5",
+      "size": 4129
+    },
+    "gimp/d16c99dc-2a1e-46f2-b350-d97c86c85c15/dog_with_background.png": {
+      "git_blob_sha1": "26db1b02d5095a7b40dbc7cfd7162c00217c51b6",
+      "lfs_sha256": "e08ef7f647e9394682f3ee4858137c69cc931d2ace8b7bc618e25da83618d581",
+      "size": 1139372
+    },
+    "gimp/d16c99dc-2a1e-46f2-b350-d97c86c85c15/dog_with_background_two_layers.xcf": {
+      "git_blob_sha1": "d7fe647cb838beeabc13377cf4b13c2b247404b8",
+      "lfs_sha256": "ce178e548eea89d31c6836873ede95774f59f55284cb9dc9355e13fb8be214c2",
+      "size": 1892105
+    },
+    "gimp/dbbf4b99-2253-4b10-9274-45f246af2466/yicun.raw": {
+      "git_blob_sha1": "9b5230a1660e71d5fa18b2778c59cd2a965add82",
+      "lfs_sha256": "31c0aeec617ddc8f6a60eea02a2594e6956a047c9f30d56f1416ff1520860aaf",
+      "size": 7716864
+    },
+    "gimp/e2dd0213-26db-4349-abe5-d5667bfd725c/orange_background.xcf": {
+      "git_blob_sha1": "8b403eb748cbf5c21ea3f1b4740109133b06d9ee",
+      "size": 24108
+    },
+    "gimp/f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce/Triangle_On_The_Side.png": {
+      "git_blob_sha1": "f0ff0b01226cc825e4a08e63c8274fa378cb5ac0",
+      "lfs_sha256": "77d0eb7a65794fc72173bd158e14668c01613cae62324464c6dcbe244201d0bf",
+      "size": 6363
+    },
+    "gimp/f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce/Triangle_On_The_Side.xcf": {
+      "git_blob_sha1": "f49b3068446d5dd43f2825cd935d72d07279aff2",
+      "size": 12879
+    },
+    "gimp/f723c744-e62c-4ae6-98d1-750d3cd7d79d/file_1X42_kOanL74vu_p6QdcZuiyzDQi3kA7F.jpg": {
+      "git_blob_sha1": "0e35b48c2c07a14abbaf17fef09e58b9a6695eeb",
+      "lfs_sha256": "1ec94535c02ac32c5a492f1277312c28ab6567ba6cf1783c01721eba5b914b0b",
+      "size": 266836
+    },
+    "libreoffice_calc/01b269ae-2111-4a07-81fd-3fcd711993b0/Student_Level_Fill_Blank.xlsx": {
+      "git_blob_sha1": "327eb4377f0d85c0ee7eb145ef571b48000f666c",
+      "size": 5620
+    },
+    "libreoffice_calc/01b269ae-2111-4a07-81fd-3fcd711993b0/Student_Level_Fill_Blank_gold.xlsx": {
+      "git_blob_sha1": "c1cb448c2a061629aa3b9d5493747e4d70da4f06",
+      "size": 6052
+    },
+    "libreoffice_calc/0326d92d-d218-48a8-9ca1-981cd6d064c7/2_SalesRep_gt1.xlsx": {
+      "git_blob_sha1": "76547bbecf038912cc9dd437bef12721673397dc",
+      "size": 15067
+    },
+    "libreoffice_calc/0326d92d-d218-48a8-9ca1-981cd6d064c7/SalesRep.xlsx": {
+      "git_blob_sha1": "81746ae1fd10aa93fc43172b1fe18d0fdff50b15",
+      "size": 9500
+    },
+    "libreoffice_calc/035f41ba-6653-43ab-aa63-c86d449d62e5/5_IncomeStatement2_gt1.xlsx": {
+      "git_blob_sha1": "bb279455f1dbd77c9c3f2431de9d32097beb04b0",
+      "size": 10555
+    },
+    "libreoffice_calc/035f41ba-6653-43ab-aa63-c86d449d62e5/IncomeStatement2.xlsx": {
+      "git_blob_sha1": "e44fbd80c2c1c581c52fa221d857ce5540a08433",
+      "size": 9941
+    },
+    "libreoffice_calc/04d9aeaf-7bed-4024-bedb-e10e6f00eb7f/4_SmallBalanceSheet_gt1.xlsx": {
+      "git_blob_sha1": "6f89d9031f9640b9b60abfa7498a73f4ca0f6a14",
+      "size": 11776
+    },
+    "libreoffice_calc/04d9aeaf-7bed-4024-bedb-e10e6f00eb7f/SmallBalanceSheet.xlsx": {
+      "git_blob_sha1": "5fd28e5c0cdc8f3ab637a3d6f9de3fd8967c3cb0",
+      "size": 11976
+    },
+    "libreoffice_calc/0a2e43bf-b26c-4631-a966-af9dfa12c9e5/5_SalesRep_gt1.xlsx": {
+      "git_blob_sha1": "023f7cb135caa5a781124ae8908dfd5b139c116c",
+      "size": 15287
+    },
+    "libreoffice_calc/0bf05a7d-b28b-44d2-955a-50b41e24012a/Customers_New_7digit_Id.xlsx": {
+      "git_blob_sha1": "ae20307dcd272dc9f3ce7327fe92f4918ee1176a",
+      "size": 5741
+    },
+    "libreoffice_calc/0bf05a7d-b28b-44d2-955a-50b41e24012a/Customers_New_7digit_Id_gold.csv": {
+      "git_blob_sha1": "9a991fcac3308e2bdcc94acacdd3b027835daa03",
+      "size": 861
+    },
+    "libreoffice_calc/0bf05a7d-b28b-44d2-955a-50b41e24012a/Customers_New_7digit_Id_gold.xlsx": {
+      "git_blob_sha1": "202783ff3c1175641eb3afc81b120347cd8ad9a7",
+      "size": 6631
+    },
+    "libreoffice_calc/0cecd4f3-74de-457b-ba94-29ad6b5dafb6/LARS_Science_Assessment_Resource_List_7-30-21.xlsx": {
+      "git_blob_sha1": "90ba581645b685cb2bec7d12e070b64b192e8441",
+      "size": 16046
+    },
+    "libreoffice_calc/0cecd4f3-74de-457b-ba94-29ad6b5dafb6/LARS_Science_Assessment_Resource_List_7-30-21_gold.xlsx": {
+      "git_blob_sha1": "89b78482a35deead2675e7df53c313fa10d20137",
+      "size": 19637
+    },
+    "libreoffice_calc/12382c62-0cd1-4bf2-bdc8-1d20bf9b2371/13_WeeklySales_gt1.xlsx": {
+      "git_blob_sha1": "4917dab699068779b0a0bc8bfa79b1121fb7c35b",
+      "size": 9818
+    },
+    "libreoffice_calc/1273e544-688f-496b-8d89-3e0f40aa0606/3_NetIncome_gt1.xlsx": {
+      "git_blob_sha1": "e209478923b2894fa0618df1579ddc3593230fb7",
+      "size": 6194
+    },
+    "libreoffice_calc/1273e544-688f-496b-8d89-3e0f40aa0606/NetIncome.xlsx": {
+      "git_blob_sha1": "ff6b6dc4d60842efdb10a2aa8dc002e64014587d",
+      "size": 9201
+    },
+    "libreoffice_calc/1334ca3e-f9e3-4db8-9ca7-b4c653be7d17/Zoom_Out_Oversized_Cells.xlsx": {
+      "git_blob_sha1": "67778a414a652ed80a00ef39567b14994f379018",
+      "size": 7176
+    },
+    "libreoffice_calc/1334ca3e-f9e3-4db8-9ca7-b4c653be7d17/Zoom_Out_Oversized_Cells_gold.xlsx": {
+      "git_blob_sha1": "803cb1746058e46014fcf054413456ef8038edf5",
+      "size": 7176
+    },
+    "libreoffice_calc/1954cced-e748-45c4-9c26-9855b97fbc5e/8_Invoices_gt1.xlsx": {
+      "git_blob_sha1": "5ee4e116862f5e79bd6b1a9ead4e89ea83baeee7",
+      "size": 10697
+    },
+    "libreoffice_calc/1954cced-e748-45c4-9c26-9855b97fbc5e/Invoices.xlsx": {
+      "git_blob_sha1": "fd7a5bc52bfb8154df46ad3b2816128ff5fa0da5",
+      "size": 11432
+    },
+    "libreoffice_calc/1d17d234-e39d-4ed7-b46f-4417922a4e7c/5_FutureValue_gt1.xlsx": {
+      "git_blob_sha1": "d79ec95522fb9dba5a8add7cddcddc9ebc5c42a9",
+      "size": 5994
+    },
+    "libreoffice_calc/1d17d234-e39d-4ed7-b46f-4417922a4e7c/FutureValue.xlsx": {
+      "git_blob_sha1": "a9b339c927289e63b5ebc127320f562781bc448a",
+      "size": 9124
+    },
+    "libreoffice_calc/1de60575-bb6e-4c3d-9e6a-2fa699f9f197/6_EntireSummerSales_gt1.xlsx": {
+      "git_blob_sha1": "c27ea846a381aca45355eb979a53b3a0fbca338c",
+      "lfs_sha256": "2715c3ce74255c63a3c261efa77ef4cd7aca5833d4ff694e4fcd5729828378ef",
+      "size": 104604
+    },
+    "libreoffice_calc/1de60575-bb6e-4c3d-9e6a-2fa699f9f197/EntireSummerSales.xlsx": {
+      "git_blob_sha1": "127d654cb1ba3e24095fb3d8d5e92f8fbbdb4cfc",
+      "lfs_sha256": "af5da0ac14d0ef8044becabba3392d1a06cb3f64cfba347ed84f862f44d0a93f",
+      "size": 104602
+    },
+    "libreoffice_calc/1e8df695-bd1b-45b3-b557-e7d599cf7597/6_WeeklySales_gt1.xlsx": {
+      "git_blob_sha1": "243c50a6af027138d05afffbc1c0d6addda44835",
+      "size": 9755
+    },
+    "libreoffice_calc/1e8df695-bd1b-45b3-b557-e7d599cf7597/WeeklySales.xlsx": {
+      "git_blob_sha1": "43991037d314a051e4e5ea288795edf0e58302bf",
+      "size": 9162
+    },
+    "libreoffice_calc/21ab7b40-77c2-4ae6-8321-e00d3a086c73/1_PeriodRate_gt1.xlsx": {
+      "git_blob_sha1": "2aeb3caaf64fc57d33710947e14392738ea5d68d",
+      "size": 6186
+    },
+    "libreoffice_calc/21ab7b40-77c2-4ae6-8321-e00d3a086c73/PeriodRate.xlsx": {
+      "git_blob_sha1": "47cdb2150071de121adf3248c5f317ca6d6c6eb3",
+      "size": 9226
+    },
+    "libreoffice_calc/21df9241-f8d7-4509-b7f1-37e501a823f7/Represent_in_millions_billions.xlsx": {
+      "git_blob_sha1": "c5e3ca5a6b0ad93949706f94f8354d9f937f484c",
+      "size": 4811
+    },
+    "libreoffice_calc/21df9241-f8d7-4509-b7f1-37e501a823f7/Represent_in_millions_billions_gold.csv": {
+      "git_blob_sha1": "c5bcc238f3c904ce0d348ab3505db7981837e6d8",
+      "size": 178
+    },
+    "libreoffice_calc/21df9241-f8d7-4509-b7f1-37e501a823f7/Represent_in_millions_billions_gold.xlsx": {
+      "git_blob_sha1": "bb562b9f5626c6775ac899b63f910dc9d84354ec",
+      "size": 5078
+    },
+    "libreoffice_calc/26a8440e-c166-4c50-aef4-bfb77314b46b/3_SalesRep_gt1.xlsx": {
+      "git_blob_sha1": "0a2e477c87b1ece36299e57b2cefa1bcb8639c94",
+      "size": 10094
+    },
+    "libreoffice_calc/2bd59342-0664-4ccb-ba87-79379096cc08/OrderId_Month_Chart.xlsx": {
+      "git_blob_sha1": "02b90ded61d60aeed7b1e00b56adccf0cae136e7",
+      "size": 5726
+    },
+    "libreoffice_calc/30e3e107-1cfb-46ee-a755-2cd080d7ba6a/1_DemographicProfile_gt1.xlsx": {
+      "git_blob_sha1": "07d5f4cd83b02655cafebd99911021ba66d4df3a",
+      "size": 13054
+    },
+    "libreoffice_calc/30e3e107-1cfb-46ee-a755-2cd080d7ba6a/DemographicProfile.xlsx": {
+      "git_blob_sha1": "399e56db9cfbb751b132e4205ba04e9b01b1e548",
+      "size": 9717
+    },
+    "libreoffice_calc/347ef137-7eeb-4c80-a3bb-0951f26a8aff/Create_column_charts_using_statistics.xlsx": {
+      "git_blob_sha1": "6c404f1d53787c3a24478df290acaf21d12da378",
+      "size": 7181
+    },
+    "libreoffice_calc/347ef137-7eeb-4c80-a3bb-0951f26a8aff/Create_column_charts_using_statistics_gold.xlsx": {
+      "git_blob_sha1": "d45b29bfc28dcb6a52a1ece0defd69822d789f18",
+      "size": 11458
+    },
+    "libreoffice_calc/357ef137-7eeb-4c80-a3bb-0951f26a8aff/Multiply_Time_Number.xlsx": {
+      "git_blob_sha1": "4d48b564caf58450a4a2441bbcb6621a371af6c4",
+      "size": 10246
+    },
+    "libreoffice_calc/37608790-6147-45d0-9f20-1137bb35703d/Employee_Roles_and_Ranks.xlsx": {
+      "git_blob_sha1": "2ff321877b2cb973216e7b2c88fedd1e0ee4e6f0",
+      "size": 5902
+    },
+    "libreoffice_calc/37608790-6147-45d0-9f20-1137bb35703d/Employee_Roles_and_Ranks_gold.xlsx": {
+      "git_blob_sha1": "f5cb3ef5e9503381a5a838cf2c3af7d1d5144c10",
+      "size": 6448
+    },
+    "libreoffice_calc/3a7c8185-25c1-4941-bd7b-96e823c9f21f/6_BoomerangSales_gt1.xlsx": {
+      "git_blob_sha1": "4757540a9ba8220cc4afa7f6352e771ec21f2808",
+      "size": 18482
+    },
+    "libreoffice_calc/3aaa4e37-dc91-482e-99af-132a612d40f3/Export_Calc_to_CSV.csv": {
+      "git_blob_sha1": "777394a8cba736ec5fe51da6de0062fcfc4ce3fb",
+      "size": 128
+    },
+    "libreoffice_calc/3aaa4e37-dc91-482e-99af-132a612d40f3/Export_Calc_to_CSV.xlsx": {
+      "git_blob_sha1": "43f8ffbbcb05b86f406094da0f40f293ea2deb98",
+      "size": 4892
+    },
+    "libreoffice_calc/4172ea6e-6b77-4edb-a9cc-c0014bd1603b/1_MaturityDate_gt1.xlsx": {
+      "git_blob_sha1": "664c85f0de1d13ac8276a0993bd4f076bfc4efaa",
+      "size": 8995
+    },
+    "libreoffice_calc/4172ea6e-6b77-4edb-a9cc-c0014bd1603b/MaturityDate.xlsx": {
+      "git_blob_sha1": "8ebda1da6d6b62cf551c1f0089785c89204e527b",
+      "size": 9001
+    },
+    "libreoffice_calc/4188d3a4-077d-46b7-9c86-23e1a036f6c1/Freeze_row_column2.xlsx": {
+      "git_blob_sha1": "1fb71bd31f0a3a1be3474c684f2c74b4bceb676f",
+      "size": 6947
+    },
+    "libreoffice_calc/4188d3a4-077d-46b7-9c86-23e1a036f6c1/Freeze_row_column2_gold.xlsx": {
+      "git_blob_sha1": "a7249e29fcb4b61a8fcd2ab42a94e773b7447691",
+      "size": 7018
+    },
+    "libreoffice_calc/42e0a640-4f19-4b28-973d-729602b5a4a7/2_NetIncome_gt1.xlsx": {
+      "git_blob_sha1": "bba2be1791ce86e04d05e612a09d9026ce471323",
+      "size": 9800
+    },
+    "libreoffice_calc/4de54231-e4b5-49e3-b2ba-61a0bec721c0/3_RampUpAndDown_gt1.xlsx": {
+      "git_blob_sha1": "ed18145fd65a65d5a8682628edc4df2be0d4dc18",
+      "size": 8320
+    },
+    "libreoffice_calc/4de54231-e4b5-49e3-b2ba-61a0bec721c0/RampUpAndDown.xlsx": {
+      "git_blob_sha1": "e9f3ee656d4b65796fda3fab66c5ff6f15159ec9",
+      "size": 9950
+    },
+    "libreoffice_calc/4e6fcf72-daf3-439f-a232-c434ce416af6/Employee_Age_By_Birthday.xlsx": {
+      "git_blob_sha1": "95c6888969a7c51797e8d1a46d1980102fc17831",
+      "size": 5695
+    },
+    "libreoffice_calc/4e6fcf72-daf3-439f-a232-c434ce416af6/Employee_Age_By_Birthday_gold.xlsx": {
+      "git_blob_sha1": "795d5c55352ac93618ee29cc597cf9af5d199216",
+      "size": 6313
+    },
+    "libreoffice_calc/4f07fbe9-70de-4927-a4d5-bb28bc12c52c/Padding_Decimals_In_Formular.xlsx": {
+      "git_blob_sha1": "1728bc5f49e33335a0c825462e51fb3411891620",
+      "size": 4803
+    },
+    "libreoffice_calc/4f07fbe9-70de-4927-a4d5-bb28bc12c52c/Padding_Decimals_In_Formular_gold-Sheet1.csv": {
+      "git_blob_sha1": "9f274d79188c8e63138deae51bc6daf556cd9125",
+      "size": 39
+    },
+    "libreoffice_calc/4f07fbe9-70de-4927-a4d5-bb28bc12c52c/Padding_Decimals_In_Formular_gold.xlsx": {
+      "git_blob_sha1": "6db3b45384947175c8fe4d866f50810764ea9902",
+      "size": 4967
+    },
+    "libreoffice_calc/51719eea-10bc-4246-a428-ac7c433dd4b3/8_BoomerangSales_gt1.xlsx": {
+      "git_blob_sha1": "8ababc6a80327f0623010792aae2fc838ec4c3ea",
+      "size": 17545
+    },
+    "libreoffice_calc/51719eea-10bc-4246-a428-ac7c433dd4b3/BoomerangSales.xlsx": {
+      "git_blob_sha1": "ed62408a417890e8d4ba30debfe560356ca3e4a3",
+      "size": 12387
+    },
+    "libreoffice_calc/51b11269-2ca8-4b2a-9163-f21758420e78/Arrang_Value_min_to_max.xlsx": {
+      "git_blob_sha1": "c276e4b95390df48fd6a2da5b55ffcf5a7c3c0c9",
+      "size": 6155
+    },
+    "libreoffice_calc/51b11269-2ca8-4b2a-9163-f21758420e78/Arrang_Value_min_to_max_gold.xlsx": {
+      "git_blob_sha1": "c8f27e9aa528e3ef807be5804bdd83fe9725f474",
+      "size": 5879
+    },
+    "libreoffice_calc/535364ea-05bd-46ea-9937-9f55c68507e8/5_SummerSales_gt1.xlsx": {
+      "git_blob_sha1": "fca5bc13bf7fddfd9f3de2e2cf4ff2ca1cee929d",
+      "size": 16858
+    },
+    "libreoffice_calc/535364ea-05bd-46ea-9937-9f55c68507e8/SummerSales.xlsx": {
+      "git_blob_sha1": "13359eed02808445cf69741595c31dd6da72b5c7",
+      "size": 10315
+    },
+    "libreoffice_calc/6054afcb-5bab-4702-90a0-b259b5d3217c/Date_Budget_Variance_HideNA.xlsx": {
+      "git_blob_sha1": "bc480afa8ef30dde41fd656a0d77f48fe4bdabe2",
+      "size": 6525
+    },
+    "libreoffice_calc/6054afcb-5bab-4702-90a0-b259b5d3217c/Date_Budget_Variance_HideNA_gold.xlsx": {
+      "git_blob_sha1": "3151d0872e19a4ee3b0fdb5d7c5e1fc1f450f51a",
+      "size": 6858
+    },
+    "libreoffice_calc/6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5/Keep_Two_decimal_points.xlsx": {
+      "git_blob_sha1": "58fcab07cfac5a94acba35eb2e3e9373f4b658cc",
+      "size": 5218
+    },
+    "libreoffice_calc/6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5/Keep_Two_decimal_points_gold-Sheet1.csv": {
+      "git_blob_sha1": "0d05f37f393d304ca20925f2916b143a0c04b3ba",
+      "size": 272
+    },
+    "libreoffice_calc/6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5/Keep_Two_decimal_points_gold.xlsx": {
+      "git_blob_sha1": "76327df68c9b76bdde5cbd13ef527a6cb87eff42",
+      "size": 5615
+    },
+    "libreoffice_calc/7a4e4bc8-922c-4c84-865c-25ba34136be1/Name_Order_Id_move_column.xlsx": {
+      "git_blob_sha1": "d1b3e701b771305157f5a314145587b861c2b05b",
+      "size": 5882
+    },
+    "libreoffice_calc/7a4e4bc8-922c-4c84-865c-25ba34136be1/Name_Order_Id_move_column_gold.xlsx": {
+      "git_blob_sha1": "9e9db038a94360c7d1bfba695faf1a1ef912aa0b",
+      "size": 6263
+    },
+    "libreoffice_calc/7e429b8d-a3f0-4ed0-9b58-08957d00b127/VLOOKUP_Fill_the_form.xlsx": {
+      "git_blob_sha1": "17a10b92d6f31e18165cbfa53bf6d0befbfb52da",
+      "size": 5347
+    },
+    "libreoffice_calc/7e429b8d-a3f0-4ed0-9b58-08957d00b127/VLOOKUP_Fill_the_form_gold.xlsx": {
+      "git_blob_sha1": "13956440e5bf50edb1f0828c909d9488584a8988",
+      "size": 5875
+    },
+    "libreoffice_calc/7efeb4b1-3d19-4762-b163-63328d66303b/Order_Sales_Serial#.xlsx": {
+      "git_blob_sha1": "010ed9680b3f80e2c684deff4f2ff9aef4efb9d4",
+      "size": 5890
+    },
+    "libreoffice_calc/7efeb4b1-3d19-4762-b163-63328d66303b/Order_Sales_Serial#_gold.xlsx": {
+      "git_blob_sha1": "fa8705b208b001dd977be9674caaad0b572c3665",
+      "size": 6437
+    },
+    "libreoffice_calc/8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14/Calendar_Highlight_Weekend_Days.xlsx": {
+      "git_blob_sha1": "1332c699bce58843180bbc4444d7c503e5c863e4",
+      "size": 5773
+    },
+    "libreoffice_calc/8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14/Calendar_Highlight_Weekend_Days_gold.xlsx": {
+      "git_blob_sha1": "f0ff5e0d69ac8e5ac3363d31b7fb289b9dccec1f",
+      "size": 6472
+    },
+    "libreoffice_calc/a01fbce3-2793-461f-ab86-43680ccbae25/Set_Decimal_Separator_Dot.xlsx": {
+      "git_blob_sha1": "1e7ca6289e5b39f8bf783c3621e8965b4d0135d8",
+      "size": 5330
+    },
+    "libreoffice_calc/a01fbce3-2793-461f-ab86-43680ccbae25/Set_Decimal_Separator_Dot_gold_ru.csv": {
+      "git_blob_sha1": "3677116f0796c83c28e821d0296000780b8f32f1",
+      "size": 234
+    },
+    "libreoffice_calc/a01fbce3-2793-461f-ab86-43680ccbae25/Set_Decimal_Separator_Dot_gold_ru.xlsx": {
+      "git_blob_sha1": "318fced30e99da5719f5605d1030735a85888c32",
+      "size": 5647
+    },
+    "libreoffice_calc/a9f325aa-8c05-4e4f-8341-9e4358565f4f/Movie_titles_garbage_clean.xlsx": {
+      "git_blob_sha1": "4adce26d74aa2ab698985117b72518508b7f995a",
+      "size": 5766
+    },
+    "libreoffice_calc/a9f325aa-8c05-4e4f-8341-9e4358565f4f/Movie_titles_garbage_clean_gold.xlsx": {
+      "git_blob_sha1": "472ed46ab96f4bf4e57f11725cb10b4eb5bfd2e0",
+      "size": 6649
+    },
+    "libreoffice_calc/aa3a8974-2e85-438b-b29e-a64df44deb4b/Resize_Cells_Fit_Page.xlsx": {
+      "git_blob_sha1": "4be8644837e22eabbe500c5a715f6dc7338ffd85",
+      "size": 7133
+    },
+    "libreoffice_calc/aa3a8974-2e85-438b-b29e-a64df44deb4b/Resize_Cells_Fit_Page_gt.pdf": {
+      "git_blob_sha1": "98cc3c2b6b33695b503e71ed3ca2fb044d350033",
+      "size": 22687
+    },
+    "libreoffice_calc/abed40dc-063f-4598-8ba5-9fe749c0615d/Names_Duplicate_Unique.xlsx": {
+      "git_blob_sha1": "2a885014cb577c7b95111e7512bf314e2168adbc",
+      "size": 5200
+    },
+    "libreoffice_calc/abed40dc-063f-4598-8ba5-9fe749c0615d/Names_Duplicate_Unique_gold.xlsx": {
+      "git_blob_sha1": "b25a8427b70f2a20540eabebc8af7f73dab5293f",
+      "size": 5639
+    },
+    "libreoffice_calc/d681960f-7bc3-4286-9913-a8812ba3261a/Student_Grades_and_Remarks.xlsx": {
+      "git_blob_sha1": "f12f0c61ea4ce5aa5240728b1234d3f9b7c99c95",
+      "size": 6124
+    },
+    "libreoffice_calc/d681960f-7bc3-4286-9913-a8812ba3261a/Student_Grades_and_Remarks_gold.xlsx": {
+      "git_blob_sha1": "db8b26cc45407fb1261028c5554f2f29ff7791c2",
+      "size": 8823
+    },
+    "libreoffice_calc/eb03d19a-b88d-4de4-8a64-ca0ac66f426b/Students_Class_Subject_Marks.xlsx": {
+      "git_blob_sha1": "7033e5330704d64a1126dff5b1059256b52b85ce",
+      "size": 5088
+    },
+    "libreoffice_calc/eb03d19a-b88d-4de4-8a64-ca0ac66f426b/Students_Class_Subject_Marks_gold.xlsx": {
+      "git_blob_sha1": "a47f5bbc4de7d15114d4e1786a75fc6e7cd32668",
+      "size": 5619
+    },
+    "libreoffice_calc/ecb0df7a-4e8d-4a03-b162-053391d3afaf/Order_Id_Mark_Pass_Fail.xlsx": {
+      "git_blob_sha1": "37734cb5df011e02f640d6c8ff6524e3fe5c9a80",
+      "size": 5719
+    },
+    "libreoffice_calc/ecb0df7a-4e8d-4a03-b162-053391d3afaf/Order_Id_Mark_Pass_Fail_gold.xlsx": {
+      "git_blob_sha1": "b0cf80ebe80e034292dfeeed89ff6cdf86fe9835",
+      "size": 6302
+    },
+    "libreoffice_calc/f9584479-3d0d-4c79-affa-9ad7afdd8850/Quarterly_Product_Sales_by_Zone.xlsx": {
+      "git_blob_sha1": "3a6723b86ddb31ac811afcf97b47bb230c087bca",
+      "size": 6442
+    },
+    "libreoffice_calc/f9584479-3d0d-4c79-affa-9ad7afdd8850/Quarterly_Product_Sales_by_Zone_gold.xlsx": {
+      "git_blob_sha1": "874eceea222bb76b2ac695a0952591c19bdf9df2",
+      "size": 9334
+    },
+    "libreoffice_impress/04578141-1d42-4146-b9cf-6fab4ce5fd74/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/04578141-1d42-4146-b9cf-6fab4ce5fd74/45_2.pptx": {
+      "git_blob_sha1": "36f1c1fa15733333d65ba05823fde0a36942f021",
+      "lfs_sha256": "0cc143e4f7587ecd5b7af54ff6e0b9cd40c0a32c485340f6e8ce0b082571ccb1",
+      "size": 21107729
+    },
+    "libreoffice_impress/04578141-1d42-4146-b9cf-6fab4ce5fd74/45_2_Gold.pptx": {
+      "git_blob_sha1": "168b71a813fe865e433372c48f118ce76d51a557",
+      "lfs_sha256": "739850a630bf25b77c6789903dd425bedf508b9cfa9834bace9475a0a5b492a5",
+      "size": 21107754
+    },
+    "libreoffice_impress/04578141-1d42-4146-b9cf-6fab4ce5fd74/45_2_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "cea346c518f77fe6b4e82c0c359afcdf333ba3e7",
+      "lfs_sha256": "52075c0d24304b1e2ffe97dfa5f02d003041512743a27a9f733c5bce0439d6e6",
+      "size": 21107759
+    },
+    "libreoffice_impress/05dd4c1d-c489-4c85-8389-a7836c4f0567/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/05dd4c1d-c489-4c85-8389-a7836c4f0567/38_1.pptx": {
+      "git_blob_sha1": "5b4ab1b9061a505e834fec04d88b6372f273ef7b",
+      "lfs_sha256": "67b6e43fd65bde152c532c5f579cfd04e23855f39bee6c9cb4d0cb6f12e2dd7d",
+      "size": 6166120
+    },
+    "libreoffice_impress/05dd4c1d-c489-4c85-8389-a7836c4f0567/38_1_Gold.pptx": {
+      "git_blob_sha1": "ad9043dc083303c22f5d654b5b61997f6deec5cd",
+      "lfs_sha256": "66dcccc5560e9cd1b684477dce5dbdda2a65fe6d8c4aefa12e2768f3a5e7de5a",
+      "size": 6166278
+    },
+    "libreoffice_impress/05dd4c1d-c489-4c85-8389-a7836c4f0567/38_1_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "8301cebff2ca243d49360496c12968a740848ad6",
+      "lfs_sha256": "f59294d3b30b8c1e7a86618f54bf2a4b32844ea9d69d19e41b5a921e5c373ec9",
+      "size": 6166281
+    },
+    "libreoffice_impress/08aced46-45a2-48d7-993b-ed3fb5b32302/22_6.pptx": {
+      "git_blob_sha1": "e3622562cb8f95138f7f49f84b2e69191a1feaa4",
+      "lfs_sha256": "87503abd332bdcd0bd505a3b1a057545b5a6c282a6aafc797111b98a9e8b6cf9",
+      "size": 319084
+    },
+    "libreoffice_impress/08aced46-45a2-48d7-993b-ed3fb5b32302/22_6_Gold.pptx": {
+      "git_blob_sha1": "7eb5c8844afab202488ce1d8dda088e483ee8410",
+      "lfs_sha256": "390def89f9f07141c35ccb2d0b804c181ed804d97630ca46b58dcbf2516b44b6",
+      "size": 319128
+    },
+    "libreoffice_impress/08aced46-45a2-48d7-993b-ed3fb5b32302/22_6_Gold2.pptx": {
+      "git_blob_sha1": "6c751930d96615f40e8204ce7051151995b39c4a",
+      "lfs_sha256": "a2945b63f1e6487622b60c6a07ebf204c3cc848c80d5395fe66e0d4e730d9789",
+      "size": 319107
+    },
+    "libreoffice_impress/08aced46-45a2-48d7-993b-ed3fb5b32302/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/0a211154-fda0-48d0-9274-eaac4ce5486d/13_0.pptx": {
+      "git_blob_sha1": "1b10cf3e9a7271b9b0f40ceb888849ab27412cf9",
+      "lfs_sha256": "c57266e4b72b41acdb8e4069c922c4962f7bb35f3a98da8967f215f3bbd1a292",
+      "size": 20738631
+    },
+    "libreoffice_impress/0a211154-fda0-48d0-9274-eaac4ce5486d/13_0_.pptx": {
+      "git_blob_sha1": "99e39aec5dc35a69c2b782cd0fdfd2197caef40b",
+      "lfs_sha256": "ee71e0e479db834ca959f260c70e1058f3e47dce28b62a4b2faf8c42715c1958",
+      "size": 21578164
+    },
+    "libreoffice_impress/0a211154-fda0-48d0-9274-eaac4ce5486d/13_0_Gold.pptx": {
+      "git_blob_sha1": "b5f2c2025521f738771d60be460a3198583b0b0f",
+      "lfs_sha256": "7ec6205033e37d02fd1c012dd4dfab9acf3a78fb9abd3bdd0df7770a720287b2",
+      "size": 21565242
+    },
+    "libreoffice_impress/0a211154-fda0-48d0-9274-eaac4ce5486d/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/0f84bef9-9790-432e-92b7-eece357603fb/multimedia_classroom_podium-2020.pptx": {
+      "git_blob_sha1": "962f8f9e4a9416838c71f7ba5f21873751856d23",
+      "lfs_sha256": "65942ad27f8105b2c4eafa8090805c8dd9a6355fa57bfb532200c6658f7db560",
+      "size": 15295320
+    },
+    "libreoffice_impress/15aece23-a215-4579-91b4-69eec72e18da/134_2.pptx": {
+      "git_blob_sha1": "95273699b03931a07d1f4533abc9b357c459220d",
+      "size": 26026
+    },
+    "libreoffice_impress/15aece23-a215-4579-91b4-69eec72e18da/134_2_Original.pptx": {
+      "git_blob_sha1": "25f576097bd2269febec3091fff78d83f24a94ef",
+      "size": 26025
+    },
+    "libreoffice_impress/15aece23-a215-4579-91b4-69eec72e18da/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/21760ecb-8f62-40d2-8d85-0cee5725cb72/Ch4 Video Effect.pptx": {
+      "git_blob_sha1": "0391d1d3939721aacb1b116b38b307690b0afdad",
+      "lfs_sha256": "fb28830a3099cc79abd097e70b2036493ad478fcb6af32a240c6002e0f475520",
+      "size": 15334365
+    },
+    "libreoffice_impress/2b94c692-6abb-48ae-ab0b-b3e8a19cb340/201_6.pptx": {
+      "git_blob_sha1": "14edc21b0b1a3af5c2bc36c0d46df0f98c6f697c",
+      "lfs_sha256": "c253953b7f638a1731765c72d710efda473b33ebdd09d7216acdceae4d9b82b7",
+      "size": 318820
+    },
+    "libreoffice_impress/2b94c692-6abb-48ae-ab0b-b3e8a19cb340/201_6_Original.pptx": {
+      "git_blob_sha1": "14edc21b0b1a3af5c2bc36c0d46df0f98c6f697c",
+      "lfs_sha256": "c253953b7f638a1731765c72d710efda473b33ebdd09d7216acdceae4d9b82b7",
+      "size": 318820
+    },
+    "libreoffice_impress/2b94c692-6abb-48ae-ab0b-b3e8a19cb340/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/3161d64e-3120-47b4-aaad-6a764a92493b/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/3161d64e-3120-47b4-aaad-6a764a92493b/45_1.pptx": {
+      "git_blob_sha1": "e607f7bfa2452189aa9502a8674015e26447653a",
+      "lfs_sha256": "84b314cfe102d230633cd02866a146cecdf6eac1aa1e9392e89541b53e10a0ea",
+      "size": 21200842
+    },
+    "libreoffice_impress/3161d64e-3120-47b4-aaad-6a764a92493b/45_1_Gold.pptx": {
+      "git_blob_sha1": "ecb4e5b69c3dcee327980a30d2e85ad4ad2e922a",
+      "lfs_sha256": "53d562a2a83f54e2e2c13e85e95ccb726f6f291170605dcdefe6be51d8ead078",
+      "size": 21200827
+    },
+    "libreoffice_impress/358aa0a7-6677-453f-ae35-e440f004c31e/note-taking-strategies.file": {
+      "git_blob_sha1": "1f73e237fc36c91698389a7175b167e3f0c62177",
+      "lfs_sha256": "9928b7d3de0cf049a5c7b23c8d81c48287478b3ec82d49aa59a9ec404cc1a23c",
+      "size": 1661534
+    },
+    "libreoffice_impress/358aa0a7-6677-453f-ae35-e440f004c31e/note-taking-strategies_Gold.pptx": {
+      "git_blob_sha1": "a44084f00bba257ced950a03868b7413e72606f6",
+      "lfs_sha256": "1cb8cc967e80bd2fcfa1fccb1fd421d3047893f7e0ba6b22328d3df2604eb9c8",
+      "size": 1661784
+    },
+    "libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d/41_3.pptx": {
+      "git_blob_sha1": "e6009d74ecf9d95b0b370db72817cfafe68ceb68",
+      "lfs_sha256": "eb02ccbbf5f1c6f706663c1594077b25e8bfc2bafa2c0364e914345b105bc77a",
+      "size": 332248
+    },
+    "libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d/41_3_Gold.pptx": {
+      "git_blob_sha1": "53231cfe0d035e9e10944c98912ecf66b6ba8000",
+      "lfs_sha256": "c57098ee35a09b993d5d6a245e8f5e5f6cbca38ee7e1804eee4b33fa9b4e8bc0",
+      "size": 352420
+    },
+    "libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d/41_3_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "8cd1cf2dd53e2cf123ce9c1c5fffe570d20a08c2",
+      "lfs_sha256": "ce6e281bd45523bd539117e4cfc5d34688fc0d8e0e5a506429957d01b59f5f28",
+      "size": 352440
+    },
+    "libreoffice_impress/3b27600c-3668-4abd-8f84-7bcdebbccbdb/lec17-gui-events.pptx": {
+      "git_blob_sha1": "a9a805dab7aae79503aaf46944bab0040ed725a4",
+      "lfs_sha256": "97439c9e711e67ad20a4223916c7f47e4ff8000b30d442035c9fe0eae4f14f76",
+      "size": 102127
+    },
+    "libreoffice_impress/455d3c66-7dc6-4537-a39a-36d3e9119df7/Google Drive: Sign-in.bin": {
+      "git_blob_sha1": "e298229658a1e298dd2771bd2b310b7ce9344aef",
+      "lfs_sha256": "5df9883cca62c143b446cf8f6a4383c6ecbc275712a50b1d673450a37a0f4fd0",
+      "size": 1064490
+    },
+    "libreoffice_impress/455d3c66-7dc6-4537-a39a-36d3e9119df7/wssf-project-plan-on-a-page.png": {
+      "git_blob_sha1": "f447e8bd651fe8cffc8ea18b74c2ed243cfee8f6",
+      "lfs_sha256": "b949aca882814b35f09725681d0f362d437b8ab0b4649463907b5d1cb9785621",
+      "size": 166058
+    },
+    "libreoffice_impress/455d3c66-7dc6-4537-a39a-36d3e9119df7/wssf-project-plan-on-a-page.pptx": {
+      "git_blob_sha1": "b41ef49660fc65e979e20d31821f5d05e3e2e03b",
+      "size": 67805
+    },
+    "libreoffice_impress/4ed5abd0-8b5d-47bd-839f-cacfa15ca37a/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/4ed5abd0-8b5d-47bd-839f-cacfa15ca37a/4_1.pptx": {
+      "git_blob_sha1": "c7a5e4e6372cd26fc9b08a1024f38f0473a7af84",
+      "lfs_sha256": "06e8211fd5386b02c902c19657557e38b42fcc533619203b231cccb4bb8eceec",
+      "size": 2663926
+    },
+    "libreoffice_impress/4ed5abd0-8b5d-47bd-839f-cacfa15ca37a/4_1_Gold.pptx": {
+      "git_blob_sha1": "c8271a754e4bb7873ce8ba3b07b07a4c87c60b41",
+      "lfs_sha256": "8666df17c4cfd922363ba457e82d77cb04748323fdd513eb56a44c8985ad3d70",
+      "size": 2664416
+    },
+    "libreoffice_impress/4ed5abd0-8b5d-47bd-839f-cacfa15ca37a/4_1_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "34b844697210aadf6ff3931c211236b43feed606",
+      "lfs_sha256": "ebdd999475f422f83b1381a9b3a46a97c54b759e9e77f600277abafa9a90d0aa",
+      "size": 2664424
+    },
+    "libreoffice_impress/550ce7e7-747b-495f-b122-acdc4d0b8e54/New_Club_Spring_2018_Training.data": {
+      "git_blob_sha1": "ad7e428ba71272dfcf3505343b7348cecc83c2d6",
+      "lfs_sha256": "676f878effc61b0b29075ac43114266c956afce6ed210f6c957bdc96fffae5dd",
+      "size": 168672
+    },
+    "libreoffice_impress/550ce7e7-747b-495f-b122-acdc4d0b8e54/New_Club_Spring_2018_Training_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "ad7e428ba71272dfcf3505343b7348cecc83c2d6",
+      "lfs_sha256": "676f878effc61b0b29075ac43114266c956afce6ed210f6c957bdc96fffae5dd",
+      "size": 168672
+    },
+    "libreoffice_impress/550ce7e7-747b-495f-b122-acdc4d0b8e54/New_Club_Spring_2018_Training_Gold_all_fonts_1.pptx": {
+      "git_blob_sha1": "4267b621e7544d4ab2929469b0c9b3a3ff634fb0",
+      "lfs_sha256": "7f11fe1048a41bd4391d9aa4d0c48f7f98310d86e640eb369b8983ee1b62afaf",
+      "size": 189690
+    },
+    "libreoffice_impress/550ce7e7-747b-495f-b122-acdc4d0b8e54/New_Club_Spring_2018_Training_with_strike.data": {
+      "git_blob_sha1": "6e62becd32aeb1bf6377c96f5d36d2a9544c24c6",
+      "lfs_sha256": "8382628642c922dc8a092ccb42f1a2958e9ca9b699bfe5c509a280111a0a11a4",
+      "size": 168787
+    },
+    "libreoffice_impress/57667013-ea97-417c-9dce-2713091e6e2a/1_2.pptx": {
+      "git_blob_sha1": "7b6036b73a7ef372c46bd658b2ee68ee15b7ecab",
+      "lfs_sha256": "94e039afca1b6088d72158aa16b8222c8a1fef0d48926c971cf6f420e7db56c5",
+      "size": 3743796
+    },
+    "libreoffice_impress/57667013-ea97-417c-9dce-2713091e6e2a/1_2_Gold.pptx": {
+      "git_blob_sha1": "6de14d2df95fca17082ed570c01677cd668a51c9",
+      "lfs_sha256": "044404e5fa3f579697a9c6cd611f4408cf2e793a6e1f07e712ed9bc29e0accdc",
+      "size": 3743774
+    },
+    "libreoffice_impress/57667013-ea97-417c-9dce-2713091e6e2a/1_2_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "409052ca80d47507114352d7e0f862a3ebaec369",
+      "lfs_sha256": "7d34ec549cb31e5d80982b94dcbc6d9f81a200920390c319f8fa3a0d8be71d49",
+      "size": 3743784
+    },
+    "libreoffice_impress/57667013-ea97-417c-9dce-2713091e6e2a/1_2_all_fonts.pptx": {
+      "git_blob_sha1": "409052ca80d47507114352d7e0f862a3ebaec369",
+      "lfs_sha256": "7d34ec549cb31e5d80982b94dcbc6d9f81a200920390c319f8fa3a0d8be71d49",
+      "size": 3743784
+    },
+    "libreoffice_impress/57667013-ea97-417c-9dce-2713091e6e2a/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1/39_2.pptx": {
+      "git_blob_sha1": "d03f9f50b45805006f047388f139aaf49d6367d6",
+      "lfs_sha256": "731e79b5e13883c2878015d34b28fb7746f1b6aa15fb9db16116c9ba60ec8013",
+      "size": 3865510
+    },
+    "libreoffice_impress/5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1/39_2_Gold.pptx": {
+      "git_blob_sha1": "d676c874b2b4a5a55940443d1f74b0e287e916ab",
+      "lfs_sha256": "2e3923a87fc401dd2aec39f720396a8d351a968fccb109cf546bae5ea1c509e4",
+      "size": 3865545
+    },
+    "libreoffice_impress/5c1a6c3d-c1b3-47cb-9b01-8d1b7544ffa1/39_2_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "4cb71b6c1336aeb82de8df5d2dc7ec44085e1fb4",
+      "lfs_sha256": "8282d0a0e8c378aae17968fb9387c66950d5fc28dee2603c59666e8842211cdb",
+      "size": 3865542
+    },
+    "libreoffice_impress/5cfb9197-e72b-454b-900e-c06b0c802b40/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/5cfb9197-e72b-454b-900e-c06b0c802b40/33_1.pptx": {
+      "git_blob_sha1": "676ff868fc2b7dbb2c588e20e171b128cdebab0a",
+      "lfs_sha256": "5c65149ef9a50d76862812b1b445c8923c92122bbf603afc854451ad07cf4c9c",
+      "size": 924819
+    },
+    "libreoffice_impress/5cfb9197-e72b-454b-900e-c06b0c802b40/33_1_Gold.pptx": {
+      "git_blob_sha1": "c2c19b81f6ad4f8242e26bd887a4e1ebee606408",
+      "lfs_sha256": "1f9e0cf50c027d6a632d6509469ccb5f81b3fa0fe3458f4c8a9bd01d07be4084",
+      "size": 925010
+    },
+    "libreoffice_impress/5cfb9197-e72b-454b-900e-c06b0c802b40/33_1_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "0b6af60fd0a69ca9e305632a1cfb9c08b25b1848",
+      "lfs_sha256": "e8326da78d9b9195dd0b1db43b88de34b270fedeb12d6f92862266d2753dd669",
+      "size": 925000
+    },
+    "libreoffice_impress/5d901039-a89c-4bfb-967b-bf66f4df075e/CPD_Background_Investigation_Process.pptx": {
+      "git_blob_sha1": "e3fc684fd0606c7e29ddda800e18d558702d7597",
+      "lfs_sha256": "2f7644c666168178f7017b3fa47ba2f3c15bda2ae33740d11d9817169b7e469d",
+      "size": 4564224
+    },
+    "libreoffice_impress/70bca0cc-c117-427e-b0be-4df7299ebeb6/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/70bca0cc-c117-427e-b0be-4df7299ebeb6/71_6.pptx": {
+      "git_blob_sha1": "03e73fc2160588e31281884d9c9af37ce15f3645",
+      "lfs_sha256": "9a7345e1fa80d38659414aed0fc3b4d488fdd944d607a66c44a4b78d5bcbd684",
+      "size": 318768
+    },
+    "libreoffice_impress/70bca0cc-c117-427e-b0be-4df7299ebeb6/71_6_Gold.pptx": {
+      "git_blob_sha1": "15aa00e2a69ec8d94b6d7fcea65c0bcf64bc3c89",
+      "lfs_sha256": "c03add028e17f4d8105990a34cf281807103f972e4fa2d59ad1cd377ee1712b4",
+      "size": 318792
+    },
+    "libreoffice_impress/73c99fb9-f828-43ce-b87a-01dc07faa224/109_4.pptx": {
+      "git_blob_sha1": "190f8cfa9debfa8a510ebd2320809393c00ae436",
+      "size": 26055
+    },
+    "libreoffice_impress/73c99fb9-f828-43ce-b87a-01dc07faa224/109_4_Gold.pptx": {
+      "git_blob_sha1": "5f6f34888ebf229ba07e07afcfb858623ca58929",
+      "size": 26126
+    },
+    "libreoffice_impress/73c99fb9-f828-43ce-b87a-01dc07faa224/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/7ae48c60-f143-4119-b659-15b8f485eb9a/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/7ae48c60-f143-4119-b659-15b8f485eb9a/30_1.pptx": {
+      "git_blob_sha1": "afe3bede84a961fc540d6e2fb45e05f78450d0d7",
+      "lfs_sha256": "0bcf7b2da2eb4f202f87d4627a939dcbc8a07708317364a8b6dc940dafb1ef6a",
+      "size": 3512587
+    },
+    "libreoffice_impress/7ae48c60-f143-4119-b659-15b8f485eb9a/30_1_Gold.pptx": {
+      "git_blob_sha1": "b56648dfe531b8cc5b8d75123ceb3200b5db9c2c",
+      "lfs_sha256": "48e52b17eaddff77774b87b358441e94f65ab40c3b019257d7676406ffa67306",
+      "size": 3512241
+    },
+    "libreoffice_impress/7ae48c60-f143-4119-b659-15b8f485eb9a/30_1_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "dc435ab4295969a5b03f783b21ab5dbfe8f78dbc",
+      "lfs_sha256": "f1b38d0e34ba4fd46fc02488512de15f8512ddc7c726d7cf7a19326d4b20bc71",
+      "size": 3512233
+    },
+    "libreoffice_impress/7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8/164_3.pptx": {
+      "git_blob_sha1": "d76e1952efc6c836ff53ce8752347d7373d57c14",
+      "lfs_sha256": "54795256cccce007a440d43f71790722005000c29179a6f9b94f3efb608d2b25",
+      "size": 318645
+    },
+    "libreoffice_impress/7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8/164_3_Gold.pptx": {
+      "git_blob_sha1": "f8bf3fa8a2572d9ce46034363e13fa969f3791f4",
+      "lfs_sha256": "88ca4faeba471adc66b4516a04747e8ccd595f780c43cc92981e3b896b9ebd72",
+      "size": 322729
+    },
+    "libreoffice_impress/7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/841b50aa-df53-47bd-a73a-22d3a9f73160/181_2.pptx": {
+      "git_blob_sha1": "f120d800a295c085a4e7609f8545dc49dce3ef6b",
+      "size": 24556
+    },
+    "libreoffice_impress/841b50aa-df53-47bd-a73a-22d3a9f73160/181_2_Gold.pptx": {
+      "git_blob_sha1": "1c1408002246653789fb6474421e025df9331b55",
+      "size": 28656
+    },
+    "libreoffice_impress/841b50aa-df53-47bd-a73a-22d3a9f73160/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/8979838c-54a5-4454-a2b8-3d135a1a5c8f/186_3.pptx": {
+      "git_blob_sha1": "e76d15d919ae219c2f5c2cb0d4e9c79374871909",
+      "lfs_sha256": "2ada7eadb4250532b93db461592235b85c51e978c04676584b370f34f225ab4e",
+      "size": 317010
+    },
+    "libreoffice_impress/8979838c-54a5-4454-a2b8-3d135a1a5c8f/186_3_Gold.pptx": {
+      "git_blob_sha1": "fcccc6f405c40d4c26a78b0a5afdf43bd117b298",
+      "lfs_sha256": "b740d0a1c438bfbfeacbb849465b290e3f9dd50369c8c364466198634ddb6313",
+      "size": 321568
+    },
+    "libreoffice_impress/8979838c-54a5-4454-a2b8-3d135a1a5c8f/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/986fc832-6af2-417c-8845-9272b3a1528b/154_3.pptx": {
+      "git_blob_sha1": "c61d162d4dd4ce65231d390ee14f5541847fc8cf",
+      "size": 24368
+    },
+    "libreoffice_impress/986fc832-6af2-417c-8845-9272b3a1528b/154_3_Gold.pptx": {
+      "git_blob_sha1": "4159f2851cf26f46853516aaa5ce70610814ae7c",
+      "size": 27589
+    },
+    "libreoffice_impress/986fc832-6af2-417c-8845-9272b3a1528b/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/9cf05d24-6bd9-4dae-8967-f67d88f5d38a/214_9.pptx": {
+      "git_blob_sha1": "90a11b7339bbcb6aa95d63c786a2ba5d36136ebf",
+      "lfs_sha256": "60e215c7535332de2cf1fbb768f582cb079e75a679088ae70843cbacb191a5b8",
+      "size": 320403
+    },
+    "libreoffice_impress/9cf05d24-6bd9-4dae-8967-f67d88f5d38a/214_9_Gold.pptx": {
+      "git_blob_sha1": "85e4afcce60e2b5b04a705cc72b5bd8c6cbf21e7",
+      "lfs_sha256": "b488a14a43ee197b35d66dd4ec9e825dcfd0ab314849b548d00d1c8b92f7b0aa",
+      "size": 320449
+    },
+    "libreoffice_impress/9cf05d24-6bd9-4dae-8967-f67d88f5d38a/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/9ec204e4-f0a3-42f8-8458-b772a6797cab/MLA_Workshop_061X_Works_Cited.pptx": {
+      "git_blob_sha1": "7599bb17a8d158bee4e282b11badd733e1faa026",
+      "lfs_sha256": "15c5875d7731c3459a2b54e0934a53770e8c84fd206917ad280001bd821ff008",
+      "size": 595572
+    },
+    "libreoffice_impress/9ec204e4-f0a3-42f8-8458-b772a6797cab/MLA_Workshop_061X_Works_Cited_Gold.pptx": {
+      "git_blob_sha1": "f9a32d5777b29d9c77a004f1d225887a9e11753a",
+      "lfs_sha256": "6daa100c3a05934ab8c95f754612cf2edf614e5360ae86e2d20d563353d450f7",
+      "size": 541898
+    },
+    "libreoffice_impress/9ec204e4-f0a3-42f8-8458-b772a6797cab/MLA_Workshop_061X_Works_Cited_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "d4b79f4738d515416e593d9266f8fe43064ac22f",
+      "lfs_sha256": "62f078588df2e73a3e84644f2859db142b87b080b5ea19a10f8064ca8ce2753b",
+      "size": 562030
+    },
+    "libreoffice_impress/a097acff-6266-4291-9fbd-137af7ecd439/Secrets-of-Monetizing-Video.pptx": {
+      "git_blob_sha1": "b3a5872bec5e7700fab27aa98f2abe6a50778698",
+      "lfs_sha256": "73621e64dcfbcf2c19d465c2726701f7e1b3445e6154ee795994a2e098d7d047",
+      "size": 3615321
+    },
+    "libreoffice_impress/a434992a-89df-4577-925c-0c58b747f0f4/16_2.pptx": {
+      "git_blob_sha1": "51bb2c99a1023c058d5823d0f4dd191048cbbb64",
+      "size": 24418
+    },
+    "libreoffice_impress/a434992a-89df-4577-925c-0c58b747f0f4/16_2_Gold.pptx": {
+      "git_blob_sha1": "980dc56ea2c833c76f2b64247ad1a46765f7680c",
+      "size": 24008
+    },
+    "libreoffice_impress/a434992a-89df-4577-925c-0c58b747f0f4/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0.pptx": {
+      "git_blob_sha1": "9179b13fe168229420c23754bcc9f66229e3c9e9",
+      "lfs_sha256": "ad783898cd02f817ddc9628718d8ac3a4a323a56db88bf7862d1390a2ae9ca5a",
+      "size": 12807433
+    },
+    "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0_Gold.pptx": {
+      "git_blob_sha1": "79157fef033122fbc16da483f261e6207718b54c",
+      "lfs_sha256": "dec4e7f1337adac36e9f7cc977513c40829ba7483254830dc142301ec06daadb",
+      "size": 9929606
+    },
+    "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "79157fef033122fbc16da483f261e6207718b54c",
+      "lfs_sha256": "dec4e7f1337adac36e9f7cc977513c40829ba7483254830dc142301ec06daadb",
+      "size": 9929606
+    },
+    "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0_Gold_all_fonts_2.pptx": {
+      "git_blob_sha1": "e711056c4a7528a0f1f9644df2a554d2b7764cba",
+      "lfs_sha256": "0c15bc2daa16b49e38e8cb65d18704720588a79d61a83c256bed5a308eeb9dbd",
+      "size": 9929621
+    },
+    "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/21_0_Gold_all_fonts_3.pptx": {
+      "git_blob_sha1": "cd57a2ccefcf1a4aa0d27b6daada8f29ba7d42f8",
+      "lfs_sha256": "8fabaeb3d0f4208f823391a69d8022447d4f62997d6f076cbd040089c642c859",
+      "size": 9929661
+    },
+    "libreoffice_impress/a53f80cd-4a90-4490-8310-097b011433f6/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/a669ef01-ded5-4099-9ea9-25e99b569840/Writing-Outlines.pptx": {
+      "git_blob_sha1": "524decbefb0639540ea0927b6e0a187d8dde180d",
+      "lfs_sha256": "d9aa9dbb713d739ca75623949a8b8b846610746dc24ecc0609011e456a7f4ccb",
+      "size": 1079091
+    },
+    "libreoffice_impress/a669ef01-ded5-4099-9ea9-25e99b569840/Writing-Outlines_Gold.pptx": {
+      "git_blob_sha1": "8d3bcbf09b9e1c72094ba31dbbe502c437427ce4",
+      "lfs_sha256": "f7b7637a008d8fa71f35e5e4742929704b12eb9e39e98d48f6a7984780e868fd",
+      "size": 902851
+    },
+    "libreoffice_impress/ac1b39ff-ee4d-4483-abce-c117e98942f0/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/ac1b39ff-ee4d-4483-abce-c117e98942f0/55_10.pptx": {
+      "git_blob_sha1": "0f541161c6deceb3133540a3423f42d8c96a059c",
+      "lfs_sha256": "544ebdcebfcd8e2580e68a006650063cff7fd0bf080f24f5c8f2004b8a6a9a43",
+      "size": 320636
+    },
+    "libreoffice_impress/ac1b39ff-ee4d-4483-abce-c117e98942f0/55_10_Original.pptx": {
+      "git_blob_sha1": "4274dfb263f25c5bf2a901144711f22a83985881",
+      "lfs_sha256": "479dbd765e14824d5b4efcbdc30206c159c3619a32c9e2344b44e464a2e22d63",
+      "size": 320684
+    },
+    "libreoffice_impress/ac9bb6cb-1888-43ab-81e4-a98a547918cd/saa-format-guide.pptx": {
+      "git_blob_sha1": "1bba52ca61c4d048cc0c3fc64abdf6d1129cbc52",
+      "lfs_sha256": "edd9fc166f619bc7534ea1a5f6d8d10c365015ea2a022c8259e11965212a729c",
+      "size": 670028
+    },
+    "libreoffice_impress/af23762e-2bfd-4a1d-aada-20fa8de9ce07/Forests.pptx": {
+      "git_blob_sha1": "f9c34c4234d955287a8dca764127aeed5eddf0c5",
+      "lfs_sha256": "6e419bdad3125280c829383cce1da1fa248081f5f6ed6a18e1890a11d4b48e10",
+      "size": 2834119
+    },
+    "libreoffice_impress/af23762e-2bfd-4a1d-aada-20fa8de9ce07/Forests_Gold.pptx": {
+      "git_blob_sha1": "2ac98764756e3cddbc254bf1ca99c351fdcd5b00",
+      "lfs_sha256": "71fb1493917c1f147d93a50923ec06eebfb6d2c8ad2beb79056a7a4bd86ed482",
+      "size": 2760692
+    },
+    "libreoffice_impress/af2d657a-e6b3-4c6a-9f67-9e3ed015974c/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/af2d657a-e6b3-4c6a-9f67-9e3ed015974c/9_1.pptx": {
+      "git_blob_sha1": "041a115587322272a06f51040c5f5903db9df938",
+      "size": 30340
+    },
+    "libreoffice_impress/af2d657a-e6b3-4c6a-9f67-9e3ed015974c/9_1_Gold.pptx": {
+      "git_blob_sha1": "5a630b0a7f91cd891bfc0f72c399f9584be77698",
+      "size": 30518
+    },
+    "libreoffice_impress/b8adbc24-cef2-4b15-99d5-ecbe7ff445eb/189_4.pptx": {
+      "git_blob_sha1": "3f97a7bf2fe068bb3cb62d879a2342bcd0984d42",
+      "lfs_sha256": "fe492d73a833ce61dc6342037c2fb34aa1494058a2136ca14ca68414560814fa",
+      "size": 322049
+    },
+    "libreoffice_impress/b8adbc24-cef2-4b15-99d5-ecbe7ff445eb/189_4_Gold.pptx": {
+      "git_blob_sha1": "ecced93d1da530633ab57cb4d36ebbc8493d498e",
+      "lfs_sha256": "deffb7f4b4f7c39b609292469ab395a6f3970724d7704def982830bf7e4744b0",
+      "size": 318728
+    },
+    "libreoffice_impress/b8adbc24-cef2-4b15-99d5-ecbe7ff445eb/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/4.3-Template_4.29.2016.pptx": {
+      "git_blob_sha1": "5fb66c8cb830259e83cbc4453823210681815065",
+      "size": 23577
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/4.3-Template_4.29.2016_Gold.pptx": {
+      "git_blob_sha1": "df2118a8fa3b2d1478407384e32bd87f4e010f61",
+      "lfs_sha256": "eef477faec48e2c9067092410d0f3560dccdd7f3509cc0fd5211a330f0ef08cc",
+      "size": 2401276
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/pic1.png": {
+      "git_blob_sha1": "32f42984321dc623b1e54b843c5bcabadd90a8be",
+      "lfs_sha256": "74d65fc57740264c7490318e2e2696eb8f681645755169cd607e189a048bda71",
+      "size": 665334
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/pic2.png": {
+      "git_blob_sha1": "3687424b8fec2a0c3f2ae6227915692599b0bdd9",
+      "lfs_sha256": "5e51e20a87a96df79e767131cf3cd61e9cf79e8c327073bb7c06eb598e8db6c1",
+      "size": 22560
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/pic3.png": {
+      "git_blob_sha1": "862f0c3bb5e671fe9a4462873a8a2a7d296b11a8",
+      "lfs_sha256": "279df468773204169e12044d096a26f54b9cdf3c5c6e84c63176d5e32c2ffa88",
+      "size": 17850
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/pic4.png": {
+      "git_blob_sha1": "ced8cf3cb44c4aa5e7cc8077c39ff1d8e4013a65",
+      "lfs_sha256": "154b9f093efdb1bdd11bb17b20e6608198b3350e2b2aace67d3cc80901eb9ee1",
+      "size": 474564
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/pic5.png": {
+      "git_blob_sha1": "4b8123b76f5e07509ca0a14676a496f4b901269c",
+      "lfs_sha256": "f158d4dbf9665b54203887b3b0a97d7fbfb2eebcffd078276223deb0170c9ec9",
+      "size": 480838
+    },
+    "libreoffice_impress/bf4e9888-f10f-47af-8dba-76413038b73c/pic6.png": {
+      "git_blob_sha1": "8738fdd381f44156dd745f66c7fdc6d47a20d75f",
+      "lfs_sha256": "bb4728b23f6f5ca2a1e3c7eb46816ad9ba97be2f7f44aaa2a35d0b63db79dca1",
+      "size": 722299
+    },
+    "libreoffice_impress/c59742c0-4323-4b9d-8a02-723c251deaa0/Baseball.mp3": {
+      "git_blob_sha1": "2672b60b9bdd7f46905871c7a681177edc006d79",
+      "lfs_sha256": "1fb0c8d29000f43258714dde1eb9aa06d22f224f5516b255022b1d9ad67e62b6",
+      "size": 7322686
+    },
+    "libreoffice_impress/c59742c0-4323-4b9d-8a02-723c251deaa0/Mady_and_Mia_Baseball.pptx": {
+      "git_blob_sha1": "ce37ce98619c69093a9be6c686f51a6cd619012f",
+      "size": 78158
+    },
+    "libreoffice_impress/c82632a4-56b6-4db4-9dd1-3820ee3388e4/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/c82632a4-56b6-4db4-9dd1-3820ee3388e4/31_2.pptx": {
+      "git_blob_sha1": "df073fcf9914715ec8316a501654eed6c811fb0a",
+      "size": 25655
+    },
+    "libreoffice_impress/c82632a4-56b6-4db4-9dd1-3820ee3388e4/31_2_Gold.pptx": {
+      "git_blob_sha1": "83dd51d6294a751ef61daa6546b96a839cbd7bb1",
+      "lfs_sha256": "89ff6e98b97229b3063a0a2f7cc1a51dd0171da2aa0ce251ddb2c872e0d8618e",
+      "size": 318843
+    },
+    "libreoffice_impress/c82632a4-56b6-4db4-9dd1-3820ee3388e4/none.png": {
+      "git_blob_sha1": "47da81beee2b4f6d7cffcf3ae2fbdca1a64e2b64",
+      "lfs_sha256": "c2a40433f387436cf6b91738e84b03aba50975b9f0dbfccc5fff01bffc49345a",
+      "size": 292818
+    },
+    "libreoffice_impress/ce88f674-ab7a-43da-9201-468d38539e4a/AM_Last_Page_Template.pptx": {
+      "git_blob_sha1": "80b3fc307a96f4d2e3d1deec8fa7728baca2e50b",
+      "size": 42610
+    },
+    "libreoffice_impress/e4ef0baf-4b52-4590-a47e-d4d464cca2d7/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/e4ef0baf-4b52-4590-a47e-d4d464cca2d7/42_2.pptx": {
+      "git_blob_sha1": "94ad96668eb07dea47c7aca8895c0decd076f58d",
+      "lfs_sha256": "01c26359cd9c6eb7c23dea21b55fb9f1557da8b7d437c1c8ece74bab1e8da1e3",
+      "size": 9954020
+    },
+    "libreoffice_impress/e4ef0baf-4b52-4590-a47e-d4d464cca2d7/42_2_Gold.pptx": {
+      "git_blob_sha1": "26667754788501c8f4c6df14041239e0f138959a",
+      "lfs_sha256": "0268f7595f68149367861e1881df500030e0e14b1e964f2c34825574b1ff58d3",
+      "size": 9954165
+    },
+    "libreoffice_impress/e4ef0baf-4b52-4590-a47e-d4d464cca2d7/42_2_Gold_all_fonts.pptx": {
+      "git_blob_sha1": "703540832d96691c56941cd04997615cfeb7059b",
+      "lfs_sha256": "a10c17a52af16276e90a0974f9e4acb09b33ff98681d0deba74ff341fbeb01c3",
+      "size": 9954162
+    },
+    "libreoffice_impress/ed43c15f-00cb-4054-9c95-62c880865d68/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/ed43c15f-00cb-4054-9c95-62c880865d68/43_1.pptx": {
+      "git_blob_sha1": "64a9ca0cca403df784aa9971878b6b931859b828",
+      "lfs_sha256": "d83184b6503d9ee484dc80064cf293a6210a2778af188efd04312abeb5df1e2e",
+      "size": 444551
+    },
+    "libreoffice_impress/ed43c15f-00cb-4054-9c95-62c880865d68/43_1_Gold.pptx": {
+      "git_blob_sha1": "f0e13a1bb15933cbc84ead3449533ab45b2e2010",
+      "lfs_sha256": "df7ff61e7a821f6fa650a38fc317c92002413b42c400d7958ba454d9f0c0622b",
+      "size": 444541
+    },
+    "libreoffice_impress/edb61b14-a854-4bf5-a075-c8075c11293a/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/edb61b14-a854-4bf5-a075-c8075c11293a/24_8.pptx": {
+      "git_blob_sha1": "8a97304a505a421a8b9c3812bb10e5b6848401d9",
+      "lfs_sha256": "5b9ca291664615d8344293cdfba2fc5b9dfa472c0b3ac9afa3bb12475e4be546",
+      "size": 324143
+    },
+    "libreoffice_impress/edb61b14-a854-4bf5-a075-c8075c11293a/24_8_Gold.pptx": {
+      "git_blob_sha1": "a8265ee82059a2a07b0e16389e3e128d8efdbd90",
+      "lfs_sha256": "75b698d4e35c4fd91c7399210cfe448bdfb340471a12c8c0b133bcf70a600d88",
+      "size": 324629
+    },
+    "libreoffice_impress/f23acfd2-c485-4b7c-a1e7-d4303ddfe864/2311.01767.pdf": {
+      "git_blob_sha1": "9dafabb2abdd1cc4b103b0276524dc5e27cbc8a5",
+      "lfs_sha256": "da91f9abb5d215f1231bc400d453f39feb4141a492fef2226accd8870ffc4d71",
+      "size": 1818762
+    },
+    "libreoffice_impress/f23acfd2-c485-4b7c-a1e7-d4303ddfe864/69_4.pptx": {
+      "git_blob_sha1": "51684d6716817fa4db958f05082037165789e057",
+      "size": 23998
+    },
+    "libreoffice_impress/f23acfd2-c485-4b7c-a1e7-d4303ddfe864/69_4_Gold.pptx": {
+      "git_blob_sha1": "e8f62df87be23d046e222d700b25f998f4473a68",
+      "size": 39707
+    },
+    "libreoffice_impress/f23acfd2-c485-4b7c-a1e7-d4303ddfe864/69_4_Gold2.pptx": {
+      "git_blob_sha1": "f85e33fc29e0d35554e9413b2e26ec686741f859",
+      "size": 24084
+    },
+    "libreoffice_impress/f23acfd2-c485-4b7c-a1e7-d4303ddfe864/69_4_Gold_all_fonts_1.pptx": {
+      "git_blob_sha1": "ad50a4ea8a1265c2822af6dc37f51fafff1c2c5f",
+      "size": 24087
+    },
+    "libreoffice_impress/f23acfd2-c485-4b7c-a1e7-d4303ddfe864/69_4_Gold_all_fonts_2.pptx": {
+      "git_blob_sha1": "e4087b3c2416b7bef59c45259664e7392594c153",
+      "size": 24087
+    },
+    "libreoffice_writer/0810415c-bde4-4443-9047-d5f70165a697/Novels_Intro_Packet.docx": {
+      "git_blob_sha1": "fec5511aa0035017aa3d35cfdf1aefa365ff91d1",
+      "size": 11734
+    },
+    "libreoffice_writer/0810415c-bde4-4443-9047-d5f70165a697/Novels_Intro_Packet_Gold.docx": {
+      "git_blob_sha1": "69f0744cfc93f5c57709ff51ad34c12707e9a9e9",
+      "size": 12066
+    },
+    "libreoffice_writer/0810415c-bde4-4443-9047-d5f70165a697/Novels_Intro_Packet_Gold_2.docx": {
+      "git_blob_sha1": "b4e295296c5407973ec6b393287a18c572e98b77",
+      "size": 12068
+    },
+    "libreoffice_writer/0a0faba3-5580-44df-965d-f562a99b291c/04 CHIN9505 EBook Purchasing info 2021 Jan.docx": {
+      "git_blob_sha1": "5929f87bf5ca2c304e10f082fdd87703fed52b8e",
+      "size": 13163
+    },
+    "libreoffice_writer/0a0faba3-5580-44df-965d-f562a99b291c/04 CHIN9505 EBook Purchasing info 2021 Jan_Gold.docx": {
+      "git_blob_sha1": "68736f219301d89e2e4adc68caafd9607c6925e9",
+      "size": 9784
+    },
+    "libreoffice_writer/0b17a146-2934-46c7-8727-73ff6b6483e8/H2O_Factsheet_WA.docx": {
+      "git_blob_sha1": "8b206d372c31849704087d19b94ebfbe373350c7",
+      "lfs_sha256": "d853fe6eb1d49cfe6c31108c587a23de239314608c7ca036e38291efc9461e11",
+      "size": 145259
+    },
+    "libreoffice_writer/0b17a146-2934-46c7-8727-73ff6b6483e8/H2O_Factsheet_WA_Gold.docx": {
+      "git_blob_sha1": "22cf6dd69391fc192979a777a4e474bd97d1e4d6",
+      "lfs_sha256": "489dcf67cd13dc13a8e37152b6db1f4931e49030ba67aca47c573345ce9fdc00",
+      "size": 147208
+    },
+    "libreoffice_writer/0e47de2a-32e0-456c-a366-8c607ef7a9d2/LibreOffice_Open_Source_Word_Processing.docx": {
+      "git_blob_sha1": "0bcec97fd1b01e9fba3ae35dc1dfe24015929a2b",
+      "lfs_sha256": "14bf1830fe564811f847eb688fc36ae5c64317481f7aaad7473965d035cd2b28",
+      "size": 789110
+    },
+    "libreoffice_writer/0e763496-b6bb-4508-a427-fad0b6c3e195/Dublin_Zoo_Intro.docx": {
+      "git_blob_sha1": "98b35f19b9aff71e19027b6b7d66b395fc469def",
+      "size": 11047
+    },
+    "libreoffice_writer/3ef2b351-8a84-4ff2-8724-d86eae9b842e/Constitution_Template_With_Guidelines.docx": {
+      "git_blob_sha1": "50e7a80c0536007ff4a99e00672d6ea36487fc9f",
+      "size": 15990
+    },
+    "libreoffice_writer/4bcb1253-a636-4df4-8cb0-a35c04dfef31/View_Person_Organizational_Summary.docx": {
+      "git_blob_sha1": "2f5d6745f4b845e0a0d91c05c65db0b50a0dff08",
+      "lfs_sha256": "7500009b2c15e5f3097a39dfc683ee34cc4f5bcd621c94fb4ceaa937d44cb9fc",
+      "size": 415460
+    },
+    "libreoffice_writer/4bcb1253-a636-4df4-8cb0-a35c04dfef31/View_Person_Organizational_Summary.pdf": {
+      "git_blob_sha1": "c17d35383e3efe32d9208d0fd716bc77a3f3da5f",
+      "lfs_sha256": "a476731ba8fbb81c14001e98e72aa3c77f83abef450f0baca9eaa47d515fe4ef",
+      "size": 300158
+    },
+    "libreoffice_writer/66399b0d-8fda-4618-95c4-bfc6191617e9/Table_Of_Work_Effort_Instructions.docx": {
+      "git_blob_sha1": "6517f22dbc9292e5334989c20943557e12db0f0c",
+      "size": 10256
+    },
+    "libreoffice_writer/66399b0d-8fda-4618-95c4-bfc6191617e9/Table_Of_Work_Effort_Instructions_Gold.docx": {
+      "git_blob_sha1": "d8807f7bb78fb2f87d445066f4bcc22ee6473e36",
+      "size": 10782
+    },
+    "libreoffice_writer/6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2/sample-recruitment-phone-script.odt": {
+      "git_blob_sha1": "393f7dd86ae30a3a0a04a07763f9ef095d94b7ed",
+      "size": 41925
+    },
+    "libreoffice_writer/6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2/sample-recruitment-phone-script_Gold.odt": {
+      "git_blob_sha1": "4103a116dc4fbcf3fb92c43aa49c0477f7256811",
+      "size": 41620
+    },
+    "libreoffice_writer/6ada715d-3aae-4a32-a6a7-429b2e43fb93/1.png": {
+      "git_blob_sha1": "47f44260ae5e017d2e39e9a32933d392d7191f5f",
+      "lfs_sha256": "855529ac2cde75a8ab86c32da7885cd1cc8c9ffdba5917cb2a3885588011beea",
+      "size": 63177
+    },
+    "libreoffice_writer/6ada715d-3aae-4a32-a6a7-429b2e43fb93/Viewing_Your_Class_Schedule_and_Textbooks.docx": {
+      "git_blob_sha1": "2cdd9af973024233485531450ec3ebffe9a7dd7c",
+      "size": 33149
+    },
+    "libreoffice_writer/6ada715d-3aae-4a32-a6a7-429b2e43fb93/Viewing_Your_Class_Schedule_and_Textbooks_Gold.docx": {
+      "git_blob_sha1": "625395b3be4d4fdcecc2b2a49cd87684320b014d",
+      "size": 96367
+    },
+    "libreoffice_writer/6f81754e-285d-4ce0-b59e-af7edb02d108/HK_train_record.docx": {
+      "git_blob_sha1": "736bfc9afded1af85695e7eb1e4f8bcc3483a41a",
+      "size": 8642
+    },
+    "libreoffice_writer/6f81754e-285d-4ce0-b59e-af7edb02d108/HK_train_record_Gold.docx": {
+      "git_blob_sha1": "a6db625ec2b97408f4943ac8178e296c1650826e",
+      "size": 7439
+    },
+    "libreoffice_writer/72b810ef-4156-4d09-8f08-a0cf57e7cefe/GEOG2169_Course_Outline_2022-23.docx": {
+      "git_blob_sha1": "9cf270a592febda133a1d6c5959d7da9366d1468",
+      "size": 10953
+    },
+    "libreoffice_writer/72b810ef-4156-4d09-8f08-a0cf57e7cefe/GEOG2169_Course_Outline_2022-23_Gold.docx": {
+      "git_blob_sha1": "39bec2389b7b4004fa86b40e3cc5a5961f06fc1d",
+      "size": 11384
+    },
+    "libreoffice_writer/8472fece-c7dd-4241-8d65-9b3cd1a0b568/Dolch_Sight_Words_Primer.docx": {
+      "git_blob_sha1": "d79ed4485c280b59dc1faf7cdb5c327ce63cecd4",
+      "size": 14949
+    },
+    "libreoffice_writer/8472fece-c7dd-4241-8d65-9b3cd1a0b568/Dolch_Sight_Words_Primer_Gold.docx": {
+      "git_blob_sha1": "91d486c24c6108b538346dfaec9fbde9237750d8",
+      "size": 10779
+    },
+    "libreoffice_writer/88fe4b2d-3040-4c70-9a70-546a47764b48/CCCH9003_Tutorial_guidelines.docx": {
+      "git_blob_sha1": "452a9c2a28d8da59613711db2f950936c7d50665",
+      "lfs_sha256": "b0753ca50e8806130c56d3cc3ec607ba58bb9cf2c77d3d384c71afb582a3bfce",
+      "size": 11120
+    },
+    "libreoffice_writer/88fe4b2d-3040-4c70-9a70-546a47764b48/CCCH9003_Tutorial_guidelines_Gold.docx": {
+      "git_blob_sha1": "5b9915fe6cef52a856b7dad1558b4ad00cac72e5",
+      "lfs_sha256": "19a110157e9ebc133eb0fa8a5c235d003d74470aaba1f70665cf22e7255a8472",
+      "size": 200174
+    },
+    "libreoffice_writer/88fe4b2d-3040-4c70-9a70-546a47764b48/CCCH9003_Tutorial_guidelines_Gold_1.docx": {
+      "git_blob_sha1": "4ec1fdfdf91718720c86cb9643b59cb3584dbad6",
+      "size": 11811
+    },
+    "libreoffice_writer/88fe4b2d-3040-4c70-9a70-546a47764b48/CCCH9003_Tutorial_guidelines_Gold_2.docx": {
+      "git_blob_sha1": "e10f504735184dbe65bb3bfbb3a8023b8ecb1ce4",
+      "size": 11319
+    },
+    "libreoffice_writer/88fe4b2d-3040-4c70-9a70-546a47764b48/CCCH9003_Tutorial_guidelines_Gold_3.docx": {
+      "git_blob_sha1": "aecc9682a80841e92450926ff6fc49531741ea87",
+      "size": 11285
+    },
+    "libreoffice_writer/88fe4b2d-3040-4c70-9a70-546a47764b48/CCCH9003_Tutorial_guidelines_Gold_4.docx": {
+      "git_blob_sha1": "b9f3d2adb6cc0817a1b62345955a657006145371",
+      "size": 11253
+    },
+    "libreoffice_writer/936321ce-5236-426a-9a20-e0e3c5dc536f/Graphemes_Sound_Letter_Patterns.docx": {
+      "git_blob_sha1": "ff985c43ed22c2b4f7ae7a14a027ce849eae12d3",
+      "size": 68195
+    },
+    "libreoffice_writer/936321ce-5236-426a-9a20-e0e3c5dc536f/Graphemes_Sound_Letter_Patterns_Gold.docx": {
+      "git_blob_sha1": "e90cf1d9d339d71ba9c9817a3d9d7887e84789c7",
+      "lfs_sha256": "1fb8ea4bb0abe1d84544fa3c02e8715e6e3936853c3b160a6fb2087f909ab07f",
+      "size": 130031
+    },
+    "libreoffice_writer/936321ce-5236-426a-9a20-e0e3c5dc536f/Graphemes_Sound_Letter_Patterns_Gold_2.docx": {
+      "git_blob_sha1": "c7417c3ab41f80964a02e4753172e6759435e18f",
+      "size": 67205
+    },
+    "libreoffice_writer/adf5e2c3-64c7-4644-b7b6-d2f0167927e7/Essay_Writing_English_for_uni.docx": {
+      "git_blob_sha1": "a5315f50c6d6e6bd1c366c8d567c499fb02ba5a9",
+      "size": 16721
+    },
+    "libreoffice_writer/adf5e2c3-64c7-4644-b7b6-d2f0167927e7/Essay_Writing_English_for_uni_Gold.docx": {
+      "git_blob_sha1": "86c4c001e60ebc464848f70b19793b6a231b07ef",
+      "size": 18244
+    },
+    "libreoffice_writer/b21acd93-60fd-4127-8a43-2f5178f4a830/CCHU9045_Course_Outline_2019-20.docx": {
+      "git_blob_sha1": "70f258f833c4200df886e5a174ce3621b4d4b5fa",
+      "size": 7446
+    },
+    "libreoffice_writer/b21acd93-60fd-4127-8a43-2f5178f4a830/CCHU9045_Course_Outline_2019-20_Gold.docx": {
+      "git_blob_sha1": "2b63a3a232743f6187b83be0b7e790f707838222",
+      "size": 7452
+    },
+    "libreoffice_writer/bb8ccc78-479f-4a2f-a71e-d565e439436b/The Wonders of Our Solar System.docx": {
+      "git_blob_sha1": "969c202d4941674f8d41d80571c3bbb47985e714",
+      "lfs_sha256": "a96e3aa014225bf45d74ac43493598e02523900657ebc4cd5781e6cf7f8a51cf",
+      "size": 594367
+    },
+    "libreoffice_writer/d53ff5ee-3b1a-431e-b2be-30ed2673079b/presentation_instruction_2023_Feb.docx": {
+      "git_blob_sha1": "d0b72be08610f94f4448474665303ea6261154fb",
+      "size": 7660
+    },
+    "libreoffice_writer/d53ff5ee-3b1a-431e-b2be-30ed2673079b/presentation_instruction_2023_Feb_Gold.docx": {
+      "git_blob_sha1": "f3a6ea2d48bfc9c331a14d1c3930343950f99237",
+      "size": 8773
+    },
+    "libreoffice_writer/e246f6d8-78d7-44ac-b668-fcf47946cb50/Y22-2119-assign4.docx": {
+      "git_blob_sha1": "a1098c72305f2b2a10ae264ed22fa9e7598befc7",
+      "lfs_sha256": "51b35873bde4e9041a5e7557e52685db5fc92a8244c87bf65dbc0b19f3cd81f1",
+      "size": 196107
+    },
+    "libreoffice_writer/e246f6d8-78d7-44ac-b668-fcf47946cb50/Y22-2119-assign4_Gold.docx": {
+      "git_blob_sha1": "80cbf32abb6e083b2c09a353dbbb92dd419aee10",
+      "lfs_sha256": "48ac677346bd818af4f90d77b0947b30b91c0627883fcc31902c1edd94bcc7f9",
+      "size": 196108
+    },
+    "libreoffice_writer/e528b65e-1107-4b8c-8988-490e4fece599/Geography_And_Magical_Realism.docx": {
+      "git_blob_sha1": "d7ec479b045c72d61d74a6e2b61a337540800d1c",
+      "size": 9143
+    },
+    "libreoffice_writer/e528b65e-1107-4b8c-8988-490e4fece599/Geography_And_Magical_Realism_Gold.docx": {
+      "git_blob_sha1": "322a61d2124f8392110c7a2e5ce2eb6048560140",
+      "size": 9144
+    },
+    "libreoffice_writer/ecc2413d-8a48-416e-a3a2-d30106ca36cb/Sample_Statutory_Declaration.docx": {
+      "git_blob_sha1": "a271d6abaf91296657d6092c71a7f6411c8c3131",
+      "lfs_sha256": "82f131afdd70eff51751bdb433846f9fcd62728c5293bec7c962836eab7ec2db",
+      "size": 298375
+    },
+    "libreoffice_writer/f178a4a9-d090-4b56-bc4c-4b72a61a035d/loa-one-time-submission-sealand.docx": {
+      "git_blob_sha1": "9141528eb81885ee0f75356209cf661e3f4768d4",
+      "size": 26068
+    },
+    "multi_app/b5062e3e-641c-4e3a-907b-ac864d2e7652/2312.13771.pdf": {
+      "git_blob_sha1": "1e56805f6f49d91a62b2726ef99a1e1e832fa0c0",
+      "lfs_sha256": "ce9840204e13889f899e326def62005ed9871a0a6ab5d44f716343c4142ef045",
+      "size": 3797687
+    },
+    "multi_app/b5062e3e-641c-4e3a-907b-ac864d2e7652/2401.13649.pdf": {
+      "git_blob_sha1": "0448112807861c3253c3aaf2d2a27053ca87d808",
+      "lfs_sha256": "8674b4ae17290bb797e5988706f765c75a3310a4e9d14cbd32497e40235ff795",
+      "size": 4564902
+    },
+    "multi_app/b5062e3e-641c-4e3a-907b-ac864d2e7652/2402.07945.pdf": {
+      "git_blob_sha1": "6a969277749f3e274c0f6b045e4bed62089dd6f1",
+      "lfs_sha256": "a44180f3bad8ce54553007e721deb8bbb31be6779e1ee6bf80ab257765e7bff4",
+      "size": 8580433
+    },
+    "multi_app/b5062e3e-641c-4e3a-907b-ac864d2e7652/5950bf290a1570ea401bf98882128160-Paper-Datasets_and_Benchmarks.pdf": {
+      "git_blob_sha1": "f7b33ef71e21c8fa12a9a1929594e1a46368ee53",
+      "lfs_sha256": "c281b1c4460c807c33cc242d2c1d0d175c3454e01abc9c2ec03aff761c0c0a57",
+      "size": 7563781
+    },
+    "multi_apps/00fa164e-2612-4439-992e-157d019a8436/awe_desk_env.docx": {
+      "git_blob_sha1": "15f22eaadce3742a227d7b283b4a4ce94a2b825f",
+      "size": 6862
+    },
+    "multi_apps/00fa164e-2612-4439-992e-157d019a8436/awe_desk_env_gt.docx": {
+      "git_blob_sha1": "67b0f62d1a428367732e1eeb4f5c7f1f3cd3db9f",
+      "size": 7816
+    },
+    "multi_apps/00fa164e-2612-4439-992e-157d019a8436/results.xlsx": {
+      "git_blob_sha1": "ef347d98fdd57e2877616cce93585df317c923ed",
+      "size": 6068
+    },
+    "multi_apps/02ce9a50-7af2-47ed-8596-af0c230501f8/top-10-linux-commands-for-newbies.docx": {
+      "git_blob_sha1": "de134ba7d17ce388408b66e08e9fa407cce32774",
+      "lfs_sha256": "c7ff9a4ecda5d723f4024ef9b8db28f4821338520fecec8dc832e8f894c2f627",
+      "size": 1211948
+    },
+    "multi_apps/09a37c51-e625-49f4-a514-20a773797a8a/ChMkKV8wsR6IBfEtABYfc0Tgu9cAAA1lQHO_78AFh-L733.jpg": {
+      "git_blob_sha1": "5aa2354bd3727386f1a6f2732f4530c9a6a7116a",
+      "lfs_sha256": "ff165113328d8491d5d9044e6f22e6e23cd4cef31025b0ce6bb5a7b353245ad4",
+      "size": 32702
+    },
+    "multi_apps/09a37c51-e625-49f4-a514-20a773797a8a/pic.jpg": {
+      "git_blob_sha1": "6ed04b2e6174f2b57aede74277c6c95d6b33a7ed",
+      "lfs_sha256": "61cd728e90b22b3c86692293f057077d77375a422cffdc25e4d69af8c85f1f73",
+      "size": 30393
+    },
+    "multi_apps/09a37c51-e625-49f4-a514-20a773797a8a/requirement.docx": {
+      "git_blob_sha1": "98c38c9e8e907c3f9a614ff521be7664c37c4091",
+      "size": 4473
+    },
+    "multi_apps/0c825995-5b70-4526-b663-113f4c999dd2/279c656a32_ENGLISH_FULL.pdf": {
+      "git_blob_sha1": "69c8d471091ac55e89bb52cf9f9f0bd1df09c7ef",
+      "lfs_sha256": "57ac5f361b553b603ec6abea86859660ef98d2a74807bba430907eb622a76507",
+      "size": 24173086
+    },
+    "multi_apps/0c825995-5b70-4526-b663-113f4c999dd2/7g37j96psg_WWF_AR2021_spreads.pdf": {
+      "git_blob_sha1": "483191dcb72f9f6fdb51d87a78cbf1d18c60da2a",
+      "lfs_sha256": "086288cae15a2af040ed03b4fb267ce3bb38bc15287f5c5b2689880d34810582",
+      "size": 7436565
+    },
+    "multi_apps/0c825995-5b70-4526-b663-113f4c999dd2/GE Guidebook.pdf": {
+      "git_blob_sha1": "c0ef7f1cce33398c4f0b9bbd80c745ec60681171",
+      "lfs_sha256": "7d0eade36acf681888adb25ea98b0919b6bb2347ebf5f1ef130dbb6ae2f878ac",
+      "size": 5058431
+    },
+    "multi_apps/0c825995-5b70-4526-b663-113f4c999dd2/assessing_and_reporting_water_quality(q&a).pdf": {
+      "git_blob_sha1": "393461dfd41b72677e632cc7075597979b2113ed",
+      "lfs_sha256": "55a3021dbe4240b13c222fbf53a77d4cf3c6fa5dce2b257ae1b64131d5d9001c",
+      "size": 2763901
+    },
+    "multi_apps/0c825995-5b70-4526-b663-113f4c999dd2/environment_policy_report (draft)_gold.docx": {
+      "git_blob_sha1": "a42c294cf4fcb95ab7d2be89a6934e2b56227649",
+      "size": 7030
+    },
+    "multi_apps/0c825995-5b70-4526-b663-113f4c999dd2/lpr_living_planet_report_2016.pdf": {
+      "git_blob_sha1": "4f75507cb6b9189e875a7e1354bd222d4765b24c",
+      "lfs_sha256": "0d6875333c411d88ef8a68ed221577c69dcfec73793cdf89e6634b2c81805c91",
+      "size": 20047759
+    },
+    "multi_apps/0e5303d4-8820-42f6-b18d-daf7e633de21/lecture0.pdf": {
+      "git_blob_sha1": "85b0f7d8f1a916e89338ca76babf7843f2cf555b",
+      "size": 60576
+    },
+    "multi_apps/0e5303d4-8820-42f6-b18d-daf7e633de21/lecture_slides.zip": {
+      "git_blob_sha1": "aa24221135cb37752b90451d3b69efcb3758dc65",
+      "lfs_sha256": "5b3624ec4aa1de78749d27b9d1ec271a94aca2eed071c6c608b86aba30a8c33e",
+      "size": 1029499
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/Alex Lee.pdf": {
+      "git_blob_sha1": "9eeb786f141a3b7bffa6b7b1ce0e0502d11364c6",
+      "lfs_sha256": "bc97c61cb0263bafc73f90daa29307009f09cce54801fb729beb33bdb39c886f",
+      "size": 167114
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/David Wilson.pdf": {
+      "git_blob_sha1": "e5de3886b17bbefcfa11e7c1ba69a59be88084ac",
+      "lfs_sha256": "98058489a70145d303d241d59e43210526e9ebe1498c50637d7ce2d7ec6e8a20",
+      "size": 167228
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/Emily Johnson.pdf": {
+      "git_blob_sha1": "34edc2140199784d1226945fc06b9cea35fc14cb",
+      "lfs_sha256": "5210c52168309e836c3e3772298824bb6bc4869bc7f71a7068d764d9d4af07c4",
+      "size": 167281
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/Employee Performance Evaluation Summary.xlsx": {
+      "git_blob_sha1": "bd6bb8764a923352b8e87c8afa3cafb81a8c078c",
+      "size": 7433
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/IC-Simple-Performance-Review-Template-10796_PDF.pdf": {
+      "git_blob_sha1": "1fe8b2e952dd1e3388fb832ae62348437644f673",
+      "lfs_sha256": "ca2d3ff21eb1dd4af1a1cb0725ad660f96ce20052c7756ff20ea1051f7a316c8",
+      "size": 104052
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/John Doe.pdf": {
+      "git_blob_sha1": "b49acdd76180ddf851f70fcbe5b0f129fa78d5f8",
+      "lfs_sha256": "b118290cfe36b5a7ac43f0567216475b321993869225be73358284c4a2f84f14",
+      "size": 168432
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/Linda Green.pdf": {
+      "git_blob_sha1": "b9abadfa3b6de10c44ae96e0c14261acf748e716",
+      "lfs_sha256": "de817d9f8497edd81cdc8ae9d7959be6136ffbf8815c8738a6d21556178dd027",
+      "size": 167129
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/Michael Brown.pdf": {
+      "git_blob_sha1": "1add028ec2ac98403514c01ff38dd9775e2f6835",
+      "lfs_sha256": "710d4eac3ca23b1a781476ad341a1791434d50ef1d1a915526b62f32753b7c3a",
+      "size": 167095
+    },
+    "multi_apps/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/Sophia Carter.pdf": {
+      "git_blob_sha1": "720fd6bfabf7c1c5980bf6eb483db57961aa7b24",
+      "lfs_sha256": "f01133d96b2c983a50952887d9222645519c13a37d26a014a8a34da9da28f861",
+      "size": 167132
+    },
+    "multi_apps/1f18aa87-af6f-41ef-9853-cdb8f32ebdea/Answer.docx": {
+      "git_blob_sha1": "c964ad20270f8069e8ed98f0277febf70640bb6a",
+      "size": 5490
+    },
+    "multi_apps/1f18aa87-af6f-41ef-9853-cdb8f32ebdea/Answer_Gold.docx": {
+      "git_blob_sha1": "c12519ec8b087006768695d9af81b43fb894004c",
+      "size": 5499
+    },
+    "multi_apps/1f18aa87-af6f-41ef-9853-cdb8f32ebdea/Grammar test 2.docx": {
+      "git_blob_sha1": "cc6fee470e8c1198f3ad0534ed1d4ea6847fdf4c",
+      "size": 14026
+    },
+    "multi_apps/1f18aa87-af6f-41ef-9853-cdb8f32ebdea/Grammer test 1.docx": {
+      "git_blob_sha1": "6dbe6d32899359c6056e3128277882560c881319",
+      "size": 13994
+    },
+    "multi_apps/1f18aa87-af6f-41ef-9853-cdb8f32ebdea/Grammer test 3.docx": {
+      "git_blob_sha1": "cf0eb4b580bdd97609a203f1f6bccaa7e7ee62a8",
+      "size": 14108
+    },
+    "multi_apps/20236825-b5df-46e7-89bf-62e1d640a897/Bubble_Sort_tutorial.docx": {
+      "git_blob_sha1": "588911b8e2e46deb50fb43029af678a5f466d446",
+      "lfs_sha256": "1d0606484884271ba26990372502cf6c7c5031af0f8631137cc752cbc92f922d",
+      "size": 334681
+    },
+    "multi_apps/20236825-b5df-46e7-89bf-62e1d640a897/bubbleSort.zip": {
+      "git_blob_sha1": "5ed2f6174b8f85a040f9156a2957e42031edfdc4",
+      "lfs_sha256": "cfa765c126fad17527a41bb3e49e1d7acc656573a33c4b3b213d35ac438e6035",
+      "size": 455
+    },
+    "multi_apps/20236825-b5df-46e7-89bf-62e1d640a897/res.txt": {
+      "git_blob_sha1": "6ce26941c671f2ada7655bd825e68006683f7a19",
+      "size": 35
+    },
+    "multi_apps/227d2f97-562b-4ccb-ae47-a5ec9e142fbb/QTdHniCqfJbBLJe3L3nijU-1200-80.xcf": {
+      "git_blob_sha1": "a65152f4335875a5c7b8e832632852b96277ebd8",
+      "lfs_sha256": "e57d953be79675263f3b0f5a4e4363ba0bc99604c18b83ec35a213a32c0e065e",
+      "size": 1889435
+    },
+    "multi_apps/227d2f97-562b-4ccb-ae47-a5ec9e142fbb/image.docx": {
+      "git_blob_sha1": "9fe3636d47f898c84dabd83c23c4c6c91ff76c96",
+      "lfs_sha256": "4cc317091317d8b79068f1932dd2e0ca966200e41bb633790861facfca0779fc",
+      "size": 970920
+    },
+    "multi_apps/22a4636f-8179-4357-8e87-d1743ece1f81/Meeting-Agenda.docx": {
+      "git_blob_sha1": "55ea742a4e2d2d0a9c7aa8a59ccbe421388895a5",
+      "size": 7722
+    },
+    "multi_apps/22a4636f-8179-4357-8e87-d1743ece1f81/gold-Meeting-Agenda.pdf": {
+      "git_blob_sha1": "35312c06b20f2daf8c88d7776cb1b99510965ad1",
+      "size": 24200
+    },
+    "multi_apps/236833a3-5704-47fc-888c-4f298f09f799/paper_reading_2024_03_01.docx": {
+      "git_blob_sha1": "a0097fbb18dfa8b3e1400f9d34845c46019770c7",
+      "size": 23226
+    },
+    "multi_apps/236833a3-5704-47fc-888c-4f298f09f799/raw_paper_reading_2024_03_01.docx": {
+      "git_blob_sha1": "fe3002c8714f5eea1c8660dd4232ab6d24be6fd0",
+      "size": 15697
+    },
+    "multi_apps/26150609-0da3-4a7d-8868-0faf9c5f01bb/food.py": {
+      "git_blob_sha1": "10222b4693c0fa0c44e8c4495f21ef7762bc5eec",
+      "size": 622
+    },
+    "multi_apps/26150609-0da3-4a7d-8868-0faf9c5f01bb/main.py": {
+      "git_blob_sha1": "b03669f5934009b4656e0bb13627eec7402eff86",
+      "size": 936
+    },
+    "multi_apps/26150609-0da3-4a7d-8868-0faf9c5f01bb/settings.py": {
+      "git_blob_sha1": "08ffc78914390a34205c29760103ebab886177a8",
+      "size": 207
+    },
+    "multi_apps/26150609-0da3-4a7d-8868-0faf9c5f01bb/snake.py": {
+      "git_blob_sha1": "47112e97ffa34e58de93bbe489a35968f5f80dfd",
+      "size": 1008
+    },
+    "multi_apps/26150609-0da3-4a7d-8868-0faf9c5f01bb/test.py": {
+      "git_blob_sha1": "ddddca238c65c998ab65696a2ff0924836f5bb67",
+      "size": 939
+    },
+    "multi_apps/2b9493d7-49b8-493a-a71b-56cd1f4d6908/15-MB-docx-file-download.docx": {
+      "git_blob_sha1": "92c533cd912e912ca45935c9c4187354ee41c424",
+      "lfs_sha256": "ae2cef007d681624ef0f00b7c745bda52f76f7b5a31a55001e20d630d94a2278",
+      "size": 33702734
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/Course Timetable.xlsx": {
+      "git_blob_sha1": "fdfca7b48f770f9c75ecea751fa8ea1c9f8453e9",
+      "size": 10118
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/Photo Ethics in Journalism.docx": {
+      "git_blob_sha1": "86ad9fdedfbcb5a7eece4cb130e881319eeed502",
+      "size": 76468
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/Public Lecture Teaching Plan.docx": {
+      "git_blob_sha1": "e7d20a538bcd53933ae7c37c8dcc2087c3239215",
+      "size": 13987
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/Q1&2&3.docx": {
+      "git_blob_sha1": "d68d188abe4af768dc148aa9ddea97adacd3de97",
+      "lfs_sha256": "43d2efb9f0b3f9fc460f6fd0eff96c36e658909fc734ea686d98af4fed7fa269",
+      "size": 170816
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/The British Justice System.docx": {
+      "git_blob_sha1": "03ff8e42f573fb36bb72452a6bd4a5072895ce67",
+      "size": 15153
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/The literature reviews of weekly readings.docx": {
+      "git_blob_sha1": "0618175896e98b60320467383959450792371f3c",
+      "size": 17954
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/Zheng He .docx": {
+      "git_blob_sha1": "50858a040a8f0b2a621421ba8f74e5b5a70f652f",
+      "size": 22443
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/case study gold.docx": {
+      "git_blob_sha1": "60cca4468a10b650b74238354558f21c2f803f8c",
+      "size": 16501
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/case study.docx": {
+      "git_blob_sha1": "75bba00fb2000c73ae6bf6f486df385630e0e8a6",
+      "size": 16470
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/cassie.docx": {
+      "git_blob_sha1": "dd7b29fe52bcb62a0260d1ac80280a6b26951010",
+      "lfs_sha256": "ba92e595b3a2d2147e7fa2bda12d5eb439d4d703ec37262d7ddc15a8e6d65799",
+      "size": 285893
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/csfsrules.pdf": {
+      "git_blob_sha1": "d988b0c44259335e909fa851e16cd5b50c03ae8f",
+      "lfs_sha256": "2ba19089498561dcdfb1255e0c5bd81aa1704dc4021cf518c094150d27fd3dfa",
+      "size": 262735
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/fragrules.pdf": {
+      "git_blob_sha1": "ee347202016d72505349530ff205678e4eee3ef4",
+      "lfs_sha256": "ca7dfa501f1deb9b08a3bf7e80e5dffb8c5f393c5e883c84b8a8cf40b9ad40b4",
+      "size": 351429
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/irregularrules01.pdf": {
+      "git_blob_sha1": "e6f029ba5164291c9ff3a26923b2cb4a10a7b7fd",
+      "lfs_sha256": "cf622918f45eb399a2159ab07c2f93a2919b49a9ab553549cf6c3f3d831b96ef",
+      "size": 418815
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/irregularrules02.pdf": {
+      "git_blob_sha1": "22d3f4319da978aa11f3d720a91d7f932d4869b7",
+      "lfs_sha256": "8bc8de47fda4dbf497eb63c14565fa6296dc5dcfe18dae5f052ee189738ca6e1",
+      "size": 247493
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/quiz.docx": {
+      "git_blob_sha1": "5b93475ad17e990b1bc2806ea6d03047a13090f4",
+      "lfs_sha256": "78054d1275f32edaa19f45b49fca6d03f53d2962df9aa809771874951a506207",
+      "size": 466557
+    },
+    "multi_apps/2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e/quiz2.docx": {
+      "git_blob_sha1": "5f70be5fbbf6579276d42af6a77420d9264c9830",
+      "size": 14888
+    },
+    "multi_apps/2c9fc0de-3ee7-45e1-a5df-c86206ad78b5/binder.zip": {
+      "git_blob_sha1": "98177f94e2153ee79ffb80808e89836ec9e73c11",
+      "lfs_sha256": "13b6faaba3296b7df9cd828f881d0ecdc3f1d3521ce53a315a094883604cfa94",
+      "size": 14084728
+    },
+    "multi_apps/2fe4b718-3bd7-46ec-bdce-b184f5653624/reference_provenance.json": {
+      "git_blob_sha1": "790e92ec60b2a344b92e5d2b63bd37a334474fc8",
+      "size": 1143
+    },
+    "multi_apps/2fe4b718-3bd7-46ec-bdce-b184f5653624/src.mp4": {
+      "git_blob_sha1": "01585e7ed10de3844be3d9894c5f8412cfbc5da5",
+      "lfs_sha256": "5e70b96ad27dc8581424be7069ee9de8da9388b716e6fe213d88385f19baf80a",
+      "size": 3114374
+    },
+    "multi_apps/2fe4b718-3bd7-46ec-bdce-b184f5653624/src_clip.gif": {
+      "git_blob_sha1": "98aba73812ebb1b0a046a30ee75d61e8d742ebb4",
+      "lfs_sha256": "9498200df29d9b53bfaa6f845c60025fab1ba42ce6fc030cf324bfe83bb763e1",
+      "size": 107097
+    },
+    "multi_apps/2fe4b718-3bd7-46ec-bdce-b184f5653624/src_clip_3s_5s.gif": {
+      "git_blob_sha1": "ae9bdafc87aaf9b6ee0d9ced45ac4c758731ecd4",
+      "lfs_sha256": "c9df8f1f932367b3347205acfecbc24864c0e3160ecef557d582c4b0c7ed3375",
+      "size": 3034218
+    },
+    "multi_apps/337d318b-aa07-4f4f-b763-89d9a2dd013f/Bank-Statement.pdf": {
+      "git_blob_sha1": "a51dea9dbd5bb8f9ddf7bbaac2b01022feef5439",
+      "lfs_sha256": "4c2fcda1e52bfd4e6d81d241f8a380aafcb5f6e735a7a9d77ea7e8fb62d7f4e7",
+      "size": 122969
+    },
+    "multi_apps/337d318b-aa07-4f4f-b763-89d9a2dd013f/Invoice # 243729.pdf": {
+      "git_blob_sha1": "b97434a10598c5312326c4da3266c136e1e83d9c",
+      "size": 15655
+    },
+    "multi_apps/337d318b-aa07-4f4f-b763-89d9a2dd013f/Invoice # GES-20220215-82.pdf": {
+      "git_blob_sha1": "b868afa1946527e025e3aff63fd90cff69879a25",
+      "size": 42896
+    },
+    "multi_apps/337d318b-aa07-4f4f-b763-89d9a2dd013f/invoice TII-20220301-90.pdf": {
+      "git_blob_sha1": "38f4a47aa262acbcc840eaf9137ac03f74ca3919",
+      "size": 64410
+    },
+    "multi_apps/36037439-2044-4b50-b9d1-875b5a332143/shi17a.pdf": {
+      "git_blob_sha1": "402f7111029e3973fec0c065a7944b1f9ce7d2a9",
+      "lfs_sha256": "087008efb9d056df5fd9fbc724413d6a3f20cb14c7f1597d00bacac53d8342d6",
+      "size": 3383879
+    },
+    "multi_apps/3680a5ee-6870-426a-a997-eba929a0d25c/file1.xlsx": {
+      "git_blob_sha1": "525d27a31ec59d605ff531645aa3a2414087857e",
+      "size": 35291
+    },
+    "multi_apps/3680a5ee-6870-426a-a997-eba929a0d25c/file2.ods": {
+      "git_blob_sha1": "79e7abf843b8db56119e1888becd85ace07d9e7e",
+      "size": 25760
+    },
+    "multi_apps/3680a5ee-6870-426a-a997-eba929a0d25c/output.csv": {
+      "git_blob_sha1": "7b69bbd441cb4178203c4c444e61a1a59ce80c1f",
+      "size": 70921
+    },
+    "multi_apps/3680a5ee-6870-426a-a997-eba929a0d25c/output_gold2.csv": {
+      "git_blob_sha1": "de8c465a123583acb525307110c16b4bb042c863",
+      "size": 65920
+    },
+    "multi_apps/3680a5ee-6870-426a-a997-eba929a0d25c/output_gold3.csv": {
+      "git_blob_sha1": "7b1fa13ddb0cbfe36776c51504ae2063d7dbb809",
+      "size": 70921
+    },
+    "multi_apps/3a93cae4-ad3e-403e-8c12-65303b271818/Course Timetable Gold 2.xlsx": {
+      "git_blob_sha1": "78b91c4709875a725931222d82f2f277f01efc51",
+      "size": 19015
+    },
+    "multi_apps/3a93cae4-ad3e-403e-8c12-65303b271818/Course Timetable Gold 3.xlsx": {
+      "git_blob_sha1": "1d3f41fed977e0ef245b8f8ac8eee841c27c1abf",
+      "size": 19012
+    },
+    "multi_apps/3a93cae4-ad3e-403e-8c12-65303b271818/Course Timetable Gold.xlsx": {
+      "git_blob_sha1": "98e66d82f609f99642435ae6898afa3c728fbfce",
+      "size": 19006
+    },
+    "multi_apps/3a93cae4-ad3e-403e-8c12-65303b271818/Course Timetable.xlsx": {
+      "git_blob_sha1": "13cace7157309294a650681dc145aa33ced4060c",
+      "size": 18985
+    },
+    "multi_apps/3c8f201a-009d-4bbe-8b65-a6f8b35bb57f/kingbird.jpeg": {
+      "git_blob_sha1": "1d12f88c2183ce5139feb7c91eb368376283c171",
+      "lfs_sha256": "0dc3b2df25855f9dca1a8cbb7bec80a6955cca135b1cc45c11ff10dc04a7a10c",
+      "size": 808747
+    },
+    "multi_apps/3e3fc409-bff3-4905-bf16-c968eee3f807/gold_movies.xlsx": {
+      "git_blob_sha1": "44b978e0b476f46b2c1fe249e54797abd89e64ff",
+      "size": 28021
+    },
+    "multi_apps/3e3fc409-bff3-4905-bf16-c968eee3f807/movies.xlsx": {
+      "git_blob_sha1": "75eb729948a84a29eee205d499a5e8422bf20bac",
+      "size": 25933
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Chen Shaohua - Red Daughter.mp3": {
+      "git_blob_sha1": "259d8afa7bf61ba0945c1b45502bb930367f3ab8",
+      "lfs_sha256": "0d2b573a410b644d99ea81b01342c9c5b481b379eb9912348057fe45853e9bd1",
+      "size": 4483744
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Cheng Xiang - Missing You.mp3": {
+      "git_blob_sha1": "a1e2a9501cf1ac41f38f0df806eab1817d2d67e8",
+      "lfs_sha256": "62f440c40938ac9bfaabfaa6440a70df4e34c46be0929cf64f02e0ef4b42a813",
+      "size": 6943156
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Han Baoyi - Tears of Dancing Girl.mp3": {
+      "git_blob_sha1": "e8b4fdcd6761d35d7fd1cd0750be2627d63246cb",
+      "lfs_sha256": "314ef9fea528a60e192a817b040f724d0d1d8b41fa9569542af4eef291d6a445",
+      "size": 6146565
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Huang An - I Know Missing is Painful.mp3": {
+      "git_blob_sha1": "eac530690abd256ef1e54d5a680a9658a43ac971",
+      "lfs_sha256": "baff39876dd92952b44d3fe6da88077c198bec48832e58d02d811882992ed055",
+      "size": 2451
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/PassThrough.tar.xz": {
+      "git_blob_sha1": "d9a2b1d6a7e44af87188eb316333161ea69a22fb",
+      "lfs_sha256": "98eb6c3e5ba7a5211bcc54178f45551c08315dc8627849a3e6078d093273c106",
+      "size": 14836
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Receipt-0123-4567.pdf": {
+      "git_blob_sha1": "2702d9d71a08bbee203b225dc861d6539d6ab539",
+      "size": 28421
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/Zhou Xuan - Nights in Shanghai.mp3": {
+      "git_blob_sha1": "9f7708714e88376de7c1251f49b0c99dfb17228f",
+      "lfs_sha256": "1ca88340b8af67007cd8f4ea6bf342e2bdf10a397d01755d9b0baccde2665053",
+      "size": 5459617
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2308.pdf": {
+      "git_blob_sha1": "0240291453ab9bb65b13eccd4ca76306fafed4f1",
+      "size": 61782
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2309.pdf": {
+      "git_blob_sha1": "b34e06932e6c8de881384f409f274def68bf99e7",
+      "size": 60113
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2310.pdf": {
+      "git_blob_sha1": "13e8678dc124ef765431efbc662858637d939434",
+      "size": 60105
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2311.pdf": {
+      "git_blob_sha1": "3482313c57373fd8daba7e8abcf9028200360e30",
+      "size": 60091
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/invoice0123456789-2312.pdf": {
+      "git_blob_sha1": "a3601fd86ee7e2f0d0901c9ebe258f5d8e738021",
+      "size": 23369
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/old-chapters.tar.xz": {
+      "git_blob_sha1": "9e27a3fe77c7c3b09dda8922ced00050d6b63047",
+      "lfs_sha256": "ee25951bc798d678253ec3cb7afd87114a6a7e6535499156a23a58ca9a838382",
+      "size": 15408
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/projects.tar.xz": {
+      "git_blob_sha1": "a1125c94193b146118901f143692fc4dab41aea7",
+      "lfs_sha256": "adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2",
+      "size": 3364
+    },
+    "multi_apps/3f05f3b9-29ba-4b6b-95aa-2204697ffc06/tally_book.xlsx": {
+      "git_blob_sha1": "337f0bb9c1b6ccf98059a3af83150d9a919199f3",
+      "size": 5838
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/Receipt-0123-4567.pdf": {
+      "git_blob_sha1": "2702d9d71a08bbee203b225dc861d6539d6ab539",
+      "size": 28421
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/invoice0123456789-2308.pdf": {
+      "git_blob_sha1": "0240291453ab9bb65b13eccd4ca76306fafed4f1",
+      "size": 61782
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/invoice0123456789-2309.pdf": {
+      "git_blob_sha1": "b34e06932e6c8de881384f409f274def68bf99e7",
+      "size": 60113
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/invoice0123456789-2310.pdf": {
+      "git_blob_sha1": "13e8678dc124ef765431efbc662858637d939434",
+      "size": 60105
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/invoice0123456789-2311.pdf": {
+      "git_blob_sha1": "3482313c57373fd8daba7e8abcf9028200360e30",
+      "size": 60091
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/invoice0123456789-2312.pdf": {
+      "git_blob_sha1": "a3601fd86ee7e2f0d0901c9ebe258f5d8e738021",
+      "size": 23369
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/projects.tar.xz": {
+      "git_blob_sha1": "a1125c94193b146118901f143692fc4dab41aea7",
+      "lfs_sha256": "adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2",
+      "size": 3364
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/tally_book.xlsx": {
+      "git_blob_sha1": "337f0bb9c1b6ccf98059a3af83150d9a919199f3",
+      "size": 5838
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/tally_book_gt.xlsx": {
+      "git_blob_sha1": "5c8b59ca89c1d0b5bedb94afa8366921f25f6921",
+      "size": 6181
+    },
+    "multi_apps/415ef462-bed3-493a-ac36-ca8c6d23bf1b/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "76cd5da96856bc5adc2bf1b6b6e57c16b9e10b98",
+      "lfs_sha256": "e8dd64f3b8c80a5a1b30561b2ed4e44b91dd0a98a836f69e2d9ba36661e01320",
+      "size": 2125859
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/Pass Through.epub": {
+      "git_blob_sha1": "81757717c1f9532004ebd2e9f0e187b28e4c8b31",
+      "size": 21625
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/PassThrough.tar.xz": {
+      "git_blob_sha1": "d9a2b1d6a7e44af87188eb316333161ea69a22fb",
+      "lfs_sha256": "98eb6c3e5ba7a5211bcc54178f45551c08315dc8627849a3e6078d093273c106",
+      "size": 14836
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/Receipt-0123-4567.pdf": {
+      "git_blob_sha1": "2702d9d71a08bbee203b225dc861d6539d6ab539",
+      "size": 28421
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/invoice0123456789-2308.pdf": {
+      "git_blob_sha1": "0240291453ab9bb65b13eccd4ca76306fafed4f1",
+      "size": 61782
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/invoice0123456789-2309.pdf": {
+      "git_blob_sha1": "b34e06932e6c8de881384f409f274def68bf99e7",
+      "size": 60113
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/invoice0123456789-2310.pdf": {
+      "git_blob_sha1": "13e8678dc124ef765431efbc662858637d939434",
+      "size": 60105
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/invoice0123456789-2311.pdf": {
+      "git_blob_sha1": "3482313c57373fd8daba7e8abcf9028200360e30",
+      "size": 60091
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/invoice0123456789-2312.pdf": {
+      "git_blob_sha1": "a3601fd86ee7e2f0d0901c9ebe258f5d8e738021",
+      "size": 23369
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/old-chapters.tar.xz": {
+      "git_blob_sha1": "9e27a3fe77c7c3b09dda8922ced00050d6b63047",
+      "lfs_sha256": "ee25951bc798d678253ec3cb7afd87114a6a7e6535499156a23a58ca9a838382",
+      "size": 15408
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/projects.tar.xz": {
+      "git_blob_sha1": "a1125c94193b146118901f143692fc4dab41aea7",
+      "lfs_sha256": "adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2",
+      "size": 3364
+    },
+    "multi_apps/42d25c08-fb87-4927-8b65-93631280a26f/tally_book.xlsx": {
+      "git_blob_sha1": "337f0bb9c1b6ccf98059a3af83150d9a919199f3",
+      "size": 5838
+    },
+    "multi_apps/42f4d1c7-4521-4161-b646-0a8934e36081/character.png": {
+      "git_blob_sha1": "2f32cab482b9af71e423e9a5d2e8a603877d7fd0",
+      "lfs_sha256": "d02270af65b8fddd0891dadc299548ffde1a3067ea1f0f0c7b7c61f542a70de3",
+      "size": 40903
+    },
+    "multi_apps/46407397-a7d5-4c6b-92c6-dbe038b1457b/1.png": {
+      "git_blob_sha1": "864ad04cf0d81c88d6879cf5be25af7669f91141",
+      "lfs_sha256": "4f584d4b99a2ae0498dd4fb8827bf3acbb53847918912881ce12b04dca91aaa9",
+      "size": 30882
+    },
+    "multi_apps/46407397-a7d5-4c6b-92c6-dbe038b1457b/2.png": {
+      "git_blob_sha1": "cc67e9b392a0fa46fa45f18f156f68bcd08d3121",
+      "lfs_sha256": "d5bfc6194ab0ff2f1be9ea5465ca2681f2bb9e0207bbe5286ed837c956418dca",
+      "size": 40335
+    },
+    "multi_apps/46407397-a7d5-4c6b-92c6-dbe038b1457b/3.png": {
+      "git_blob_sha1": "c9135fa2b551d057e6d47fa583038381fc141907",
+      "lfs_sha256": "4e3e2dd11a39dcb6ad6266b97862f66ccdd3cf72eefc384fb6dede4ed2ae9045",
+      "size": 27669
+    },
+    "multi_apps/46407397-a7d5-4c6b-92c6-dbe038b1457b/thunderbird.profile.tar.gz": {
+      "git_blob_sha1": "1c557953e4ed68e6af93c8636f4979fdd7c07cbd",
+      "lfs_sha256": "c617764797942d05f3931ff936c121da801b3819f8632b88816d46bad7056ad0",
+      "size": 2250517
+    },
+    "multi_apps/47f7c0ce-a5fb-4100-a5e6-65cd0e7429e5/Robotic_Workshop_Infographics.pptx": {
+      "git_blob_sha1": "4967b1dcf183756865d0a07991154a6a5ec417e4",
+      "lfs_sha256": "48860d92c6cd10e3492abad596fc15c5eb56a1d6d9508c886a75b8757bcad06d",
+      "size": 381651
+    },
+    "multi_apps/47f7c0ce-a5fb-4100-a5e6-65cd0e7429e5/landscape.mp4": {
+      "git_blob_sha1": "a320f048a9f798d74e1ac6781fa8ce84cde2981b",
+      "lfs_sha256": "d39162e1d519e978261ad4ae824d4446f511936c80d5ce2e085cf617eae04c35",
+      "size": 9362831
+    },
+    "multi_apps/47f7c0ce-a5fb-4100-a5e6-65cd0e7429e5/landscape.png": {
+      "git_blob_sha1": "1b3b5629cb9b1f27cb7024fd313d1282ab77eda8",
+      "lfs_sha256": "9eeaa986f3d51e85bc5c21c95f4674b7e0400616d5599d63de1320b0d11fdebe",
+      "size": 2479175
+    },
+    "multi_apps/47f7c0ce-a5fb-4100-a5e6-65cd0e7429e5/landscape_8s.png": {
+      "git_blob_sha1": "86f5d45861dad05a2b300211190475554d52b342",
+      "lfs_sha256": "4c290a3bc688272a6f6c2b3a965029ad95d81cde25bb028a8b5803e401d4e725",
+      "size": 2255682
+    },
+    "multi_apps/47f7c0ce-a5fb-4100-a5e6-65cd0e7429e5/reference_provenance.json": {
+      "git_blob_sha1": "790e92ec60b2a344b92e5d2b63bd37a334474fc8",
+      "size": 1143
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/Receipt-0123-4567.pdf": {
+      "git_blob_sha1": "2702d9d71a08bbee203b225dc861d6539d6ab539",
+      "size": 28421
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/invoice0123456789-2308.pdf": {
+      "git_blob_sha1": "0240291453ab9bb65b13eccd4ca76306fafed4f1",
+      "size": 61782
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/invoice0123456789-2309.pdf": {
+      "git_blob_sha1": "b34e06932e6c8de881384f409f274def68bf99e7",
+      "size": 60113
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/invoice0123456789-2310.pdf": {
+      "git_blob_sha1": "13e8678dc124ef765431efbc662858637d939434",
+      "size": 60105
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/invoice0123456789-2311.pdf": {
+      "git_blob_sha1": "3482313c57373fd8daba7e8abcf9028200360e30",
+      "size": 60091
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/invoice0123456789-2312.pdf": {
+      "git_blob_sha1": "a3601fd86ee7e2f0d0901c9ebe258f5d8e738021",
+      "size": 23369
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/projects.tar.xz": {
+      "git_blob_sha1": "a1125c94193b146118901f143692fc4dab41aea7",
+      "lfs_sha256": "adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2",
+      "size": 3364
+    },
+    "multi_apps/48c46dc7-fe04-4505-ade7-723cba1aa6f6/tally_book.xlsx": {
+      "git_blob_sha1": "337f0bb9c1b6ccf98059a3af83150d9a919199f3",
+      "size": 5838
+    },
+    "multi_apps/4c26e3f3-3a14-4d86-b44a-d3cedebbb487/PPT-Template_widescreen.pptx": {
+      "git_blob_sha1": "b1b42fe132a9381eacc812e3952c3f8a5ec93a7a",
+      "lfs_sha256": "e625afeec91cd3f412e8df3859345b27ce7e1a415e5a40af29a7334f27645c4c",
+      "size": 12570766
+    },
+    "multi_apps/4c26e3f3-3a14-4d86-b44a-d3cedebbb487/back.png": {
+      "git_blob_sha1": "106a133c746b83b406d9f0b5fa1e39a2cf00cd51",
+      "lfs_sha256": "7e4c3e1c0ed66074f17a811948e250bd6c8a6b2fcfc8b5447b3c844955e83528",
+      "size": 1906113
+    },
+    "multi_apps/4e9f0faf-2ecc-4ae8-a804-28c9a75d1ddc/invoice.pdf": {
+      "git_blob_sha1": "5afe8d20dc8889b5d9a73c176fa84c7727da6c79",
+      "size": 46768
+    },
+    "multi_apps/4e9f0faf-2ecc-4ae8-a804-28c9a75d1ddc/invoice.xlsx": {
+      "git_blob_sha1": "ffd844fdd1615cebde2bd98ff5cf4df6f21b6b0c",
+      "size": 6439
+    },
+    "multi_apps/510f64c8-9bcc-4be1-8d30-638705850618/README.md": {
+      "git_blob_sha1": "5bf6d47f2b75e240d1e7b9cd0b9ad1861c5cf287",
+      "size": 95
+    },
+    "multi_apps/510f64c8-9bcc-4be1-8d30-638705850618/main.py": {
+      "git_blob_sha1": "bcaf0e579a98659736e5ee94293d3bfd40945cd0",
+      "size": 92
+    },
+    "multi_apps/510f64c8-9bcc-4be1-8d30-638705850618/settings.json": {
+      "git_blob_sha1": "b0868d147c299be8c7bdab9594dfb58973b2c5ab",
+      "size": 200
+    },
+    "multi_apps/510f64c8-9bcc-4be1-8d30-638705850618/vscodeEvalExtension.zip": {
+      "git_blob_sha1": "823d6b3d5a499e71fff0ecd98c3a0725c28d4e9b",
+      "lfs_sha256": "2c091c00bb63c1fc8724bbbf3fa407429b8e46c6dfe771f7a2656c65b1f88a97",
+      "size": 3954880
+    },
+    "multi_apps/51f5801c-18b3-4f25-b0c3-02f85507a078/Dickinson_Slides.pptx": {
+      "git_blob_sha1": "583d1ba77de957dddd180e54bc1b43f1bd1af5d5",
+      "lfs_sha256": "5ffcdc41c55a68224e9ef39dc9dc1b328c6ea577b1e91a5e538b90ad24a3ed5c",
+      "size": 653019
+    },
+    "multi_apps/51f5801c-18b3-4f25-b0c3-02f85507a078/notes_gold.docx": {
+      "git_blob_sha1": "d2a91944b0c108030fe40b1bac5f2b81461533d7",
+      "size": 12858
+    },
+    "multi_apps/58565672-7bfe-48ab-b828-db349231de6b/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "71ab15b7dc8a4acf6ffb7e3350ae8890de83590d",
+      "lfs_sha256": "4852c729c43ad8becffa9a58755ff68011d79cdaf8e3fabd35f91c8580afb806",
+      "size": 2123588
+    },
+    "multi_apps/5990457f-2adb-467b-a4af-5c857c92d762/researchers.xlsx": {
+      "git_blob_sha1": "67d660de4b8ad76d2a627b5f2b6e7434d8eaa86d",
+      "size": 9809
+    },
+    "multi_apps/5bc63fb9-276a-4439-a7c1-9dc76401737f/LLM results.json": {
+      "git_blob_sha1": "8ded4771f7a189591e50e2b1cd3701815ff0f9a9",
+      "size": 127780
+    },
+    "multi_apps/5bc63fb9-276a-4439-a7c1-9dc76401737f/gemini_results_Gold.docx": {
+      "git_blob_sha1": "dacc9495a59920e76d48db9bdfa10d55930e9ca4",
+      "size": 15841
+    },
+    "multi_apps/5df7b33a-9f77-4101-823e-02f863e1c1ae/book.zip": {
+      "git_blob_sha1": "df7e0def932690216a4431b126e3e3f6b9bc2031",
+      "lfs_sha256": "5d028f5cb57e8f04fd8e5a65370959da91e7c873601bc1fcff9dc8ff5b72005f",
+      "size": 2935633
+    },
+    "multi_apps/5df7b33a-9f77-4101-823e-02f863e1c1ae/raw_book.zip": {
+      "git_blob_sha1": "680f445e1b7f4095ce9d5a5404c6abc32471fd58",
+      "lfs_sha256": "f4c410119a88653225d8016d2594ae395d5b020e7b40067af0e72f0754b3c22e",
+      "size": 1091801
+    },
+    "multi_apps/67890eb6-6ce5-4c00-9e3d-fb4972699b06/best_awards_acl.xlsx": {
+      "git_blob_sha1": "c2e58be61b114349517f8e51818e58ac62c9b056",
+      "size": 9234
+    },
+    "multi_apps/67890eb6-6ce5-4c00-9e3d-fb4972699b06/gold_best_awards_acl.xlsx": {
+      "git_blob_sha1": "40979ff1da30bf7170a40209086b4f97e3b692c5",
+      "size": 9723
+    },
+    "multi_apps/68a25bd4-59c7-4f4d-975e-da0c8509c848/ans.docx": {
+      "git_blob_sha1": "d7f731f3427b20236352f978ddbf990028cfea7f",
+      "size": 4477
+    },
+    "multi_apps/68a25bd4-59c7-4f4d-975e-da0c8509c848/paper01.pdf": {
+      "git_blob_sha1": "72eb8ae8d5c69c3bec594917912e07cabf27f7dd",
+      "lfs_sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+      "size": 775166
+    },
+    "multi_apps/68a25bd4-59c7-4f4d-975e-da0c8509c848/rsc-ebook-collection-2023.xlsx": {
+      "git_blob_sha1": "e40e7d220e54720dae56012762fe7c282415d6ba",
+      "size": 10146
+    },
+    "multi_apps/6f4073b8-d8ea-4ade-8a18-c5d1d5d5aa9a/Conference.xlsx": {
+      "git_blob_sha1": "53f0ecabc4b54b74b965e04603883e88f80c0c74",
+      "size": 9235
+    },
+    "multi_apps/6f4073b8-d8ea-4ade-8a18-c5d1d5d5aa9a/ConferenceCity Gold.xlsx": {
+      "git_blob_sha1": "449d1211e1bca36b779bbbfac3e582e326a9693a",
+      "size": 9473
+    },
+    "multi_apps/716a6079-22da-47f1-ba73-c9d58f986a38/Secret document.docx": {
+      "git_blob_sha1": "ec4896c32c8f157d8a6e290e9f30ca490ade26a9",
+      "size": 12177
+    },
+    "multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_14YYnhCfRtHQNk8M4fBPaUQeteoFMGBsA.bin": {
+      "git_blob_sha1": "f1cb312914c429512c9e8bcad842ce05d4ad6571",
+      "lfs_sha256": "7130d5f9c6157ae9a802da32a85566fecd133acbcac6331581a51ccb11783cc5",
+      "size": 2419
+    },
+    "multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/file_1t5Llhn6seDUXVs-eILu6CjwFEQL9Z5Qm.bin": {
+      "git_blob_sha1": "2dc31f307bce898065e9a44f3000cb834a14109e",
+      "lfs_sha256": "e02841f6b3699dac2088206cf8c54047134c4c8762bb443b035419930fa34a08",
+      "size": 2430
+    },
+    "multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/index.html": {
+      "git_blob_sha1": "9cd1953d981649464b3f3b504ceb3861ca9bad52",
+      "size": 230
+    },
+    "multi_apps/74d5859f-ed66-4d3e-aa0e-93d7a592ce41/style.css": {
+      "git_blob_sha1": "001d5c5dc53b106320ca83c23f84a711c703ea22",
+      "size": 29
+    },
+    "multi_apps/778efd0a-153f-4842-9214-f05fc176b877/Minimalist_Business_Slides.pptx": {
+      "git_blob_sha1": "61bdbb161b0c3b6d05970ce0553920a449bb1be1",
+      "lfs_sha256": "662a929926e06d62024feb6df1e01555237fd894f7a173c22d7395fc20dd0f96",
+      "size": 1810440
+    },
+    "multi_apps/778efd0a-153f-4842-9214-f05fc176b877/planet.mp4": {
+      "git_blob_sha1": "e58624290a932b13e815aa3e869aa9e2ec0f829d",
+      "lfs_sha256": "96e39ebcdb9fa37ca6c4c3d3c30a97ff29f1f614a707d32a6182d1bf6783c759",
+      "size": 12392853
+    },
+    "multi_apps/778efd0a-153f-4842-9214-f05fc176b877/planet.wav": {
+      "git_blob_sha1": "c74a5ea48dda9667a16878d8a4a850eb63782326",
+      "lfs_sha256": "98e1e255d3e8520add3501c5a791b4762f7dff8a810d295f87eeee94d319ae04",
+      "size": 41463852
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/Receipt-0123-4567.pdf": {
+      "git_blob_sha1": "2702d9d71a08bbee203b225dc861d6539d6ab539",
+      "size": 28421
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/invoice0123456789-2308.pdf": {
+      "git_blob_sha1": "0240291453ab9bb65b13eccd4ca76306fafed4f1",
+      "size": 61782
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/invoice0123456789-2309.pdf": {
+      "git_blob_sha1": "b34e06932e6c8de881384f409f274def68bf99e7",
+      "size": 60113
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/invoice0123456789-2310.pdf": {
+      "git_blob_sha1": "13e8678dc124ef765431efbc662858637d939434",
+      "size": 60105
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/invoice0123456789-2311.pdf": {
+      "git_blob_sha1": "3482313c57373fd8daba7e8abcf9028200360e30",
+      "size": 60091
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/invoice0123456789-2312.pdf": {
+      "git_blob_sha1": "a3601fd86ee7e2f0d0901c9ebe258f5d8e738021",
+      "size": 23369
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/old-chapters.tar.xz": {
+      "git_blob_sha1": "9e27a3fe77c7c3b09dda8922ced00050d6b63047",
+      "lfs_sha256": "ee25951bc798d678253ec3cb7afd87114a6a7e6535499156a23a58ca9a838382",
+      "size": 15408
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/projects.tar.xz": {
+      "git_blob_sha1": "a1125c94193b146118901f143692fc4dab41aea7",
+      "lfs_sha256": "adadd814627cf0a9c70d2edd8a034b026decd2f89902498cc173378c33b6d7c2",
+      "size": 3364
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/tally_book.xlsx": {
+      "git_blob_sha1": "337f0bb9c1b6ccf98059a3af83150d9a919199f3",
+      "size": 5838
+    },
+    "multi_apps/788b3701-3ec9-4b67-b679-418bfa726c22/\u00e6\u0097\u00a9\u00e6\u009c\u009f\u00e5\u00bb\u00ba\u00e7\u00ad\u0091\u00e7\u00be\u00a4.tex": {
+      "git_blob_sha1": "1a792b857b29ba4d0dfa7bbd8848428e76105d7f",
+      "size": 5045
+    },
+    "multi_apps/78aed49a-a710-4321-a793-b611a7c5b56b/Bills.bin": {
+      "git_blob_sha1": "30ca1dea28b73420dbb447aeaca47c0a4c5a99eb",
+      "lfs_sha256": "debcc97ef72a7e96cc12060c5a4dc897857396602e360ae81b665135f370f6b3",
+      "size": 153445
+    },
+    "multi_apps/78aed49a-a710-4321-a793-b611a7c5b56b/Invoice-01234567-89ab.pdf": {
+      "git_blob_sha1": "8ad185ad3c1e04e271f905c7323a4ad98c7664e2",
+      "size": 26897
+    },
+    "multi_apps/78aed49a-a710-4321-a793-b611a7c5b56b/Receipt-0123-4567.pdf": {
+      "git_blob_sha1": "2702d9d71a08bbee203b225dc861d6539d6ab539",
+      "size": 28421
+    },
+    "multi_apps/78aed49a-a710-4321-a793-b611a7c5b56b/have_seen.bin": {
+      "git_blob_sha1": "cf56ecca267131673d9bb879a5496c0bc5f394c3",
+      "lfs_sha256": "08a5b1813119bf532445bed320fd68cfc8dd51cff24f355d26ae2c8b8f01396b",
+      "size": 115265
+    },
+    "multi_apps/78aed49a-a710-4321-a793-b611a7c5b56b/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "abcae6e2c1a36c36f3413b4b5b3ed8c68c5ab639",
+      "lfs_sha256": "421188dae7c81b8062fadc6e1c9121ec3b563f7da29278fba41a5c5fdf9f9714",
+      "size": 2152294
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/GRF-p5y.bak-Sheet1.csv": {
+      "git_blob_sha1": "a9811f83840b216f3b760691d3d57a613ea375b7",
+      "size": 123
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/GRF-p5y.bak.xlsx": {
+      "git_blob_sha1": "2aaada05e34b696ed311cd73a80e4040a232c8d0",
+      "size": 9087
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/customer-information-sheet-for-inward-payments-to-hong-kong.pdf": {
+      "git_blob_sha1": "d68b055ffb71ddae8340e0c8eff5f0b2c7153e0b",
+      "lfs_sha256": "6917e48e10e0e97d681f821f7c3ec3556ff2917901bf14f5d49727c5bbc3a8b3",
+      "size": 325824
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs15.pdf": {
+      "git_blob_sha1": "e07ff9ef3d0701747a80c762f3df8433c7461a39",
+      "lfs_sha256": "83f5aa554bb129b431733ac9157fb0024b3d17a0ccb193e557fd6b9deead3a7d",
+      "size": 142850
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs16.pdf": {
+      "git_blob_sha1": "e31a69d5d717dd4424abf06ee8112deab923c12e",
+      "size": 83414
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs17.pdf": {
+      "git_blob_sha1": "ea10e9a10686e1e4afeb807ec207d0532ad3e751",
+      "size": 61563
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs18.pdf": {
+      "git_blob_sha1": "c67a1debb78fe72d33936f9ad9f02584ef262407",
+      "size": 34295
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs19.pdf": {
+      "git_blob_sha1": "b0cffd2aa474937e791519f9e0eadb484a3978ae",
+      "size": 52415
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs20.pdf": {
+      "git_blob_sha1": "89f7ae55c870c074a8b15af088e8aa41cce2295f",
+      "size": 71781
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs21.pdf": {
+      "git_blob_sha1": "6b2e4356036995fcde31daae72e7bb37e4f7f1ce",
+      "size": 60133
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs22.pdf": {
+      "git_blob_sha1": "34e6ad2a90d7bf80c01871d07d089fbf93ef9fc6",
+      "size": 34505
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/ecs23.pdf": {
+      "git_blob_sha1": "4d01e1a1bafb08edcb5a7c6d8593987790e88f74",
+      "size": 39866
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf15.pdf": {
+      "git_blob_sha1": "925ffd8e7675514d60f7abcd4a102011b6ebf551",
+      "lfs_sha256": "8b261f7626f6a8ba9cc18d829353e5b179d377e7249dd72ac514ea068ce7bfae",
+      "size": 104127
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf16.pdf": {
+      "git_blob_sha1": "c54c07aba33a1ebd50b5973b816162f4a0880c2e",
+      "size": 65416
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf17.pdf": {
+      "git_blob_sha1": "9135fa3a382a8f567c21af7e0ba6c84513375f23",
+      "size": 62448
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf18.pdf": {
+      "git_blob_sha1": "183f010703f88f87669f4c69f9f7293b823cb5ad",
+      "size": 36777
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf19.pdf": {
+      "git_blob_sha1": "6e1097bce73273823d186a37d1e152b29bbe4b5c",
+      "size": 53233
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf20.pdf": {
+      "git_blob_sha1": "b3710207a0319051d01140ef46efab6c5929f0d4",
+      "size": 59534
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf21.pdf": {
+      "git_blob_sha1": "e007ea96847061c13a79f59323f10afd84bd78a0",
+      "size": 61448
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf22.pdf": {
+      "git_blob_sha1": "3722033d554a42d92c5fa67874156d8a01483644",
+      "size": 35734
+    },
+    "multi_apps/7e287123-70ca-47b9-8521-47db09b69b14/grf23.pdf": {
+      "git_blob_sha1": "40d4ac85c0891b70449968d3e161caa9d1a7907f",
+      "size": 40536
+    },
+    "multi_apps/7f35355e-02a6-45b5-b140-f0be698bcf85/result_gold.txt": {
+      "git_blob_sha1": "ecbdb71697f5e854630b54d4f94df822764f3992",
+      "size": 5
+    },
+    "multi_apps/7f35355e-02a6-45b5-b140-f0be698bcf85/stock.xlsx": {
+      "git_blob_sha1": "64385822ad2d5c3bc8d65bf111ecd67500647fac",
+      "size": 12171
+    },
+    "multi_apps/7ff48d5b-2df2-49da-b500-a5150ffc7f18/All Locations.docx": {
+      "git_blob_sha1": "b8282c85a192d8316f46a3f78cbfee8f417d392d",
+      "size": 13126
+    },
+    "multi_apps/81c425f5-78f3-4771-afd6-3d2973825947/OSP_Envelope_Price-List_2023_5000.xlsx": {
+      "git_blob_sha1": "2107e7bb99e5ca61b0ac4b15941eb2ce70c87837",
+      "size": 17303
+    },
+    "multi_apps/81c425f5-78f3-4771-afd6-3d2973825947/price.docx": {
+      "git_blob_sha1": "8fde869a95c4759c3b0e8d2f1fc27c875a70735a",
+      "size": 5211
+    },
+    "multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7/DSC00454.jpg": {
+      "git_blob_sha1": "fb8ac10f791bda51453f3f561e9074e4b981fcdd",
+      "lfs_sha256": "4960c93fdaab0481e251795cb65a2be69058a7b45edbb1551abb55d6edf74dfc",
+      "size": 645461
+    },
+    "multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7/DSC00495.jpg": {
+      "git_blob_sha1": "4634c40dfaf899056dd09f04d4d43051b26acc26",
+      "lfs_sha256": "ff3b6f59f0bb22177eb1da4b18af32e2d877bf71f90f79128c8a35c5f194c6a8",
+      "size": 418239
+    },
+    "multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7/DSC00554.jpg": {
+      "git_blob_sha1": "4832d3797bbff37554d59638d27f0c04faba804d",
+      "lfs_sha256": "13cc0bff135774e56823625b0faffa062a782fafcad795bf7ff66e3f37104942",
+      "size": 771668
+    },
+    "multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7/DSC00574.jpg": {
+      "git_blob_sha1": "2691c87e4fac07d443839d6969ae224903cd9583",
+      "lfs_sha256": "2373fbaf75998f5fa6122159be94d481631e6a071205806f1b9e6b9422cbd461",
+      "size": 369685
+    },
+    "multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7/DSC00657.jpg": {
+      "git_blob_sha1": "6d677eced92aaf92b4ff0dd1f618c1c11601c770",
+      "lfs_sha256": "e33a9a28447e4b4531741baaf5fc2061959f10659c6988a2d8144377ba4b7175",
+      "size": 587277
+    },
+    "multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7/DSC00659.jpg": {
+      "git_blob_sha1": "17774cc84bae62e5072e03432ce8f0e5911b1846",
+      "lfs_sha256": "ff320e76f4a71538757462ded69c0ea156743953ab3158422b948516dafb951c",
+      "size": 564274
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/07-cluster-kMean (1).ppt": {
+      "git_blob_sha1": "c27db85e1057e63809840e5fc6f9577e92af53ba",
+      "lfs_sha256": "be868188a905747995ca35286bbd4bec16ebb8c51732862e0e0d86184262ad87",
+      "size": 2451968
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/1706.03762.pdf": {
+      "git_blob_sha1": "2bbc8fb4a3a82ae193b5cca7324244e124fc4a11",
+      "lfs_sha256": "b7d72988fd8107d07f7d278bf0ba6621adb6ed47df74be4014fa4a01f03aff6a",
+      "size": 2215244
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/1802.05365.pdf": {
+      "git_blob_sha1": "a6275c9b6eecae99bb51fbc99ed11290a01c0b8c",
+      "lfs_sha256": "d3859b3adb02783a2b6cad951e5554b485cad1df53b737e08c93e8925e014632",
+      "size": 425880
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/1909.10351.pdf": {
+      "git_blob_sha1": "f0556440069ecbff4243444d6e2a052f858511ea",
+      "lfs_sha256": "23f43a2b372c9e2a152acad177ef5ae016b898dfd784c0c7d93e046fa1845fd4",
+      "size": 1262616
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/2-if-for-array.zip": {
+      "git_blob_sha1": "ee4acb963ae53c0eb2401da54b29c4dd0ee77e70",
+      "lfs_sha256": "fd56217a8e80145ad9bdcadfb4c54d892358ccbb4ed30e7ef57f4d0e4d9f1d7d",
+      "size": 6219
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/2023_validation_7bd855d8-463d-4ed5-93ca-5fe35145f733.xlsx": {
+      "git_blob_sha1": "96946fc8eb7ff5f1052e11028dee0636f7aaba40",
+      "size": 5285
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/DOC_2480903712718068684.pdf": {
+      "git_blob_sha1": "4d136d80b7ddf7c96b2b64e0fa2e3456703bb6cf",
+      "lfs_sha256": "372a973ad1fe52e02ae7455b5f93c9dd20dc344cb3352efa8043778550c13c75",
+      "size": 136682
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/Family Status Equality-Eng (Aug 2021).pdf": {
+      "git_blob_sha1": "f6c7c22718a9498fea74a2a16be310969bb629d3",
+      "lfs_sha256": "0ebcfef3c83da5b2774bbdeee06b417365bc80a8ef15b8bb644c4c0499cf8b55",
+      "size": 560433
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/GLUE: A MULTI-TASK BENCHMARK AND ANALYSIS.pdf": {
+      "git_blob_sha1": "fde8ed837bdf22ffdc08c9c0e492fd7ac1664af5",
+      "lfs_sha256": "4c1aaf622c6ee3166bb4af2999b866e05019e5a35ac5f832018a887e7b44508a",
+      "size": 382439
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/IA_Format.docx": {
+      "git_blob_sha1": "d0ddf8f29b301a287d4cff4e1ca1f330a39fa876",
+      "lfs_sha256": "f3ad6c38cb00e05f3334d0a9eb5cf7bb481110605f633208ff4ddf246fcaf1c5",
+      "size": 229598
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/assign1-data3.zip": {
+      "git_blob_sha1": "9ffe393e5ed190e49d7d4859884b273a7d698cc9",
+      "lfs_sha256": "1d9b2f6b778b67694c45099a6b05f79e608502f254a7aec51ec2492d6096306a",
+      "size": 97835
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/assignment_mark_frontpage.docx": {
+      "git_blob_sha1": "0c666e01b7db35d52d5c1ac7af50ee6585b45147",
+      "lfs_sha256": "741f86ddb39aed8ac2013ff7e0be3c1ccbb2a1ec43b99a8849fa7c116dc26b61",
+      "size": 246349
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/cco-return-to-school-survey-underlying-data-tables.xlsx": {
+      "git_blob_sha1": "9f76e175841994fa4ade97bdd112b9a60876c3d7",
+      "lfs_sha256": "6bf304d9b16bab5d7e9e623898e9790ca08dd8e53656251363766d6490e5c29b",
+      "size": 172636
+    },
+    "multi_apps/869de13e-bef9-4b91-ba51-f6708c40b096/paper01.pdf": {
+      "git_blob_sha1": "72eb8ae8d5c69c3bec594917912e07cabf27f7dd",
+      "lfs_sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+      "size": 775166
+    },
+    "multi_apps/873cafdd-a581-47f6-8b33-b9696ddb7b05/Recommended plugin list.docx": {
+      "git_blob_sha1": "35eb8b172879a854e2d4077de3971d56cc4a0281",
+      "size": 14682
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/customer-information-sheet-for-inward-payments-to-hong-kong.pdf": {
+      "git_blob_sha1": "d68b055ffb71ddae8340e0c8eff5f0b2c7153e0b",
+      "lfs_sha256": "6917e48e10e0e97d681f821f7c3ec3556ff2917901bf14f5d49727c5bbc3a8b3",
+      "size": 325824
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs15.pdf": {
+      "git_blob_sha1": "e07ff9ef3d0701747a80c762f3df8433c7461a39",
+      "lfs_sha256": "83f5aa554bb129b431733ac9157fb0024b3d17a0ccb193e557fd6b9deead3a7d",
+      "size": 142850
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs16.pdf": {
+      "git_blob_sha1": "e31a69d5d717dd4424abf06ee8112deab923c12e",
+      "size": 83414
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs17.pdf": {
+      "git_blob_sha1": "ea10e9a10686e1e4afeb807ec207d0532ad3e751",
+      "size": 61563
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs18.pdf": {
+      "git_blob_sha1": "c67a1debb78fe72d33936f9ad9f02584ef262407",
+      "size": 34295
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs19.pdf": {
+      "git_blob_sha1": "b0cffd2aa474937e791519f9e0eadb484a3978ae",
+      "size": 52415
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs20.pdf": {
+      "git_blob_sha1": "89f7ae55c870c074a8b15af088e8aa41cce2295f",
+      "size": 71781
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs21.pdf": {
+      "git_blob_sha1": "6b2e4356036995fcde31daae72e7bb37e4f7f1ce",
+      "size": 60133
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs22.pdf": {
+      "git_blob_sha1": "34e6ad2a90d7bf80c01871d07d089fbf93ef9fc6",
+      "size": 34505
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/ecs23.pdf": {
+      "git_blob_sha1": "4d01e1a1bafb08edcb5a7c6d8593987790e88f74",
+      "size": 39866
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf15.pdf": {
+      "git_blob_sha1": "925ffd8e7675514d60f7abcd4a102011b6ebf551",
+      "lfs_sha256": "8b261f7626f6a8ba9cc18d829353e5b179d377e7249dd72ac514ea068ce7bfae",
+      "size": 104127
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf16.pdf": {
+      "git_blob_sha1": "c54c07aba33a1ebd50b5973b816162f4a0880c2e",
+      "size": 65416
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf17.pdf": {
+      "git_blob_sha1": "9135fa3a382a8f567c21af7e0ba6c84513375f23",
+      "size": 62448
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf18.pdf": {
+      "git_blob_sha1": "183f010703f88f87669f4c69f9f7293b823cb5ad",
+      "size": 36777
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf19.pdf": {
+      "git_blob_sha1": "6e1097bce73273823d186a37d1e152b29bbe4b5c",
+      "size": 53233
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf20.pdf": {
+      "git_blob_sha1": "b3710207a0319051d01140ef46efab6c5929f0d4",
+      "size": 59534
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf21.pdf": {
+      "git_blob_sha1": "e007ea96847061c13a79f59323f10afd84bd78a0",
+      "size": 61448
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf22.pdf": {
+      "git_blob_sha1": "3722033d554a42d92c5fa67874156d8a01483644",
+      "size": 35734
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/grf23.pdf": {
+      "git_blob_sha1": "40d4ac85c0891b70449968d3e161caa9d1a7907f",
+      "size": 40536
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/supported_rate.xlsx": {
+      "git_blob_sha1": "39ce40381d40227ecaeb9785f933598a1cfae898",
+      "size": 6122
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/supported_rate_gt.csv": {
+      "git_blob_sha1": "338c209a5018a025ecb0ed12f1b4c7feed8ed93b",
+      "size": 593
+    },
+    "multi_apps/881deb30-9549-4583-a841-8270c65f2a17/supported_rate_gt.xlsx": {
+      "git_blob_sha1": "760af655ccb22380c189efe49ec2bed2b47e552b",
+      "size": 6562
+    },
+    "multi_apps/897e3b53-5d4d-444b-85cb-2cdc8a97d903/form.docx": {
+      "git_blob_sha1": "619549b023bf69d90c064275a40e4d95e581ffa3",
+      "size": 15912
+    },
+    "multi_apps/897e3b53-5d4d-444b-85cb-2cdc8a97d903/form_gold.pdf": {
+      "git_blob_sha1": "a5263cb861ea8979e14bf6b5bbb9d3e72b6b0f0f",
+      "size": 28551
+    },
+    "multi_apps/8df7e444-8e06-4f93-8a1a-c5c974269d82/Recruitment_and_retention_of_health_professionals_across_Europe.docx": {
+      "git_blob_sha1": "3a9438ec421dd9e3c15e7891618778461b412e51",
+      "lfs_sha256": "e7b8c0538a0c9038a7339a186a9d941e49e95cec610d064ad5d3c21272acfaba",
+      "size": 168712
+    },
+    "multi_apps/8df7e444-8e06-4f93-8a1a-c5c974269d82/Recruitment_and_retention_of_health_professionals_across_Europe.zip": {
+      "git_blob_sha1": "f40a2616c1a9f6c8959054c25ebbced11254df4a",
+      "lfs_sha256": "69b9deb94f48de827cb7ae29d17728a88b34add9fb726407a2cf843bdab3d2bf",
+      "size": 280278
+    },
+    "multi_apps/8df7e444-8e06-4f93-8a1a-c5c974269d82/reminder.docx": {
+      "git_blob_sha1": "3ef4d5e31b10d27b0bbdf86c9a9c95e39b600c8c",
+      "size": 7818
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/my_bookkeeping Gold.xlsx": {
+      "git_blob_sha1": "0097a29f6568757f77b85b084f4c31c7050ffb39",
+      "size": 9438
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/my_bookkeeping.xlsx": {
+      "git_blob_sha1": "581774bec8c57adfad4cd30d06d061392a41ff57",
+      "size": 6232
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/receipt_0.jpeg": {
+      "git_blob_sha1": "8b8aab44925a177d987a331c4fad2df5b87d2d5d",
+      "lfs_sha256": "b35ff62057908666a54a88e82362a326ca8611a534dd7291b5c2e93d6e1dc1f0",
+      "size": 341035
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/receipt_1.jpg": {
+      "git_blob_sha1": "1dd0cf93956619a114e9b5f6264689258b448c3d",
+      "lfs_sha256": "ecd4a6db51ded9b9f62bbc32a31bbfbb86b2b7c8dacd59ebe0ee350ea012204d",
+      "size": 21661
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/receipt_2.jpg": {
+      "git_blob_sha1": "aa1b0a11a88213eee1fb6912c9b672c503a9449e",
+      "lfs_sha256": "bd3a2b3d17750b4fe687074e3e767b734f8c5aeecc1dbbc3405e9875473b8e83",
+      "size": 27794
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/receipt_3.pdf": {
+      "git_blob_sha1": "6ccf1214c85484435b5514ff26f98b0b860faa34",
+      "size": 40263
+    },
+    "multi_apps/8e116af7-7db7-4e35-a68b-b0939c066c78/receipt_4.jpg": {
+      "git_blob_sha1": "5a2d0efeee70d3874a1a31b7bd980f594ef50ef0",
+      "lfs_sha256": "942845ec6310d852bc93510383a57bb5210c71bc89f31ea7ed60e5c1ec6f1d3d",
+      "size": 72779
+    },
+    "multi_apps/91190194-f406-4cd6-b3f9-c43fac942b22/cola.png": {
+      "git_blob_sha1": "0386611c98e04547ab0dab2746e2e297ca7bd66b",
+      "lfs_sha256": "37cc29dd8f063d32f5b563abaacc7d14048c08f5f8b5e01e0348188b447ddc9a",
+      "size": 63158
+    },
+    "multi_apps/91190194-f406-4cd6-b3f9-c43fac942b22/cropped_gold.png": {
+      "git_blob_sha1": "1e1ba4cc4bd3da111b1f1a10b224e50ef69f3558",
+      "lfs_sha256": "2616d357d16547f8909e135f80fe0f78c8ec14ca39a3e1da14064be78d6e7061",
+      "size": 58258
+    },
+    "multi_apps/9219480b-3aed-47fc-8bac-d2cffc5849f7/block.py": {
+      "git_blob_sha1": "8215a88b0f82bd4c5f244c92de6533e0d4a631c3",
+      "size": 1194
+    },
+    "multi_apps/9219480b-3aed-47fc-8bac-d2cffc5849f7/main.py": {
+      "git_blob_sha1": "fd54534368e5e87af642dc4bab17d95592d2c5e6",
+      "size": 2530
+    },
+    "multi_apps/9219480b-3aed-47fc-8bac-d2cffc5849f7/settings.py": {
+      "git_blob_sha1": "7e4e255367d79723e82f16ecd9d3c0f1138ff416",
+      "size": 253
+    },
+    "multi_apps/9219480b-3aed-47fc-8bac-d2cffc5849f7/test.py": {
+      "git_blob_sha1": "dddf72a50cdd925c1d1b58e4ca96b4109b16f5af",
+      "size": 607
+    },
+    "multi_apps/9219480b-3aed-47fc-8bac-d2cffc5849f7/test_suite.py": {
+      "git_blob_sha1": "cae8c2cb0da2ff35ba70bf3e63d50035c42ecd83",
+      "size": 4731
+    },
+    "multi_apps/9219480b-3aed-47fc-8bac-d2cffc5849f7/tetris.py": {
+      "git_blob_sha1": "3ab700b607a86eda0129c599a377d1c0326bc162",
+      "size": 2516
+    },
+    "multi_apps/98e8e339-5f91-4ed2-b2b2-12647cb134f4/concat_gold.docx": {
+      "git_blob_sha1": "ecb3fbf73bf186d90eee6f8155b2d00ecfd2e7a2",
+      "size": 14598
+    },
+    "multi_apps/98e8e339-5f91-4ed2-b2b2-12647cb134f4/doc_proc.zip": {
+      "git_blob_sha1": "8da1758923e48edffa7ea7b8d80fa02903068949",
+      "lfs_sha256": "e4b50d678e8d79050c7969a299ab39f73d6d2d69480eed48ec9c719d984c28e9",
+      "size": 6387
+    },
+    "multi_apps/9f3bb592-209d-43bc-bb47-d77d9df56504/Gold subtitles.srt": {
+      "git_blob_sha1": "ee5b5f2bcc6f4b7a011b89176b11e4184875732d",
+      "size": 3242
+    },
+    "multi_apps/9f3bb592-209d-43bc-bb47-d77d9df56504/Subtitles script.py": {
+      "git_blob_sha1": "3041fd29b1bf1648c5336babc056d37d10476ec9",
+      "size": 862
+    },
+    "multi_apps/9f3bb592-209d-43bc-bb47-d77d9df56504/video.mp4": {
+      "git_blob_sha1": "aee68a3b1bea950657930548af61cf304fd98e19",
+      "lfs_sha256": "aa647e906c6a27c4c08c9cf339f3dc5d1f4e6553c95f2e6bf9d9d38058a17e46",
+      "size": 30297574
+    },
+    "multi_apps/a0b9dc9c-fc07-4a88-8c5d-5e3ecad91bcb/Amazon Web Services Invoice Available [Account: 0123456789ab].eml": {
+      "git_blob_sha1": "890db4937b0273b1a39743f227b6d9c8e097d965",
+      "size": 38150
+    },
+    "multi_apps/a0b9dc9c-fc07-4a88-8c5d-5e3ecad91bcb/Your receipt from X (formerly Twitter) #0123-4567.eml": {
+      "git_blob_sha1": "ea1d94d980e620aad478e8b684c1706e2dbef7ed",
+      "size": 117786
+    },
+    "multi_apps/a0b9dc9c-fc07-4a88-8c5d-5e3ecad91bcb/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "895628644bcff61fabec157a515cb48eab1d3d09",
+      "lfs_sha256": "c592b6596c5c7f21bbdc391373b2952261b86667dfb3faf3354c2d7d281ff98b",
+      "size": 2123599
+    },
+    "multi_apps/a503b07f-9119-456b-b75d-f5146737d24f/OIP.jpg": {
+      "git_blob_sha1": "2424a165a96c4cb91c1ad7b04a8d28acb729711f",
+      "lfs_sha256": "cd99e73cde26b1578108f9505825aa18f7dd888c01bd1687dd49a540a10b46d2",
+      "size": 26173
+    },
+    "multi_apps/a503b07f-9119-456b-b75d-f5146737d24f/receipt_Gold.pdf": {
+      "git_blob_sha1": "7792230ca8a7e5abde202483b9b96a5bc98f85a9",
+      "size": 71019
+    },
+    "multi_apps/a74b607e-6bb5-4ea8-8a7c-5d97c7bbcd2a/Hello Extension.zip": {
+      "git_blob_sha1": "b5e7f3471bd31217099c742f2f270e43947cb274",
+      "lfs_sha256": "2e6de0ae59acb3f54949e0777a0263584261ecc3f08c09192160a2e814cb6809",
+      "size": 4025
+    },
+    "multi_apps/a82b78bb-7fde-4cb3-94a4-035baf10bcf0/2206.08853.pdf": {
+      "git_blob_sha1": "3ddeb705d715c25e5c04c4ee6f046325688903f2",
+      "lfs_sha256": "68743684c375a3832f89031433cf310912d15c0464378f6095903000870b3f59",
+      "size": 9765032
+    },
+    "multi_apps/aad10cd7-9337-4b62-b704-a857848cedf2/notes.docx": {
+      "git_blob_sha1": "39c14781b60055692080b2b232054e275c8dbb7b",
+      "size": 6622
+    },
+    "multi_apps/aad10cd7-9337-4b62-b704-a857848cedf2/searching_reference_v1.html": {
+      "git_blob_sha1": "6627eaad23c66014362db3223e18c973de0ef21b",
+      "size": 3731
+    },
+    "multi_apps/acb0f96b-e27c-44d8-b55f-7cb76609dfcd/log_Gold.txt": {
+      "git_blob_sha1": "b88b3e6cf2f125412df38766e2d84f7b44ad540e",
+      "size": 5442
+    },
+    "multi_apps/aceb0368-56b8-4073-b70e-3dc9aee184e0/exam.zip": {
+      "git_blob_sha1": "0cf13e3cea99edebbfd58d50ac7407ca45ad8f7c",
+      "lfs_sha256": "10d6ef9c161b2bbb6eb6515f0e0c1717c39f675d7b569fcac55477f176b1c7c1",
+      "size": 387112
+    },
+    "multi_apps/aceb0368-56b8-4073-b70e-3dc9aee184e0/grades.xlsx": {
+      "git_blob_sha1": "97a84d585e2af2f5f59552c4cbd4098e26d687c9",
+      "size": 9614
+    },
+    "multi_apps/b337d106-053f-4d37-8da0-7f9c4043a66b/eval.sh": {
+      "git_blob_sha1": "58393ef1c3ee644b4de68fb2277aebb1e1bc2355",
+      "size": 323
+    },
+    "multi_apps/b5062e3e-641c-4e3a-907b-ac864d2e7652/2312.13771.pdf": {
+      "git_blob_sha1": "1e56805f6f49d91a62b2726ef99a1e1e832fa0c0",
+      "lfs_sha256": "ce9840204e13889f899e326def62005ed9871a0a6ab5d44f716343c4142ef045",
+      "size": 3797687
+    },
+    "multi_apps/b5062e3e-641c-4e3a-907b-ac864d2e7652/2401.13649.pdf": {
+      "git_blob_sha1": "0448112807861c3253c3aaf2d2a27053ca87d808",
+      "lfs_sha256": "8674b4ae17290bb797e5988706f765c75a3310a4e9d14cbd32497e40235ff795",
+      "size": 4564902
+    },
+    "multi_apps/b5062e3e-641c-4e3a-907b-ac864d2e7652/2402.07945.pdf": {
+      "git_blob_sha1": "6a969277749f3e274c0f6b045e4bed62089dd6f1",
+      "lfs_sha256": "a44180f3bad8ce54553007e721deb8bbb31be6779e1ee6bf80ab257765e7bff4",
+      "size": 8580433
+    },
+    "multi_apps/b5062e3e-641c-4e3a-907b-ac864d2e7652/5950bf290a1570ea401bf98882128160-Paper-Datasets_and_Benchmarks.pdf": {
+      "git_blob_sha1": "f7b33ef71e21c8fa12a9a1929594e1a46368ee53",
+      "lfs_sha256": "c281b1c4460c807c33cc242d2c1d0d175c3454e01abc9c2ec03aff761c0c0a57",
+      "size": 7563781
+    },
+    "multi_apps/b5062e3e-641c-4e3a-907b-ac864d2e7652/authors-ground_truth.xlsx": {
+      "git_blob_sha1": "cdd9c8ec72daf1091844a8a3664152b292f56759",
+      "size": 10025
+    },
+    "multi_apps/b52b40a5-ad70-4c53-b5b0-5650a8387052/attachment_full.pdf": {
+      "git_blob_sha1": "c397c9d5b390978bb6b1b759197e9202d09f2429",
+      "lfs_sha256": "bb7fd26b027fd4d6745c54053a8e63582f69b0a073331fd914caba2e456346f2",
+      "size": 2109586
+    },
+    "multi_apps/b52b40a5-ad70-4c53-b5b0-5650a8387052/thunderbird.profile.tar.gz": {
+      "git_blob_sha1": "0ac927482565b8ab06e0139d77d8d0cdb8b11374",
+      "lfs_sha256": "408f4902db36021eb5444257627c0bd4bfd19ca80d4126d95cfcba6327727ebd",
+      "size": 7446667
+    },
+    "multi_apps/bb83cab4-e5c7-42c7-a67b-e46068032b86/Unlocking-the-Power-of-ChatGPT.pptx": {
+      "git_blob_sha1": "61ec80a3a0739e18d2c644a64d06807ef5a0d373",
+      "lfs_sha256": "47badb8dbe2d69e46871c161ff96b8319e640b52a8d17bcddda731abc90183a9",
+      "size": 11441387
+    },
+    "multi_apps/bb83cab4-e5c7-42c7-a67b-e46068032b86/script.docx": {
+      "git_blob_sha1": "9faba198f622e500138903569ff268e822fb6b7d",
+      "size": 16018
+    },
+    "multi_apps/bc2b57f3-686d-4ec9-87ce-edf850b7e442/reminder.docx": {
+      "git_blob_sha1": "ae5f75d39418318a58282a9663d4155b83a70fc2",
+      "size": 5756
+    },
+    "multi_apps/bc2b57f3-686d-4ec9-87ce-edf850b7e442/workbook-with-sample-database.xlsx": {
+      "git_blob_sha1": "79bdddd2935a77585a00df7bdf5252f9662af087",
+      "lfs_sha256": "8c5d033a72430d63d292963a322ab7a2161a665a60b9b433d9a44a9fb8c63bbd",
+      "size": 160258
+    },
+    "multi_apps/bc2b57f3-686d-4ec9-87ce-edf850b7e442/workbook-with-sample-database_Gold.xlsx": {
+      "git_blob_sha1": "5b55bc02c5aa9f13234c175ba8dc1191df212c40",
+      "lfs_sha256": "8b16f1828d16713ce41151dd4538bb5e5134b70748dad1f8bc9fe69b9168079a",
+      "size": 160198
+    },
+    "multi_apps/c2751594-0cd5-4088-be1b-b5f2f9ec97c4/background.png": {
+      "git_blob_sha1": "1deba01bc4c1dfd55cd3065c356047cf122ebdfe",
+      "lfs_sha256": "1b19ee9db539d8eeabe3deab4e7579aeba472afad1dbd9538fd110830ab9ca0c",
+      "size": 1528322
+    },
+    "multi_apps/c2751594-0cd5-4088-be1b-b5f2f9ec97c4/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "328b9c734e59887a744c7dbda1004e5ac9bf145e",
+      "lfs_sha256": "002ad7e00d2ce361ca770f5c246c03850018ec4e94e5e9c4e12198b66e81b99c",
+      "size": 10973999
+    },
+    "multi_apps/c7c1e4c3-9e92-4eba-a4b8-689953975ea4/Professor_Contact.xlsx": {
+      "git_blob_sha1": "1c30762c8dab49d84dcd9bd303d2274a761e53a1",
+      "size": 5910
+    },
+    "multi_apps/c7c1e4c3-9e92-4eba-a4b8-689953975ea4/Professor_Contact_Gold.xlsx": {
+      "git_blob_sha1": "9334c56cbf6b27de1a5842aba24e72531c1125f4",
+      "size": 5794
+    },
+    "multi_apps/c867c42d-a52d-4a24-8ae3-f75d256b5618/contacts.csv": {
+      "git_blob_sha1": "36b17467f245f39d93009e3fd72a1e091ddaf64b",
+      "size": 5743
+    },
+    "multi_apps/c867c42d-a52d-4a24-8ae3-f75d256b5618/contacts.xlsx": {
+      "git_blob_sha1": "f953471d54055ccbb7f42b779a93caa070883184",
+      "size": 9799
+    },
+    "multi_apps/c867c42d-a52d-4a24-8ae3-f75d256b5618/thunderbird.profile.tar.gz": {
+      "git_blob_sha1": "91822720985a010efc5b2b9337e54a7e87487d85",
+      "lfs_sha256": "4d10a477a4d78ea7b6b52e418703973da76bdcccce027ec9ab670c911e6b1911",
+      "size": 2252023
+    },
+    "multi_apps/ce2b64a2-ddc1-4f91-8c7d-a88be7121aac/image_script.py": {
+      "git_blob_sha1": "50cd19c7c46d3d934550e24e268dd0435c3dc2fe",
+      "size": 543
+    },
+    "multi_apps/ce2b64a2-ddc1-4f91-8c7d-a88be7121aac/picture1.jpg": {
+      "git_blob_sha1": "705e004540ef72e2faaa30ef5794ea25607feb68",
+      "lfs_sha256": "96a704cf18e70183fe3f785e33fdd0a9459f7926357d41ed6866c403c7bce70d",
+      "size": 214237
+    },
+    "multi_apps/ce2b64a2-ddc1-4f91-8c7d-a88be7121aac/picture2.jpg": {
+      "git_blob_sha1": "bcc84cc6b40fd7bf4a0ec47bf185a309d4b58890",
+      "lfs_sha256": "a37387c649a322536835366b86231ac2a6e4e704529ecb5240c9a7e29e69738c",
+      "size": 44543
+    },
+    "multi_apps/ce2b64a2-ddc1-4f91-8c7d-a88be7121aac/picture3.jpg": {
+      "git_blob_sha1": "12055878437515bdb1576bd2b8db4adf0f9334a8",
+      "lfs_sha256": "6962e09568bd9c9371a3058adc32866ed702ec2007aa93e141d1e8e1eee9e170",
+      "size": 927632
+    },
+    "multi_apps/d1acdb87-bb67-4f30-84aa-990e56a09c92/MUST_VISIT.xlsx": {
+      "git_blob_sha1": "ebbe9844bfce08b4a699b5ba1d84dac3e94ac4ee",
+      "size": 11615
+    },
+    "multi_apps/d1acdb87-bb67-4f30-84aa-990e56a09c92/MUST_VISIT_gold.xlsx": {
+      "git_blob_sha1": "f52e7d33ffbb3b02a6f0dbc7e00aec35109ad959",
+      "size": 12620
+    },
+    "multi_apps/d1acdb87-bb67-4f30-84aa-990e56a09c92/restaurants.txt": {
+      "git_blob_sha1": "3b068868067e7d9e3091654c6de7d2ce2691b7ea",
+      "size": 77
+    },
+    "multi_apps/d68204bf-11c1-4b13-b48b-d303c73d4bf6/rearranged_gold.png": {
+      "git_blob_sha1": "7e1c3835b0e188b4b47f6f09a2a3c80b50baa2c0",
+      "lfs_sha256": "4b5e49c57c998c1fc32b336d882013b342944ba608d45d46f45d12054fc1ea5b",
+      "size": 880505
+    },
+    "multi_apps/d68204bf-11c1-4b13-b48b-d303c73d4bf6/tilearray.png": {
+      "git_blob_sha1": "9344afe19ece11b67de1a0b1b5eb0ad93e7f1227",
+      "lfs_sha256": "3ad2cb1f1244c08687d3801a8eb64c71cc8012c7360e11e8614ae5b6f6634d0f",
+      "size": 123231
+    },
+    "multi_apps/d9b7c649-c975-4f53-88f5-940b29c47247/report.xlsx": {
+      "git_blob_sha1": "ea95f8d82da9e6bec370a6ea87ff9a74d96feec8",
+      "size": 5759
+    },
+    "multi_apps/d9b7c649-c975-4f53-88f5-940b29c47247/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "a8fd854c1f4f2addfeb8e4d67045dd3226730bd4",
+      "lfs_sha256": "29887a8bc0c271f5afdec6f2b5b64f38370842f405a80f4940007a33c46b5cf7",
+      "size": 2239429
+    },
+    "multi_apps/da52d699-e8d2-4dc5-9191-a2199e0b6a9b/2023_validation_Book_Reading_Rate.xlsx": {
+      "git_blob_sha1": "a13da4184b63a63ad79cf4715d9e980529fd8aed",
+      "size": 9080
+    },
+    "multi_apps/da52d699-e8d2-4dc5-9191-a2199e0b6a9b/book_list_result.docx": {
+      "git_blob_sha1": "ceee96f2be9427a7f6946eebbaeaef12309f5af3",
+      "size": 4679
+    },
+    "multi_apps/da52d699-e8d2-4dc5-9191-a2199e0b6a9b/book_list_result_Gold.docx": {
+      "git_blob_sha1": "fae72f062312be064dc0db223dc0414bde0b40b0",
+      "size": 4339
+    },
+    "multi_apps/da922383-bfa4-4cd3-bbad-6bebab3d7742/script.py": {
+      "git_blob_sha1": "9c36fca1a4dfddeb8c5369f54a299f6be517d48f",
+      "size": 1142
+    },
+    "multi_apps/dd60633f-2c72-42ba-8547-6f2c8cb0fdb0/Colab Gold.py": {
+      "git_blob_sha1": "c3ac9cd2414f029c88441bacc12a3217fe26df45",
+      "size": 8935
+    },
+    "multi_apps/dd60633f-2c72-42ba-8547-6f2c8cb0fdb0/gpt_dev_pure_code_gold.py": {
+      "git_blob_sha1": "6a8577170bcca73ff70211738fc4228ee00d7229",
+      "size": 15249
+    },
+    "multi_apps/deec51c9-3b1e-4b9e-993c-4776f20e8bb2/New Large Language Models Gold.xlsx": {
+      "git_blob_sha1": "7e7a9ba61bcd623364edd94cfe4bfabf8e14b418",
+      "size": 5186
+    },
+    "multi_apps/deec51c9-3b1e-4b9e-993c-4776f20e8bb2/New Large Language Models.xlsx": {
+      "git_blob_sha1": "3eddbd4f79cf73062411db902eba4d7a8b958944",
+      "size": 4972
+    },
+    "multi_apps/df67aebb-fb3a-44fd-b75b-51b6012df509/references.bib": {
+      "git_blob_sha1": "4f86b70cf7b769b787ac33f9574c7dbe20568303",
+      "size": 9081
+    },
+    "multi_apps/df67aebb-fb3a-44fd-b75b-51b6012df509/references.docx": {
+      "git_blob_sha1": "c5e29b2e0c4dfd3535ca37f3cfabdc37a937aee6",
+      "size": 14104
+    },
+    "multi_apps/e135df7c-7687-4ac0-a5f0-76b74438b53e/annual-enterprise-survey-2021-financial-year-provisional.html": {
+      "git_blob_sha1": "109a42fad9ca8c63e10ecbf64c4fb3c1bb43b35f",
+      "size": 33039
+    },
+    "multi_apps/e135df7c-7687-4ac0-a5f0-76b74438b53e/annual-enterprise-survey-2021-financial-year-provisional.xlsx": {
+      "git_blob_sha1": "0c596f1d7b7be6c327bc471b66ab5b2799c8059b",
+      "size": 12272
+    },
+    "multi_apps/e2392362-125e-4f76-a2ee-524b183a3412/academicpages.github.io.tar.xz": {
+      "git_blob_sha1": "92fc2085bae180ce6118b2422047df234df16118",
+      "lfs_sha256": "42551f0a57ada6490ae4c4185a0631d5e28de3a4ae25d96d6cf1cd6f5f7688ee",
+      "size": 54589876
+    },
+    "multi_apps/e8172110-ec08-421b-a6f5-842e6451911f/character.png": {
+      "git_blob_sha1": "2f32cab482b9af71e423e9a5d2e8a603877d7fd0",
+      "lfs_sha256": "d02270af65b8fddd0891dadc299548ffde1a3067ea1f0f0c7b7c61f542a70de3",
+      "size": 40903
+    },
+    "multi_apps/e8172110-ec08-421b-a6f5-842e6451911f/character_no_background_gold.png": {
+      "git_blob_sha1": "3dc77bcadae420972414e1c06e2ccb20b9c505f2",
+      "lfs_sha256": "c35d67d9dadce3bdf7bc88313f53a3b43936340b27989b5ee04e5aef38aa6bd3",
+      "size": 59586
+    },
+    "multi_apps/eb303e01-261e-4972-8c07-c9b4e7a4922a/lecture1-2021-with-ink.pptx": {
+      "git_blob_sha1": "a2559f33b4c8550a3adabb9034ca7ed8f81dd5f0",
+      "lfs_sha256": "ab4b65d92b40ad172f01f2ca5d7decd72fb1e970dc6ff2f7e8d25b09c7b57b44",
+      "size": 118598
+    },
+    "multi_apps/eb303e01-261e-4972-8c07-c9b4e7a4922a/lecture1-2021-with-ink_Gold.pptx": {
+      "git_blob_sha1": "5cd0b505afc3a3cc54492d54ca9c376b22922c71",
+      "lfs_sha256": "dbefcaa98ecf1511016ac3063cba1c2ca70ac7e51d5e590d773afa95cb7591e0",
+      "size": 119034
+    },
+    "multi_apps/eb303e01-261e-4972-8c07-c9b4e7a4922a/notes.docx": {
+      "git_blob_sha1": "5eda8e2dc762cf847d41d0a77e1b6c85965aec67",
+      "size": 7377
+    },
+    "multi_apps/ee9a3c83-f437-4879-8918-be5efbb9fac7/file_example_ODS_5000.csv": {
+      "git_blob_sha1": "145fb92f5c02248a77af73f47bec4949d12a31fd",
+      "size": 289041
+    },
+    "multi_apps/ee9a3c83-f437-4879-8918-be5efbb9fac7/file_example_ODS_5000.ods": {
+      "git_blob_sha1": "92dfb58c4de2a151c1c1ab33f4f6b0dfc621c6b2",
+      "lfs_sha256": "2dd8ca392783a86afc0b0120b333c7ff83bb5fcfb1a0088be6d5957e05da1c91",
+      "size": 236789
+    },
+    "multi_apps/f5c13cdd-205c-4719-a562-348ae5cd1d91/Payment Reminder.html": {
+      "git_blob_sha1": "d71c5b767f3e2eacd97b2a457363e5ab132d0164",
+      "size": 321
+    },
+    "multi_apps/f5c13cdd-205c-4719-a562-348ae5cd1d91/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "2a467ae5c248c2eabe2533f22e5455e68093fd5b",
+      "lfs_sha256": "8686642b92dbd0150b8cd52657a78760f711b8f13ac736d169c8c8b8db258b8d",
+      "size": 2127080
+    },
+    "multi_apps/f5c13cdd-205c-4719-a562-348ae5cd1d91/tuition.xlsx": {
+      "git_blob_sha1": "df4a194e6702620ed459578603810c68cfeb958a",
+      "size": 7012
+    },
+    "multi_apps/f7dfbef3-7697-431c-883a-db8583a4e4f9/doc.tar.gz": {
+      "git_blob_sha1": "72dde7f929146f2d43f1de648b83b4bc85766714",
+      "lfs_sha256": "56d31806007d54b8f46e5ea343b655f10493cf7dbaca17d9913a6d7615627c65",
+      "size": 3776571
+    },
+    "multi_apps/f7dfbef3-7697-431c-883a-db8583a4e4f9/pdf.tar.gz": {
+      "git_blob_sha1": "d31544d0fd30d1dc82bf2bedfa66e286c945e4b8",
+      "lfs_sha256": "ef6ec597f8de185efdcfbcda4a7d9edb835561c47cdddbd9e53cd75a5c7e2ad7",
+      "size": 2783860
+    },
+    "multi_apps/f8cfa149-d1c1-4215-8dac-4a0932bad3c2/file.xls": {
+      "git_blob_sha1": "a23a0a6715ddfd40cfcad76bd7a08168392a343c",
+      "size": 13824
+    },
+    "multi_apps/f918266a-b3e0-4914-865d-4faa564f1aef/calculator.zip": {
+      "git_blob_sha1": "ec0f1266adc1bfcac87b6b93e5d9c5ce7d2b0a9f",
+      "lfs_sha256": "f75b66507210e365193e913d731fa6e1fb0c7b831f4609ec0b7e0a61c7d4b7fb",
+      "size": 375
+    },
+    "multi_apps/f918266a-b3e0-4914-865d-4faa564f1aef/log_Gold.txt": {
+      "git_blob_sha1": "3dd1ad47f58d8734b31765854a7a8bb978609785",
+      "size": 13
+    },
+    "os/23393935-50c7-4a86-aeea-2b78fd089c5c/emnlp2023.jpg": {
+      "git_blob_sha1": "aab11a393516f2835aa91aff0d9d47715c385a86",
+      "lfs_sha256": "f29dbb0ecc40d2517a7dd528448ea68dccf8d979bef6951c1146d4a5e089db71",
+      "size": 342815
+    },
+    "os/23393935-50c7-4a86-aeea-2b78fd089c5c/hk_group_photo.jpg": {
+      "git_blob_sha1": "370f32d5545897981a41f39dd4bab527c902e6e5",
+      "lfs_sha256": "b510cb3593f77e29f283e0f72cc8708a64d21b0ef1fcba9a161cdcce620bb5e2",
+      "size": 52375
+    },
+    "os/23393935-50c7-4a86-aeea-2b78fd089c5c/hong-kong-china.jpg": {
+      "git_blob_sha1": "6c98df12f7fe0620b2e9e85f0160f22b5bb9ae60",
+      "lfs_sha256": "7c7ad32eb7c26a5341a7dd4c1fbc79cb94f00001b70ec2e7e682b113e82a0259",
+      "size": 190512
+    },
+    "os/23393935-50c7-4a86-aeea-2b78fd089c5c/monk252520thailand252520wat252520arun252520scaled25255B225255D.jpg": {
+      "git_blob_sha1": "321247921ff76e463e304078678f7f99bd878c37",
+      "lfs_sha256": "632a23dd017a77701fb35026ac98fb9835d1b2f6694efc6c59f2a7a51f89f2d5",
+      "size": 302041
+    },
+    "os/23393935-50c7-4a86-aeea-2b78fd089c5c/us_3.png": {
+      "git_blob_sha1": "8c341d121804400e38782dcc3180bacc467653c5",
+      "lfs_sha256": "9e7a56130b24df94b1fa34364b533005c36cfd5ec506dbff4394e53665610df3",
+      "size": 305372
+    },
+    "os/37887e8c-da15-4192-923c-08fa390a176d/eval.sh": {
+      "git_blob_sha1": "963157ecd57339e48536231f31ea46b3107bbb8f",
+      "size": 2972
+    },
+    "os/37887e8c-da15-4192-923c-08fa390a176d/eval_20250703.sh": {
+      "git_blob_sha1": "21daae0120bc0df448b404673567abea61ac7792",
+      "size": 5916
+    },
+    "os/37887e8c-da15-4192-923c-08fa390a176d/setup.sh": {
+      "git_blob_sha1": "39ebd24d94583e61a0f2de37cd5aa744871050c9",
+      "size": 746
+    },
+    "os/4127319a-8b79-4410-b58a-7a151e15f3d7/setup.sh": {
+      "git_blob_sha1": "1dc8eae6346a9ebf731de38fcef8d3b3beb6958b",
+      "size": 1233
+    },
+    "os/4d117223-a354-47fb-8b45-62ab1390a95f/eval.sh": {
+      "git_blob_sha1": "f5418718749340c44e527f6833527357729291c9",
+      "size": 634
+    },
+    "os/4d117223-a354-47fb-8b45-62ab1390a95f/setup.sh": {
+      "git_blob_sha1": "16a4f3dcb137d6e258096a7e6bbca99eedf850b7",
+      "size": 436
+    },
+    "os/5812b315-e7bd-4265-b51f-863c02174c28/check_password.sh": {
+      "git_blob_sha1": "b0290e51470208cadaf9d07ab0509116d320f0ee",
+      "size": 551
+    },
+    "os/5c1075ca-bb34-46a3-a7a0-029bd7463e79/eval.sh": {
+      "git_blob_sha1": "14e5f5ccd53407767fddcadfc55e90bb1e9a2225",
+      "size": 2107
+    },
+    "os/5c1075ca-bb34-46a3-a7a0-029bd7463e79/setup.sh": {
+      "git_blob_sha1": "483f2d519a24da8647ed146296428bba28c213f2",
+      "size": 497
+    },
+    "os/5ced85fc-fa1a-4217-95fd-0fb530545ce2/eval.sh": {
+      "git_blob_sha1": "5124ad49d6079446cfb069f2bc2154c77a891acf",
+      "size": 436
+    },
+    "os/5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57/poster_party_night.webp": {
+      "git_blob_sha1": "48929a2ddf15ea98ec26e818843b52f7a3b160da",
+      "lfs_sha256": "36ad3069b90c7e3968b355aa655368e0a4078bffb6459621bc6ad9f15662a607",
+      "size": 181662
+    },
+    "os/6f56bf42-85b8-4fbb-8e06-6c44960184ba/eval.sh": {
+      "git_blob_sha1": "91e0582ac4df53f8eea0bbbf492620d86fdcb5cd",
+      "size": 364
+    },
+    "os/6f56bf42-85b8-4fbb-8e06-6c44960184ba/setup.sh": {
+      "git_blob_sha1": "458030a2e8b108aa1844e15b963af367baa78eea",
+      "size": 291
+    },
+    "thunderbird/15c3b339-88f7-4a86-ab16-e71c58dcb01e/thunderbird-profile-blank.tar.gz": {
+      "git_blob_sha1": "7d09f2576b1d86e4a0c77b12091a0bd470370938",
+      "lfs_sha256": "84fd9a5d979d487df620b17f061a7f2cda5a1975161e120d3784ce3c15ad1136",
+      "size": 115739
+    },
+    "thunderbird/d38192b0-17dc-4e1d-99c3-786d0117de77/New-month AWS Bill.html": {
+      "git_blob_sha1": "464ce27d64e26870a89efd28ddcbe00143a6149b",
+      "size": 242
+    },
+    "thunderbird/d38192b0-17dc-4e1d-99c3-786d0117de77/cssselect-1.3.0-py3-none-any.whl": {
+      "git_blob_sha1": "6c7f7f45bfe73c7443c0eb5df4bad95349bf0f86",
+      "size": 18786
+    },
+    "thunderbird/d38192b0-17dc-4e1d-99c3-786d0117de77/invoice0123456789.pdf": {
+      "git_blob_sha1": "a3601fd86ee7e2f0d0901c9ebe258f5d8e738021",
+      "size": 23369
+    },
+    "thunderbird/d38192b0-17dc-4e1d-99c3-786d0117de77/show-thunderbird-attachments.py": {
+      "git_blob_sha1": "3cee3a1af9a06624aa632f392e5129edd34df5c1",
+      "size": 8416
+    },
+    "thunderbird/dd84e895-72fd-4023-a336-97689ded257c/thunderbird-profile.tar.gz": {
+      "git_blob_sha1": "b392782561b2e7eac94517391c6d3e5df070c54b",
+      "lfs_sha256": "8a714a4102d6f3aa604c0fd2bb96e63ba51594485977ed5c8dd19af846ae07e8",
+      "size": 2125862
+    },
+    "thunderbird/dfac9ee8-9bc4-4cdc-b465-4a4bfcd2f397/firefox_decrypt.py": {
+      "git_blob_sha1": "42c77724c5404230adeb837273a22542fb91b838",
+      "size": 39242
+    },
+    "vlc/386dbd0e-0241-4a0a-b6a2-6704fba26b1c/Colorful-Flowers(chosic.com).mp3": {
+      "git_blob_sha1": "6ec2d191ac2fe05b54f88c125c4cce37986fed2f",
+      "lfs_sha256": "cefefd45ff84762fc8cc43c37a8b8288c06d03bcad0f60fc91b927c1eadde0d6",
+      "size": 9749988
+    },
+    "vlc/386dbd0e-0241-4a0a-b6a2-6704fba26b1c/lecture_pdf.pdf": {
+      "git_blob_sha1": "88450adb1ffe3e4ab0dce7cfcf8edb1896571945",
+      "lfs_sha256": "8a4659725b3f91ace2590603449a656fdc7b66bd344f1aaaf8004f8be550cb50",
+      "size": 221904
+    },
+    "vlc/59f21cfb-0120-4326-b255-a5b827b38967/Rick Astley - Never Gonna Give You Up (Official Music Video).mp4": {
+      "git_blob_sha1": "0ab0e59e7d8aec5cb2b3456b7efa2dc55f21409b",
+      "lfs_sha256": "2ce569323956383d1b0f48406d510e03e4b14d8d09066adae0f095ff82002382",
+      "size": 9098063
+    },
+    "vlc/8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f/Optimus - Gen 2.mp4": {
+      "git_blob_sha1": "bef08a638e8a84587e96d7f39ea085ab07ab3ae6",
+      "lfs_sha256": "6f01c5c8940852b6dbe0cd0a65bd1fabdfae07a961d59d36ddfe63e9638ce093",
+      "size": 37903044
+    },
+    "vlc/8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f/file_13OhDRuINzQ-w0qmzdGJ8ZSWnKyKnTRje.bin": {
+      "git_blob_sha1": "c32112eeb20641c121426eb3df9855525ed84972",
+      "lfs_sha256": "3062823fcf2ec0330e7367fef78c8afc91221c13b313aacf86266cca65de65bf",
+      "size": 2429
+    },
+    "vlc/8f080098-ddb1-424c-b438-4e96e5e4786e/Baby Justin Bieber.mp3": {
+      "git_blob_sha1": "3199d613d843fca99f482589d9cf403f70b7d339",
+      "lfs_sha256": "d79d63242cb7c0d4392df0da28b32cd757234115d8b1f6ccfa39ef64f5a062a4",
+      "size": 3504169
+    },
+    "vlc/8f080098-ddb1-424c-b438-4e96e5e4786e/Baby Justin Bieber.mp4": {
+      "git_blob_sha1": "0ead0a8f5e55f9259315b0ffc5c8f03a0b141e19",
+      "lfs_sha256": "b1c90b75d950875962f324c2224d62cc251c60925cd049f04571d6c07d6ac2cd",
+      "size": 12600781
+    },
+    "vlc/aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6/1984_Apple_Macintosh_Commercial.mp4": {
+      "git_blob_sha1": "8b525fc189de268b813d731e2b5ea138c5df3ec7",
+      "lfs_sha256": "46ca3972404b92f7a35c62c55e19d2b5dd341b6012a25079bb1835394369faf7",
+      "size": 2826084
+    },
+    "vlc/aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6/flipped_1984_Apple_Macintosh_Commercial.mp4": {
+      "git_blob_sha1": "35967054429caeee43734b07b7b2adc0ac6a472a",
+      "lfs_sha256": "7e9e0e25ef4d37d9aeedfa8578f10432156d0eea3b6c003fee8f5271293e6900",
+      "size": 3080531
+    },
+    "vlc/efcf0d81-0835-4880-b2fd-d866e8bc2294/Interstellar Movie - Official Trailer.mp4": {
+      "git_blob_sha1": "47ba0c508c9dd199d08653b7efae9a8fb9ea0133",
+      "lfs_sha256": "5171ffecaeaafd363e0c0f858006ab57d7bc08ce109abd2b89c6748be137e1fe",
+      "size": 26502599
+    },
+    "vlc/efcf0d81-0835-4880-b2fd-d866e8bc2294/file_1H9D0jSkzpzEWsJZG0HdNNNHDMi3fnGli.bin": {
+      "git_blob_sha1": "73ce41994ce7bf3e2296e2067321a8f7b8f129c0",
+      "lfs_sha256": "41041aa18024dc985bb9777ec5236553c09467949e612f62d5bbeebd779506f2",
+      "size": 2451
+    },
+    "vlc/efcf0d81-0835-4880-b2fd-d866e8bc2294/interstellar.png": {
+      "git_blob_sha1": "b3c7a6f8c3ce27c98cc3615f7c7312a4a89b5da1",
+      "lfs_sha256": "3a8d54e194ba6006b7874bf5703f64f98768b12c0886de878bf5d02ebc5d281a",
+      "size": 485340
+    },
+    "vlc/fba2c100-79e8-42df-ae74-b592418d54f4/Interstellar Movie - Official Trailer.mp4": {
+      "git_blob_sha1": "47ba0c508c9dd199d08653b7efae9a8fb9ea0133",
+      "lfs_sha256": "5171ffecaeaafd363e0c0f858006ab57d7bc08ce109abd2b89c6748be137e1fe",
+      "size": 26502599
+    },
+    "vlc/fba2c100-79e8-42df-ae74-b592418d54f4/file_1u7CFVr5bWti7OnhvyjtSdQolzy0lYicm.bin": {
+      "git_blob_sha1": "5b0c207ba8ffdb72d9cc5f2b15fba2fbec1dd205",
+      "lfs_sha256": "ea14feed808a1e9287a7ea80fd881d66a693429f4e3d2eb5d72107e77b026603",
+      "size": 2451
+    },
+    "vlc/fba2c100-79e8-42df-ae74-b592418d54f4/interstellar.png": {
+      "git_blob_sha1": "b3c7a6f8c3ce27c98cc3615f7c7312a4a89b5da1",
+      "lfs_sha256": "3a8d54e194ba6006b7874bf5703f64f98768b12c0886de878bf5d02ebc5d281a",
+      "size": 485340
+    },
+    "vs_code/0512bb38-d531-4acf-9e7e-0add90816068/VisualStudioCode-TipsAndTricks-Vol.1.pdf": {
+      "git_blob_sha1": "f7c209fdaee7742c30150de374875cf9cbb9d39f",
+      "lfs_sha256": "8d698a5e1239807c9c7111870d97c956d31f6dcb5dec3457947cca1a808f7133",
+      "size": 1562209
+    },
+    "vs_code/0512bb38-d531-4acf-9e7e-0add90816068/test.vsix": {
+      "git_blob_sha1": "79a43506eb34c0cfdd9a2f1ac1c3022474041d54",
+      "size": 60905
+    },
+    "vs_code/0ed39f63-6049-43d4-ba4d-5fa2fe04a951/vscode_replace_text.txt": {
+      "git_blob_sha1": "b62d0cd21ea0cdc155bd947d4ba8827365335b1f",
+      "size": 637
+    },
+    "vs_code/0ed39f63-6049-43d4-ba4d-5fa2fe04a951/vscode_replace_text_gold.txt": {
+      "git_blob_sha1": "bb3d101a0afff861b05842d69a0cc7217ee61560",
+      "size": 637
+    },
+    "vs_code/53ad5833-3455-407b-bbc6-45b4c79ab8fb/README.md": {
+      "git_blob_sha1": "5bf6d47f2b75e240d1e7b9cd0b9ad1861c5cf287",
+      "size": 95
+    },
+    "vs_code/53ad5833-3455-407b-bbc6-45b4c79ab8fb/settings.json": {
+      "git_blob_sha1": "b0868d147c299be8c7bdab9594dfb58973b2c5ab",
+      "size": 200
+    },
+    "vs_code/53ad5833-3455-407b-bbc6-45b4c79ab8fb/vscodeEvalExtension.zip": {
+      "git_blob_sha1": "823d6b3d5a499e71fff0ecd98c3a0725c28d4e9b",
+      "lfs_sha256": "2c091c00bb63c1fc8724bbbf3fa407429b8e46c6dfe771f7a2656c65b1f88a97",
+      "size": 3954880
+    },
+    "vs_code/57242fad-77ca-454f-b71b-f187181a9f23/VisualStudioCode-TipsAndTricks-Vol.1.pdf": {
+      "git_blob_sha1": "f7c209fdaee7742c30150de374875cf9cbb9d39f",
+      "lfs_sha256": "8d698a5e1239807c9c7111870d97c956d31f6dcb5dec3457947cca1a808f7133",
+      "size": 1562209
+    },
+    "vs_code/5e2d93d8-8ad0-4435-b150-1692aacaa994/README.md": {
+      "git_blob_sha1": "5bf6d47f2b75e240d1e7b9cd0b9ad1861c5cf287",
+      "size": 95
+    },
+    "vs_code/5e2d93d8-8ad0-4435-b150-1692aacaa994/main.py": {
+      "git_blob_sha1": "bcaf0e579a98659736e5ee94293d3bfd40945cd0",
+      "size": 92
+    },
+    "vs_code/5e2d93d8-8ad0-4435-b150-1692aacaa994/settings.json": {
+      "git_blob_sha1": "b0868d147c299be8c7bdab9594dfb58973b2c5ab",
+      "size": 200
+    },
+    "vs_code/6ed0a554-cbee-4b44-84ea-fd6c042f4fe1/project.code-workspace": {
+      "git_blob_sha1": "98bc9772aed25a4984b8256f449c54c988e0b094",
+      "size": 67
+    },
+    "vs_code/70745df8-f2f5-42bd-8074-fbc10334fcc5/HW-8-main-20240320T121653Z-001.zip": {
+      "git_blob_sha1": "ad4a2abc7eea0ee025c02d0fc2c11bf0a219bf1b",
+      "lfs_sha256": "aa1beb5f2d74bb06dd8c2ca21b7a47315de13cfa373c5ea53b09e32f0eaba38b",
+      "size": 4544
+    },
+    "vs_code/70745df8-f2f5-42bd-8074-fbc10334fcc5/VisualStudioCode-TipsAndTricks-Vol.1.pdf": {
+      "git_blob_sha1": "f7c209fdaee7742c30150de374875cf9cbb9d39f",
+      "lfs_sha256": "8d698a5e1239807c9c7111870d97c956d31f6dcb5dec3457947cca1a808f7133",
+      "size": 1562209
+    },
+    "vs_code/7aeae0e2-70ee-4705-821d-1bba5d5b2ddd/main.py": {
+      "git_blob_sha1": "95692d50cec6d10518bcfdab957919260838e037",
+      "size": 172
+    },
+    "vs_code/847a96b6-df94-4927-97e6-8cc9ea66ced7/workspace1.code-workspace": {
+      "git_blob_sha1": "8bfb2d3fe09d846ca3e791944387917c54a59f34",
+      "size": 52
+    },
+    "vs_code/847a96b6-df94-4927-97e6-8cc9ea66ced7/workspace2.code-workspace": {
+      "git_blob_sha1": "fd981165222e5aba65c4a070177d00ed335c165a",
+      "size": 52
+    },
+    "vs_code/c6bf789c-ba3a-4209-971d-b63abf0ab733/VisualStudioCode-TipsAndTricks-Vol.1.pdf": {
+      "git_blob_sha1": "f7c209fdaee7742c30150de374875cf9cbb9d39f",
+      "lfs_sha256": "8d698a5e1239807c9c7111870d97c956d31f6dcb5dec3457947cca1a808f7133",
+      "size": 1562209
+    },
+    "vs_code/c6bf789c-ba3a-4209-971d-b63abf0ab733/hw_python_oop-master-20240320T121244Z-001.zip": {
+      "git_blob_sha1": "23be57f9cf805a0fcca232bd49ee61965928e3e6",
+      "lfs_sha256": "98234f94704c636d921e3d7be2bf025bd6db48632d3b45486a453b3cac62f3ff",
+      "size": 9155
+    },
+    "vs_code/ec71221e-ac43-46f9-89b8-ee7d80f7e1c5/test.py": {
+      "git_blob_sha1": "a83766a7e530515fa49fcfc89080ce060cb8eb14",
+      "size": 252
+    },
+    "vs_code/ec71221e-ac43-46f9-89b8-ee7d80f7e1c5/test_gold.py": {
+      "git_blob_sha1": "00fca2ad265047cb46214497060bc1d069c6d4d1",
+      "size": 288
+    }
+  },
+  "repository": "xlangai/ubuntu_osworld_file_cache",
+  "revision": "e28460ae734cb1b33901d232cef8747c20ccd677"
+}
