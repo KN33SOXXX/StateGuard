@@ -1,0 +1,50 @@
+{
+  "split": "calibration",
+  "task_ids": [
+    "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+    "12086550-11c0-466b-b367-1d9e75b3910e",
+    "15aece23-a215-4579-91b4-69eec72e18da",
+    "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+    "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+    "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+    "51f5801c-18b3-4f25-b0c3-02f85507a078",
+    "5df7b33a-9f77-4101-823e-02f863e1c1ae",
+    "70745df8-f2f5-42bd-8074-fbc10334fcc5",
+    "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+    "99146c54-4f37-4ab8-9327-5f3291665e1e",
+    "a10b69e1-6034-4a2b-93e1-571d45194f75",
+    "a53f80cd-4a90-4490-8310-097b011433f6",
+    "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+    "ecc2413d-8a48-416e-a3a2-d30106ca36cb"
+  ],
+  "controller_version": "post-action-policy-v3-active",
+  "threshold": 0.65,
+  "cal_manifest_sha256": "afe685d5f2248ca1f565bb5936896e9b03e56de78302a0ed329b77cc638a23af",
+  "threshold_provenance": "b432e77ec1b25557b90533d2721e13a6d1c071e8e58dde78043a6c331941000b",
+  "provenance": {
+    "controller_sha256": "37598a682dcf901c9ef9d0ea98f27da6268b407ff49432dd5bf6a7e08a61be82",
+    "cal_manifest_sha256": "afe685d5f2248ca1f565bb5936896e9b03e56de78302a0ed329b77cc638a23af",
+    "canonical_index_sha256": "bcbae262ed5c53ca36d46164a159356b23807e1e77795a1dbd9f97585abe2da5",
+    "analysis_source_sha256": "71070092fda83977013d66048c953509d05ebb393d178cea7a744e8aad3ad302",
+    "published_collection_commit": "54e49360eaf3244c4a50662f56d9daa61392b5b9",
+    "controller_parameters": {
+      "version": "post-action-policy-v3-active",
+      "patience": 2,
+      "cooldown": 2,
+      "recovery_grace": 3
+    },
+    "evidence_sha256": "90e04f0b8cdae810ca8e5c4b4608024f246f7cb88f4415e8518fd4d43bc0283a",
+    "blind_reviews_sha256": "bdc4857fb24ce0aa74cb33d92071e62409a387036565b6cfa6a18c08336261f6"
+  },
+  "false_positive_rate": 0.030303030303030304,
+  "max_false_positive_rate": 0.05,
+  "recall": 0.6111111111111112,
+  "detector_runtime": {
+    "numpy": "1.24.4",
+    "tokenizers": "0.22.2",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.57.6"
+  },
+  "detector_version": "45bb4654-modernbert-large-8aa1e722-head",
+  "preprocessing": "34243fc-causal-actions-observed-controls-v1"
+}
