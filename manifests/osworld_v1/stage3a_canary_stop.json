@@ -1,0 +1,349 @@
+{
+  "status": "stopped_at_group_a_canary",
+  "run_commit": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+  "head_on_stop": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+  "probe_sha256": "79b1b345d59852db37ed7686cbc24d180ec4407a22f6ab24012703310c68f7cf",
+  "canary_sha256": "558424d5601bb27f68a6faf4a79b41b46a916ed1f3b77787003dd20509da6b67",
+  "group_a_first_attempts": 10,
+  "group_a_unstarted": 70,
+  "group_b_attempts": 0,
+  "full_mas_attempts_this_run": 0,
+  "group_a_retries": 0,
+  "group_a_num_vm_created_and_removed": 10,
+  "group_a_waves": 5,
+  "group_a_elapsed_wall_seconds": 1458.207957983017,
+  "host_baseline_restored_after_each_wave": true,
+  "group_a_task_outcomes": [
+    {
+      "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+      "domain": "chrome",
+      "status": "runtime_error",
+      "native_score": null,
+      "http_8110": 0,
+      "http_8112": 0,
+      "error": "ValueError: Native image contract changed",
+      "vm_count": 1,
+      "vm_receipt_sha256": "e06a2519ed38eb64b00c745835fd93adea5cfefcab95a3503afcfeedacb112fa"
+    },
+    {
+      "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "domain": "chrome",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 25,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "2440263e26e53d68354a7531e02642579d8cbd63c96244002e3454d0cfa73e12"
+    },
+    {
+      "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "domain": "chrome",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 21,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "d1bb2840aacc3904f323bea80afa8d910fc87f013b1e73cd1443139c20c19a26"
+    },
+    {
+      "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "domain": "chrome",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 25,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "90b8301f83667eb1555f3affd026faac53a52167170223a4c852d3a2e58c47cf"
+    },
+    {
+      "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+      "domain": "gimp",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 25,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "7fcd79f0547b0085fa773ad5e41e7e6ee57aa741f0102fc92c19b3cc6be94834"
+    },
+    {
+      "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "domain": "gimp",
+      "status": "runtime_error",
+      "native_score": null,
+      "http_8110": 0,
+      "http_8112": 0,
+      "error": "ValueError: Native image contract changed",
+      "vm_count": 1,
+      "vm_receipt_sha256": "30de4a6ed63e84480acea60e57673e80e7cdc758f6393ccf294668d61f920050"
+    },
+    {
+      "task_id": "734d6579-c07d-47a8-9ae2-13339795476b",
+      "domain": "gimp",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 12,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "fa318d284a14453a6ac59cde4efb7648cb5ae18fc274c9bc781cb8a8cd93ce01"
+    },
+    {
+      "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "domain": "gimp",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 25,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "3c334a99cda9e7fb4ae8404f227770803d34f4dc9a6b69e7c43e13e41bebe6f9"
+    },
+    {
+      "task_id": "7a4deb26-d57d-4ea9-9a73-630f66a7b568",
+      "domain": "gimp",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 18,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "7c7dc85e07e5b519adae64fd67605ad5ae4ac767b0200720203a1805cd7d37bc"
+    },
+    {
+      "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+      "domain": "gimp",
+      "status": "scored",
+      "native_score": 0.0,
+      "http_8110": 25,
+      "http_8112": 0,
+      "error": null,
+      "vm_count": 1,
+      "vm_receipt_sha256": "dd16136112f6925e62ffa96ed9d9360f6ce8c1599235b3209ea04fc7ef0fbbdc"
+    }
+  ],
+  "final_host": {
+    "root_free_bytes": 7735619584,
+    "available_ram_bytes": 52685713408,
+    "gpu_memory_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "listener_8110": true,
+    "listener_8112": true,
+    "baseline_all_present": true,
+    "baseline_states_match": true,
+    "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146",
+    "running_count": 37,
+    "total_count": 40,
+    "additional_containers": 0,
+    "additional_running": 0,
+    "time_utc": "2026-12-03T10:53:43.675995+00:00",
+    "docker_mount": "/data  /dev/sda1 ext4",
+    "issues": [],
+    "docker_root_on_root_filesystem": false
+  },
+  "first_attempt_outcomes": {
+    "binary_sr_all": {
+      "denominator": 10,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "binary_sr_scored": {
+      "denominator": 8,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "continuous_sr_all_missing_as_zero": {
+      "denominator": 10,
+      "numerator": 0.0,
+      "rate": 0.0
+    },
+    "continuous_sr_scored": {
+      "denominator": 8,
+      "numerator": 0.0,
+      "rate": 0.0
+    },
+    "env_unrecoverable": 0,
+    "full": 0,
+    "native_score_sum": 0.0,
+    "partial": 0,
+    "partial_credit_rate_all": {
+      "denominator": 10,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "scored": 8,
+    "tasks": 10,
+    "unscored": 2,
+    "unscored_including_unrecoverable": 2,
+    "zero": 8
+  },
+  "checks": {
+    "no_whole_canary_truncation_deadlock": true,
+    "schema_valid_rate_at_least_90pct": true,
+    "teacher_http_zero": true,
+    "ten_first_attempts": true,
+    "unscored_at_most_one": false
+  },
+  "mean_executed_steps": 20.5,
+  "metrics": {
+    "alerts_per_controller_opportunity": {
+      "denominator": 230,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "budget_exhausted": 8,
+    "burst_guard_interruptions": 6,
+    "burst_truncated_rate": {
+      "denominator": 151,
+      "numerator": 4,
+      "rate": 0.026490066225165563
+    },
+    "cancelled_in_burst": 16,
+    "controller_burst_interruptions": 0,
+    "delivered_by_source": {
+      "burst_guard": 6,
+      "consecutive_probe": 0,
+      "model": 0,
+      "model+rule": 0,
+      "rule": 0
+    },
+    "detector_all_seconds": 0.6026218123733997,
+    "emitted_by_source": {
+      "burst_guard": 6,
+      "consecutive_probe": 0,
+      "model": 0,
+      "model+rule": 0,
+      "rule": 0
+    },
+    "emitted_controller_alerts": 0,
+    "environment_attempts": 205,
+    "false_done": 0,
+    "http_8110": {
+      "calls": 176,
+      "completion_tokens": 5533,
+      "error": 0,
+      "interrupted": 0,
+      "missing_terminal": 0,
+      "prompt_tokens": 793741,
+      "returned": 176,
+      "tokens_unknown_requests": 0
+    },
+    "http_8112": {
+      "calls": 0,
+      "completion_tokens": 0,
+      "error": 0,
+      "interrupted": 0,
+      "missing_terminal": 0,
+      "prompt_tokens": 0,
+      "returned": 0,
+      "tokens_unknown_requests": 0
+    },
+    "k3_burst_guard_recovery": {
+      "denominator": 6,
+      "numerator": 1,
+      "rate": 0.16666666666666666
+    },
+    "k3_recovery": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    },
+    "k3_short_followup": 0,
+    "k3_without_followup": 0,
+    "model_all_score_call_seconds": 0.0,
+    "model_ms_scored_all": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    },
+    "model_ms_steady": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    },
+    "operations_clipped_by_length": 26,
+    "post_controller_alert_schema": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    },
+    "probe_windows": 25,
+    "real_executed_actions": 205,
+    "repeat_rate": {
+      "denominator": 205,
+      "numerator": 118,
+      "rate": 0.5756097560975609
+    },
+    "schema_valid_rate": {
+      "denominator": 176,
+      "numerator": 176,
+      "rate": 1.0
+    },
+    "scored_coverage": {
+      "denominator": 205,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "scroll_false_interrupt_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    },
+    "undelivered_controller_alerts": 0,
+    "unverified_done": 0,
+    "vm_minutes": 37.36233222087224,
+    "wait_false_interrupt_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "rate": null
+    }
+  },
+  "test_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+  "run_config_sha256": "8f7ca4c60f1237ae6598122b6b1c5f61102b45f81345cb972b1cb47958434fde",
+  "concurrency": 2,
+  "thread_profile": "16",
+  "domain_counts": {
+    "chrome": {
+      "attempted": 4,
+      "zero": 3,
+      "unscored": 1
+    },
+    "gimp": {
+      "attempted": 6,
+      "zero": 5,
+      "unscored": 1
+    }
+  },
+  "full_success_cost_per_task": null,
+  "full_success_cost_denominator": 0,
+  "reason_for_missing_native_scores": "Both native frames failed the 1920x1080 input contract before the first student call. The rejected pixels and dimensions were not persisted.",
+  "official_full_group_estimands_available": false,
+  "service_sampling": {
+    "8110": {
+      "enable_thinking": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 512,
+      "seed": 0,
+      "enabled": true,
+      "model": "Qwen/Qwen3.5-9B"
+    },
+    "8112": {
+      "enable_thinking": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 512,
+      "seed": 0,
+      "enabled": false,
+      "model": "Qwen/Qwen3.5-27B"
+    }
+  }
+}

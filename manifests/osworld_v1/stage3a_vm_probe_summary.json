@@ -1,0 +1,360 @@
+{
+  "run_commit": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+  "status": "decided",
+  "branch": 1,
+  "concurrency": 2,
+  "threads": 16,
+  "limit_ms": 1500,
+  "method": "Real, newly generated active S0 calibration trajectories. Use measured detector input lengths. Exclude the first scored call per Linux PID+starttime. Weight each remaining window equally, including warm-process windows shorter than 800 and longer than 1300. The >=800 subset and concurrent-VM overlap are descriptive; route on the all-steady mean only.",
+  "threshold": 0.65,
+  "cal_manifest_sha256": "afe685d5f2248ca1f565bb5936896e9b03e56de78302a0ed329b77cc638a23af",
+  "calibration_sha256": "9b0288e7a37e768572835b4782ab98d2ae21482105380da7beda3262d419a4af",
+  "task_ids": [
+    "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+    "0e47de2a-32e0-456c-a366-8c607ef7a9d2"
+  ],
+  "teacher_http_calls": 0,
+  "run_queues_allowed": true,
+  "run_date": "2026-12-03",
+  "cpu_patch_parent": "fcf58d710ceff5f6f3df49ddf0de12437226336f",
+  "probe_receipt_sha256": "79b1b345d59852db37ed7686cbc24d180ec4407a22f6ab24012703310c68f7cf",
+  "selection_rule": "Require both historical p50 and p90 of actual model input lengths in the inclusive interval [800,1300]. Rank all tasks by descending p50, then descending p90, then ascending task UUID. This prioritizes consistently long typical windows; max alone cannot select a task. Keep all tasks in the ranking, with the reason when ineligible. Use no scores, labels or outcomes.",
+  "selected_historical_lengths": [
+    {
+      "task_id": "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+      "domain": "os",
+      "n": 20,
+      "p50": 1278.0,
+      "p90": 1278.0,
+      "maximum": 1278,
+      "overall_rank": 2,
+      "eligible_rank": 1
+    },
+    {
+      "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+      "domain": "libreoffice_writer",
+      "n": 24,
+      "p50": 1000.0,
+      "p90": 1007.0,
+      "maximum": 1101,
+      "overall_rank": 3,
+      "eligible_rank": 2
+    }
+  ],
+  "max_p50_outside_band": {
+    "task_id": "70745df8-f2f5-42bd-8074-fbc10334fcc5",
+    "domain": "vs_code",
+    "p50": 1328.0,
+    "p90": 1332.0,
+    "reasons": [
+      "p50_above_1300",
+      "p90_above_1300"
+    ]
+  },
+  "raw_calibration_windows": 354,
+  "tests": {
+    "interpreter": "Python 3.10.22",
+    "passed": 95,
+    "failed": 0,
+    "elapsed_s": 33.26,
+    "receipt_sha256": "eeebfb885faf8f3515e9fd0e38d48ce00b0dbb00380a0fcb28857c981b2fb5b7"
+  },
+  "config1": {
+    "total_scored_steps": 22,
+    "warmup_excluded": 2,
+    "all_scored_tokens": {
+      "maximum": 1280,
+      "n": 22,
+      "p50": 850.5,
+      "p90": 1044.1000000000001
+    },
+    "steady_tokens": {
+      "maximum": 1280,
+      "n": 20,
+      "p50": 868.5,
+      "p90": 1071.9000000000003
+    },
+    "steady": {
+      "count": 20,
+      "mean_ms": 766.2170873954892,
+      "total_ms": 15324.341747909784
+    },
+    "steady_ge800": {
+      "count": 14,
+      "mean_ms": 862.9221751221588,
+      "total_ms": 12080.910451710224
+    },
+    "vm_overlap_seconds": 0.0,
+    "steady_windows_wholly_with_peer_vm": 0,
+    "steady_mean_ms_wholly_with_peer_vm": null,
+    "by_task": {
+      "0e47de2a-32e0-456c-a366-8c607ef7a9d2": {
+        "all_scored_tokens": {
+          "maximum": 1000,
+          "n": 12,
+          "p50": 812.0,
+          "p90": 906.0
+        },
+        "first_calls_ms": [
+          5295.399399474263
+        ],
+        "gt1300_steady_steps": 0,
+        "steady": {
+          "count": 11,
+          "mean_ms": 718.0704916404052,
+          "total_ms": 7898.775408044457
+        },
+        "steady_ge800": {
+          "count": 7,
+          "mean_ms": 796.6329657605717,
+          "total_ms": 5576.430760324001
+        },
+        "steady_tokens": {
+          "maximum": 1000,
+          "n": 11,
+          "p50": 812.0,
+          "p90": 906.0
+        },
+        "total_scored_steps": 12,
+        "warmup_excluded": 1
+      },
+      "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3": {
+        "all_scored_tokens": {
+          "maximum": 1280,
+          "n": 10,
+          "p50": 921.0,
+          "p90": 1278.2
+        },
+        "first_calls_ms": [
+          5270.9261905401945
+        ],
+        "gt1300_steady_steps": 0,
+        "steady": {
+          "count": 9,
+          "mean_ms": 825.062926651703,
+          "total_ms": 7425.566339865327
+        },
+        "steady_ge800": {
+          "count": 7,
+          "mean_ms": 929.2113844837461,
+          "total_ms": 6504.479691386223
+        },
+        "steady_tokens": {
+          "maximum": 1280,
+          "n": 9,
+          "p50": 964.0,
+          "p90": 1278.4
+        },
+        "total_scored_steps": 10,
+        "warmup_excluded": 1
+      }
+    },
+    "gt1300_steady_steps": 0,
+    "realized_intra": [
+      48
+    ],
+    "realized_interop": [
+      96
+    ],
+    "student_http_calls": 16,
+    "teacher_http_calls": 0,
+    "task_receipts": [
+      {
+        "task_id": "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+        "status": "scored",
+        "native_score": 0.0,
+        "configuration_sha256": "95ecd0e263bc11ddfddd3f3a3f5a7c261f7cb58fe4c540a719034b0f1f40b8af",
+        "score_receipt_sha256": "04b61606891d64070d33226ee43bce6c3af9011bdd9f15ee65bb58b62ad22f2b",
+        "vm_lifecycle_sha256": "1cf230eb4104fb550308671b7c193fe054255072f2e102973dc8c208bc915e7d"
+      },
+      {
+        "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+        "status": "scored",
+        "native_score": 0.0,
+        "configuration_sha256": "ef49e180d6dd93e4104695458ef270e4ed862e91cc86c9432aa01aa35a8867a6",
+        "score_receipt_sha256": "6fa642f4b7f3f1f0115c3ca6a7ac7f1f125252bddf5f4c3d2fbc414ec0c64c0d",
+        "vm_lifecycle_sha256": "76a46d2fea7f94dd125e7409742a2b2688df6574c34106a52b4393f6b888aa9a"
+      }
+    ]
+  },
+  "config2": {
+    "total_scored_steps": 22,
+    "warmup_excluded": 2,
+    "all_scored_tokens": {
+      "maximum": 1278,
+      "n": 22,
+      "p50": 906.0,
+      "p90": 1178.4
+    },
+    "steady_tokens": {
+      "maximum": 1278,
+      "n": 20,
+      "p50": 906.0,
+      "p90": 1193.4
+    },
+    "steady": {
+      "count": 20,
+      "mean_ms": 1120.6140007823706,
+      "total_ms": 22412.28001564741
+    },
+    "steady_ge800": {
+      "count": 14,
+      "mean_ms": 1279.9999358664666,
+      "total_ms": 17919.999102130532
+    },
+    "vm_overlap_seconds": 135.88010454177856,
+    "steady_windows_wholly_with_peer_vm": 16,
+    "steady_mean_ms_wholly_with_peer_vm": 1119.0115867648274,
+    "by_task": {
+      "0e47de2a-32e0-456c-a366-8c607ef7a9d2": {
+        "all_scored_tokens": {
+          "maximum": 1000,
+          "n": 12,
+          "p50": 906.0,
+          "p90": 995.3000000000001
+        },
+        "first_calls_ms": [
+          5818.763853982091
+        ],
+        "gt1300_steady_steps": 0,
+        "steady": {
+          "count": 11,
+          "mean_ms": 978.8034556602889,
+          "total_ms": 10766.838012263179
+        },
+        "steady_ge800": {
+          "count": 7,
+          "mean_ms": 1134.213350713253,
+          "total_ms": 7939.493454992771
+        },
+        "steady_tokens": {
+          "maximum": 1000,
+          "n": 11,
+          "p50": 906.0,
+          "p90": 1000.0
+        },
+        "total_scored_steps": 12,
+        "warmup_excluded": 1
+      },
+      "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3": {
+        "all_scored_tokens": {
+          "maximum": 1278,
+          "n": 10,
+          "p50": 1021.5,
+          "p90": 1278.0
+        },
+        "first_calls_ms": [
+          5292.188201099634
+        ],
+        "gt1300_steady_steps": 0,
+        "steady": {
+          "count": 9,
+          "mean_ms": 1293.938000376026,
+          "total_ms": 11645.442003384233
+        },
+        "steady_ge800": {
+          "count": 7,
+          "mean_ms": 1425.78652101968,
+          "total_ms": 9980.505647137761
+        },
+        "steady_tokens": {
+          "maximum": 1278,
+          "n": 9,
+          "p50": 1045.0,
+          "p90": 1278.0
+        },
+        "total_scored_steps": 10,
+        "warmup_excluded": 1
+      }
+    },
+    "gt1300_steady_steps": 0,
+    "realized_intra": [
+      16
+    ],
+    "realized_interop": [
+      96
+    ],
+    "student_http_calls": 19,
+    "teacher_http_calls": 0,
+    "task_receipts": [
+      {
+        "task_id": "ec4e3f68-9ea4-4c18-a5c9-69f89d1178b3",
+        "status": "scored",
+        "native_score": 0.0,
+        "configuration_sha256": "adbf21a83bfe7c1bea3d018a5f3007c55588930b39b80d2f5d4a71366ba2fb75",
+        "score_receipt_sha256": "ca4ba731229fa21438e0511a1174a6b33080fbed3ff9b9f66f977db03eea3153",
+        "vm_lifecycle_sha256": "80891a1861b16ddf57dcbfd7a7556d1a931c9a715da7c06c016df187ea791151"
+      },
+      {
+        "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+        "status": "scored",
+        "native_score": 0.0,
+        "configuration_sha256": "fe99a09c0d4a7341df11f68e35f2859f178a4f1b4692a7aa6bae2d5100508854",
+        "score_receipt_sha256": "adfd2c3724b26a4a3805d1c3b8fdf0c988d917baabfcdc1d63447b5bf33f8ce7",
+        "vm_lifecycle_sha256": "7396f12b64ece6fd5a1a4727153b905a1b7f6b1b9fb8105b54557e8ee73ecded"
+      }
+    ]
+  },
+  "host_by_wave": {
+    "config1_1": {
+      "completed": true,
+      "load_before": [
+        4.9013671875,
+        4.6708984375,
+        4.47021484375
+      ],
+      "load_after": [
+        8.06787109375,
+        6.11376953125,
+        5.0400390625
+      ],
+      "load_1m_max": 10.5576171875,
+      "min_available_memory_gib": 44.90296173095703,
+      "swap_pages_delta": {
+        "pswpin": 0,
+        "pswpout": 1
+      },
+      "active_swap": true
+    },
+    "config1_2": {
+      "completed": true,
+      "load_before": [
+        7.50146484375,
+        6.02880859375,
+        5.01806640625
+      ],
+      "load_after": [
+        11.978515625,
+        7.92919921875,
+        5.8486328125
+      ],
+      "load_1m_max": 13.7763671875,
+      "min_available_memory_gib": 44.552581787109375,
+      "swap_pages_delta": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "active_swap": false
+    },
+    "config2_1": {
+      "completed": true,
+      "load_before": [
+        11.65966796875,
+        7.9306640625,
+        5.8603515625
+      ],
+      "load_after": [
+        8.45654296875,
+        8.1923828125,
+        6.3193359375
+      ],
+      "load_1m_max": 11.65966796875,
+      "min_available_memory_gib": 40.64732360839844,
+      "swap_pages_delta": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "active_swap": false
+    }
+  }
+}
