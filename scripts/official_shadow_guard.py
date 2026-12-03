@@ -63,7 +63,7 @@ def require_host():
         raise Stop('Start with CUDA_VISIBLE_DEVICES empty and Python -B')
 
 
-def isolate():
+def isolate(*, calibration_threads=True):
     require_host()
     paths = dict(TMPDIR='tmp', TEMP='tmp', TMP='tmp',
                  HF_HOME='cache/hf', TORCH_HOME='cache/torch', TRITON_CACHE_DIR='cache/triton',
@@ -81,7 +81,9 @@ def isolate():
             os.environ.pop(key)
     os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', PYTHONDONTWRITEBYTECODE='1',
                       CUDA_VISIBLE_DEVICES='', TOKENIZERS_PARALLELISM='false',
-                      OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', NO_PROXY='*')
+                      NO_PROXY='*')
+    if calibration_threads:
+        os.environ.update(OMP_NUM_THREADS='1', MKL_NUM_THREADS='1')
     tempfile.tempdir = str(PAPER/'tmp')
 
 

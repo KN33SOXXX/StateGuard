@@ -9,7 +9,7 @@ import subprocess
 import time
 
 from .contracts import Observation, canonical
-from .detector_threads import PROFILE, PROFILE_KEY, THREAD_ENV
+from .detector_threads import THREAD_ENV, configure_detector_environment
 from .teacher import TeacherLabel
 
 
@@ -24,8 +24,7 @@ def worker_launch(config, directory, *, teacher=False, teacher_config=None):
     environment.update(CUDA_VISIBLE_DEVICES='', PYTHONDONTWRITEBYTECODE='1',
         PYTHONPATH=os.pathsep.join([config['agent_path']+'/vendor',
             str(Path(__file__).resolve().parents[2]), config['agent_path'], config['harness_path']]))
-    if environment.get(PROFILE_KEY) == PROFILE:
-        environment.update(THREAD_ENV)
+    configure_detector_environment(environment)
     return dict(args=[config['gui_python'], '-m', 'integrations.structagent.dagger_worker'],
                 cwd=str(Path(directory).resolve()), env=environment)
 
@@ -47,7 +46,7 @@ class Worker:
             teacher_config=teacher_config or {},
             environment={k:self.launch['env'].get(k) for k in
                 ('PYTHONPATH', 'CUDA_VISIBLE_DEVICES', 'PYTHONDONTWRITEBYTECODE',
-                 'HF_HUB_OFFLINE', 'TRANSFORMERS_OFFLINE', PROFILE_KEY, *THREAD_ENV,
+                 'HF_HUB_OFFLINE', 'TRANSFORMERS_OFFLINE', *THREAD_ENV,
                  'PERCEIVER_ENABLED', 'DOMAIN_CODING_GATE')},
             parent_cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'))))
         self.log = (self.directory/'worker.log').open('x')

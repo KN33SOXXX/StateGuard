@@ -96,10 +96,9 @@ def encode_window(tokenizer, instruction, actions, observations, proposal=None):
 
 class StagnationScorer:
     def __init__(self, model_dir, head_path):
-        from .detector_threads import PROFILE, PROFILE_KEY, configure_detector_torch, enable_official_cpu_profile
+        from .detector_threads import configure_detector_environment, configure_detector_torch
 
-        if os.environ.get(PROFILE_KEY) == PROFILE:
-            enable_official_cpu_profile()
+        configure_detector_environment(os.environ)
         import torch
         configure_detector_torch(torch)
         import numpy as np

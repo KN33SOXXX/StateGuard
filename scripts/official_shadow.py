@@ -55,13 +55,13 @@ def checked_path(root, relative):
     return path
 
 
-def checked_task(row):
+def checked_task(row, *, split="calibration"):
     path = checked_path(AGENT, row['task_path'])
     data = read(path)
     if (sha(path) != row['task_sha256'] or data['id'] != row['id'] or
             data['instruction'] != row['instruction']):
         raise Stop('Native task, instruction or digest changed')
-    return dict(row, task_path=str(path), split='calibration')
+    return dict(row, task_path=str(path), split=split)
 
 
 def configure():
@@ -81,15 +81,15 @@ def configure():
     return cfg
 
 
-def cpu_budget(live):
+def cpu_budget(live, caps=CAPS, authorization='official_stage2_calibration'):
     from stateguard.dagger.contracts import digest
     class CpuBudget(live.Budget):
         def __init__(self, path):
             self.path = Path(path)
             self.allowance = read(self.path)
-            if (self.allowance.get('authorization_ref') != 'official_stage2_calibration'
+            if (self.allowance.get('authorization_ref') != authorization
                     or self.allowance['gpu_ids'] != [] or os.environ['CUDA_VISIBLE_DEVICES'] != ''
-                    or self.allowance['limits'] != CAPS):
+                    or self.allowance['limits'] != caps):
                 raise Stop('Invalid CPU-only calibration allowance')
             self.signature = digest(self.allowance)
             self.carried = self._carryover()
@@ -139,16 +139,16 @@ def preflight(head, assets):
                 resources=resource_check(), baseline=[sorted(ids) for ids in baseline()])
 
 
-def worker():
+def worker(*, stage=STAGE, manifest=CAL):
     from osworld_assets import stage_task
     task = os.environ['SG_CAL_TASK']
     attempt = os.environ['SG_CAL_ATTEMPT']
     peers = json.loads(os.environ['SG_CAL_PEERS'])
     if (attempt not in peers or len(peers)>2 or Path.cwd().parent.parent !=
-            STAGE/'attempts'/task/attempt):
+            stage/'attempts'/task/attempt):
         raise Stop('Unexpected private GUI working directory or batch ownership')
     # Cache must be private to this worker and contain only officially declared inputs/gold.
-    stage_task(CAL, task, Path(os.environ['SG_CAL_ASSETS']), Path.cwd()/'cache')
+    stage_task(manifest, task, Path(os.environ['SG_CAL_ASSETS']), Path.cwd()/'cache')
     with contextlib.redirect_stdout(sys.stderr):
         import docker
         from docker.models.containers import ContainerCollection
@@ -190,20 +190,25 @@ def scored(value):
     return isinstance(value,(int,float)) and math.isfinite(value) and 0 <= value <= 1
 
 
-def run_episode(directory, peers, assets, firewall):
+def run_episode(directory, peers, assets, firewall, *, task=None, cfg=None, caps=CAPS,
+                authorization='official_stage2_calibration', detector_mode='shadow',
+                worker_args=None, retry_detector_errors=True):
     from stateguard.dagger import live, runtime as workers
     from stateguard.dagger.collector import Collector
     from stateguard.dagger.contracts import Journal
     from stateguard.dagger.stagnation import Controller
     meta = read(directory/'attempt.json')
-    row, = (r for r in cal_rows() if r['id'] == meta['task_id'])
-    task = checked_task(row)
-    cfg = configure()
+    if task is None:
+        row, = (r for r in cal_rows() if r['id'] == meta['task_id'])
+        task = checked_task(row)
+    cfg = configure() if cfg is None else cfg
+    if task['id'] != meta['task_id']:
+        raise Stop('Attempt task identity changed')
     started = time.time()
-    deadline = time.monotonic()+LIMITS['seconds']
-    write(directory/'allowance.json',dict(authorization_ref='official_stage2_calibration',status='authorized',
-          gpu_ids=[], limits=CAPS, budget_started_unix=started, rollout_cutoff_unix=started+1200,
-          deadline_unix=started+1320, cleanup_reserve_seconds=120))
+    deadline = time.monotonic()+cfg['episode_limits']['seconds']
+    write(directory/'allowance.json',dict(authorization_ref=authorization,status='authorized',
+          gpu_ids=[], limits=caps, budget_started_unix=started, rollout_cutoff_unix=started+cfg['episode_limits']['seconds'],
+          deadline_unix=started+cfg['episode_limits']['seconds']+120, cleanup_reserve_seconds=120))
     cfg['authorized_budget_path'] = str(directory/'allowance.json')
     write(directory/'config.json',cfg)
     fw_receipt = directory/'student_http.jsonl'
@@ -216,7 +221,7 @@ def run_episode(directory, peers, assets, firewall):
         if kwargs.get('teacher'):
             raise Stop('Teacher worker is disabled')
         spec = launch(*args,**kwargs)
-        spec['args'] = [str(GUI/'bin/python'),'-B',str(SCRIPT),'worker']
+        spec['args'] = [str(GUI/'bin/python'),'-B',*(worker_args or [str(SCRIPT),'worker'])]
         return spec
     native_run = Collector.run
     def bounded_run(self, *args, **kwargs):
@@ -232,11 +237,11 @@ def run_episode(directory, peers, assets, firewall):
     write(directory/'attempt.json',meta)
     result, runtime = {}, None
     try:
-        with (patch.object(live,'Budget',cpu_budget(live)), patch.object(workers,'worker_launch',gui_launch),
+        with (patch.object(live,'Budget',cpu_budget(live,caps,authorization)), patch.object(workers,'worker_launch',gui_launch),
               patch.object(Collector,'run',bounded_run), patch.object(workers.RemoteDesktop,'execute',bounded_execute),
               record_controller(Controller,Journal,directory/'replay_events.jsonl'),firewall.student()):
             runtime = live.LiveRuntime(cfg)
-            _, result = runtime.collect(task,None,'S0',0,rollout,mode='eval',detector_mode='shadow')
+            _, result = runtime.collect(task,None,'S0',0,rollout,mode='eval',detector_mode=detector_mode)
     except Stop as exc:
         meta.update(status='boundary_stop',error=repr(exc))
         raise
@@ -261,7 +266,7 @@ def run_episode(directory, peers, assets, firewall):
             meta.update(status='boundary_stop',error='Teacher, takeover or training usage')
         if meta['status']=='running':
             meta['status']='scored' if scored(result.get('native_score')) else 'unscored'
-        if meta['status']=='scored' and (directory/'replay_events.jsonl').exists():
+        if retry_detector_errors and meta['status']=='scored' and (directory/'replay_events.jsonl').exists():
             signals = (json.loads(line) for line in (directory/'replay_events.jsonl').read_text().splitlines())
             errors = [s.get('error','unavailable') for s in signals
                       if s['kind']=='update' and s.get('status')=='unavailable']
