@@ -262,11 +262,29 @@ def count_recovery(actions, emissions, deliveries, equivalent):
     return c, examples
 
 
+def terminal_frame_failure(attempt, episode):
+    """Use the terminal native cause, including exhausted Collector.fresh_after retries."""
+    if checked_score(attempt) is not None:
+        return False
+    marker = "Native image contract changed"
+    result_path = episode / "episode.json"
+    result = read(result_path) if result_path.is_file() else {}
+    terminal = result.get("status") or attempt.get("native_status")
+    if terminal == "observation_failure":
+        failures = optional_rows(episode / "observation_failures.jsonl")
+        return bool(failures and marker in str(failures[-1].get("error", "")))
+    cause = result.get("error") or attempt.get("error")
+    if not cause and terminal in (None, "runtime_error"):
+        cause = attempt.get("error_key")
+    return marker in str(cause)
+
+
 def attempt_counts(root, a, tools):
     archive, native, equivalent = tools
     output = Counter()
     attempt = local(root, a["attempt_dir"])
     ep = local(root, a["episode_dir"])
+    output["terminal_native_image_contract_failures"] = int(terminal_frame_failure(a, ep))
     net = attempt / "student_http.jsonl"
     vm = attempt / "vm_lifecycle.jsonl"
     if not net.exists():
@@ -499,6 +517,7 @@ def metrics(c):
     opportunities = c["detector_action_windows"] + c["probe_windows"]
     details = {
         "real_executed_actions": c["executed_actions"],
+        "terminal_native_image_contract_failures": c["terminal_native_image_contract_failures"],
         "repeat_rate": rate(c["repeat_actions"], c["executed_actions"]),
         "environment_attempts": c["environment_attempts"],
         "schema_valid_rate": rate(c["schema_valid"], c["student_decisions"]),
@@ -556,7 +575,11 @@ def check_canary(group, stats, outcomes, n):
     def below(item, threshold):
         return item["denominator"] > 0 and item["rate"] < threshold
 
-    gates = {"ten_first_attempts": n == 10, "teacher_http_zero": not m["http_8112"]["calls"]}
+    gates = {
+        "ten_first_attempts": n == 10,
+        "teacher_http_zero": not m["http_8112"]["calls"],
+        "unscored_at_most_one": outcomes["unscored_including_unrecoverable"] <= 1,
+    }
     if group == "A":
         # The qualitative all-task truncation deadlock check has no arbitrary low-SR cutoff.
         # It requires global clipping, no observed progress and budget exhaustion across the batch.
@@ -570,7 +593,7 @@ def check_canary(group, stats, outcomes, n):
         )
         gates.update(
             schema_valid_rate_at_least_90pct=at_least(m["schema_valid_rate"], 0.9),
-            unscored_at_most_one=outcomes["unscored_including_unrecoverable"] <= 1,
+            no_systematic_native_image_contract_failures=m["terminal_native_image_contract_failures"] < 2,
             no_whole_canary_truncation_deadlock=not deadlocked,
         )
     else:
@@ -649,6 +672,7 @@ def histories(root, manifest, group, stage, commit, pool_hash):
 
 
 DEFINITIONS = {
+    "frame_contract": "Group A stops for terminal native image contract errors on at least two distinct first-attempt tasks in its first ten. A rejected frame followed by successful reobservation is not a terminal error.",
     "performance": "Independent final attempt per task. Full=1, partial in (0,1), zero=0, and missing outcomes are exclusive. Full/all and continuous/all (missing=0) are shown with observed-score conditional estimates.",
     "cost": "All attempts including retries. Known tokens from returned HTTP responses, unknown requests disclosed separately. VM-minutes sum verified container start-to-removal intervals. End-to-end activity wall clock spans first attempt start to final completion or VM removal.",
     "repeats": "Adjacent actually executed primitives within one attempt; frozen native semantic equivalence, including two-pixel tolerance. Denominator includes the first action.",
@@ -716,9 +740,14 @@ def make_report(root, manifest_path, checkout, stage):
         "thread_profile": cfg["thread_profile"],
         "calibration_sha256": cfg["calibration_sha256"],
     }
+    if "vm_probe_run_commit" in cfg:
+        common.update(vm_probe_run_commit=cfg["vm_probe_run_commit"],
+                      vm_probe_report_sha256=cfg["vm_probe_report_sha256"])
     result = performance(list(chosen.values()))
     if stage == "canary":
-        return dict(common, **check_canary(group, data, result, len(task_rows)), definitions=DEFINITIONS)
+        failures = [tid for tid, counts in cost_of.items() if counts["terminal_native_image_contract_failures"]]
+        return dict(common, **check_canary(group, data, result, len(task_rows)),
+                    terminal_native_image_contract_task_ids=failures, definitions=DEFINITIONS)
     summaries = {}
     for key in ("domain", "macro_category", "seen"):
         grouped = defaultdict(list)
@@ -794,6 +823,8 @@ def comparison(a, b):
         "calibration_sha256",
     ):
         check(a[key] == b[key], f"Paired condition mismatch: {key}")
+    for key in ("vm_probe_run_commit", "vm_probe_report_sha256"):
+        check(a.get(key) == b.get(key), f"Paired VM measurement mismatch: {key}")
     pairs = [unique(r["task_results"], "id") for r in (a, b)]
     check(set(pairs[0]) == set(pairs[1]) and len(pairs[0]) == 80, "Unpaired test tasks")
 
@@ -813,6 +844,9 @@ def comparison(a, b):
     x, y = a["outcomes"], b["outcomes"]
     ma, mb = a["all_attempt_metrics"], b["all_attempt_metrics"]
     out = ["# Group B vs Group A on 80 OSWorld tasks", "", f"Run commit `{a['run_commit']}`.", ""]
+    if a.get("vm_probe_run_commit"):
+        out += [f"VM latency probe commit `{a['vm_probe_run_commit']}`. "
+                f"Original receipt SHA-256 `{a['vm_probe_report_sha256']}`.", ""]
     fields = (
         "full",
         "partial",

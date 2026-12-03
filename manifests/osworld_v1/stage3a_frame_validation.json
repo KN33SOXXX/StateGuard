@@ -1,0 +1,564 @@
+{
+  "source_base_commit": "ff1d63b42e0762e9fa20fad83f067b38927690cc",
+  "prior_experiment_commit": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+  "public_contract": {
+    "width": 1920,
+    "height": 1080,
+    "resize": false,
+    "initial_reread_limit": 5,
+    "initial_reread_interval_seconds": 3,
+    "actions_during_rereads": 0,
+    "post_action_rereads": 0
+  },
+  "runs": [
+    {
+      "trial": "diagnose_1796296015349089062",
+      "mode": "diagnose",
+      "digest_by_adapter": {
+        "integrations/structagent/dagger.py": "3e4340515506777013a54791c300a9eee4b0156355d34f6d86d55b017587b549",
+        "integrations/structagent/dagger_worker.py": "40ea3fcd0b452dde7bde5b4118a208ec3ea74c8ea0051619846f1d2d31c49ad1"
+      },
+      "instrumentation_sha256": "3a6f39415a5527906576a686b08a94869652c1e2be4cd7e2edc2c42ad0c1565d",
+      "tasks": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "domain": "chrome",
+          "attempt": "83ca59e6e6334e0585e786433d4554ac",
+          "attempt_status": "scored",
+          "accepted_observation_count": null,
+          "provider_first_size": null,
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6539,
+              "reason": null,
+              "valid": true,
+              "elapsed_seconds": 0.2243177592754364
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [],
+          "student_8110_http_200": 2,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "2aebdc14d05e45954fcb8bbc786de64768180785da06a38f63451389f648c512",
+          "vm_lifecycle_sha256": "b62fe12475b1a912ce3f75fb8ec9dc4be46275731d6e4a8c61be6f4c3a6d3952"
+        },
+        {
+          "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+          "domain": "gimp",
+          "attempt": "16e18a47e00c4f2db3114457a757cf35",
+          "attempt_status": "scored",
+          "accepted_observation_count": null,
+          "provider_first_size": null,
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6539,
+              "reason": null,
+              "valid": true,
+              "elapsed_seconds": 1.03528699465096
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [],
+          "student_8110_http_200": 1,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "c9a2d51e45f2609009482643825f71f78896ff38f15cd60841fac704b12a37a9",
+          "vm_lifecycle_sha256": "ce8d39e0d85bb23427a771f8f15abdf6a06226c67f487a7523a4c73ec1f7260f"
+        }
+      ]
+    },
+    {
+      "trial": "diagnose_1796296183960777559",
+      "mode": "diagnose",
+      "digest_by_adapter": {
+        "integrations/structagent/dagger.py": "3e4340515506777013a54791c300a9eee4b0156355d34f6d86d55b017587b549",
+        "integrations/structagent/dagger_worker.py": "40ea3fcd0b452dde7bde5b4118a208ec3ea74c8ea0051619846f1d2d31c49ad1"
+      },
+      "instrumentation_sha256": "b2b88bf29a500e28fe6977a255090a9eedee36327c885ec9e2fbf704d94e50dc",
+      "tasks": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "domain": "chrome",
+          "attempt": "bcbc2d55185242889f111c380b7c1e71",
+          "attempt_status": "scored",
+          "accepted_observation_count": null,
+          "provider_first_size": [
+            1920,
+            1080
+          ],
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6539,
+              "reason": null,
+              "valid": true,
+              "elapsed_seconds": 0.591165192425251
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [
+            {
+              "guest_uptime_seconds": 20.451,
+              "size": [
+                1280,
+                800
+              ]
+            },
+            {
+              "guest_uptime_seconds": 27.725,
+              "size": [
+                1920,
+                1080
+              ]
+            }
+          ],
+          "student_8110_http_200": 2,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "33f78648529e3949940600035fd0610e063e235e4f6d1ecc70f20a593ece6ba9",
+          "vm_lifecycle_sha256": "5c2cf0e787fdbfff50e0d138cdbd511920036893b00f1cddcd012f48c3c19da6"
+        },
+        {
+          "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+          "domain": "gimp",
+          "attempt": "25a3e04497364eb7b2da30fb2a793c3a",
+          "attempt_status": "scored",
+          "accepted_observation_count": null,
+          "provider_first_size": [
+            1920,
+            1080
+          ],
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6539,
+              "reason": null,
+              "valid": true,
+              "elapsed_seconds": 0.6879627984017134
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [
+            {
+              "guest_uptime_seconds": 17.461,
+              "size": [
+                1280,
+                800
+              ]
+            },
+            {
+              "guest_uptime_seconds": 23.078,
+              "size": [
+                1920,
+                1080
+              ]
+            }
+          ],
+          "student_8110_http_200": 2,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "aac5bf6e59e0cba52778b84ec607514624fc7f828799c628ef70dd8460590f30",
+          "vm_lifecycle_sha256": "3e983f1e8c1ef6c604bc8da6d5bf70c44ca29120850f461d1e611c0f856d9a30"
+        }
+      ]
+    },
+    {
+      "trial": "diagnose_1796296348534414149",
+      "mode": "diagnose",
+      "digest_by_adapter": {
+        "integrations/structagent/dagger.py": "3e4340515506777013a54791c300a9eee4b0156355d34f6d86d55b017587b549",
+        "integrations/structagent/dagger_worker.py": "40ea3fcd0b452dde7bde5b4118a208ec3ea74c8ea0051619846f1d2d31c49ad1"
+      },
+      "instrumentation_sha256": "233253b618375795c9be5059ac06314e76379378d3c404be9e5a037ba1ff9fb9",
+      "tasks": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "domain": "chrome",
+          "attempt": "2ea3024c7cdc42c692bda3e12f4b8fe1",
+          "attempt_status": "scored",
+          "accepted_observation_count": null,
+          "provider_first_size": [
+            1920,
+            1080
+          ],
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6539,
+              "reason": null,
+              "valid": true,
+              "elapsed_seconds": 1.4527949914336205
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [
+            {
+              "guest_uptime_seconds": 18.173,
+              "size": [
+                1280,
+                800
+              ]
+            },
+            {
+              "guest_uptime_seconds": 23.365,
+              "size": [
+                1920,
+                1080
+              ]
+            }
+          ],
+          "student_8110_http_200": 1,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "09c1f64e029a9f258a62d57b57e46d8bd5aa48af296ce5986f3fb6dfdf70545c",
+          "vm_lifecycle_sha256": "ae064b6a2e864cdd1201a7debe9b06a65d5a8f3655ef0a7026cd24fef02dba30"
+        },
+        {
+          "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+          "domain": "gimp",
+          "attempt": "1c6f5c70f0cc4d65b19d1225eda0a8d3",
+          "attempt_status": "scored",
+          "accepted_observation_count": null,
+          "provider_first_size": [
+            1920,
+            1080
+          ],
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 9143,
+              "reason": null,
+              "valid": true,
+              "elapsed_seconds": 1.077008781954646
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [
+            {
+              "guest_uptime_seconds": 21.236,
+              "size": [
+                1280,
+                800
+              ]
+            },
+            {
+              "guest_uptime_seconds": 26.568,
+              "size": [
+                1920,
+                1080
+              ]
+            }
+          ],
+          "student_8110_http_200": 2,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "531b4e1c3679896d1908f178e787c5080ff370c59dee01fe95550f365d04dd6a",
+          "vm_lifecycle_sha256": "8323f2f1221e2c7d9a9331e1007cb973cc9b55694b50ff933540416cb1b2a494"
+        }
+      ]
+    },
+    {
+      "trial": "verify_1796296523683171961",
+      "mode": "verify",
+      "digest_by_adapter": {
+        "integrations/structagent/dagger.py": "0d860408ebdd673c9c314e8aaacc87e68bd3415c217dc0a764d45206ddd6e688",
+        "integrations/structagent/dagger_worker.py": "af779d1a2507c57505bb092ff235c9e7c550b042be3a38bad6f4b46794923e5b"
+      },
+      "instrumentation_sha256": "d2e18a0af053dad7c922d20356896fbeba98907803e30715c71c681b31dbea69",
+      "tasks": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "domain": "chrome",
+          "attempt": "078d29814e924cb6ac6bba3ae5535a93",
+          "attempt_status": "scored",
+          "accepted_observation_count": 4,
+          "provider_first_size": [
+            1280,
+            800
+          ],
+          "reset_size": [
+            1280,
+            800
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6232,
+              "reason": "accepted",
+              "valid": true,
+              "elapsed_seconds": 0.4301655441522598
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [],
+          "student_8110_http_200": 2,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "1ab4ef1d2770ad439a508ade58bfbfea62916806bc1ebf6a494d43601ff97214",
+          "vm_lifecycle_sha256": "ab55c6a88c188f97312965e4e0e06fa5b07e7d816d3bfe7e21d049e9b1407bf1"
+        },
+        {
+          "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+          "domain": "gimp",
+          "attempt": "27153f032ebd4325a148209b7e0041c5",
+          "attempt_status": "unscored",
+          "accepted_observation_count": 2,
+          "provider_first_size": [
+            1920,
+            1080
+          ],
+          "reset_size": [
+            1920,
+            1080
+          ],
+          "initial_frames": [
+            {
+              "retry_index": 0,
+              "width": 1920,
+              "height": 1080,
+              "mode": "RGB",
+              "bytes_len": 6539,
+              "reason": "accepted",
+              "valid": true,
+              "elapsed_seconds": 1.1928577162325382
+            }
+          ],
+          "post_action_sizes": [
+            [
+              1920,
+              1080
+            ],
+            [
+              1920,
+              1080
+            ]
+          ],
+          "xorg_guest_uptime": [],
+          "student_8110_http_200": 1,
+          "teacher_8112_calls": 0,
+          "frame_receipt_sha256": "c2604716a81424d57787458b0abddea397d9d91f7863bb9c1063fd09f028e238",
+          "vm_lifecycle_sha256": "c69737f5fadefc782e3a9dc85122f3d3eaddfe51c236cc38479ece01ce96cd6a"
+        }
+      ]
+    }
+  ],
+  "public_observation_evidence": {
+    "kvm_attempts": 8,
+    "verification_attempts": 2,
+    "student_http_200": 13,
+    "prompt_tokens": 44614,
+    "completion_tokens": 878,
+    "initial_extra_reads": 0,
+    "nonconforming_public_frames": 2,
+    "teacher_http_calls": 0
+  },
+  "regression": {
+    "python": "3.10.22",
+    "passed": 101,
+    "summary_sha256": "c2af1a51b86dd6035c469c92361fe27124da898807ab5e24a7eeee64a054ce42",
+    "tested_sources_sha256": "54421c33ae29d479e330843106b2085b458cb49c73894d6111eee6057f04fb61"
+  },
+  "observed_transient": {
+    "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+    "attempt": "078d29814e924cb6ac6bba3ae5535a93",
+    "provider_ready_frame": {
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "bytes_len": 3172,
+      "unix": 1796296569.944414,
+      "sha256": "8776df6081de0f7079898e4eacc4efff3af4f8c1d5a916928451450eeb385161"
+    },
+    "reset_frame": {
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "bytes_len": 3057,
+      "unix": 1796296571.0207257,
+      "sha256": "05713dbacb00cfa92e8cad1581147b0f1349f6ee14c97d122440aff36011bd53"
+    },
+    "accepted_step_zero": {
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "bytes_len": 6232,
+      "unix": 1796296576.6586258,
+      "sha256": "6d0428dbe8845decf7503746580eb3c73589845fd9b168fd50176f7fd060fff7"
+    },
+    "seconds_reset_to_completed_observation": 5.637900114059448,
+    "gui_actions_before_recovery": 0,
+    "student_calls_before_recovery": 0,
+    "extra_adapter_rereads": 0
+  },
+  "gimp_second_action": {
+    "attempt": "27153f032ebd4325a148209b7e0041c5",
+    "native_status": "observation_failure",
+    "native_score": null,
+    "rpc": [
+      {
+        "method": "observe",
+        "request": "00002_observe.request.json",
+        "ok": true,
+        "elapsed_seconds": 16.457221906632185
+      },
+      {
+        "method": "execute",
+        "request": "00003_execute.request.json",
+        "ok": true,
+        "elapsed_seconds": 0.4234163798391819
+      },
+      {
+        "method": "observe",
+        "request": "00004_observe.request.json",
+        "ok": true,
+        "elapsed_seconds": 7.765975248068571
+      },
+      {
+        "method": "execute",
+        "request": "00005_execute.request.json",
+        "ok": true,
+        "elapsed_seconds": 0.32323981262743473
+      },
+      {
+        "method": "observe",
+        "request": "00006_observe.request.json",
+        "ok": false,
+        "elapsed_seconds": 600.1009046882391
+      },
+      {
+        "method": "observe",
+        "request": "00007_observe.request.json",
+        "ok": false,
+        "elapsed_seconds": 600.0871106609702
+      },
+      {
+        "method": "close",
+        "request": "00008_close.request.json",
+        "ok": false,
+        "elapsed_seconds": 20.01966712065041
+      }
+    ],
+    "post_action_frame": {
+      "width": 1920,
+      "height": 1080,
+      "bytes_len": 936973,
+      "mode": "RGB",
+      "valid": true
+    },
+    "last_complete_sequence": 2
+  },
+  "raw_diagnostic_receipt_sha256": "5a42d4be872ebef20e00f149316a30e3db38a6ae3b2b663720dcbf14b7c32643",
+  "interpretation": "The legacy exception establishes a decodable frame with a nonmatching size. The original dimensions and subsequent behavior of those guests are unavailable. A Chrome guest returned 1280x800 from provider readiness and reset, then supplied a valid 1920x1080 first student observation before any action on the same VM. No adapter retry was needed. Xorg traces in earlier cold starts independently document the same mode transition. The occurrence of that transition at the two historical rejected public screenshots is unverified. First-read success and observed public retries are reported per attempt."
+}

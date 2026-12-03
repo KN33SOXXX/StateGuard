@@ -14,6 +14,7 @@ import time
 from uuid import uuid4
 
 import official_shadow as shadow
+from official_ab_queue import probe_receipt
 from official_provider_lock import read_only_flock, SHARED_LOCK
 from official_shadow_guard import CODE, GUI, PAPER, LABEL, VERSION, Stop, Firewall, append, baseline, inventory, isolate, read, resource_check, sha, write
 from official_test_receipts import MeteredStudent, SAMPLING, own_provider_lifecycle, cleanup_attempt
@@ -53,12 +54,12 @@ def manifest_for(group):
     return CAL if probe(group) else MANIFEST
 
 
-def settings(group,head):
+def settings(group,head,receipt=None):
     if probe(group):
         return (1,'default') if group=='config1' else (2,'16')
-    decision=read(PROBE/'vm_probe_report.json')
+    decision,_=receipt if receipt is not None else probe_receipt(PROBE/'vm_probe_report.json',CODE,head)
     branch=decision.get('branch')
-    if branch not in (1,2) or decision.get('run_commit')!=head:
+    if branch not in (1,2):
         raise Stop('This VM probe result did not authorize the two official test queues')
     pair=(2,'16') if branch==1 else (1,'default')
     if pair!=(decision['concurrency'],str(decision['threads'])):
@@ -124,7 +125,11 @@ def pinned(head):
 
 def run_config(group,head):
     cfg=group_config(group)
-    n,profile=settings(group,head)
+    receipt=None if probe(group) else probe_receipt(PROBE/'vm_probe_report.json',CODE,head)
+    n,profile=settings(group,head,receipt)
+    provenance={}
+    if receipt is not None and receipt[0]['run_commit']!=head:
+        provenance=dict(vm_probe_run_commit=receipt[0]['run_commit'],vm_probe_report_sha256=receipt[1])
     return dict(group=group,run_commit=head,thread_profile=profile,concurrency=n,
                 manifest_sha256=sha(manifest_for(group)),
                 test_manifest_sha256=None if probe(group) else sha(MANIFEST),calibration_sha256=sha(FROZEN),
@@ -132,7 +137,8 @@ def run_config(group,head):
                 service_sampling={'8110':dict(SAMPLING,enabled=True,model='Qwen/Qwen3.5-9B'),
                                   '8112':dict(SAMPLING,enabled=False,model='Qwen/Qwen3.5-27B')},
                 detector_mode=cfg['detector']['mode'],threshold=cfg['detector']['threshold'],
-                detector_controller_version=VERSION,logical_batch_size=2 if probe(group) else 10,max_concurrent=n,max_attempts_per_task=3)
+                detector_controller_version=VERSION,logical_batch_size=2 if probe(group) else 10,
+                max_concurrent=n,max_attempts_per_task=3,**provenance)
 
 
 def docker_mount():

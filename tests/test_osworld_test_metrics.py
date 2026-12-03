@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -170,6 +171,55 @@ def make_attempt(root, row, group, number, batch, digest, score):
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_reused_branch_one_binds_raw_receipt_and_frozen_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            checkout = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-C", str(checkout), "-c", "user.name=Test", "-c",
+                     "user.email=test@example.test", *args],
+                    text=True,
+                ).strip()
+
+            git("init", "-q")
+            detector = checkout / "stateguard/dagger/frozen_detector.py"
+            detector.parent.mkdir(parents=True)
+            detector.write_text("original")
+            git("add", ".")
+            git("commit", "-qm", "original probe code")
+            source = git("rev-parse", "HEAD")
+            git("commit", "--allow-empty", "-qm", "repair")
+            repaired = git("rev-parse", "HEAD")
+            path = checkout / "receipt.json"
+            decision = dict(probe(760, 1120, 1), run_commit=source)
+            m.save(path, decision)
+            digest = m.sha(path)
+            with patch.object(queue, "BRANCH1_PROBE_COMMIT", source), patch.object(queue, "BRANCH1_PROBE_SHA256", digest):
+                self.assertEqual(queue.probe_receipt(path, checkout, repaired), (decision, digest))
+                detector.write_text("changed")
+                git("commit", "-qam", "changed detector")
+                with self.assertRaises(subprocess.CalledProcessError):
+                    queue.probe_receipt(path, checkout, git("rev-parse", "HEAD"))
+                path.write_bytes(path.read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "frozen Branch 1"):
+                    queue.probe_receipt(path, checkout, repaired)
+
+    def test_frame_failure_requires_an_unscored_terminal_cause(self):
+        message = "ValueError: Native image contract changed: initial_reset"
+        with tempfile.TemporaryDirectory() as tmp:
+            episode = Path(tmp)
+            attempt = dict(native_score=None, error=message)
+            self.assertTrue(m.terminal_frame_failure(attempt, episode))
+            self.assertFalse(m.terminal_frame_failure(dict(attempt, native_score=0), episode))
+            m.save(episode / "episode.json", dict(status="observation_failure"))
+            append(episode / "observation_failures.jsonl", dict(error=message))
+            self.assertTrue(m.terminal_frame_failure(attempt, episode))
+            append(episode / "observation_failures.jsonl", dict(error="other terminal failure"))
+            self.assertFalse(m.terminal_frame_failure(attempt, episode))
+            m.save(episode / "episode.json", dict(status="student_abstain"))
+            self.assertFalse(m.terminal_frame_failure(dict(native_score=None, error_key=message), episode))
+
     def test_cpu_decision_uses_exact_means_in_priority_order(self):
         self.assertEqual(queue.measured_profile(probe(900, 1500, 1), HEAD), (2, "16"))
         self.assertEqual(queue.measured_profile(probe(1500, 1500.0001, 2), HEAD), (1, "default"))
@@ -275,6 +325,12 @@ class MeasurementTests(unittest.TestCase):
         )
         self.assertTrue(m.check_canary("A", c, outcomes, 10)["passed"])
         self.assertTrue(m.check_canary("B", c, outcomes, 10)["passed"])
+        missing = dict(outcomes, unscored_including_unrecoverable=2)
+        self.assertFalse(m.check_canary("B", c, missing, 10)["checks"]["unscored_at_most_one"])
+        c["terminal_native_image_contract_failures"] = 1
+        self.assertTrue(m.check_canary("A", c, outcomes, 10)["passed"])
+        c["terminal_native_image_contract_failures"] = 2
+        self.assertFalse(m.check_canary("A", c, outcomes, 10)["checks"]["no_systematic_native_image_contract_failures"])
         for change in (
             {"emit_rule": 35},
             {"model_steady_seconds": 18.00001},

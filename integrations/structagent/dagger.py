@@ -21,21 +21,67 @@ from stateguard.dagger.teacher import TeacherLabel
 
 
 class DesktopAdapter:
-    def __init__(self, env, directory, *, public_checkpoint=None, native_acceptance=False):
+    native_size = (1920, 1080)
+    initial_frame_retries = 5
+    initial_frame_interval = 3.0
+
+    def __init__(self, env, directory, *, public_checkpoint=None, native_acceptance=False,
+                 task_id=None, attempt=None):
         self.env, self.directory = env, Path(directory)
         self.directory.mkdir(parents=True, exist_ok=False)
         self.sequence = 0
         self.public_checkpoint = public_checkpoint
         self.native_acceptance = native_acceptance
+        self.task_id = task_id
+        self.attempt = attempt or uuid.uuid4().hex
+        self.initial_frame_pending = True
 
-    def observe(self):
+    def _capture_native_frame(self, initial):
         from io import BytesIO
         from PIL import Image
+
+        phase = 'initial_reset' if initial else 'post_action'
+        retries = self.initial_frame_retries if initial else 0
+        started = time.monotonic()
+        for retry_index in range(retries + 1):
+            image = self.env.controller.get_screenshot()
+            width = height = mode = None
+            size = len(image) if isinstance(image, (bytes, bytearray, memoryview)) else 0
+            reason = 'empty_or_missing_frame'
+            if size:
+                try:
+                    with Image.open(BytesIO(image)) as decoded:
+                        width, height = decoded.size
+                        mode = decoded.mode
+                        if decoded.size == self.native_size:
+                            decoded.verify()
+                            reason = 'accepted'
+                        else:
+                            reason = 'wrong_dimensions'
+                except (OSError, SyntaxError, ValueError) as exc:
+                    reason = f'decode_error: {type(exc).__name__}: {exc}'
+            valid = reason == 'accepted'
+            terminal = not valid and retry_index == retries
+            row = dict(task_id=self.task_id, attempt=self.attempt, phase=phase, sequence=self.sequence,
+                       retry_index=retry_index, width=width, height=height, mode=mode, bytes_len=size,
+                       expected_width=self.native_size[0], expected_height=self.native_size[1],
+                       elapsed_seconds=time.monotonic()-started, valid=valid, terminal_failure=terminal,
+                       reason=reason)
+            with (self.directory/'frame_contract.jsonl').open('a', encoding='utf-8') as handle:
+                handle.write(canonical(row)+'\n')
+            if valid:
+                return image
+            if terminal:
+                raise ValueError(f'Native image contract changed: {phase}, task={self.task_id}, '
+                                 f'attempt={self.attempt}, frame={retry_index+1}, actual=({width}, {height}), '
+                                 f'expected={self.native_size}, reason={reason}')
+            time.sleep(self.initial_frame_interval)
+
+    def observe(self):
         self.sequence += 1
-        image = self.env.controller.get_screenshot()
-        with Image.open(BytesIO(image)) as decoded:
-            if decoded.size != (1920, 1080):
-                raise ValueError('Native image contract changed')
+        initial = self.initial_frame_pending
+        self.initial_frame_pending = False
+        image = self._capture_native_frame(initial)
         path = self.directory / f'observation_{self.sequence:05d}.png'
         path.write_bytes(image)
         try:
@@ -59,6 +105,7 @@ class DesktopAdapter:
     def execute(self, operation):
         # One primitive per environment transition, including wait. There is no
         # hidden MAS internal WAIT or unobserved remainder of a generated batch.
+        self.initial_frame_pending = False
         code = action_code(dict(mode='ACT', actions=[operation]))
         result = self.env.controller.execute_python_command(code)
         ok = bool(result and result.get('status') == 'success' and result.get('returncode', 0) == 0)

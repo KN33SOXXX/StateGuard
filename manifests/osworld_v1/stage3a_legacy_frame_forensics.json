@@ -1,0 +1,63 @@
+{
+  "scope": "First attempts on the first ten Group A tasks in the stopped OSWorld canary.",
+  "run_commit": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+  "published_canary_stop_file": "manifests/osworld_v1/stage3a_canary_stop.json",
+  "published_canary_stop_sha256": "922982afd21d167ee4793f617e7e42e6a35f2c2b81efd837e2ab8b374e41f51c",
+  "contract_check": {
+    "file": "integrations/structagent/dagger.py",
+    "sha256": "3e4340515506777013a54791c300a9eee4b0156355d34f6d86d55b017587b549",
+    "function": "DesktopAdapter.observe",
+    "lines": [35, 40],
+    "condition_line": 37,
+    "exception_line": 38,
+    "condition": "decoded.size != (1920, 1080)",
+    "exception": "ValueError: Native image contract changed",
+    "meaning": "Pillow opened the image and reported a size different from 1920 by 1080. The exception occurred before the first observation PNG was written."
+  },
+  "failed_attempts": [
+    {
+      "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+      "domain": "chrome",
+      "setup": "Launch Chrome with remote debugging and forward the debugging port.",
+      "student_http_calls": 0,
+      "teacher_http_calls": 0,
+      "native_score": null,
+      "actual_frame_size": null,
+      "vm_lifecycle_receipt_sha256": "e06a2519ed38eb64b00c745835fd93adea5cfefcab95a3503afcfeedacb112fa"
+    },
+    {
+      "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "domain": "gimp",
+      "setup": "Stage the berry image and launch GIMP with that file.",
+      "student_http_calls": 0,
+      "teacher_http_calls": 0,
+      "native_score": null,
+      "actual_frame_size": null,
+      "vm_lifecycle_receipt_sha256": "30de4a6ed63e84480acea60e57673e80e7cdc758f6393ccf294668d61f920050"
+    }
+  ],
+  "controls": {
+    "accepted_first_pngs": 8,
+    "accepted_first_png_size": [1920, 1080],
+    "method": "Read the PNG header of each scored peer's first saved observation. Each failed task had a same-domain peer in its wave whose first frame passed.",
+    "all_ten": "Each attempt used a separate KVM-enabled container, the same container image and the same read-only Ubuntu base disk.",
+    "task_configuration": "All four Chrome tasks had identical setup commands. The failed GIMP task staged an image and launched the application, as did its successful peers. Neither failed task specified a display mode.",
+    "chrome_setup_normalized_json_sha256": "3e94a0b2f8d6de25ac9290384375c9299d59be68ff0e61191f6bc834c07b5901"
+  },
+  "read_only_inspection": {
+    "guest_image": "Read the guest files directly from the shared QCOW2 base image without mounting or booting it.",
+    "guest_service_sha256": "2e29c820b057e7618cf71ecb7992e932b10fad2a6f510447d65f2cb36d9048b1",
+    "guest_capture_source_sha256": "41376a5c4f0b68ed7bbbbcc73ece60427f4a58dd8bd4710176f9911de726339e",
+    "guest_display_profiles_sha256": "e1b657d4a744f8d6036d692145afe4391b104e09807826ba74d7535537336de0",
+    "docker_provider_source_sha256": "591112a63304e9b8bc0dba751cf5516db816a05bf4c4abb75f41c590a131047e",
+    "display": "GDM automatically logs the user into X11. All three stored GNOME monitor profiles select 1920 by 1080 at scale 1.",
+    "capture": "The guest service reads display :0, takes a full-screen PyAutoGUI screenshot, overlays the cursor and returns the saved PNG. Its Linux handler does not resize the image.",
+    "readiness": "The guest service starts after network and audit services. The host Docker provider accepts HTTP 200 from the screenshot route without checking image dimensions. Neither check establishes when GNOME applied its display profile.",
+    "routing": "The provider locks port allocation and container creation. Each controller uses the server port returned by its own provider. The historical receipts omit the assigned host ports."
+  },
+  "limits": {
+    "legacy_artifacts": "Both failure traces stop at the first rejected observation. The project records contain no rejected PNG, actual pixel dimensions, subsequent observation from the same instance, or instance-specific Xorg or QEMU display log.",
+    "container_metadata": "The lifecycle receipts confirm removal of both owned containers. Exact-ID Docker inspection returned no container, and no matching events or per-container log files remained. The account's accessible journal contained no matching entries; system-wide journal access was restricted.",
+    "conclusion": "The mismatch is established for both original frames. The readiness checks allow an early mismatch, but the surviving records cannot distinguish recovery over time from a mismatch persisting for the lifetime of either original instance."
+  }
+}

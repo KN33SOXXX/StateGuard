@@ -65,9 +65,12 @@ def main():
                         (Path(args['directory'])/'owned_container.json').write_text(canonical(
                             dict(container_id=env.provider.container.id)))
                         try:
-                            env.reset(task_config=json.loads(raw))
+                            task_config = json.loads(raw)
+                            task_id = task_config.get('id', Path(args['task_path']).stem)
+                            env.reset(task_config=task_config)
                             desktop = DesktopAdapter(env, Path(args['directory'])/'observations',
-                                native_acceptance=args['native_acceptance'])
+                                native_acceptance=args['native_acceptance'], task_id=task_id,
+                                attempt=os.environ.get('SG_CAL_ATTEMPT'))
                         except BaseException:
                             env.close()
                             raise

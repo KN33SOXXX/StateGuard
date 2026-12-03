@@ -3,6 +3,8 @@
 import argparse
 from collections import defaultdict
 import fcntl
+import hashlib
+import json
 import math
 import os
 from pathlib import Path
@@ -11,6 +13,36 @@ import subprocess
 import sys
 
 import osworld_test_metrics as analysis
+
+
+# Published together in manifests/osworld_v1/stage3a_vm_probe_summary.json.
+BRANCH1_PROBE_COMMIT = "759136eea3079c3c31725ef7a2e4d202a42d66ef"
+BRANCH1_PROBE_SHA256 = "79b1b345d59852db37ed7686cbc24d180ec4407a22f6ab24012703310c68f7cf"
+
+
+def probe_receipt(path, checkout, head):
+    """Bind the original measurement to a repaired checkout without relabeling its commit."""
+    raw = path.read_bytes()
+    probe = json.loads(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    source = probe["run_commit"]
+    if source != head:
+        analysis.check(
+            source == BRANCH1_PROBE_COMMIT
+            and digest == BRANCH1_PROBE_SHA256
+            and measured_profile(probe, source) == (2, "16"),
+            "Only the frozen Branch 1 VM receipt may be reused on the repaired checkout",
+        )
+        git = ["git", "-C", str(checkout)]
+        subprocess.run([*git, "merge-base", "--is-ancestor", source, head], check=True)
+        subprocess.run(
+            [*git, "diff", "--exit-code", "--quiet", source, head, "--",
+             "stateguard/dagger/frozen_detector.py", "stateguard/dagger/detector_threads.py",
+             "stateguard/dagger/stagnation.py", "manifests/osworld_v1/cal_manifest.json",
+             "manifests/osworld_v1/calibration_v3_official.json"],
+            check=True,
+        )
+    return probe, digest
 
 
 def measured_profile(probe, head):
@@ -102,9 +134,14 @@ def next_wave(ids, histories, number, concurrency):
     return ready[:concurrency]
 
 
-def schedule_group(root, group, tasks, head, manifest, checkout, profile, native, probe_hash):
+def schedule_group(root, group, tasks, head, manifest, checkout, profile, native, probe_hash, probe_commit):
     concurrency, threads = profile
     cfg = analysis.read(root / "run_config.json")
+    if probe_commit != head:
+        analysis.check(
+            cfg.get("vm_probe_run_commit") == probe_commit and cfg.get("vm_probe_report_sha256") == probe_hash,
+            "Group configuration does not identify the original VM measurement",
+        )
     manifest_hash = analysis.sha(manifest)
     analysis.check(
         (
@@ -123,6 +160,7 @@ def schedule_group(root, group, tasks, head, manifest, checkout, profile, native
 
     def assess(stage):
         report = analysis.make_report(root, manifest, checkout, stage)
+        report["vm_probe_run_commit"] = probe_commit
         report["vm_probe_report_sha256"] = probe_hash
         analysis.save(root / (stage + ".json"), report)
         return report
@@ -175,6 +213,7 @@ def schedule_group(root, group, tasks, head, manifest, checkout, profile, native
                 "run_commit": head,
                 "test_manifest_sha256": manifest_hash,
                 "vm_probe_report_sha256": probe_hash,
+                "vm_probe_run_commit": probe_commit,
                 "batch": batch,
                 "task_ids": ids,
                 "final_attempts": [row["attempt_id"] for row in terminal],
@@ -188,8 +227,9 @@ def run_queues(paper, checkout, head):
     require = analysis.check
     require(re.fullmatch("[0-9a-f]{40}", head), "Expected full published commit")
     decision_path = paper / "stage3a_vm_latency_probe/vm_probe_report.json"
-    profile = measured_profile(analysis.read(decision_path), head)
-    probe_hash = analysis.sha(decision_path)
+    decision, probe_hash = probe_receipt(decision_path, checkout, head)
+    probe_commit = decision["run_commit"]
+    profile = measured_profile(decision, probe_commit)
     manifest = checkout / "manifests/osworld_v1/test_manifest.json"
     require(
         analysis.sha(manifest) == "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
@@ -238,7 +278,7 @@ def run_queues(paper, checkout, head):
         reports = {}
         for group in ("A", "B"):
             reports[group] = schedule_group(
-                roots[group], group, tasks, head, manifest, checkout, profile, native, probe_hash
+                roots[group], group, tasks, head, manifest, checkout, profile, native, probe_hash, probe_commit
             )
         analysis.save(base / "b_vs_a_80tasks_summary.md", analysis.comparison(reports["A"], reports["B"]))
 
