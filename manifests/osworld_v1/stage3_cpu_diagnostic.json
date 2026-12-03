@@ -1,0 +1,319 @@
+{
+  "steady_ms": 3187.847262248397,
+  "max_abs_probability_error": 0.0,
+  "numerical_gate_passed": true,
+  "latency_gate_passed": false,
+  "status": "stop_over_1500ms",
+  "run_queues_allowed": false,
+  "base_commit": "07d262a162159f7eea9f71702cda5f9e62b3491a",
+  "controller_version": "post-action-policy-v3-active",
+  "controller_threshold": 0.65,
+  "head_sha256": "74d06072aab2dcc6a907e9509e4c14003472a68c4168c0e7e68d2bea6e0b89f3",
+  "frozen_calibration_sha256": "9b0288e7a37e768572835b4782ab98d2ae21482105380da7beda3262d419a4af",
+  "target_steady_ms_strict_lt": 1000,
+  "stop_steady_ms_strict_gt": 1500,
+  "max_abs_probability_error_strict_lt": 1e-06,
+  "server_gate_sha256": "f322c73e976fce5cbc70988d6c1581e9b93cb038fa672983d800be778594647c",
+  "server_gate_relative_path": "official_test/cpu_diagnostic/cpu_gate.json",
+  "benchmark_source_sha256": "b14c89e3a0e312b9cc654529eaddf85f7b3dc5c3a24f4ae767044bd38d782eb5",
+  "frozen_detector_source_sha256": "708e5477a12e89f2c16571a8600b2027d9f4e6f7503c6269a6546dadbfa23ee9",
+  "latency_metric": "Elapsed wall milliseconds per scorer.score call, including tokenization, encoder and classifier. Timings exclude model initialization and one distinct warmup. Paired processes start each window together.",
+  "benchmark_date": "2026-12-03",
+  "actor": "student evaluation CPU detector",
+  "test_tasks_started": {
+    "group_a": 0,
+    "group_b": 0,
+    "full_mas": 0
+  },
+  "inference_http_calls": {
+    "8110": 0,
+    "8112": 0
+  },
+  "new_containers": 0,
+  "inputs": {
+    "split": "calibration",
+    "population": {
+      "n": 354,
+      "min": 135,
+      "p50": 816.5,
+      "p90": 1225.6,
+      "max": 1332,
+      "mean": 805.8389830508474
+    },
+    "by_domain": {
+      "chrome": {
+        "n": 48,
+        "min": 404,
+        "p50": 817.0,
+        "p90": 833.0,
+        "max": 1035,
+        "mean": 791.8333333333334
+      },
+      "libreoffice_calc": {
+        "n": 25,
+        "min": 252,
+        "p50": 750.0,
+        "p90": 1296.2,
+        "max": 1308,
+        "mean": 821.28
+      },
+      "libreoffice_impress": {
+        "n": 50,
+        "min": 266,
+        "p50": 860.0,
+        "p90": 867.1,
+        "max": 869,
+        "mean": 767.68
+      },
+      "libreoffice_writer": {
+        "n": 49,
+        "min": 326,
+        "p50": 783.0,
+        "p90": 1007.0,
+        "max": 1101,
+        "mean": 804.0612244897959
+      },
+      "multi_apps": {
+        "n": 50,
+        "min": 376,
+        "p50": 922.0,
+        "p90": 1072.3,
+        "max": 1213,
+        "mean": 862.08
+      },
+      "os": {
+        "n": 20,
+        "min": 186,
+        "p50": 1278.0,
+        "p90": 1278.0,
+        "max": 1278,
+        "mean": 1115.3
+      },
+      "thunderbird": {
+        "n": 41,
+        "min": 323,
+        "p50": 718.0,
+        "p90": 852.0,
+        "max": 872,
+        "mean": 698.4878048780488
+      },
+      "vlc": {
+        "n": 46,
+        "min": 135,
+        "p50": 674.0,
+        "p90": 712.0,
+        "max": 930,
+        "mean": 619.3695652173913
+      },
+      "vs_code": {
+        "n": 25,
+        "min": 212,
+        "p50": 1328.0,
+        "p90": 1332.0,
+        "max": 1332,
+        "mean": 1056.2
+      }
+    },
+    "four_window_selection": "Four equal-frequency token-length strata. Choose each stratum median nearest actual length within its preassigned domain if present, else a new domain. Scores and runtime never select samples. Each concurrent worker times the same four windows."
+  },
+  "runtime": {
+    "python": "3.10.22",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.57.6",
+    "numpy": "1.24.4",
+    "tokenizers": "0.22.2",
+    "affinity_count": 96,
+    "model_tokenizer_reused_across_calls": true
+  },
+  "benchmark_entry": "Base checkout, frozen scorer; child environment set before import. Capped children set torch intra=4 and interop=2 before loading the model. The release wrapper implements those settings and was separately regression tested.",
+  "profiles": {
+    "uncapped_one": {
+      "workers": 1,
+      "timed_calls": 4,
+      "arithmetic_mean_ms": 694.0646697767079,
+      "max_abs_probability_error": 3.079411382000963e-07,
+      "barrier_max_start_skew_ms": 0.0,
+      "swapped_pages_in": 0,
+      "swapped_pages_out": 0,
+      "host_aggregate_pct_idle": 78.52751117133866,
+      "source_sha256": "66275c7723a47837fc495831b0848ed5f96fb9f2d5eb23b3e903cfd6d401a3cb",
+      "torch_intra": 48,
+      "torch_interop": 96,
+      "environment": {
+        "OMP_NUM_THREADS": null,
+        "MKL_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "TOKENIZERS_PARALLELISM": "false",
+        "CUDA_VISIBLE_DEVICES": ""
+      }
+    },
+    "uncapped_two": {
+      "workers": 2,
+      "timed_calls": 8,
+      "arithmetic_mean_ms": 1234.5147067680955,
+      "max_abs_probability_error": 3.079411382000963e-07,
+      "barrier_max_start_skew_ms": 0.022856518626213074,
+      "swapped_pages_in": 0,
+      "swapped_pages_out": 0,
+      "host_aggregate_pct_idle": 53.86269049513434,
+      "source_sha256": "605df96f81396355c0e527b986a1174b71207dc85c4496d5aecf55730cc0b133",
+      "torch_intra": 48,
+      "torch_interop": 96,
+      "environment": {
+        "OMP_NUM_THREADS": null,
+        "MKL_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "TOKENIZERS_PARALLELISM": "false",
+        "CUDA_VISIBLE_DEVICES": ""
+      }
+    },
+    "cap4_two": {
+      "workers": 2,
+      "timed_calls": 8,
+      "arithmetic_mean_ms": 3187.847262248397,
+      "max_abs_probability_error": 0.0,
+      "barrier_max_start_skew_ms": 0.16008131206035614,
+      "swapped_pages_in": 0,
+      "swapped_pages_out": 0,
+      "host_aggregate_pct_idle": 91.29336042661606,
+      "source_sha256": "beb22dfc98b6e41d035c34a32b856d8cdce462641b089e573643da3939e20e3e",
+      "torch_intra": 4,
+      "torch_interop": 2,
+      "environment": {
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "4",
+        "NUMEXPR_NUM_THREADS": "4",
+        "TOKENIZERS_PARALLELISM": "false",
+        "CUDA_VISIBLE_DEVICES": ""
+      }
+    }
+  },
+  "same_four_calibration_windows": [
+    {
+      "domain": "thunderbird",
+      "tokens": 529,
+      "window_id": "dfc366a492f7458fb61f2ac4b501a1e2710871d2af60a771118465a7b86aa695",
+      "stage2_wall_ms": 4680.707413703203,
+      "cap4_two_mean_wall_ms": 1875.4314053803682,
+      "uncapped_one_mean_wall_ms": 546.2393220514059,
+      "uncapped_two_mean_wall_ms": 747.4604966118932
+    },
+    {
+      "domain": "libreoffice_impress",
+      "tokens": 760,
+      "window_id": "7672bdf5e3e98dd3b6e5e92e23b2dabe1acee40770a973f4a7524712a68f85f5",
+      "stage2_wall_ms": 6346.0074085742235,
+      "cap4_two_mean_wall_ms": 3026.593587361276,
+      "uncapped_one_mean_wall_ms": 613.3585162460804,
+      "uncapped_two_mean_wall_ms": 1132.5777657330036
+    },
+    {
+      "domain": "chrome",
+      "tokens": 833,
+      "window_id": "33fd0b78bf7c8edd2a3f97f21a5b2b5d587c88f9b1226bb4e2b576dfc995a091",
+      "stage2_wall_ms": 7256.790813058615,
+      "cap4_two_mean_wall_ms": 3275.5151921883225,
+      "uncapped_one_mean_wall_ms": 659.4618819653988,
+      "uncapped_two_mean_wall_ms": 1143.867703154683
+    },
+    {
+      "domain": "vs_code",
+      "tokens": 1071,
+      "window_id": "3d78e19a7c5475c76f6cdb2d29694104a04e291602c0b2a7145e878bba4f232c",
+      "stage2_wall_ms": 10626.28067471087,
+      "cap4_two_mean_wall_ms": 4573.848864063621,
+      "uncapped_one_mean_wall_ms": 957.1989588439465,
+      "uncapped_two_mean_wall_ms": 1914.152861572802
+    }
+  ],
+  "historical_stage2": {
+    "mean_ms_all": 7809.118889545822,
+    "mean_ms_same_four": 7227.446577511728,
+    "first_window_each_episode": {
+      "token_length": {
+        "n": 15,
+        "min": 135,
+        "p50": 376.0,
+        "p90": 452.4,
+        "max": 523,
+        "mean": 343.06666666666666
+      },
+      "stage2_recorded_ms_mean": 13146.927249183258
+    },
+    "subsequent_windows": {
+      "token_length": {
+        "n": 339,
+        "min": 245,
+        "p50": 830.0,
+        "p90": 1273.0,
+        "max": 1332,
+        "mean": 826.3156342182891
+      },
+      "stage2_recorded_ms_mean": 7572.932678942396
+    },
+    "subsequent_length_latency_pearson_r": 0.9914832030771911,
+    "launcher_omp_threads": 1,
+    "launcher_mkl_threads": 1,
+    "torch_effective_threads": null
+  },
+  "historical_b3": {
+    "tasks": 7,
+    "domains": 6,
+    "scored_windows": 158,
+    "mean_ms": 715.24,
+    "p95_ms": 1159.956933,
+    "torch": "2.11.0",
+    "transformers": "5.14.1",
+    "metric": "All scored calls in a serial, live OSWorld run; shared detector including first call. Different windows and runtime from this CPU replay."
+  },
+  "host": {
+    "time_utc": "2026-12-03T09:39:22.238501+00:00",
+    "root_free_bytes": 7735054336,
+    "available_ram_bytes": 52611751936,
+    "gpu_memory_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "running_count": 37,
+    "total_count": 40,
+    "additional_containers": 0,
+    "baseline_all_present": true,
+    "baseline_states_match": true,
+    "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146",
+    "listener_8110": true,
+    "listener_8112": true,
+    "docker_mountpoint": "/data",
+    "docker_filesystem": "ext4",
+    "docker_on_root_filesystem": false,
+    "starting_load_average": [
+      2.7548828125,
+      3.5087890625,
+      4.08740234375
+    ],
+    "swap_total_kib": 8388604,
+    "swap_free_kib": 88
+  },
+  "tests": {
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "interpreter": "3.10.22",
+    "elapsed_seconds": 8.93,
+    "evidence_sha256": "f0d0914b75514ab96b964e28a6e561cb90fc9aa8f28116a0d1f26d3a8cb9e2ea"
+  },
+  "incomplete_optional_control": {
+    "profile": "stage2_env_two",
+    "status": "interrupted_per_owner_direction",
+    "completed_window_pairs": 3,
+    "required_window_pairs": 4,
+    "used_for_gate": false,
+    "comparable_four_window_mean_ms": null,
+    "source": "stage2_env_two/summary.json"
+  }
+}
