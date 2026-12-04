@@ -256,7 +256,7 @@ def run_pair(client, selected, batch, number, controller, past):
 
 
 def run(controller, check_only):
-    sys.path[1:1] = [str(CODE / "scripts"), str(CODE)]
+    sys.path[:0] = [str(CODE / "scripts"), str(CODE)]
     import docker
     import official_test_runner as native
     native.activate_cpu_profile("16")
