@@ -1,0 +1,348 @@
+[
+  {
+    "role": "mm_agents.structagent.actions.handlers.extract_info.run_extract_info",
+    "line": 351,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "per_file_max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "per_file_max_tokens": 800
+    }
+  },
+  {
+    "role": "mm_agents.structagent.attribution.failure_attribution.diagnose_failure",
+    "line": 553,
+    "parameters": {
+      "model": "model",
+      "temperature": 0,
+      "top_p": 0.9,
+      "max_tokens": 1500
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.attribution.feasibility_verdict.feasibility_verdict",
+    "line": 173,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "max_tokens": 6144
+    }
+  },
+  {
+    "role": "mm_agents.structagent.attribution.stuck_diagnosis.diagnose_stuck",
+    "line": 924,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 400,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.bbon.judge.select_best",
+    "line": 166,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 2500,
+      "temperature": "temperature",
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "temperature": 0.0
+    }
+  },
+  {
+    "role": "mm_agents.structagent.core.actor.decomposer_actor._call_decomposer",
+    "line": 483,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "max_tokens": 1024
+    }
+  },
+  {
+    "role": "mm_agents.structagent.core.final_audit.done_auditor.call_auditor_llm",
+    "line": 81,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": "temperature",
+      "top_p": "top_p"
+    },
+    "argument_defaults": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048
+    }
+  },
+  {
+    "role": "mm_agents.structagent.core.final_audit.done_auditor.audit_done",
+    "line": 163,
+    "parameters": {
+      "model": "model_alias",
+      "max_tokens": 2048,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.final_audit.progressive.audit",
+    "line": 231,
+    "parameters": {
+      "model": "agent.verifier_model",
+      "max_tokens": 2048,
+      "temperature": 0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.planner.planner._call_llm",
+    "line": 129,
+    "parameters": {
+      "model": "self.model",
+      "max_tokens": "max_tokens",
+      "top_p": 0.9,
+      "temperature": 0.0
+    },
+    "argument_defaults": {
+      "max_tokens": 200
+    }
+  },
+  {
+    "role": "mm_agents.structagent.core.planner.planner._pa_check_subgoal_done",
+    "line": 1111,
+    "parameters": {
+      "model": "self.model",
+      "max_tokens": 500,
+      "top_p": "self.top_p",
+      "temperature": 0.0
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.planner.planner._call",
+    "line": 1153,
+    "parameters": {
+      "model": "self.model",
+      "max_tokens": "max_tokens",
+      "top_p": 0.9,
+      "temperature": 0.0
+    },
+    "argument_defaults": {
+      "max_tokens": 1500
+    }
+  },
+  {
+    "role": "mm_agents.structagent.core.planner.planner._planner_call_once",
+    "line": 1944,
+    "parameters": {
+      "model": "self.model",
+      "max_tokens": 2000,
+      "top_p": "self.top_p",
+      "temperature": "self.temperature"
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call",
+    "line": 244,
+    "parameters": {
+      "model": "self.model",
+      "max_tokens": 5,
+      "temperature": 0.0,
+      "top_p": "self.top_p"
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call",
+    "line": 363,
+    "parameters": {
+      "model": "self.model",
+      "max_tokens": 1500,
+      "temperature": 0.0,
+      "top_p": "self.top_p"
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.verifier.boundary_verify.verify_milestone",
+    "line": 535,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 1500,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.core.verifier.key_node_detector.detect_key_nodes",
+    "line": 615,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "max_tokens": 2000
+    }
+  },
+  {
+    "role": "mm_agents.structagent.core.verifier.low_level_verify.verify_actor_turn",
+    "line": 183,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 700,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.core.initializer.reauthor_outcome_verifier",
+    "line": 1966,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 1500,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.core.initializer._call_once",
+    "line": 1195,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 5000,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.core.phase_board.summarize_phase_handoff",
+    "line": 277,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 220,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.core.phase_board.audit_phase_handoff",
+    "line": 408,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 400,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.core.summarizer.update_ledger",
+    "line": 313,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 800,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.core.timeline._llm_diagnose",
+    "line": 1396,
+    "parameters": {
+      "model": "model",
+      "max_tokens": 250,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  },
+  {
+    "role": "mm_agents.structagent.ledger.support.json_repair.repair_json_via_llm",
+    "line": 224,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "max_tokens": 3000
+    }
+  },
+  {
+    "role": "mm_agents.structagent.loop._focus_llm",
+    "line": 1435,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "top_p": 0.9,
+      "temperature": "temperature"
+    },
+    "argument_defaults": {
+      "temperature": 0.0,
+      "max_tokens": 64
+    }
+  },
+  {
+    "role": "mm_agents.structagent.perception.perceiver.perceive",
+    "line": 708,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "max_tokens": 1500
+    }
+  },
+  {
+    "role": "mm_agents.structagent.perception.perceiver.perceive_environment",
+    "line": 948,
+    "parameters": {
+      "model": "model",
+      "max_tokens": "max_tokens",
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "argument_defaults": {
+      "max_tokens": 800
+    }
+  },
+  {
+    "role": "mm_agents.structagent.perception.slide_perceiver._llm_extract_focus",
+    "line": 1083,
+    "parameters": {
+      "model": "model",
+      "temperature": 0.0,
+      "max_tokens": 64,
+      "top_p": 0.9
+    },
+    "argument_defaults": {}
+  }
+]
