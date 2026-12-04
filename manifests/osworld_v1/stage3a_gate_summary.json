@@ -1,0 +1,3252 @@
+{
+  "detector_coverage_failure": {
+    "accessibility": {
+      "exhausted_reads": 26,
+      "guest_route": "GET /accessibility",
+      "http_500_messages": 78,
+      "method": "PythonController.get_accessibility_tree",
+      "no_worker_traceback_or_guest_http_error_body_in_examined_records": true,
+      "public_observations_with_controls": 0,
+      "successful_native_observe_rpcs": 26,
+      "valid_public_observations": 26
+    },
+    "affected": {
+      "action_before_and_after_empty_controls": 17,
+      "attempt_id": "7fb7fe9f00414894b13d0be5fdd06df3",
+      "domain": "chrome",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "instruction": "Can you enable the 'Do Not Track' feature in Chrome to enhance my online privacy?",
+      "native_evaluator_score": 0.0,
+      "null_probability": 17,
+      "null_window_features": 17,
+      "operation_counts": {
+        "click": 17
+      },
+      "post_action_1920x1080_valid": 17,
+      "probe_windows_excluded_for_task": 8,
+      "separate_detector_reason_or_error_fields": 0,
+      "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+      "terminal_status": "budget_stop",
+      "zero_model_score_seconds": 17
+    },
+    "canary_sha256": "a30f0158cbb2e28f32e7d53235c5f67185f192c9522fcb76285b2e6aff885d54",
+    "display": {
+      "all_accepted_png_1920x1080": 26,
+      "first_retry": {
+        "height": 1080,
+        "valid": true,
+        "width": 1920
+      },
+      "identified_relationship_to_css_or_mode_switch": null,
+      "initial_capture": {
+        "height": 800,
+        "valid": false,
+        "width": 1280
+      },
+      "post_action_captures_1920x1080": 25
+    },
+    "evidence": {
+      "algorithm": "SHA256 of concatenation in lexicographic filename order of UTF-8 filename, TAB, lowercase hex SHA256 of file bytes, LF",
+      "attempt_path": "attempts/030eeff7-b492-4218-b312-701ec99ee0cc/7fb7fe9f00414894b13d0be5fdd06df3",
+      "hashes": {
+        "attempt.json": "053f5d24fd285d6c6f10188fc1e6e08e02f3a5b4ccc728c250eb63b2e9dbb9f9",
+        "replay_events.jsonl": "a5eaec26042c017fd3b11eba47ffa013ed9e55bbc8a58ebadea284f5b61983ed",
+        "rollout_7fb7fe9f00414894b13d0be5fdd06df3/desktop/00002_observe.response.json": "cb8f3e514515419aec7cd74b7c38d13cc916bfa78e8be1bed7d0e5bb97e5872f",
+        "rollout_7fb7fe9f00414894b13d0be5fdd06df3/desktop/observations/frame_contract.jsonl": "7c3eda57e48482b5b5328a043ff65265929dfdb4046787436d8efbfa8d1bb0f2",
+        "rollout_7fb7fe9f00414894b13d0be5fdd06df3/desktop/observations/observation_00001.json": "108c3ee6f425d78f0dae97974fdd8a53285825cf5f6b1df1d0c9cc95a0c2b5f7",
+        "rollout_7fb7fe9f00414894b13d0be5fdd06df3/desktop/worker.log": "e8dc3957f3392def768bdac1d6e30fc4f64a566289156320d254307a4d31ee04",
+        "rollout_7fb7fe9f00414894b13d0be5fdd06df3/episode/decisions.jsonl": "9a3f3ed5c70e6a3278e38e313e3978b1fe9f0cccc66c27b1674eb8a37920d5aa",
+        "rollout_7fb7fe9f00414894b13d0be5fdd06df3/episode/transitions.jsonl": "58591452bbdb9214dc8a8fe6022b44b10ef9732b5f1396ecffdbdf6989f79527"
+      },
+      "public_observations_aggregate_sha256": "c828f1f79440d78d704b313906c67e6659df2e11fab4e239f1606b079cdf76de",
+      "public_observations_count": 26,
+      "sources": {
+        "desktop_env/controllers/python.py": {
+          "lines": {
+            "Failed to get accessibility tree. Status code": [
+              84
+            ],
+            "Failed to get accessibility tree.\")": [
+              91
+            ],
+            "def get_accessibility_tree(": [
+              72
+            ],
+            "self.http_server + \"/accessibility\"": [
+              79
+            ]
+          },
+          "sha256": "ccefa506052bab058917c530d8cf02be69d876322caba2d9aa5c1b6d56c72c8b"
+        },
+        "integrations/structagent/dagger.py": {
+          "lines": {
+            "get_accessibility_tree()": [
+              88,
+              172
+            ],
+            "if not isinstance(controls, str)": [
+              91
+            ]
+          },
+          "sha256": "0d860408ebdd673c9c314e8aaacc87e68bd3415c217dc0a764d45206ddd6e688"
+        },
+        "scripts/osworld_test_metrics.py": {
+          "lines": {
+            "\"scored_coverage\": rate(": [
+              529
+            ],
+            "[\"detector_action_windows\"] += 1": [
+              408
+            ],
+            "if sig[\"status\"] == \"scored\"": [
+              412
+            ]
+          },
+          "sha256": "23be2ba678622aec8886396b6278d1d4fd4b2e92f0bcd28249cf4d5285b991bd"
+        },
+        "stateguard/dagger/stagnation.py": {
+          "lines": {
+            "'insufficient_history' if features is None": [
+              151
+            ],
+            "if len(observations) < 2": [
+              78
+            ],
+            "if not current.valid or not current.controls or not self.actions": [
+              73
+            ]
+          },
+          "sha256": "37598a682dcf901c9ef9d0ea98f27da6268b407ff49432dd5bf6a7e08a61be82"
+        }
+      }
+    },
+    "group": "B",
+    "group_a_same_task": {
+      "attempt_id": "2f49ba7836c746b1bfec4309a01f3fdd",
+      "http_500_messages": 0,
+      "initial_frame_1920x1080": true,
+      "native_observations": 32,
+      "nonempty_controls": 32
+    },
+    "metric": {
+      "action_windows": 274,
+      "nine_other_tasks_action_windows": 257,
+      "nine_other_tasks_scored": 257,
+      "not_scored": 17,
+      "probe_windows_excluded": 10,
+      "scored": 257,
+      "status_counts": {
+        "insufficient_history": 17,
+        "scored": 257
+      }
+    },
+    "report_note_zh": "来宾无障碍接口 GET /accessibility 的 26 次读取均耗尽重试，日志共记录 78 次 HTTP 500。对应的 26 个完整观测均有合格截图，控件文本全部为空。来宾服务端异常栈未留存，HTTP 500 的内部原因及其与显示模式切换的关系仍不明确。",
+    "run_commit": "83a479f0fb55ec960fc6966080975fd267c77b82",
+    "scope": "first-ten, first attempts only"
+  },
+  "final_host": {
+    "additional_containers": 0,
+    "additional_running": 0,
+    "available_ram_bytes": 52655202304,
+    "baseline_all_present": true,
+    "baseline_states_match": true,
+    "checks": {
+      "both_listeners_present": true,
+      "container_ids_and_states": true,
+      "gpu_3_to_7_idle": true,
+      "memory_at_least_15_GiB": true,
+      "root_at_least_4_GiB": true
+    },
+    "gpu_memory_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "listener_8110": true,
+    "listener_8112": true,
+    "receipt_sha256": "c7dc546173861d526d5937d821c0db609b017369ed28c826b9ddff216bde1c54",
+    "root_free_bytes": 7781629952,
+    "running_count": 37,
+    "time_utc": "2026-12-04T03:39:57.034190+00:00",
+    "total_count": 40
+  },
+  "first_ten_paired": {
+    "A_full": 0,
+    "B_full": 1,
+    "both_observed": 10,
+    "not_run_in_B": 70,
+    "tasks": [
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "chrome",
+        "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "chrome",
+        "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "chrome",
+        "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "chrome",
+        "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "gimp",
+        "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "gimp",
+        "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "gimp",
+        "task_id": "734d6579-c07d-47a8-9ae2-13339795476b"
+      },
+      {
+        "A": 0.0,
+        "B": 1.0,
+        "domain": "gimp",
+        "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "gimp",
+        "task_id": "7a4deb26-d57d-4ea9-9a73-630f66a7b568"
+      },
+      {
+        "A": 0.0,
+        "B": 0.0,
+        "domain": "gimp",
+        "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15"
+      }
+    ]
+  },
+  "formal_initial_frame_recoveries": {
+    "A": [
+      {
+        "attempt_number": 1,
+        "domain": "gimp",
+        "initial_captures": [
+          {
+            "bytes_len": 3172,
+            "elapsed_seconds": 0.23111674562096596,
+            "height": 800,
+            "mode": "RGB",
+            "reason": "wrong_dimensions",
+            "retry_index": 0,
+            "valid": false,
+            "width": 1280
+          },
+          {
+            "bytes_len": 6539,
+            "elapsed_seconds": 4.186766700819135,
+            "height": 1080,
+            "mode": "RGB",
+            "reason": "accepted",
+            "retry_index": 1,
+            "valid": true,
+            "width": 1920
+          }
+        ],
+        "native_status": "scored",
+        "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+        "trace_sha256": "9bd977e29e082ce76a03e37726aa727dca25f9ed3ecda6341b401db7d242838a"
+      }
+    ],
+    "B": [
+      {
+        "attempt_number": 1,
+        "domain": "chrome",
+        "initial_captures": [
+          {
+            "bytes_len": 3172,
+            "elapsed_seconds": 0.48458115570247173,
+            "height": 800,
+            "mode": "RGB",
+            "reason": "wrong_dimensions",
+            "retry_index": 0,
+            "valid": false,
+            "width": 1280
+          },
+          {
+            "bytes_len": 6539,
+            "elapsed_seconds": 4.151859026402235,
+            "height": 1080,
+            "mode": "RGB",
+            "reason": "accepted",
+            "retry_index": 1,
+            "valid": true,
+            "width": 1920
+          }
+        ],
+        "native_status": "scored",
+        "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+        "trace_sha256": "7c3eda57e48482b5b5328a043ff65265929dfdb4046787436d8efbfa8d1bb0f2"
+      }
+    ]
+  },
+  "groups": {
+    "A": {
+      "attempts": 82,
+      "breakdown": {
+        "domain": {
+          "chrome": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "gimp": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "libreoffice_calc": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "libreoffice_impress": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "libreoffice_writer": {
+            "binary_sr_all": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "binary_sr_scored": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 10,
+              "numerator": 1.0,
+              "rate": 0.1
+            },
+            "continuous_sr_scored": {
+              "denominator": 10,
+              "numerator": 1.0,
+              "rate": 0.1
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 10,
+            "tasks": 10,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "multi_apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "os": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 1,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 7
+          },
+          "thunderbird": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 6
+          },
+          "vlc": {
+            "binary_sr_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 7,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 7,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 7,
+            "tasks": 7,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 7
+          },
+          "vs_code": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          }
+        },
+        "macro_category": {
+          "Daily": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 17
+          },
+          "Multi-Apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "OS": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 1,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 7
+          },
+          "Office": {
+            "binary_sr_all": {
+              "denominator": 28,
+              "numerator": 1,
+              "rate": 0.03571428571428571
+            },
+            "binary_sr_scored": {
+              "denominator": 28,
+              "numerator": 1,
+              "rate": 0.03571428571428571
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 28,
+              "numerator": 1.0,
+              "rate": 0.03571428571428571
+            },
+            "continuous_sr_scored": {
+              "denominator": 28,
+              "numerator": 1.0,
+              "rate": 0.03571428571428571
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 28,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 28,
+            "tasks": 28,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 27
+          },
+          "Prof.": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 17
+          }
+        },
+        "seen": {
+          "Seen": {
+            "binary_sr_all": {
+              "denominator": 72,
+              "numerator": 3,
+              "rate": 0.041666666666666664
+            },
+            "binary_sr_scored": {
+              "denominator": 71,
+              "numerator": 3,
+              "rate": 0.04225352112676056
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 72,
+              "numerator": 3.0,
+              "rate": 0.041666666666666664
+            },
+            "continuous_sr_scored": {
+              "denominator": 71,
+              "numerator": 3.0,
+              "rate": 0.04225352112676056
+            },
+            "env_unrecoverable": 1,
+            "full": 3,
+            "native_score_sum": 3.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 72,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 71,
+            "tasks": 72,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 68
+          },
+          "Unseen": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          }
+        }
+      },
+      "budget": {
+        "decisions": 25,
+        "environment_attempts": 30,
+        "max_actions_per_burst": 5,
+        "reobservations": 1,
+        "seconds": 1200,
+        "teacher_queries": 0
+      },
+      "concurrency": 2,
+      "cost_per_verified_full": {
+        "executed_actions": {
+          "denominator": 3,
+          "numerator": 2094,
+          "rate": 698.0
+        },
+        "http_calls": {
+          "denominator": 3,
+          "numerator": 1498,
+          "rate": 499.3333333333333
+        },
+        "returned_completion_tokens": {
+          "denominator": 3,
+          "numerator": 55898,
+          "rate": 18632.666666666668
+        },
+        "returned_prompt_tokens": {
+          "denominator": 3,
+          "numerator": 7090789,
+          "rate": 2363596.3333333335
+        },
+        "vm_minutes": {
+          "denominator": 3,
+          "numerator": 361.72915075620017,
+          "rate": 120.57638358540005
+        }
+      },
+      "first_ten": {
+        "checks": {
+          "no_systematic_native_image_contract_failures": true,
+          "no_whole_canary_truncation_deadlock": true,
+          "schema_valid_rate_at_least_90pct": true,
+          "teacher_http_zero": true,
+          "ten_first_attempts": true,
+          "unscored_at_most_one": true
+        },
+        "metrics": {
+          "alerts_per_controller_opportunity": {
+            "denominator": 300,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "budget_exhausted": 10,
+          "burst_guard_interruptions": 0,
+          "burst_truncated_rate": {
+            "denominator": 190,
+            "numerator": 3,
+            "rate": 0.015789473684210527
+          },
+          "cancelled_in_burst": 0,
+          "controller_burst_interruptions": 0,
+          "delivered_by_source": {
+            "burst_guard": 0,
+            "consecutive_probe": 0,
+            "model": 0,
+            "model+rule": 0,
+            "rule": 0
+          },
+          "detector_all_seconds": 1.664379172027111,
+          "emitted_by_source": {
+            "burst_guard": 0,
+            "consecutive_probe": 0,
+            "model": 0,
+            "model+rule": 0,
+            "rule": 0
+          },
+          "emitted_controller_alerts": 0,
+          "environment_attempts": 273,
+          "false_done": 0,
+          "http_8110": {
+            "calls": 219,
+            "completion_tokens": 8144,
+            "error": 0,
+            "interrupted": 0,
+            "missing_terminal": 0,
+            "prompt_tokens": 1012856,
+            "returned": 219,
+            "tokens_unknown_requests": 0
+          },
+          "http_8112": {
+            "calls": 0,
+            "completion_tokens": 0,
+            "error": 0,
+            "interrupted": 0,
+            "missing_terminal": 0,
+            "prompt_tokens": 0,
+            "returned": 0,
+            "tokens_unknown_requests": 0
+          },
+          "k3_burst_guard_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "k3_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "k3_short_followup": 0,
+          "k3_without_followup": 0,
+          "model_all_score_call_seconds": 0.0,
+          "model_ms_scored_all": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "model_ms_steady": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "operations_clipped_by_length": 33,
+          "post_controller_alert_schema": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "probe_windows": 27,
+          "real_executed_actions": 273,
+          "repeat_rate": {
+            "denominator": 273,
+            "numerator": 101,
+            "rate": 0.36996336996337
+          },
+          "schema_valid_rate": {
+            "denominator": 219,
+            "numerator": 217,
+            "rate": 0.9908675799086758
+          },
+          "scored_coverage": {
+            "denominator": 273,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "scroll_false_interrupt_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "terminal_native_image_contract_failures": 0,
+          "undelivered_controller_alerts": 0,
+          "unverified_done": 0,
+          "vm_minutes": 50.063516235351564,
+          "wait_false_interrupt_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "outcomes": {
+          "binary_sr_all": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "binary_sr_scored": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "continuous_sr_all_missing_as_zero": {
+            "denominator": 10,
+            "numerator": 0.0,
+            "rate": 0.0
+          },
+          "continuous_sr_scored": {
+            "denominator": 10,
+            "numerator": 0.0,
+            "rate": 0.0
+          },
+          "env_unrecoverable": 0,
+          "full": 0,
+          "native_score_sum": 0.0,
+          "partial": 0,
+          "partial_credit_rate_all": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "scored": 10,
+          "tasks": 10,
+          "unscored": 0,
+          "unscored_including_unrecoverable": 0,
+          "zero": 10
+        },
+        "passed": true,
+        "terminal_native_image_contract_task_ids": []
+      },
+      "frame_contract": {
+        "attempts_with_telemetry": 82,
+        "initial_rejected_frames": 1,
+        "initial_valid_after_rejection": 1
+      },
+      "last_evidence_unix": 1796310670.7289355,
+      "metrics_all_attempts": {
+        "alerts_per_controller_opportunity": {
+          "denominator": 2248,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "budget_exhausted": 78,
+        "burst_guard_interruptions": 18,
+        "burst_truncated_rate": {
+          "denominator": 1337,
+          "numerator": 82,
+          "rate": 0.061331338818249814
+        },
+        "cancelled_in_burst": 34,
+        "controller_burst_interruptions": 0,
+        "delivered_by_source": {
+          "burst_guard": 18,
+          "consecutive_probe": 0,
+          "model": 0,
+          "model+rule": 0,
+          "rule": 0
+        },
+        "detector_all_seconds": 17.181635856628418,
+        "emitted_by_source": {
+          "burst_guard": 18,
+          "consecutive_probe": 0,
+          "model": 0,
+          "model+rule": 0,
+          "rule": 0
+        },
+        "emitted_controller_alerts": 0,
+        "environment_attempts": 2094,
+        "false_done": 0,
+        "http_8110": {
+          "calls": 1498,
+          "completion_tokens": 55898,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 7090789,
+          "returned": 1498,
+          "tokens_unknown_requests": 0
+        },
+        "http_8112": {
+          "calls": 0,
+          "completion_tokens": 0,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 0,
+          "returned": 0,
+          "tokens_unknown_requests": 0
+        },
+        "k3_burst_guard_recovery": {
+          "denominator": 18,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "k3_recovery": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "k3_short_followup": 0,
+        "k3_without_followup": 0,
+        "model_all_score_call_seconds": 0.0,
+        "model_ms_scored_all": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "model_ms_steady": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "operations_clipped_by_length": 685,
+        "post_controller_alert_schema": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "probe_windows": 157,
+        "real_executed_actions": 2094,
+        "repeat_rate": {
+          "denominator": 2094,
+          "numerator": 826,
+          "rate": 0.3944603629417383
+        },
+        "schema_valid_rate": {
+          "denominator": 1498,
+          "numerator": 1495,
+          "rate": 0.9979973297730307
+        },
+        "scored_coverage": {
+          "denominator": 2091,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scroll_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "terminal_native_image_contract_failures": 3,
+        "undelivered_controller_alerts": 0,
+        "unverified_done": 0,
+        "vm_minutes": 361.72915075620017,
+        "wait_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "metrics_canonical": {
+        "alerts_per_controller_opportunity": {
+          "denominator": 2244,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "budget_exhausted": 78,
+        "burst_guard_interruptions": 18,
+        "burst_truncated_rate": {
+          "denominator": 1335,
+          "numerator": 82,
+          "rate": 0.06142322097378277
+        },
+        "cancelled_in_burst": 34,
+        "controller_burst_interruptions": 0,
+        "delivered_by_source": {
+          "burst_guard": 18,
+          "consecutive_probe": 0,
+          "model": 0,
+          "model+rule": 0,
+          "rule": 0
+        },
+        "detector_all_seconds": 17.175571648404002,
+        "emitted_by_source": {
+          "burst_guard": 18,
+          "consecutive_probe": 0,
+          "model": 0,
+          "model+rule": 0,
+          "rule": 0
+        },
+        "emitted_controller_alerts": 0,
+        "environment_attempts": 2088,
+        "false_done": 0,
+        "http_8110": {
+          "calls": 1496,
+          "completion_tokens": 55782,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 7084531,
+          "returned": 1496,
+          "tokens_unknown_requests": 0
+        },
+        "http_8112": {
+          "calls": 0,
+          "completion_tokens": 0,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 0,
+          "returned": 0,
+          "tokens_unknown_requests": 0
+        },
+        "k3_burst_guard_recovery": {
+          "denominator": 18,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "k3_recovery": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "k3_short_followup": 0,
+        "k3_without_followup": 0,
+        "model_all_score_call_seconds": 0.0,
+        "model_ms_scored_all": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "model_ms_steady": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "operations_clipped_by_length": 685,
+        "post_controller_alert_schema": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "probe_windows": 157,
+        "real_executed_actions": 2088,
+        "repeat_rate": {
+          "denominator": 2088,
+          "numerator": 826,
+          "rate": 0.3955938697318008
+        },
+        "schema_valid_rate": {
+          "denominator": 1496,
+          "numerator": 1493,
+          "rate": 0.9979946524064172
+        },
+        "scored_coverage": {
+          "denominator": 2087,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scroll_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "terminal_native_image_contract_failures": 1,
+        "undelivered_controller_alerts": 0,
+        "unverified_done": 0,
+        "vm_minutes": 358.21142856677375,
+        "wait_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "outcomes": {
+        "binary_sr_all": {
+          "denominator": 80,
+          "numerator": 3,
+          "rate": 0.0375
+        },
+        "binary_sr_scored": {
+          "denominator": 79,
+          "numerator": 3,
+          "rate": 0.0379746835443038
+        },
+        "continuous_sr_all_missing_as_zero": {
+          "denominator": 80,
+          "numerator": 3.0,
+          "rate": 0.0375
+        },
+        "continuous_sr_scored": {
+          "denominator": 79,
+          "numerator": 3.0,
+          "rate": 0.0379746835443038
+        },
+        "env_unrecoverable": 1,
+        "full": 3,
+        "native_score_sum": 3.0,
+        "partial": 0,
+        "partial_credit_rate_all": {
+          "denominator": 80,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scored": 79,
+        "tasks": 80,
+        "unscored": 0,
+        "unscored_including_unrecoverable": 1,
+        "zero": 76
+      },
+      "receipt_sha256": {
+        "canary": "43ab545ffdd101147f7b65447724a90b7ede9f4866407fd2715337e4909b8fe7",
+        "canonical_index": "c146f56489fff361ddd81d41ecdcea5d978505dcc3e6ad851f31af3f0da39889",
+        "full_report": "b7f7be78c0a0e9f26742d6ced664f70460033b45be80606edb94694f1ec208c7",
+        "run_config": "fe907ddd48ebac384709462c57090fd977701230d4e84e6409ff9ea79d7f8303"
+      },
+      "retries": 2,
+      "sampling_8110": {
+        "enable_thinking": false,
+        "max_tokens": 512,
+        "seed": 0,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "status": "completed_80",
+      "tasks": 80,
+      "tasks_detail": [
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 19,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "vm_minutes": 3.622760526339213
+        },
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+          "vm_minutes": 4.06157470146815
+        },
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+          "vm_minutes": 3.5377286434173585
+        },
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 22,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+          "vm_minutes": 4.353266394138336
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+          "vm_minutes": 4.072322694460551
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+          "vm_minutes": 5.658902243773142
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 9,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "734d6579-c07d-47a8-9ae2-13339795476b",
+          "vm_minutes": 5.3022414724032085
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 19,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+          "vm_minutes": 5.3593614339828495
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "7a4deb26-d57d-4ea9-9a73-630f66a7b568",
+          "vm_minutes": 5.646988419691722
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+          "vm_minutes": 8.448369705677033
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 17,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+          "vm_minutes": 5.249130964279175
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+          "vm_minutes": 5.267725296815237
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 11,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+          "vm_minutes": 4.53877926270167
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "30e3e107-1cfb-46ee-a755-2cd080d7ba6a",
+          "vm_minutes": 10.110718882083892
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 18,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+          "vm_minutes": 9.353384979565938
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 9,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "42e0a640-4f19-4b28-973d-729602b5a4a7",
+          "vm_minutes": 11.797602713108063
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 13,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "4f07fbe9-70de-4927-a4d5-bb28bc12c52c",
+          "vm_minutes": 5.846100525061289
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 19,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "6054afcb-5bab-4702-90a0-b259b5d3217c",
+          "vm_minutes": 5.297834718227387
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14",
+          "vm_minutes": 5.589332962036133
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 10,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "d681960f-7bc3-4286-9913-a8812ba3261a",
+          "vm_minutes": 5.772525982062022
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_calc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "ecb0df7a-4e8d-4a03-b162-053391d3afaf",
+          "vm_minutes": 5.242178440093994
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 20,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "21760ecb-8f62-40d2-8d85-0cee5725cb72",
+          "vm_minutes": 4.354859483242035
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 16,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "5cfb9197-e72b-454b-900e-c06b0c802b40",
+          "vm_minutes": 3.9747700611750285
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8",
+          "vm_minutes": 3.6203394214312237
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 21,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+          "vm_minutes": 4.641829657554626
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 10,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "a434992a-89df-4577-925c-0c58b747f0f4",
+          "vm_minutes": 4.098255284627279
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 10,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "af2d657a-e6b3-4c6a-9f67-9e3ed015974c",
+          "vm_minutes": 4.268256704012553
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+          "vm_minutes": 3.6177886684735614
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 16,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "e4ef0baf-4b52-4590-a47e-d4d464cca2d7",
+          "vm_minutes": 3.7682972311973573
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_impress",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "f23acfd2-c485-4b7c-a1e7-d4303ddfe864",
+          "vm_minutes": 3.9826844731966653
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "0a0faba3-5580-44df-965d-f562a99b291c",
+          "vm_minutes": 3.8593525648117066
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 18,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2",
+          "vm_minutes": 4.4667728543281555
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93",
+          "vm_minutes": 5.1180426200230915
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "6f81754e-285d-4ce0-b59e-af7edb02d108",
+          "vm_minutes": 6.88985515832901
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 8,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "72b810ef-4156-4d09-8f08-a0cf57e7cefe",
+          "vm_minutes": 3.689153464635213
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 9,
+          "http_8112": 0,
+          "outcome": "full",
+          "score": 1.0,
+          "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+          "vm_minutes": 4.341875310738882
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "88fe4b2d-3040-4c70-9a70-546a47764b48",
+          "vm_minutes": 3.7305809895197553
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "936321ce-5236-426a-9a20-e0e3c5dc536f",
+          "vm_minutes": 3.9897741595904033
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 10,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "d53ff5ee-3b1a-431e-b2be-30ed2673079b",
+          "vm_minutes": 4.302114335695903
+        },
+        {
+          "attempts": 1,
+          "domain": "libreoffice_writer",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "e246f6d8-78d7-44ac-b668-fcf47946cb50",
+          "vm_minutes": 3.7748700777689614
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 13,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+          "vm_minutes": 8.00241889556249
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 18,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "1f18aa87-af6f-41ef-9853-cdb8f32ebdea",
+          "vm_minutes": 3.6873510281244912
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "337d318b-aa07-4f4f-b763-89d9a2dd013f",
+          "vm_minutes": 3.712032647927602
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "3a93cae4-ad3e-403e-8c12-65303b271818",
+          "vm_minutes": 3.5501745621363323
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 12,
+          "http_8112": 0,
+          "outcome": "full",
+          "score": 1.0,
+          "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+          "vm_minutes": 4.27828350464503
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "937087b6-f668-4ba6-9110-60682ee33441",
+          "vm_minutes": 3.567348837852478
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 15,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "98e8e339-5f91-4ed2-b2b2-12647cb134f4",
+          "vm_minutes": 3.968683695793152
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 12,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "bb83cab4-e5c7-42c7-a67b-e46068032b86",
+          "vm_minutes": 6.472084752718607
+        },
+        {
+          "attempts": 1,
+          "domain": "multi_apps",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "c867c42d-a52d-4a24-8ae3-f75d256b5618",
+          "vm_minutes": 5.028212531407674
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "vm_minutes": 3.2648654023806256
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 14,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+          "vm_minutes": 3.830207832654317
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 5,
+          "http_8112": 0,
+          "outcome": "full",
+          "score": 1.0,
+          "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+          "vm_minutes": 1.8860331813494364
+        },
+        {
+          "attempts": 3,
+          "domain": "os",
+          "failures": [
+            {
+              "attempt_number": 1,
+              "failure_class": "native_image_contract"
+            },
+            {
+              "attempt_number": 2,
+              "failure_class": "native_image_contract"
+            },
+            {
+              "attempt_number": 3,
+              "failure_class": "native_image_contract"
+            }
+          ],
+          "http_8110": 10,
+          "http_8112": 0,
+          "outcome": "env_unrecoverable",
+          "score": null,
+          "task_id": "4d117223-a354-47fb-8b45-62ab1390a95f",
+          "vm_minutes": 6.057389215628306
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "5c1075ca-bb34-46a3-a7a0-029bd7463e79",
+          "vm_minutes": 3.787110491593679
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 7,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2",
+          "vm_minutes": 3.4923187057177225
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57",
+          "vm_minutes": 3.335454046726227
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "6f56bf42-85b8-4fbb-8e06-6c44960184ba",
+          "vm_minutes": 3.816195237636566
+        },
+        {
+          "attempts": 1,
+          "domain": "os",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+          "vm_minutes": 3.4640983939170837
+        },
+        {
+          "attempts": 1,
+          "domain": "thunderbird",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "08c73485-7c6d-4681-999d-919f5c32dcfa",
+          "vm_minutes": 3.475492763519287
+        },
+        {
+          "attempts": 1,
+          "domain": "thunderbird",
+          "failures": [],
+          "http_8110": 22,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "5203d847-2572-4150-912a-03f062254390",
+          "vm_minutes": 3.8088447570800783
+        },
+        {
+          "attempts": 1,
+          "domain": "thunderbird",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "9b7bc335-06b5-4cd3-9119-1a649c478509",
+          "vm_minutes": 3.3097123583157857
+        },
+        {
+          "attempts": 1,
+          "domain": "thunderbird",
+          "failures": [],
+          "http_8110": 16,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "9bc3cc16-074a-45ac-9bdc-b2a362e1daf3",
+          "vm_minutes": 3.6124154289563495
+        },
+        {
+          "attempts": 1,
+          "domain": "thunderbird",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "dd84e895-72fd-4023-a336-97689ded257c",
+          "vm_minutes": 3.555352568626404
+        },
+        {
+          "attempts": 1,
+          "domain": "thunderbird",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "f201fbc3-44e6-46fc-bcaa-432f9815454c",
+          "vm_minutes": 3.9421435872713726
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 16,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+          "vm_minutes": 3.657028301556905
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f",
+          "vm_minutes": 4.136073982715606
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 21,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "8f080098-ddb1-424c-b438-4e96e5e4786e",
+          "vm_minutes": 4.605603110790253
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+          "vm_minutes": 3.532468052705129
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "a5bbbcd5-b398-4c91-83d4-55e1e31bbb81",
+          "vm_minutes": 3.394942311445872
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6",
+          "vm_minutes": 3.732246772448222
+        },
+        {
+          "attempts": 1,
+          "domain": "vlc",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "d06f0d4d-2cd5-4ede-8de9-598629438c6e",
+          "vm_minutes": 3.5804984092712404
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "276cc624-87ea-4f08-ab93-f770e3790175",
+          "vm_minutes": 3.641528097788493
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 16,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "5e2d93d8-8ad0-4435-b150-1692aacaa994",
+          "vm_minutes": 3.6924098412195843
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+          "vm_minutes": 4.147693010171254
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 22,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+          "vm_minutes": 4.1446514368057255
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "9439a27b-18ae-42d8-9778-5f68f891805e",
+          "vm_minutes": 3.6027557571729023
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+          "vm_minutes": 3.610995856920878
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "c6bf789c-ba3a-4209-971d-b63abf0ab733",
+          "vm_minutes": 3.724381462732951
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae",
+          "vm_minutes": 3.581197472413381
+        },
+        {
+          "attempts": 1,
+          "domain": "vs_code",
+          "failures": [],
+          "http_8110": 8,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "ec71221e-ac43-46f9-89b8-ee7d80f7e1c5",
+          "vm_minutes": 3.4221489707628887
+        }
+      ],
+      "thread_profile": "16",
+      "threshold": null,
+      "unstarted": 0,
+      "vm_probe_report_sha256": "79b1b345d59852db37ed7686cbc24d180ec4407a22f6ab24012703310c68f7cf",
+      "vm_probe_run_commit": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+      "wall_seconds": 12686.430561065674,
+      "waves": 42
+    },
+    "B": {
+      "attempts": 10,
+      "breakdown": {
+        "domain": {
+          "chrome": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "gimp": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 5
+          }
+        },
+        "macro_category": {
+          "Daily": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "Prof.": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 5
+          }
+        },
+        "seen": {
+          "Seen": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "Unseen": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 5
+          }
+        }
+      },
+      "budget": {
+        "decisions": 25,
+        "environment_attempts": 30,
+        "max_actions_per_burst": 5,
+        "reobservations": 1,
+        "seconds": 1200,
+        "teacher_queries": 0
+      },
+      "concurrency": 2,
+      "cost_per_verified_full": {
+        "executed_actions": {
+          "denominator": 1,
+          "numerator": 274,
+          "rate": 274.0
+        },
+        "http_calls": {
+          "denominator": 1,
+          "numerator": 206,
+          "rate": 206.0
+        },
+        "returned_completion_tokens": {
+          "denominator": 1,
+          "numerator": 7744,
+          "rate": 7744.0
+        },
+        "returned_prompt_tokens": {
+          "denominator": 1,
+          "numerator": 937246,
+          "rate": 937246.0
+        },
+        "vm_minutes": {
+          "denominator": 1,
+          "numerator": 58.422476796309155,
+          "rate": 58.422476796309155
+        }
+      },
+      "first_ten": {
+        "checks": {
+          "alert_rate_below_35pct": true,
+          "controller_alerts_nonzero": true,
+          "post_alert_schema_at_least_90pct": true,
+          "scored_coverage_at_least_95pct": false,
+          "steady_mean_at_most_1800_ms": true,
+          "teacher_http_zero": true,
+          "ten_first_attempts": true,
+          "unscored_at_most_one": true
+        },
+        "metrics": {
+          "alerts_per_controller_opportunity": {
+            "denominator": 284,
+            "numerator": 60,
+            "rate": 0.2112676056338028
+          },
+          "budget_exhausted": 9,
+          "burst_guard_interruptions": 0,
+          "burst_truncated_rate": {
+            "denominator": 195,
+            "numerator": 12,
+            "rate": 0.06153846153846154
+          },
+          "cancelled_in_burst": 21,
+          "controller_burst_interruptions": 11,
+          "delivered_by_source": {
+            "burst_guard": 0,
+            "consecutive_probe": 5,
+            "model": 41,
+            "model+rule": 7,
+            "rule": 7
+          },
+          "detector_all_seconds": 297.6289847865701,
+          "emitted_by_source": {
+            "burst_guard": 0,
+            "consecutive_probe": 5,
+            "model": 41,
+            "model+rule": 7,
+            "rule": 7
+          },
+          "emitted_controller_alerts": 60,
+          "environment_attempts": 274,
+          "false_done": 0,
+          "http_8110": {
+            "calls": 206,
+            "completion_tokens": 7744,
+            "error": 0,
+            "interrupted": 0,
+            "missing_terminal": 0,
+            "prompt_tokens": 937246,
+            "returned": 206,
+            "tokens_unknown_requests": 0
+          },
+          "http_8112": {
+            "calls": 0,
+            "completion_tokens": 0,
+            "error": 0,
+            "interrupted": 0,
+            "missing_terminal": 0,
+            "prompt_tokens": 0,
+            "returned": 0,
+            "tokens_unknown_requests": 0
+          },
+          "k3_burst_guard_recovery": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "k3_recovery": {
+            "denominator": 60,
+            "numerator": 7,
+            "rate": 0.11666666666666667
+          },
+          "k3_short_followup": 9,
+          "k3_without_followup": 2,
+          "model_all_score_call_seconds": 296.7988327611238,
+          "model_ms_scored_all": {
+            "denominator": 257,
+            "numerator": 296798.8327611238,
+            "rate": 1154.8592714440613
+          },
+          "model_ms_steady": {
+            "denominator": 248,
+            "numerator": 219221.38651832938,
+            "rate": 883.957203702941
+          },
+          "operations_clipped_by_length": 113,
+          "post_controller_alert_schema": {
+            "denominator": 60,
+            "numerator": 60,
+            "rate": 1.0
+          },
+          "probe_windows": 10,
+          "real_executed_actions": 274,
+          "repeat_rate": {
+            "denominator": 274,
+            "numerator": 123,
+            "rate": 0.4489051094890511
+          },
+          "schema_valid_rate": {
+            "denominator": 206,
+            "numerator": 206,
+            "rate": 1.0
+          },
+          "scored_coverage": {
+            "denominator": 274,
+            "numerator": 257,
+            "rate": 0.9379562043795621
+          },
+          "scroll_false_interrupt_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "terminal_native_image_contract_failures": 0,
+          "undelivered_controller_alerts": 0,
+          "unverified_done": 0,
+          "vm_minutes": 58.422476796309155,
+          "wait_false_interrupt_rate": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          }
+        },
+        "outcomes": {
+          "binary_sr_all": {
+            "denominator": 10,
+            "numerator": 1,
+            "rate": 0.1
+          },
+          "binary_sr_scored": {
+            "denominator": 10,
+            "numerator": 1,
+            "rate": 0.1
+          },
+          "continuous_sr_all_missing_as_zero": {
+            "denominator": 10,
+            "numerator": 1.0,
+            "rate": 0.1
+          },
+          "continuous_sr_scored": {
+            "denominator": 10,
+            "numerator": 1.0,
+            "rate": 0.1
+          },
+          "env_unrecoverable": 0,
+          "full": 1,
+          "native_score_sum": 1.0,
+          "partial": 0,
+          "partial_credit_rate_all": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "scored": 10,
+          "tasks": 10,
+          "unscored": 0,
+          "unscored_including_unrecoverable": 0,
+          "zero": 9
+        },
+        "passed": false,
+        "terminal_native_image_contract_task_ids": []
+      },
+      "frame_contract": {
+        "attempts_with_telemetry": 10,
+        "initial_rejected_frames": 1,
+        "initial_valid_after_rejection": 1
+      },
+      "last_evidence_unix": 1796312731.8630333,
+      "metrics_all_attempts": {
+        "alerts_per_controller_opportunity": {
+          "denominator": 284,
+          "numerator": 60,
+          "rate": 0.2112676056338028
+        },
+        "budget_exhausted": 9,
+        "burst_guard_interruptions": 0,
+        "burst_truncated_rate": {
+          "denominator": 195,
+          "numerator": 12,
+          "rate": 0.06153846153846154
+        },
+        "cancelled_in_burst": 21,
+        "controller_burst_interruptions": 11,
+        "delivered_by_source": {
+          "burst_guard": 0,
+          "consecutive_probe": 5,
+          "model": 41,
+          "model+rule": 7,
+          "rule": 7
+        },
+        "detector_all_seconds": 297.6289847865701,
+        "emitted_by_source": {
+          "burst_guard": 0,
+          "consecutive_probe": 5,
+          "model": 41,
+          "model+rule": 7,
+          "rule": 7
+        },
+        "emitted_controller_alerts": 60,
+        "environment_attempts": 274,
+        "false_done": 0,
+        "http_8110": {
+          "calls": 206,
+          "completion_tokens": 7744,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 937246,
+          "returned": 206,
+          "tokens_unknown_requests": 0
+        },
+        "http_8112": {
+          "calls": 0,
+          "completion_tokens": 0,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 0,
+          "returned": 0,
+          "tokens_unknown_requests": 0
+        },
+        "k3_burst_guard_recovery": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "k3_recovery": {
+          "denominator": 60,
+          "numerator": 7,
+          "rate": 0.11666666666666667
+        },
+        "k3_short_followup": 9,
+        "k3_without_followup": 2,
+        "model_all_score_call_seconds": 296.7988327611238,
+        "model_ms_scored_all": {
+          "denominator": 257,
+          "numerator": 296798.8327611238,
+          "rate": 1154.8592714440613
+        },
+        "model_ms_steady": {
+          "denominator": 248,
+          "numerator": 219221.38651832938,
+          "rate": 883.957203702941
+        },
+        "operations_clipped_by_length": 113,
+        "post_controller_alert_schema": {
+          "denominator": 60,
+          "numerator": 60,
+          "rate": 1.0
+        },
+        "probe_windows": 10,
+        "real_executed_actions": 274,
+        "repeat_rate": {
+          "denominator": 274,
+          "numerator": 123,
+          "rate": 0.4489051094890511
+        },
+        "schema_valid_rate": {
+          "denominator": 206,
+          "numerator": 206,
+          "rate": 1.0
+        },
+        "scored_coverage": {
+          "denominator": 274,
+          "numerator": 257,
+          "rate": 0.9379562043795621
+        },
+        "scroll_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "terminal_native_image_contract_failures": 0,
+        "undelivered_controller_alerts": 0,
+        "unverified_done": 0,
+        "vm_minutes": 58.422476796309155,
+        "wait_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "metrics_canonical": {
+        "alerts_per_controller_opportunity": {
+          "denominator": 284,
+          "numerator": 60,
+          "rate": 0.2112676056338028
+        },
+        "budget_exhausted": 9,
+        "burst_guard_interruptions": 0,
+        "burst_truncated_rate": {
+          "denominator": 195,
+          "numerator": 12,
+          "rate": 0.06153846153846154
+        },
+        "cancelled_in_burst": 21,
+        "controller_burst_interruptions": 11,
+        "delivered_by_source": {
+          "burst_guard": 0,
+          "consecutive_probe": 5,
+          "model": 41,
+          "model+rule": 7,
+          "rule": 7
+        },
+        "detector_all_seconds": 297.6289847865701,
+        "emitted_by_source": {
+          "burst_guard": 0,
+          "consecutive_probe": 5,
+          "model": 41,
+          "model+rule": 7,
+          "rule": 7
+        },
+        "emitted_controller_alerts": 60,
+        "environment_attempts": 274,
+        "false_done": 0,
+        "http_8110": {
+          "calls": 206,
+          "completion_tokens": 7744,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 937246,
+          "returned": 206,
+          "tokens_unknown_requests": 0
+        },
+        "http_8112": {
+          "calls": 0,
+          "completion_tokens": 0,
+          "error": 0,
+          "interrupted": 0,
+          "missing_terminal": 0,
+          "prompt_tokens": 0,
+          "returned": 0,
+          "tokens_unknown_requests": 0
+        },
+        "k3_burst_guard_recovery": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "k3_recovery": {
+          "denominator": 60,
+          "numerator": 7,
+          "rate": 0.11666666666666667
+        },
+        "k3_short_followup": 9,
+        "k3_without_followup": 2,
+        "model_all_score_call_seconds": 296.7988327611238,
+        "model_ms_scored_all": {
+          "denominator": 257,
+          "numerator": 296798.8327611238,
+          "rate": 1154.8592714440613
+        },
+        "model_ms_steady": {
+          "denominator": 248,
+          "numerator": 219221.38651832938,
+          "rate": 883.957203702941
+        },
+        "operations_clipped_by_length": 113,
+        "post_controller_alert_schema": {
+          "denominator": 60,
+          "numerator": 60,
+          "rate": 1.0
+        },
+        "probe_windows": 10,
+        "real_executed_actions": 274,
+        "repeat_rate": {
+          "denominator": 274,
+          "numerator": 123,
+          "rate": 0.4489051094890511
+        },
+        "schema_valid_rate": {
+          "denominator": 206,
+          "numerator": 206,
+          "rate": 1.0
+        },
+        "scored_coverage": {
+          "denominator": 274,
+          "numerator": 257,
+          "rate": 0.9379562043795621
+        },
+        "scroll_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "terminal_native_image_contract_failures": 0,
+        "undelivered_controller_alerts": 0,
+        "unverified_done": 0,
+        "vm_minutes": 58.422476796309155,
+        "wait_false_interrupt_rate": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "outcomes": {
+        "binary_sr_all": {
+          "denominator": 10,
+          "numerator": 1,
+          "rate": 0.1
+        },
+        "binary_sr_scored": {
+          "denominator": 10,
+          "numerator": 1,
+          "rate": 0.1
+        },
+        "continuous_sr_all_missing_as_zero": {
+          "denominator": 10,
+          "numerator": 1.0,
+          "rate": 0.1
+        },
+        "continuous_sr_scored": {
+          "denominator": 10,
+          "numerator": 1.0,
+          "rate": 0.1
+        },
+        "env_unrecoverable": 0,
+        "full": 1,
+        "native_score_sum": 1.0,
+        "partial": 0,
+        "partial_credit_rate_all": {
+          "denominator": 10,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scored": 10,
+        "tasks": 10,
+        "unscored": 0,
+        "unscored_including_unrecoverable": 0,
+        "zero": 9
+      },
+      "receipt_sha256": {
+        "canary": "a30f0158cbb2e28f32e7d53235c5f67185f192c9522fcb76285b2e6aff885d54",
+        "canonical_index": "269d5b8a560751904ab245ec58370cf766b3f1255a3ea5fdc48eb131e4adf61e",
+        "run_config": "74b977ba347cea27915bd410725a2901f0927dfcb49d34ed93a7caf860f78df4"
+      },
+      "retries": 0,
+      "sampling_8110": {
+        "enable_thinking": false,
+        "max_tokens": 512,
+        "seed": 0,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "status": "stopped_first_ten",
+      "tasks": 10,
+      "tasks_detail": [
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "vm_minutes": 8.783190063635509
+        },
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+          "vm_minutes": 5.022900390625
+        },
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+          "vm_minutes": 3.9316118399302167
+        },
+        {
+          "attempts": 1,
+          "domain": "chrome",
+          "failures": [],
+          "http_8110": 17,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+          "vm_minutes": 4.088186629613241
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+          "vm_minutes": 5.501493167877197
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 22,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+          "vm_minutes": 6.244940467675527
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 12,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "734d6579-c07d-47a8-9ae2-13339795476b",
+          "vm_minutes": 6.2821259578069055
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 16,
+          "http_8112": 0,
+          "outcome": "full",
+          "score": 1.0,
+          "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+          "vm_minutes": 5.869860418637594
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 14,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "7a4deb26-d57d-4ea9-9a73-630f66a7b568",
+          "vm_minutes": 5.701064872741699
+        },
+        {
+          "attempts": 1,
+          "domain": "gimp",
+          "failures": [],
+          "http_8110": 25,
+          "http_8112": 0,
+          "outcome": "zero",
+          "score": 0.0,
+          "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+          "vm_minutes": 6.997102987766266
+        }
+      ],
+      "thread_profile": "16",
+      "threshold": 0.65,
+      "unstarted": 70,
+      "vm_probe_report_sha256": "79b1b345d59852db37ed7686cbc24d180ec4407a22f6ab24012703310c68f7cf",
+      "vm_probe_run_commit": "759136eea3079c3c31725ef7a2e4d202a42d66ef",
+      "wall_seconds": 2006.549554824829,
+      "waves": 5
+    }
+  },
+  "interpretation": {
+    "formal_frames": "On the repaired commit the same two task IDs had an initial 1280x800 frame and a valid 1920x1080 image on the first public retry, in A (GIMP) and B (Chrome) respectively.",
+    "historical_frames": "Neither rejected historical image from 759136e was retained. Their exact dimensions, duration and individual root causes cannot be established retrospectively.",
+    "scope": "B stopped after its first ten tasks. The matched first-ten outcomes are descriptive. A paired 80-task estimate is unavailable."
+  },
+  "paired": null,
+  "published_frame_evidence_sha256": {
+    "stage3a_frame_validation.json": "d02d8f979767dc98833f35b4550af091209e8c6796219a53b4b2c6963fdb475e",
+    "stage3a_legacy_frame_forensics.json": "9bdfbbef9a9597b27279bb890b888bb169ee18a66673cac74c77cf8f8b5ff005"
+  },
+  "run_commit": "83a479f0fb55ec960fc6966080975fd267c77b82",
+  "status": "canary_stop_B",
+  "terminal_evidence": {
+    "formal_container_lifecycles": {
+      "A": {
+        "exact_id_removed_with_volumes": 82,
+        "kvm_created": 82
+      },
+      "B": {
+        "exact_id_removed_with_volumes": 10,
+        "kvm_created": 10
+      }
+    },
+    "last_wave_after_cleanup": {
+      "additional_containers": 0,
+      "additional_running": 0,
+      "available_ram_bytes": 52669005824,
+      "baseline_all_present": true,
+      "baseline_states_match": true,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "listener_8110": true,
+      "listener_8112": true,
+      "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146",
+      "root_free_bytes": 7785938944,
+      "running_count": 37,
+      "time_utc": "2026-12-03T15:45:31.847981+00:00",
+      "total_count": 40
+    },
+    "monitor_jsonl_sha256": "57d32bec47747f769585e604b245d7f08596e01d67a570032af1156e0b129597",
+    "monitor_sample_period_seconds": 30,
+    "monitor_summary": {
+      "event": "end",
+      "max_extra_containers": 2,
+      "min_available_ram_bytes": 42153107456,
+      "min_root_free_bytes": 7785934848,
+      "samples": 490,
+      "samples_with_issues": 0,
+      "status_received": true,
+      "supervisor_status": "stopped",
+      "telemetry_errors": 0,
+      "utc": "2026-12-03T15:46:00.111897+00:00"
+    },
+    "stop_time_monitor": {
+      "additional_containers": 0,
+      "additional_running": 0,
+      "available_ram_bytes": 52682731520,
+      "baseline_all_present": true,
+      "baseline_states_match": true,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "issues": [],
+      "listener_8110": true,
+      "listener_8112": true,
+      "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146",
+      "root_free_bytes": 7785934848,
+      "running_count": 37,
+      "supervisor_alive": false,
+      "supervisor_status": "stopped",
+      "total_count": 40,
+      "utc": "2026-12-03T15:45:59.889518+00:00"
+    },
+    "supervisor_stopped_utc": "2026-12-03T15:45:36.713336+00:00"
+  },
+  "test_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd"
+}
