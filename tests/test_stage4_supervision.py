@@ -70,3 +70,92 @@ def test_gpu_boundaries_are_phase_specific():
     with pytest.raises(RuntimeError):check_resources(row,[4])
     gpu[7]=1
     with pytest.raises(RuntimeError):check_resources(row,[3])
+
+@pytest.mark.parametrize("mode", ["native", "merged"])
+def test_vllm_service_uses_short_literal_rpc_address_in_its_private_directory(monkeypatch,tmp_path,mode):
+    from types import SimpleNamespace
+    import uuid
+
+    ipc=tmp_path/("data_disk_job_"*8)/"rpc"
+    ipc.mkdir(parents=True)
+    receipt_dir=tmp_path/"launch"
+    receipt_dir.mkdir()
+    original={"VLLM_RPC_BASE_PATH":str(ipc.parent),"TMPDIR":str(ipc.parent)}
+    calls=[]
+    proc=SimpleNamespace(pid=9501,poll=lambda:17,returncode=17)
+    def spawn(argv,**kwargs):
+        calls.append(kwargs)
+        return proc
+    monkeypatch.setattr(serving.subprocess,"Popen",spawn)
+    stopped=[]
+    monkeypatch.setattr(serving,"stop_group",stopped.append)
+    with pytest.raises(RuntimeError,match="startup exited 17"):
+        serving.start_and_identify(tmp_path/"model",tmp_path/"lora" if mode=="native" else None,receipt_dir,original,ipc)
+    call,=calls
+    suffix=str(uuid.uuid4())
+    assert len(bytes(ipc/suffix))>107
+    wire=call["env"]["VLLM_RPC_BASE_PATH"]+"/"+suffix
+    assert len(wire.encode())==38 and (call["cwd"]/wire).resolve()==ipc/suffix
+    assert call["env"]["TMPDIR"]==original["TMPDIR"] and original["VLLM_RPC_BASE_PATH"]==str(ipc.parent)
+    assert stopped==[proc]
+    receipt=json.loads((receipt_dir/(mode+"_pid.json")).read_text())
+    assert receipt["cwd"]==str(ipc) and receipt["rpc_base_path"]=="."
+
+
+@pytest.mark.parametrize("evaluation_status", [0,7])
+def test_reload_cleanup_and_frozen_evaluator_identity(monkeypatch,tmp_path,evaluation_status):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    base=tmp_path/"base"
+    adapter=tmp_path/"adapter"
+    reserved=tmp_path/"tmp";reserved.mkdir()
+    frozen=tmp_path/"stage4_pipeline/code"
+    script=frozen/"scripts/stage4_collect.py"
+    script.parent.mkdir(parents=True)
+    script.write_text("# frozen evaluator\n")
+    output=tmp_path/"receipt"
+    monkeypatch.setattr(serving,"PAPER",tmp_path)
+    monkeypatch.setattr(serving,"output_path",lambda p:p)
+    monkeypatch.setattr(serving,"host_sample",lambda:{})
+    monkeypatch.setattr(serving,"check_resources",lambda *_:None)
+    monkeypatch.setattr(serving,"port_free",lambda:None)
+    monkeypatch.setattr(serving,"clean_inventory",lambda:{"exact_ids":True})
+    monkeypatch.setattr(serving,"model_path",lambda _:base)
+    monkeypatch.setattr(serving,"adapter_proof",lambda *_:(adapter,dict(adapter_sha256="A",adapter_config_sha256="C",base_weight_index_sha256="B")))
+    monkeypatch.setattr(serving,"native_support",lambda:dict(inherits_qwen3vl_lora=True,packed_linear_attention_lora=True))
+    monkeypatch.setattr(serving,"data_env",lambda:{"VLLM_RPC_BASE_PATH":str(reserved)})
+    monkeypatch.setattr(serving,"ResourceMonitor",lambda *_:nullcontext(SimpleNamespace(summary=lambda:{})))
+    server=SimpleNamespace(pid=9126)
+    ipc_dirs=[]
+    def start(model,a,out,env,ipc):
+        assert ipc.parent==reserved and ipc.stat().st_mode & 0o077 == 0 and out==output
+        ipc_dirs.append(ipc)
+        (ipc/"socket_from_this_service").touch()
+        return server,{"id":"stage4-student"}
+    monkeypatch.setattr(serving,"start_and_identify",start)
+    stopped=[]
+    monkeypatch.setattr(serving,"stop_group",stopped.append)
+    def idle():
+        assert stopped==[server] and ipc_dirs[0].is_dir()
+        return {"idle":True}
+    monkeypatch.setattr(serving,"wait_idle",idle)
+    eval_args=["eval","--published-commit","f"*40]
+    def spawn(argv,**kwargs):
+        assert kwargs["cwd"]==output and kwargs["env"]["PYTHONPATH"]==str(frozen)
+        assert kwargs["env"]["CUDA_VISIBLE_DEVICES"]=="" and kwargs["env"]["VLLM_RPC_BASE_PATH"]==str(reserved)
+        assert argv[3:]==[str(script),*eval_args]
+        return SimpleNamespace(wait=lambda:evaluation_status)
+    monkeypatch.setattr(serving.subprocess,"Popen",spawn)
+    other=reserved/"unrelated";other.touch()
+    if evaluation_status:
+        with pytest.raises(RuntimeError,match="GUI evaluator exited"):
+            serving.run(tmp_path/"manifest",output,"auto",eval_args)
+    else:
+        serving.run(tmp_path/"manifest",output,"auto",eval_args)
+    result=json.loads((output/"eval_launch.json").read_text())
+    assert result["removed_rpc_directory"] is True and result["port_released"] is True
+    assert result["evaluation_script_sha256"]==serving.sha(script)
+    assert result["controller_sha256"]==serving.sha(Path(serving.__file__))
+    assert result.get("evaluation_exit_status")== (None if evaluation_status else 0)
+    assert not ipc_dirs[0].exists() and other.exists()

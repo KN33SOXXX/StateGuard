@@ -124,7 +124,7 @@ def merge_child(model,adapter,where):
     merged.save_pretrained(where,safe_serialization=True,max_shard_size="3GB")
     AutoProcessor.from_pretrained(model,local_files_only=True).save_pretrained(where)
 
-def start_and_identify(model,adapter,out,env):
+def start_and_identify(model,adapter,out,env,rpc_dir):
     active=adapter or model
     mode="native" if adapter else "merged"
     log=out/(mode+"_service.log")
@@ -133,8 +133,12 @@ def start_and_identify(model,adapter,out,env):
     ready=False
     try:
         with log.open("x") as handle:
-            proc=subprocess.Popen(args,env=env,cwd=out,stdout=handle,stderr=subprocess.STDOUT,start_new_session=True)
-        save(out/(mode+"_pid.json"),dict(pid=proc.pid,pgid=proc.pid,args=args,gpu=4))
+            # vLLM 0.25.1 appends a UUID to this literal string. An absolute
+            # data-disk path plus the UUID exceeds Linux sockaddr_un.sun_path.
+            proc=subprocess.Popen(args,env=dict(env,VLLM_RPC_BASE_PATH="."),cwd=rpc_dir,
+                                  stdout=handle,stderr=subprocess.STDOUT,start_new_session=True)
+        save(out/(mode+"_pid.json"),dict(pid=proc.pid,pgid=proc.pid,args=args,gpu=4,
+                                        cwd=str(rpc_dir),rpc_base_path="."))
         opener=build_opener(ProxyHandler({}))
         end=time.monotonic()+900
         while time.monotonic()<end:
@@ -180,15 +184,23 @@ def run(manifest,out,mode,evaluation):
     out.mkdir(parents=True,exist_ok=False)
     proc=child=None
     merged=None
+    rpc_dir=None
+    eval_checkout=PAPER/"stage4_pipeline/code"
+    eval_script=eval_checkout/"scripts/stage4_collect.py"
     launch=dict(support=support,adapter_sha256=info["adapter_sha256"],adapter_config_sha256=info["adapter_config_sha256"],
-                base=str(base),port=PORT,gpu=4,teacher_enabled=False,original_inventory=original)
+                base=str(base),port=PORT,gpu=4,teacher_enabled=False,original_inventory=original,
+                controller_sha256=sha(Path(__file__)),evaluation_checkout=str(eval_checkout),
+                evaluation_script_sha256=sha(eval_script))
     save(out/"eval_launch.json",launch)
     env=data_env()
     try:
         with ResourceMonitor(out,[4]) as mon:
+            rpc_dir=Path(tempfile.mkdtemp(prefix="vllm_rpc_",dir=output_path(PAPER/"tmp")))
+            launch.update(rpc_directory=str(rpc_dir),rpc_base_path=".",removed_rpc_directory=False)
+            save(out/"eval_launch.json",launch)
             if mode!="merged" and use_native:
                 try:
-                    proc,card=start_and_identify(base,adapter,out,env)
+                    proc,card=start_and_identify(base,adapter,out,env,rpc_dir)
                 except RuntimeError as exc:
                     log=(out/"native_service.log").read_text(errors="replace")[-100000:]
                     # Only native adapter incompatibility permits the merge fallback.
@@ -207,7 +219,7 @@ def run(manifest,out,mode,evaluation):
                 child=None
                 files=weight_files(merged)
                 launch.update(mode="merged",loaded_files_sha256=files,loaded_weights_sha256=digest(files))
-                proc,card=start_and_identify(merged,None,out,env)
+                proc,card=start_and_identify(merged,None,out,env,rpc_dir)
             else:
                 launch.update(mode="native",loaded_weights_sha256=info["adapter_sha256"],
                               base_weight_index_sha256=info["base_weight_index_sha256"])
@@ -215,8 +227,8 @@ def run(manifest,out,mode,evaluation):
             save(out/"eval_launch.json",launch)
             gpu_env=dict(env,CUDA_VISIBLE_DEVICES="",DAGGER_TEACHER_ENABLED="0")
             # The GUI evaluator imports its own native site packages from the GUI interpreter.
-            gpu_env["PYTHONPATH"]=str(Path(__file__).resolve().parents[1])
-            cmd=[str(GUI/"bin/python"),"-B","-u",str(Path(__file__).with_name("stage4_collect.py")),*evaluation]
+            gpu_env["PYTHONPATH"]=str(eval_checkout)
+            cmd=[str(GUI/"bin/python"),"-B","-u",str(eval_script),*evaluation]
             child=subprocess.Popen(cmd,cwd=out,env=gpu_env,start_new_session=True)
             status=child.wait()
             child=None
@@ -233,7 +245,10 @@ def run(manifest,out,mode,evaluation):
         finally:
             if merged is not None:
                 shutil.rmtree(merged)
-            launch.update(final_resources=wait_idle(),final_inventory=clean_inventory(),
+            idle=wait_idle()
+            if rpc_dir is not None:
+                shutil.rmtree(rpc_dir)
+            launch.update(final_resources=idle,final_inventory=clean_inventory(),removed_rpc_directory=rpc_dir is not None,
                           removed_temporary_merge=bool(merged),port_released=True)
             save(out/"eval_launch.json",launch)
     return launch
