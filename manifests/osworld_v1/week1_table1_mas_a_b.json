@@ -1,0 +1,3996 @@
+{
+  "definitions": {
+    "cost": "最终一次尝试决定每题成绩。全部尝试和重试计入成本，每次验证成功成本的分母为独立满分题数。",
+    "done": "报告中误 DONE 仅计声称完成且原生得分低于 1 的尝试。声称完成但没有原生分数的尝试单列。",
+    "imputation": "按端口、按字段，以正常完整返回请求的均值填充缺值。该情景估计对应计划中所称的估算上界，实际用量可能更高或更低。缺少正常返回样本时不作估计。",
+    "interruptions": "1200 秒预算中断计数仅采用明确标识的在途请求。无终态、其他传输错误和缺用量另列。",
+    "recovery": "中途恢复且记录不全的尝试按观察下界列示，独立标注缺证尝试数。总请求数未知时，不对总体 token 做均值插补。动作分子或分母可能遗漏时不报告精确重复率。",
+    "repeat": "Full MAS 按连续相同的原生 env.step 命令计数，含原生内部等待；A/B 沿用学生动作语义等价口径。",
+    "success": "满分=1，部分分在 0 与 1 之间。总体分母固定为 80。连续得分对未评分给 0，另列仅有原生评分的均值。",
+    "time": "墙钟从正式队列最早一次尝试启动到最后尝试或容器清理结束。VM 分钟逐实例累加实际 start 至 removed 的生命周期。",
+    "tokens": "按端口对每个已观察的返回 token 字段求和，得到用量下界。存在缺值时精确总量为 null。"
+  },
+  "group_report_sha256": {
+    "A": "b7f7be78c0a0e9f26742d6ced664f70460033b45be80606edb94694f1ec208c7",
+    "B": "99c1b3dd6207730605a0edc675be989e76d462b5ff6b9a6879b8469934bca2b3",
+    "Full MAS": "7b812987012601740ec3dbe62a3c96250b8b327a319566bb849e325ea393d5c4"
+  },
+  "groups": {
+    "A": {
+      "all_attempt_behavior": {
+        "budget_exhausted": 78,
+        "environment_attempts": 2094,
+        "executed_actions": 2094,
+        "false_done": 0,
+        "repeat_rate": {
+          "denominator": 2094,
+          "numerator": 826,
+          "rate": 0.3944603629417383
+        },
+        "repeated_actions": 826,
+        "unverified_done": 0
+      },
+      "attempt_count": 82,
+      "breakdown": {
+        "domain": {
+          "chrome": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "gimp": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "libreoffice_calc": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "libreoffice_impress": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "libreoffice_writer": {
+            "binary_sr_all": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "binary_sr_scored": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 10,
+              "numerator": 1.0,
+              "rate": 0.1
+            },
+            "continuous_sr_scored": {
+              "denominator": 10,
+              "numerator": 1.0,
+              "rate": 0.1
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 10,
+            "tasks": 10,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "multi_apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "os": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 1,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 7
+          },
+          "thunderbird": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 6
+          },
+          "vlc": {
+            "binary_sr_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 7,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 7,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 7,
+            "tasks": 7,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 7
+          },
+          "vs_code": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          }
+        },
+        "macro_category": {
+          "Daily": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 17
+          },
+          "Multi-Apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "OS": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 1,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 7
+          },
+          "Office": {
+            "binary_sr_all": {
+              "denominator": 28,
+              "numerator": 1,
+              "rate": 0.03571428571428571
+            },
+            "binary_sr_scored": {
+              "denominator": 28,
+              "numerator": 1,
+              "rate": 0.03571428571428571
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 28,
+              "numerator": 1.0,
+              "rate": 0.03571428571428571
+            },
+            "continuous_sr_scored": {
+              "denominator": 28,
+              "numerator": 1.0,
+              "rate": 0.03571428571428571
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 28,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 28,
+            "tasks": 28,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 27
+          },
+          "Prof.": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 17
+          }
+        },
+        "seen": {
+          "Seen": {
+            "binary_sr_all": {
+              "denominator": 72,
+              "numerator": 3,
+              "rate": 0.041666666666666664
+            },
+            "binary_sr_scored": {
+              "denominator": 71,
+              "numerator": 3,
+              "rate": 0.04225352112676056
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 72,
+              "numerator": 3.0,
+              "rate": 0.041666666666666664
+            },
+            "continuous_sr_scored": {
+              "denominator": 71,
+              "numerator": 3.0,
+              "rate": 0.04225352112676056
+            },
+            "env_unrecoverable": 1,
+            "full": 3,
+            "native_score_sum": 3.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 72,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 71,
+            "tasks": 72,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 68
+          },
+          "Unseen": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          }
+        }
+      },
+      "calibration_sha256": "9b0288e7a37e768572835b4782ab98d2ae21482105380da7beda3262d419a4af",
+      "canonical_behavior": {
+        "budget_exhausted": 78,
+        "environment_attempts": 2088,
+        "executed_actions": 2088,
+        "false_done": 0,
+        "repeat_rate": {
+          "denominator": 2088,
+          "numerator": 826,
+          "rate": 0.3955938697318008
+        },
+        "repeated_actions": 826,
+        "unverified_done": 0
+      },
+      "concurrency": 2,
+      "cost_per_verified_full": {
+        "8110_completion_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 55898,
+          "rate": 18632.666666666668
+        },
+        "8110_http_calls": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 1498,
+          "rate": 499.3333333333333
+        },
+        "8110_prompt_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 7090789,
+          "rate": 2363596.3333333335
+        },
+        "8112_completion_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "8112_http_calls": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "8112_prompt_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "executed_actions": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 2094,
+          "rate": 698.0
+        },
+        "http_calls": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 1498,
+          "rate": 499.3333333333333
+        },
+        "vm_minutes": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 361.72915075620017,
+          "rate": 120.57638358540005
+        },
+        "wall_seconds": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 12686.430561065674,
+          "rate": 4228.810187021892
+        }
+      },
+      "episode_limits": {
+        "decisions": 25,
+        "environment_attempts": 30,
+        "max_actions_per_burst": 5,
+        "reobservations": 1,
+        "seconds": 1200,
+        "takeover_actions": 0,
+        "takeover_events": 0,
+        "teacher_queries": 0
+      },
+      "group": "A",
+      "http": {
+        "8110": {
+          "calls": 1498,
+          "completion_tokens": {
+            "exact_total": 55898,
+            "observed_lower_bound": 55898
+          },
+          "interrupted_requests_count": null,
+          "prompt_tokens": {
+            "exact_total": 7090789,
+            "observed_lower_bound": 7090789
+          },
+          "tokens_unknown_requests": 0,
+          "transport_interrupted": 0
+        },
+        "8112": {
+          "calls": 0,
+          "completion_tokens": {
+            "exact_total": 0,
+            "observed_lower_bound": 0
+          },
+          "interrupted_requests_count": null,
+          "prompt_tokens": {
+            "exact_total": 0,
+            "observed_lower_bound": 0
+          },
+          "tokens_unknown_requests": 0,
+          "transport_interrupted": 0
+        }
+      },
+      "modernbert": {
+        "enabled": false,
+        "mean_ms": null,
+        "model_seconds": 0.0,
+        "scored_steps": 0,
+        "steady_mean_ms": null,
+        "steady_steps": 0
+      },
+      "outcomes": {
+        "binary_sr_all": {
+          "denominator": 80,
+          "numerator": 3,
+          "rate": 0.0375
+        },
+        "binary_sr_scored": {
+          "denominator": 79,
+          "numerator": 3,
+          "rate": 0.0379746835443038
+        },
+        "continuous_sr_all_missing_as_zero": {
+          "denominator": 80,
+          "numerator": 3.0,
+          "rate": 0.0375
+        },
+        "continuous_sr_scored": {
+          "denominator": 79,
+          "numerator": 3.0,
+          "rate": 0.0379746835443038
+        },
+        "env_unrecoverable": 1,
+        "full": 3,
+        "native_score_sum": 3.0,
+        "partial": 0,
+        "partial_credit_rate_all": {
+          "denominator": 80,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scored": 79,
+        "tasks": 80,
+        "unscored": 0,
+        "unscored_including_unrecoverable": 1,
+        "zero": 76
+      },
+      "run_commit": "83a479f0fb55ec960fc6966080975fd267c77b82",
+      "service_sampling": {
+        "8110": {
+          "enable_thinking": false,
+          "enabled": true,
+          "max_tokens": 512,
+          "model": "Qwen/Qwen3.5-9B",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 1.0
+        },
+        "8112": {
+          "enable_thinking": false,
+          "enabled": false,
+          "max_tokens": 512,
+          "model": "Qwen/Qwen3.5-27B",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 1.0
+        }
+      },
+      "task_count": 80,
+      "thread_profile": "16",
+      "vm_minutes": 361.72915075620017,
+      "wall_seconds": 12686.430561065674
+    },
+    "B": {
+      "all_attempt_behavior": {
+        "budget_exhausted": 77,
+        "environment_attempts": 2158,
+        "executed_actions": 2157,
+        "false_done": 1,
+        "repeat_rate": {
+          "denominator": 2157,
+          "numerator": 810,
+          "rate": 0.37552155771905427
+        },
+        "repeated_actions": 810,
+        "unverified_done": 0
+      },
+      "attempt_count": 83,
+      "breakdown": {
+        "domain": {
+          "chrome": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "gimp": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 7
+          },
+          "libreoffice_calc": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "libreoffice_impress": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          },
+          "libreoffice_writer": {
+            "binary_sr_all": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 10,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 10,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 10,
+            "tasks": 10,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 10
+          },
+          "multi_apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "os": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 1,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 7
+          },
+          "thunderbird": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 6
+          },
+          "vlc": {
+            "binary_sr_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 7,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 7,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 7,
+            "tasks": 7,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 7
+          },
+          "vs_code": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 9
+          }
+        },
+        "macro_category": {
+          "Daily": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 17
+          },
+          "Multi-Apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 8
+          },
+          "OS": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 1,
+              "rate": 0.1111111111111111
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 1.0,
+              "rate": 0.1111111111111111
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 1,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 7
+          },
+          "Office": {
+            "binary_sr_all": {
+              "denominator": 28,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 28,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 28,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 28,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 0,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 28,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 28,
+            "tasks": 28,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 28
+          },
+          "Prof.": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 1,
+              "rate": 0.058823529411764705
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 1,
+              "rate": 0.058823529411764705
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 1.0,
+              "rate": 0.058823529411764705
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 1.0,
+              "rate": 0.058823529411764705
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 16
+          }
+        },
+        "seen": {
+          "Seen": {
+            "binary_sr_all": {
+              "denominator": 72,
+              "numerator": 2,
+              "rate": 0.027777777777777776
+            },
+            "binary_sr_scored": {
+              "denominator": 71,
+              "numerator": 2,
+              "rate": 0.028169014084507043
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 72,
+              "numerator": 2.0,
+              "rate": 0.027777777777777776
+            },
+            "continuous_sr_scored": {
+              "denominator": 71,
+              "numerator": 2.0,
+              "rate": 0.028169014084507043
+            },
+            "env_unrecoverable": 1,
+            "full": 2,
+            "native_score_sum": 2.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 72,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 71,
+            "tasks": 72,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 69
+          },
+          "Unseen": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 1,
+              "rate": 0.125
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 1.0,
+              "rate": 0.125
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 7
+          }
+        }
+      },
+      "calibration_sha256": "9b0288e7a37e768572835b4782ab98d2ae21482105380da7beda3262d419a4af",
+      "canary": {
+        "continuation_recorded": true,
+        "detector_scored_coverage": {
+          "denominator": 274,
+          "numerator": 257,
+          "rate": 0.9379562043795621
+        },
+        "failed_checks": [
+          "scored_coverage_at_least_95pct"
+        ],
+        "passed": false,
+        "sha256": "a30f0158cbb2e28f32e7d53235c5f67185f192c9522fcb76285b2e6aff885d54"
+      },
+      "canonical_behavior": {
+        "budget_exhausted": 77,
+        "environment_attempts": 2151,
+        "executed_actions": 2150,
+        "false_done": 1,
+        "repeat_rate": {
+          "denominator": 2150,
+          "numerator": 810,
+          "rate": 0.3767441860465116
+        },
+        "repeated_actions": 810,
+        "unverified_done": 0
+      },
+      "concurrency": 2,
+      "cost_per_verified_full": {
+        "8110_completion_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 65961,
+          "rate": 21987.0
+        },
+        "8110_http_calls": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 1547,
+          "rate": 515.6666666666666
+        },
+        "8110_prompt_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 7482551,
+          "rate": 2494183.6666666665
+        },
+        "8112_completion_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "8112_http_calls": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "8112_prompt_tokens_lower_bound": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "executed_actions": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 2157,
+          "rate": 719.0
+        },
+        "http_calls": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 1547,
+          "rate": 515.6666666666666
+        },
+        "vm_minutes": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 421.93401836951574,
+          "rate": 140.64467278983858
+        },
+        "wall_seconds": {
+          "denominator": 3,
+          "lower_bound_only": false,
+          "numerator": 61146.42302751541,
+          "rate": 20382.141009171803
+        }
+      },
+      "episode_limits": {
+        "decisions": 25,
+        "environment_attempts": 30,
+        "max_actions_per_burst": 5,
+        "reobservations": 1,
+        "seconds": 1200,
+        "takeover_actions": 0,
+        "takeover_events": 0,
+        "teacher_queries": 0
+      },
+      "group": "B",
+      "http": {
+        "8110": {
+          "calls": 1547,
+          "completion_tokens": {
+            "exact_total": 65961,
+            "observed_lower_bound": 65961
+          },
+          "interrupted_requests_count": null,
+          "prompt_tokens": {
+            "exact_total": 7482551,
+            "observed_lower_bound": 7482551
+          },
+          "tokens_unknown_requests": 0,
+          "transport_interrupted": 0
+        },
+        "8112": {
+          "calls": 0,
+          "completion_tokens": {
+            "exact_total": 0,
+            "observed_lower_bound": 0
+          },
+          "interrupted_requests_count": null,
+          "prompt_tokens": {
+            "exact_total": 0,
+            "observed_lower_bound": 0
+          },
+          "tokens_unknown_requests": 0,
+          "transport_interrupted": 0
+        }
+      },
+      "modernbert": {
+        "enabled": true,
+        "mean_ms": 1149.1781789556696,
+        "model_seconds": 2455.793768428266,
+        "scored_steps": 2137,
+        "steady_mean_ms": 934.6720562832872,
+        "steady_steps": 2056
+      },
+      "outcomes": {
+        "binary_sr_all": {
+          "denominator": 80,
+          "numerator": 3,
+          "rate": 0.0375
+        },
+        "binary_sr_scored": {
+          "denominator": 79,
+          "numerator": 3,
+          "rate": 0.0379746835443038
+        },
+        "continuous_sr_all_missing_as_zero": {
+          "denominator": 80,
+          "numerator": 3.0,
+          "rate": 0.0375
+        },
+        "continuous_sr_scored": {
+          "denominator": 79,
+          "numerator": 3.0,
+          "rate": 0.0379746835443038
+        },
+        "env_unrecoverable": 1,
+        "full": 3,
+        "native_score_sum": 3.0,
+        "partial": 0,
+        "partial_credit_rate_all": {
+          "denominator": 80,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scored": 79,
+        "tasks": 80,
+        "unscored": 0,
+        "unscored_including_unrecoverable": 1,
+        "zero": 76
+      },
+      "run_commit": "83a479f0fb55ec960fc6966080975fd267c77b82",
+      "service_sampling": {
+        "8110": {
+          "enable_thinking": false,
+          "enabled": true,
+          "max_tokens": 512,
+          "model": "Qwen/Qwen3.5-9B",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 1.0
+        },
+        "8112": {
+          "enable_thinking": false,
+          "enabled": false,
+          "max_tokens": 512,
+          "model": "Qwen/Qwen3.5-27B",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 1.0
+        }
+      },
+      "task_count": 80,
+      "thread_profile": "16",
+      "vm_minutes": 421.93401836951574,
+      "wall_seconds": 61146.42302751541
+    },
+    "Full MAS": {
+      "all_attempt_behavior": {
+        "budget_exhausted": 58,
+        "decisions": 1013,
+        "environment_attempts": 1041,
+        "executed_actions": 1033,
+        "false_done": 2,
+        "measurement_bounds": {
+          "budget_exhausted": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 58,
+            "observed_lower_bound": 58
+          },
+          "decisions": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 1013,
+            "observed_lower_bound": 1013
+          },
+          "environment_attempts": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 1041,
+            "observed_lower_bound": 1041
+          },
+          "executed_actions": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 1033,
+            "observed_lower_bound": 1033
+          },
+          "false_done": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 2,
+            "observed_lower_bound": 2
+          },
+          "repeated_actions": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 159,
+            "observed_lower_bound": 159
+          },
+          "unverified_done": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 0,
+            "observed_lower_bound": 0
+          },
+          "vm_seconds": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 93257.45283770561,
+            "observed_lower_bound": 93257.45283770561
+          }
+        },
+        "repeat_rate": {
+          "denominator": 1033,
+          "numerator": 159,
+          "rate": 0.15392061955469508
+        },
+        "repeated_actions": 159,
+        "unverified_done": 0,
+        "vm_seconds": 93257.45283770561
+      },
+      "attempt_count": 88,
+      "breakdown": {
+        "domain": {
+          "chrome": {
+            "binary_sr_all": {
+              "denominator": 4,
+              "numerator": 3,
+              "rate": 0.75
+            },
+            "binary_sr_scored": {
+              "denominator": 4,
+              "numerator": 3,
+              "rate": 0.75
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 4,
+              "numerator": 3.0,
+              "rate": 0.75
+            },
+            "continuous_sr_scored": {
+              "denominator": 4,
+              "numerator": 3.0,
+              "rate": 0.75
+            },
+            "env_unrecoverable": 0,
+            "full": 3,
+            "native_score_sum": 3.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 4,
+            "tasks": 4,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 1
+          },
+          "gimp": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 4.0,
+              "rate": 0.5
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 4.0,
+              "rate": 0.5
+            },
+            "env_unrecoverable": 0,
+            "full": 4,
+            "native_score_sum": 4.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "libreoffice_calc": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 4,
+              "rate": 0.4444444444444444
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 4.0,
+              "rate": 0.4444444444444444
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 4.0,
+              "rate": 0.5
+            },
+            "env_unrecoverable": 1,
+            "full": 4,
+            "native_score_sum": 4.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 4
+          },
+          "libreoffice_impress": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 6,
+              "rate": 0.6666666666666666
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 6,
+              "rate": 0.6666666666666666
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 6.0,
+              "rate": 0.6666666666666666
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 6.0,
+              "rate": 0.6666666666666666
+            },
+            "env_unrecoverable": 0,
+            "full": 6,
+            "native_score_sum": 6.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 3
+          },
+          "libreoffice_writer": {
+            "binary_sr_all": {
+              "denominator": 10,
+              "numerator": 3,
+              "rate": 0.3
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 3,
+              "rate": 0.3333333333333333
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 10,
+              "numerator": 3.0,
+              "rate": 0.3
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 3.0,
+              "rate": 0.3333333333333333
+            },
+            "env_unrecoverable": 1,
+            "full": 3,
+            "native_score_sum": 3.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 10,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 6
+          },
+          "multi_apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 1,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 8
+          },
+          "os": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 5,
+              "rate": 0.5555555555555556
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 5,
+              "rate": 0.5555555555555556
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 5.0,
+              "rate": 0.5555555555555556
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 5.0,
+              "rate": 0.5555555555555556
+            },
+            "env_unrecoverable": 0,
+            "full": 5,
+            "native_score_sum": 5.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "thunderbird": {
+            "binary_sr_all": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "binary_sr_scored": {
+              "denominator": 6,
+              "numerator": 1,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "continuous_sr_scored": {
+              "denominator": 6,
+              "numerator": 1.0,
+              "rate": 0.16666666666666666
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 6,
+            "tasks": 6,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 5
+          },
+          "vlc": {
+            "binary_sr_all": {
+              "denominator": 7,
+              "numerator": 1,
+              "rate": 0.14285714285714285
+            },
+            "binary_sr_scored": {
+              "denominator": 7,
+              "numerator": 1,
+              "rate": 0.14285714285714285
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 7,
+              "numerator": 1.0,
+              "rate": 0.14285714285714285
+            },
+            "continuous_sr_scored": {
+              "denominator": 7,
+              "numerator": 1.0,
+              "rate": 0.14285714285714285
+            },
+            "env_unrecoverable": 0,
+            "full": 1,
+            "native_score_sum": 1.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 7,
+            "tasks": 7,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 6
+          },
+          "vs_code": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 2,
+              "rate": 0.2222222222222222
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 2,
+              "rate": 0.2222222222222222
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 2.0,
+              "rate": 0.2222222222222222
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 2.0,
+              "rate": 0.2222222222222222
+            },
+            "env_unrecoverable": 0,
+            "full": 2,
+            "native_score_sum": 2.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 7
+          }
+        },
+        "macro_category": {
+          "Daily": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 5,
+              "rate": 0.29411764705882354
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 5,
+              "rate": 0.29411764705882354
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 5.0,
+              "rate": 0.29411764705882354
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 5.0,
+              "rate": 0.29411764705882354
+            },
+            "env_unrecoverable": 0,
+            "full": 5,
+            "native_score_sum": 5.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 12
+          },
+          "Multi-Apps": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 0.0,
+              "rate": 0.0
+            },
+            "env_unrecoverable": 1,
+            "full": 0,
+            "native_score_sum": 0.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 1,
+            "zero": 8
+          },
+          "OS": {
+            "binary_sr_all": {
+              "denominator": 9,
+              "numerator": 5,
+              "rate": 0.5555555555555556
+            },
+            "binary_sr_scored": {
+              "denominator": 9,
+              "numerator": 5,
+              "rate": 0.5555555555555556
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 9,
+              "numerator": 5.0,
+              "rate": 0.5555555555555556
+            },
+            "continuous_sr_scored": {
+              "denominator": 9,
+              "numerator": 5.0,
+              "rate": 0.5555555555555556
+            },
+            "env_unrecoverable": 0,
+            "full": 5,
+            "native_score_sum": 5.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 9,
+            "tasks": 9,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          },
+          "Office": {
+            "binary_sr_all": {
+              "denominator": 28,
+              "numerator": 13,
+              "rate": 0.4642857142857143
+            },
+            "binary_sr_scored": {
+              "denominator": 26,
+              "numerator": 13,
+              "rate": 0.5
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 28,
+              "numerator": 13.0,
+              "rate": 0.4642857142857143
+            },
+            "continuous_sr_scored": {
+              "denominator": 26,
+              "numerator": 13.0,
+              "rate": 0.5
+            },
+            "env_unrecoverable": 2,
+            "full": 13,
+            "native_score_sum": 13.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 28,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 26,
+            "tasks": 28,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 2,
+            "zero": 13
+          },
+          "Prof.": {
+            "binary_sr_all": {
+              "denominator": 17,
+              "numerator": 6,
+              "rate": 0.35294117647058826
+            },
+            "binary_sr_scored": {
+              "denominator": 17,
+              "numerator": 6,
+              "rate": 0.35294117647058826
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 17,
+              "numerator": 6.0,
+              "rate": 0.35294117647058826
+            },
+            "continuous_sr_scored": {
+              "denominator": 17,
+              "numerator": 6.0,
+              "rate": 0.35294117647058826
+            },
+            "env_unrecoverable": 0,
+            "full": 6,
+            "native_score_sum": 6.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 17,
+            "tasks": 17,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 11
+          }
+        },
+        "seen": {
+          "Seen": {
+            "binary_sr_all": {
+              "denominator": 72,
+              "numerator": 25,
+              "rate": 0.3472222222222222
+            },
+            "binary_sr_scored": {
+              "denominator": 69,
+              "numerator": 25,
+              "rate": 0.36231884057971014
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 72,
+              "numerator": 25.0,
+              "rate": 0.3472222222222222
+            },
+            "continuous_sr_scored": {
+              "denominator": 69,
+              "numerator": 25.0,
+              "rate": 0.36231884057971014
+            },
+            "env_unrecoverable": 3,
+            "full": 25,
+            "native_score_sum": 25.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 72,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 69,
+            "tasks": 72,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 3,
+            "zero": 44
+          },
+          "Unseen": {
+            "binary_sr_all": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "binary_sr_scored": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "continuous_sr_all_missing_as_zero": {
+              "denominator": 8,
+              "numerator": 4.0,
+              "rate": 0.5
+            },
+            "continuous_sr_scored": {
+              "denominator": 8,
+              "numerator": 4.0,
+              "rate": 0.5
+            },
+            "env_unrecoverable": 0,
+            "full": 4,
+            "native_score_sum": 4.0,
+            "partial": 0,
+            "partial_credit_rate_all": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "scored": 8,
+            "tasks": 8,
+            "unscored": 0,
+            "unscored_including_unrecoverable": 0,
+            "zero": 4
+          }
+        }
+      },
+      "canonical_behavior": {
+        "budget_exhausted": 56,
+        "decisions": 955,
+        "environment_attempts": 990,
+        "executed_actions": 982,
+        "false_done": 2,
+        "measurement_bounds": {
+          "budget_exhausted": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 56,
+            "observed_lower_bound": 56
+          },
+          "decisions": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 955,
+            "observed_lower_bound": 955
+          },
+          "environment_attempts": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 990,
+            "observed_lower_bound": 990
+          },
+          "executed_actions": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 982,
+            "observed_lower_bound": 982
+          },
+          "false_done": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 2,
+            "observed_lower_bound": 2
+          },
+          "repeated_actions": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 147,
+            "observed_lower_bound": 147
+          },
+          "unverified_done": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 0,
+            "observed_lower_bound": 0
+          },
+          "vm_seconds": {
+            "attempts_with_incomplete_progress": 0,
+            "exact_total": 86468.47102022171,
+            "observed_lower_bound": 86468.47102022171
+          }
+        },
+        "repeat_rate": {
+          "denominator": 982,
+          "numerator": 147,
+          "rate": 0.14969450101832993
+        },
+        "repeated_actions": 147,
+        "unverified_done": 0,
+        "vm_seconds": 86468.47102022171
+      },
+      "concurrency": 2,
+      "controller_commit": "3a22a28076a22064171a88fd6183c3af680099a3",
+      "controller_sources_sha256": {
+        "full_mas_queue.py": "deb97201fc3f360c1efeaf98caa1a6e94bec1897e690a3bfac3d8afbf434df5c",
+        "full_mas_role_profile.json": "91cfda5521e03be2e33cf16560a89292c10992f33b311089dacced85840af853",
+        "full_mas_sampling.py": "c58c7bad572f5fc78fe5b21aeb980bcfefd068d5de6fceb4d9337782f13843c4",
+        "full_mas_table.py": "f196ed8a37f63ecb1b2777a7c9c18b1a8b4afe992ae64d25e9ee2d2b1cfc15f8",
+        "full_mas_task.py": "9d0ea6268df7297f1b00779ec7c5804dca78727f46dbbee9a2ee16aae474b865"
+      },
+      "cost_per_verified_full": {
+        "8110_completion_tokens_lower_bound": {
+          "denominator": 29,
+          "lower_bound_only": true,
+          "numerator": 445980,
+          "rate": 15378.620689655172
+        },
+        "8110_http_calls": {
+          "denominator": 29,
+          "lower_bound_only": false,
+          "numerator": 2091,
+          "rate": 72.10344827586206
+        },
+        "8110_prompt_tokens_lower_bound": {
+          "denominator": 29,
+          "lower_bound_only": true,
+          "numerator": 21142546,
+          "rate": 729053.3103448276
+        },
+        "8112_completion_tokens_lower_bound": {
+          "denominator": 29,
+          "lower_bound_only": true,
+          "numerator": 716062,
+          "rate": 24691.793103448275
+        },
+        "8112_http_calls": {
+          "denominator": 29,
+          "lower_bound_only": false,
+          "numerator": 2131,
+          "rate": 73.48275862068965
+        },
+        "8112_prompt_tokens_lower_bound": {
+          "denominator": 29,
+          "lower_bound_only": true,
+          "numerator": 11641268,
+          "rate": 401423.0344827586
+        },
+        "executed_actions": {
+          "denominator": 29,
+          "lower_bound_only": false,
+          "numerator": 1033,
+          "rate": 35.62068965517241
+        },
+        "http_calls": {
+          "denominator": 29,
+          "lower_bound_only": false,
+          "numerator": 4222,
+          "rate": 145.58620689655172
+        },
+        "vm_minutes": {
+          "denominator": 29,
+          "lower_bound_only": false,
+          "numerator": 1554.290880628427,
+          "rate": 53.596237263049204
+        },
+        "wall_seconds": {
+          "denominator": 29,
+          "lower_bound_only": false,
+          "numerator": 53710.81160545349,
+          "rate": 1852.0969519121893
+        }
+      },
+      "episode_limits": {
+        "decisions": 25,
+        "environment_attempts": 30,
+        "native_scoring_cleanup_seconds": 120,
+        "seconds": 1200
+      },
+      "group": "Full MAS",
+      "http": {
+        "8110": {
+          "attempts_with_incomplete_dispatch": 0,
+          "calls": 2091,
+          "completion_tokens": {
+            "exact_total": null,
+            "mean_imputed_total": 449635.5737704918,
+            "normal_return_mean": 215.0337512054002,
+            "observed_lower_bound": 445980,
+            "requests_missing_field": 17
+          },
+          "dispatch_count_complete": true,
+          "exact_calls": 2091,
+          "http_error": 0,
+          "interrupted_requests_count": 17,
+          "interruption_count_complete": true,
+          "missing_usage_calls": 17,
+          "normal_complete_calls": 2074,
+          "prompt_tokens": {
+            "exact_total": null,
+            "mean_imputed_total": 21315845.557377048,
+            "normal_return_mean": 10194.091610414658,
+            "observed_lower_bound": 21142546,
+            "requests_missing_field": 17
+          },
+          "returned": 2074,
+          "sampling_unmatched_count": 0,
+          "send_error": 17,
+          "streaming_calls": 0,
+          "unfinished": 0
+        },
+        "8112": {
+          "attempts_with_incomplete_dispatch": 0,
+          "calls": 2131,
+          "completion_tokens": {
+            "exact_total": null,
+            "mean_imputed_total": 726978.6193425441,
+            "normal_return_mean": 341.14435445450215,
+            "observed_lower_bound": 716062,
+            "requests_missing_field": 32
+          },
+          "dispatch_count_complete": true,
+          "exact_calls": 2131,
+          "http_error": 0,
+          "interrupted_requests_count": 32,
+          "interruption_count_complete": true,
+          "missing_usage_calls": 32,
+          "normal_complete_calls": 2099,
+          "prompt_tokens": {
+            "exact_total": null,
+            "mean_imputed_total": 11818743.262505956,
+            "normal_return_mean": 5546.1019533111,
+            "observed_lower_bound": 11641268,
+            "requests_missing_field": 32
+          },
+          "returned": 2099,
+          "sampling_unmatched_count": 0,
+          "send_error": 32,
+          "streaming_calls": 0,
+          "unfinished": 0
+        }
+      },
+      "interrupted_requests_count": 49,
+      "modernbert": {
+        "enabled": false,
+        "mean_ms": null,
+        "model_seconds": 0,
+        "scored_steps": 0,
+        "steady_mean_ms": null
+      },
+      "observed_sampling": [
+        {
+          "enable_thinking": false,
+          "max_tokens": 1500,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 112,
+          "role": "mm_agents.structagent.attribution.failure_attribution.diagnose_failure",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 1024,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 942,
+          "role": "mm_agents.structagent.core.actor.decomposer_actor._call_decomposer",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 200,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 3,
+          "role": "mm_agents.structagent.core.planner.planner._call_llm",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 2000,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 449,
+          "role": "mm_agents.structagent.core.planner.planner._planner_call_once",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 1500,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 189,
+          "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 5,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 184,
+          "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 800,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 210,
+          "role": "mm_agents.structagent.ledger.core.summarizer.update_ledger",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 64,
+          "model": "Qwen/Qwen3.5-9B",
+          "port": 8110,
+          "requests": 2,
+          "role": "mm_agents.structagent.loop._focus_llm",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 2048,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 76,
+          "role": "mm_agents.structagent.core.final_audit.progressive.audit",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 1500,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 87,
+          "role": "mm_agents.structagent.core.verifier.boundary_verify.verify_milestone",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 700,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 865,
+          "role": "mm_agents.structagent.core.verifier.low_level_verify.verify_actor_turn",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 5000,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 88,
+          "role": "mm_agents.structagent.ledger.core.initializer._call_once",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 400,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 1,
+          "role": "mm_agents.structagent.ledger.core.phase_board.audit_phase_handoff",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 220,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 2,
+          "role": "mm_agents.structagent.ledger.core.phase_board.summarize_phase_handoff",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 1500,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 924,
+          "role": "mm_agents.structagent.perception.perceiver.perceive",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        {
+          "enable_thinking": false,
+          "max_tokens": 800,
+          "model": "Qwen/Qwen3.5-27B",
+          "port": 8112,
+          "requests": 88,
+          "role": "mm_agents.structagent.perception.perceiver.perceive_environment",
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        }
+      ],
+      "outcomes": {
+        "binary_sr_all": {
+          "denominator": 80,
+          "numerator": 29,
+          "rate": 0.3625
+        },
+        "binary_sr_scored": {
+          "denominator": 77,
+          "numerator": 29,
+          "rate": 0.37662337662337664
+        },
+        "continuous_sr_all_missing_as_zero": {
+          "denominator": 80,
+          "numerator": 29.0,
+          "rate": 0.3625
+        },
+        "continuous_sr_scored": {
+          "denominator": 77,
+          "numerator": 29.0,
+          "rate": 0.37662337662337664
+        },
+        "env_unrecoverable": 3,
+        "full": 29,
+        "native_score_sum": 29.0,
+        "partial": 0,
+        "partial_credit_rate_all": {
+          "denominator": 80,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "scored": 77,
+        "tasks": 80,
+        "unscored": 0,
+        "unscored_including_unrecoverable": 3,
+        "zero": 48
+      },
+      "role_cap_policy": {
+        "default_max_tokens": 1500,
+        "default_top_p_if_omitted": 0.9,
+        "feasibility_force_thinking": false,
+        "feasibility_verdict_max_tokens": 6144,
+        "receipt": "native_sampling.jsonl",
+        "role_key": "native module and function",
+        "source": "native_role_request"
+      },
+      "run_commit": "83a479f0fb55ec960fc6966080975fd267c77b82",
+      "run_config_sha256": "29ec7e7346224715b71d5e40dc5fbb9f81f8f36190ca89817c4e37e32290db89",
+      "service_sampling": {
+        "8110": {
+          "enable_thinking": false,
+          "enabled": true,
+          "max_tokens": 1500,
+          "model": "Qwen/Qwen3.5-9B",
+          "role_resolution": "native model argument selects frozen port; actual resolved values in native_sampling.jsonl",
+          "role_variants": [
+            {
+              "argument_defaults": {
+                "per_file_max_tokens": 800
+              },
+              "line": 351,
+              "parameters": {
+                "max_tokens": "per_file_max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.actions.handlers.extract_info.run_extract_info"
+            },
+            {
+              "argument_defaults": {},
+              "line": 553,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "model",
+                "temperature": 0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.attribution.failure_attribution.diagnose_failure"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 6144
+              },
+              "line": 173,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.attribution.feasibility_verdict.feasibility_verdict"
+            },
+            {
+              "argument_defaults": {},
+              "line": 924,
+              "parameters": {
+                "max_tokens": 400,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.attribution.stuck_diagnosis.diagnose_stuck"
+            },
+            {
+              "argument_defaults": {
+                "temperature": 0.0
+              },
+              "line": 166,
+              "parameters": {
+                "max_tokens": 2500,
+                "model": "model",
+                "temperature": "temperature",
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.bbon.judge.select_best"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 1024
+              },
+              "line": 483,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.actor.decomposer_actor._call_decomposer"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 2048,
+                "temperature": 0.0,
+                "top_p": 1.0
+              },
+              "line": 81,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": "temperature",
+                "top_p": "top_p"
+              },
+              "role": "mm_agents.structagent.core.final_audit.done_auditor.call_auditor_llm"
+            },
+            {
+              "argument_defaults": {},
+              "line": 163,
+              "parameters": {
+                "max_tokens": 2048,
+                "model": "model_alias",
+                "temperature": 0.0,
+                "top_p": 1.0
+              },
+              "role": "mm_agents.structagent.core.final_audit.done_auditor.audit_done"
+            },
+            {
+              "argument_defaults": {},
+              "line": 231,
+              "parameters": {
+                "max_tokens": 2048,
+                "model": "agent.verifier_model",
+                "temperature": 0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.final_audit.progressive.audit"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 200
+              },
+              "line": 129,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.planner.planner._call_llm"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1111,
+              "parameters": {
+                "max_tokens": 500,
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.planner.planner._pa_check_subgoal_done"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 1500
+              },
+              "line": 1153,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.planner.planner._call"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1944,
+              "parameters": {
+                "max_tokens": 2000,
+                "model": "self.model",
+                "temperature": "self.temperature",
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.planner.planner._planner_call_once"
+            },
+            {
+              "argument_defaults": {},
+              "line": 244,
+              "parameters": {
+                "max_tokens": 5,
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call"
+            },
+            {
+              "argument_defaults": {},
+              "line": 363,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call"
+            },
+            {
+              "argument_defaults": {},
+              "line": 535,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.verifier.boundary_verify.verify_milestone"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 2000
+              },
+              "line": 615,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.verifier.key_node_detector.detect_key_nodes"
+            },
+            {
+              "argument_defaults": {},
+              "line": 183,
+              "parameters": {
+                "max_tokens": 700,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.verifier.low_level_verify.verify_actor_turn"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1966,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.initializer.reauthor_outcome_verifier"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1195,
+              "parameters": {
+                "max_tokens": 5000,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.initializer._call_once"
+            },
+            {
+              "argument_defaults": {},
+              "line": 277,
+              "parameters": {
+                "max_tokens": 220,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.phase_board.summarize_phase_handoff"
+            },
+            {
+              "argument_defaults": {},
+              "line": 408,
+              "parameters": {
+                "max_tokens": 400,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.phase_board.audit_phase_handoff"
+            },
+            {
+              "argument_defaults": {},
+              "line": 313,
+              "parameters": {
+                "max_tokens": 800,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.summarizer.update_ledger"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1396,
+              "parameters": {
+                "max_tokens": 250,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.timeline._llm_diagnose"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 3000
+              },
+              "line": 224,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.support.json_repair.repair_json_via_llm"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 64,
+                "temperature": 0.0
+              },
+              "line": 1435,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": "temperature",
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.loop._focus_llm"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 1500
+              },
+              "line": 708,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.perception.perceiver.perceive"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 800
+              },
+              "line": 948,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.perception.perceiver.perceive_environment"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1083,
+              "parameters": {
+                "max_tokens": 64,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.perception.slide_perceiver._llm_extract_focus"
+            }
+          ],
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        },
+        "8112": {
+          "enable_thinking": false,
+          "enabled": true,
+          "max_tokens": 1500,
+          "model": "Qwen/Qwen3.5-27B",
+          "role_resolution": "native model argument selects frozen port; actual resolved values in native_sampling.jsonl",
+          "role_variants": [
+            {
+              "argument_defaults": {
+                "per_file_max_tokens": 800
+              },
+              "line": 351,
+              "parameters": {
+                "max_tokens": "per_file_max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.actions.handlers.extract_info.run_extract_info"
+            },
+            {
+              "argument_defaults": {},
+              "line": 553,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "model",
+                "temperature": 0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.attribution.failure_attribution.diagnose_failure"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 6144
+              },
+              "line": 173,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.attribution.feasibility_verdict.feasibility_verdict"
+            },
+            {
+              "argument_defaults": {},
+              "line": 924,
+              "parameters": {
+                "max_tokens": 400,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.attribution.stuck_diagnosis.diagnose_stuck"
+            },
+            {
+              "argument_defaults": {
+                "temperature": 0.0
+              },
+              "line": 166,
+              "parameters": {
+                "max_tokens": 2500,
+                "model": "model",
+                "temperature": "temperature",
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.bbon.judge.select_best"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 1024
+              },
+              "line": 483,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.actor.decomposer_actor._call_decomposer"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 2048,
+                "temperature": 0.0,
+                "top_p": 1.0
+              },
+              "line": 81,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": "temperature",
+                "top_p": "top_p"
+              },
+              "role": "mm_agents.structagent.core.final_audit.done_auditor.call_auditor_llm"
+            },
+            {
+              "argument_defaults": {},
+              "line": 163,
+              "parameters": {
+                "max_tokens": 2048,
+                "model": "model_alias",
+                "temperature": 0.0,
+                "top_p": 1.0
+              },
+              "role": "mm_agents.structagent.core.final_audit.done_auditor.audit_done"
+            },
+            {
+              "argument_defaults": {},
+              "line": 231,
+              "parameters": {
+                "max_tokens": 2048,
+                "model": "agent.verifier_model",
+                "temperature": 0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.final_audit.progressive.audit"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 200
+              },
+              "line": 129,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.planner.planner._call_llm"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1111,
+              "parameters": {
+                "max_tokens": 500,
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.planner.planner._pa_check_subgoal_done"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 1500
+              },
+              "line": 1153,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.planner.planner._call"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1944,
+              "parameters": {
+                "max_tokens": 2000,
+                "model": "self.model",
+                "temperature": "self.temperature",
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.planner.planner._planner_call_once"
+            },
+            {
+              "argument_defaults": {},
+              "line": 244,
+              "parameters": {
+                "max_tokens": 5,
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call"
+            },
+            {
+              "argument_defaults": {},
+              "line": 363,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "self.model",
+                "temperature": 0.0,
+                "top_p": "self.top_p"
+              },
+              "role": "mm_agents.structagent.core.recovery.dispatcher._llm_call"
+            },
+            {
+              "argument_defaults": {},
+              "line": 535,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.verifier.boundary_verify.verify_milestone"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 2000
+              },
+              "line": 615,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.verifier.key_node_detector.detect_key_nodes"
+            },
+            {
+              "argument_defaults": {},
+              "line": 183,
+              "parameters": {
+                "max_tokens": 700,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.core.verifier.low_level_verify.verify_actor_turn"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1966,
+              "parameters": {
+                "max_tokens": 1500,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.initializer.reauthor_outcome_verifier"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1195,
+              "parameters": {
+                "max_tokens": 5000,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.initializer._call_once"
+            },
+            {
+              "argument_defaults": {},
+              "line": 277,
+              "parameters": {
+                "max_tokens": 220,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.phase_board.summarize_phase_handoff"
+            },
+            {
+              "argument_defaults": {},
+              "line": 408,
+              "parameters": {
+                "max_tokens": 400,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.phase_board.audit_phase_handoff"
+            },
+            {
+              "argument_defaults": {},
+              "line": 313,
+              "parameters": {
+                "max_tokens": 800,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.summarizer.update_ledger"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1396,
+              "parameters": {
+                "max_tokens": 250,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.core.timeline._llm_diagnose"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 3000
+              },
+              "line": 224,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.ledger.support.json_repair.repair_json_via_llm"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 64,
+                "temperature": 0.0
+              },
+              "line": 1435,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": "temperature",
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.loop._focus_llm"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 1500
+              },
+              "line": 708,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.perception.perceiver.perceive"
+            },
+            {
+              "argument_defaults": {
+                "max_tokens": 800
+              },
+              "line": 948,
+              "parameters": {
+                "max_tokens": "max_tokens",
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.perception.perceiver.perceive_environment"
+            },
+            {
+              "argument_defaults": {},
+              "line": 1083,
+              "parameters": {
+                "max_tokens": 64,
+                "model": "model",
+                "temperature": 0.0,
+                "top_p": 0.9
+              },
+              "role": "mm_agents.structagent.perception.slide_perceiver._llm_extract_focus"
+            }
+          ],
+          "seed": 0,
+          "temperature": 0.0,
+          "top_p": 0.9
+        }
+      },
+      "status": "complete",
+      "task_count": 80,
+      "test_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+      "thread_profile": "16",
+      "vm_minutes": 1554.290880628427,
+      "wall_seconds": 53710.81160545349
+    }
+  },
+  "paired_scores": [
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "734d6579-c07d-47a8-9ae2-13339795476b"
+    },
+    {
+      "A": 0.0,
+      "B": 1.0,
+      "Full MAS": 1.0,
+      "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "7a4deb26-d57d-4ea9-9a73-630f66a7b568"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "e2dd0213-26db-4349-abe5-d5667bfd725c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "30e3e107-1cfb-46ee-a755-2cd080d7ba6a"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "37608790-6147-45d0-9f20-1137bb35703d"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "42e0a640-4f19-4b28-973d-729602b5a4a7"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "4f07fbe9-70de-4927-a4d5-bb28bc12c52c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": null,
+      "task_id": "6054afcb-5bab-4702-90a0-b259b5d3217c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "8b1ce5f2-59d2-4dcc-b0b0-666a714b9a14"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "d681960f-7bc3-4286-9913-a8812ba3261a"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "ecb0df7a-4e8d-4a03-b162-053391d3afaf"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "21760ecb-8f62-40d2-8d85-0cee5725cb72"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "5cfb9197-e72b-454b-900e-c06b0c802b40"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "a434992a-89df-4577-925c-0c58b747f0f4"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "af2d657a-e6b3-4c6a-9f67-9e3ed015974c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "e4ef0baf-4b52-4590-a47e-d4d464cca2d7"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "f23acfd2-c485-4b7c-a1e7-d4303ddfe864"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "0a0faba3-5580-44df-965d-f562a99b291c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "6f81754e-285d-4ce0-b59e-af7edb02d108"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "72b810ef-4156-4d09-8f08-a0cf57e7cefe"
+    },
+    {
+      "A": 1.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "88fe4b2d-3040-4c70-9a70-546a47764b48"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": null,
+      "task_id": "936321ce-5236-426a-9a20-e0e3c5dc536f"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "d53ff5ee-3b1a-431e-b2be-30ed2673079b"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "e246f6d8-78d7-44ac-b668-fcf47946cb50"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": null,
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "1f18aa87-af6f-41ef-9853-cdb8f32ebdea"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "337d318b-aa07-4f4f-b763-89d9a2dd013f"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "3a93cae4-ad3e-403e-8c12-65303b271818"
+    },
+    {
+      "A": 1.0,
+      "B": 1.0,
+      "Full MAS": 0.0,
+      "task_id": "510f64c8-9bcc-4be1-8d30-638705850618"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "937087b6-f668-4ba6-9110-60682ee33441"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "98e8e339-5f91-4ed2-b2b2-12647cb134f4"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "bb83cab4-e5c7-42c7-a67b-e46068032b86"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "c867c42d-a52d-4a24-8ae3-f75d256b5618"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8"
+    },
+    {
+      "A": 1.0,
+      "B": 1.0,
+      "Full MAS": 1.0,
+      "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7"
+    },
+    {
+      "A": null,
+      "B": null,
+      "Full MAS": 1.0,
+      "task_id": "4d117223-a354-47fb-8b45-62ab1390a95f"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "5c1075ca-bb34-46a3-a7a0-029bd7463e79"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "6f56bf42-85b8-4fbb-8e06-6c44960184ba"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "08c73485-7c6d-4681-999d-919f5c32dcfa"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "5203d847-2572-4150-912a-03f062254390"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "9b7bc335-06b5-4cd3-9119-1a649c478509"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "9bc3cc16-074a-45ac-9bdc-b2a362e1daf3"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "dd84e895-72fd-4023-a336-97689ded257c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "f201fbc3-44e6-46fc-bcaa-432f9815454c"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "59f21cfb-0120-4326-b255-a5b827b38967"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "8f080098-ddb1-424c-b438-4e96e5e4786e"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "a5bbbcd5-b398-4c91-83d4-55e1e31bbb81"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "d06f0d4d-2cd5-4ede-8de9-598629438c6e"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "276cc624-87ea-4f08-ab93-f770e3790175"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "5e2d93d8-8ad0-4435-b150-1692aacaa994"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "9439a27b-18ae-42d8-9778-5f68f891805e"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 1.0,
+      "task_id": "c6bf789c-ba3a-4209-971d-b63abf0ab733"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae"
+    },
+    {
+      "A": 0.0,
+      "B": 0.0,
+      "Full MAS": 0.0,
+      "task_id": "ec71221e-ac43-46f9-89b8-ee7d80f7e1c5"
+    }
+  ],
+  "test_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd"
+}
