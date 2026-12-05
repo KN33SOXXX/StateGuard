@@ -28,6 +28,10 @@ def archive(path, body):
 
 
 class MeteredStudent(Firewall):
+    student_url = STUDENT
+    student_model = 'Qwen/Qwen3.5-9B'
+    student_port = 8110
+
     @contextmanager
     def student(self):
         original = request.urlopen
@@ -35,13 +39,13 @@ class MeteredStudent(Firewall):
         bodies = directory/'http_io'
         bodies.mkdir()
         def dispatch(req, *args, **kwargs):
-            if not isinstance(req, request.Request) or req.full_url != STUDENT or req.get_method() != 'POST':
+            if not isinstance(req, request.Request) or req.full_url != self.student_url or req.get_method() != 'POST':
                 return original(req, *args, **kwargs)
             remaining = self.deadline-time.monotonic()
             if remaining <= 0:
                 raise TimeoutError('S0 cutoff reached')
             body = json.loads(req.data)
-            if (body.get('model')!='Qwen/Qwen3.5-9B' or body.get('stream') or
+            if (body.get('model')!=self.student_model or body.get('stream') or
                     body.get('temperature') != SAMPLING['temperature'] or
                     body.get('max_tokens') != SAMPLING['max_tokens'] or
                     body.get('chat_template_kwargs',{}).get('enable_thinking') is not False):
@@ -49,7 +53,7 @@ class MeteredStudent(Firewall):
             body.update(seed=SAMPLING['seed'], top_p=SAMPLING['top_p'])
             req.data = json.dumps(body,ensure_ascii=False).encode('utf-8')
             self.calls += 1
-            identity = dict(call=self.calls, request_id=uuid4().hex, endpoint=8110)
+            identity = dict(call=self.calls, request_id=uuid4().hex, endpoint=self.student_port)
             stem = f"{self.calls:03d}"
             req_path = bodies/(stem+'.request.json.gz')
             req_sha = archive(req_path,req.data)

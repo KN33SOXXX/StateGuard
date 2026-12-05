@@ -216,11 +216,20 @@ class HFUpdater:
                 learning_rate=cfg['learning_rate'], bf16=True,
                 gradient_checkpointing=True, gradient_checkpointing_kwargs={'use_reentrant':False},
                 optim='adamw_torch', report_to='none', logging_steps=1, logging_nan_inf_filter=False,
-                save_steps=1, save_total_limit=None, remove_unused_columns=False, dataloader_num_workers=0,
+                save_strategy=cfg.get('save_strategy', 'steps'), save_steps=1, save_total_limit=None,
+                remove_unused_columns=False, dataloader_num_workers=0,
                 dataloader_pin_memory=False, seed=cfg['seed'])
             if torch.cuda.is_available():
                 torch.cuda.reset_peak_memory_stats()
-            trainer = Trainer(model=model, args=args, train_dataset=dataset, data_collator=collate,
+            class FiniteLossTrainer(Trainer):
+                def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
+                    value = super().compute_loss(model, inputs, return_outputs=return_outputs, **kwargs)
+                    loss = value[0] if return_outputs else value
+                    if not torch.isfinite(loss).all():
+                        raise RuntimeError('Nonfinite masked teacher loss before backward')
+                    return value
+
+            trainer = FiniteLossTrainer(model=model, args=args, train_dataset=dataset, data_collator=collate,
                               processing_class=processor, callbacks=[Audit()])
             trainer.train()
             adapter = out/'final'

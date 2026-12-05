@@ -1,0 +1,111 @@
+{
+  "phase": "4A",
+  "parent_commit": "9d14f8d2536e5a25e32382d6ec57c46a17712136",
+  "baseline_evaluation_commit": "83a479f0fb55ec960fc6966080975fd267c77b82",
+  "tests": {
+    "3.10.22": {
+      "passed": 447,
+      "warnings": 1,
+      "elapsed_seconds": 46.66,
+      "skipped": 0,
+      "log_sha256": "e84c6e62f21d9254d2d02438ad92c01156b2813b9eb42502da1bfabc41287739"
+    },
+    "3.11.15": {
+      "passed": 447,
+      "warnings": 1,
+      "elapsed_seconds": 49.78,
+      "skipped": 0,
+      "log_sha256": "3d0c255705c76b45bf12a13e721cffa910b5f3044f6f1b518383cb734126cc98"
+    }
+  },
+  "official_train_count": 54,
+  "offline_batch_sizes": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    4
+  ],
+  "gpu_evaluation_support": {
+    "version": "0.25.1",
+    "multimodal_class": "Qwen3_5ForConditionalGeneration",
+    "inherits_qwen3vl_lora": true,
+    "packed_linear_attention_lora": true,
+    "source_sha256": "5f47ae4f4a08d0a78dd681d58b290f3298744c73a82f1349f3e2853469ef73e6"
+  },
+  "tokenizer_fixture": {
+    "kind": "CPU synthetic desktop, actual frozen S0 processor",
+    "rows": 1,
+    "maximum_length": 2973,
+    "image_tokens": 2040,
+    "masked_tokens": 2949,
+    "target_including_eos": 24
+  },
+  "teacher_sdk_replay": {
+    "actual_network_calls": 0,
+    "simulated_transports": 4,
+    "statuses": [
+      "expert_labeled",
+      "expert_labeled"
+    ],
+    "uses_recorded_B1_responses": true
+  },
+  "phase4a_only": {
+    "gui_vms_started": 0,
+    "real_inference_requests_8110": 0,
+    "real_inference_requests_8112": 0,
+    "training_steps_on_GPU": 0
+  },
+  "validation_environment": {
+    "3.10.22": "Existing GUI runtime; PEFT 0.17.1 pure Python is confined to the CPU test path.",
+    "3.11.15": "Existing training runtime; the optional native MAS constructor test uses installed pure Python backoff/google.api_core from the GUI environment.",
+    "both": "Offline pytest; real model ports and the Docker socket are blocked for regression processes."
+  },
+  "final_host": {
+    "inventory": {
+      "running": 37,
+      "total": 40,
+      "exact_ids": true,
+      "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146"
+    },
+    "resources": {
+      "unix": 1796466875.6984997,
+      "root_free_bytes": 7765262336,
+      "ram_available_bytes": 53047787520,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    }
+  },
+  "sha256": {
+    "manifests/osworld_v1/stage4a_failure_and_space_audit.json": "b08666074781d39228bb52fd94ce99eb9adc7b9f34fc8ae909bd9512489d9fbe",
+    "manifests/osworld_v1/stage4a_failure_and_space_audit.md": "95422940698c0a00e4ad59dc0fff3809f044af59a3f74742fb0f4a614c2e3981",
+    "scripts/official_test_receipts.py": "59dd06e4a943003847b84772cb85270ec55ffb78e4c2e7d41c21fac8745c2ad0",
+    "scripts/osworld_test_metrics.py": "4559564bcdd2d5cad1ff83ad0c669ecd487e0da8c6985db4b1855408d59fd7f9",
+    "scripts/stage4_collect.py": "80dd95e06a93ef8b3a635e74212f4a03953bf953d33a61a9fa32754cb3d2189c",
+    "scripts/stage4_collect_guard.py": "149bb94babec12725a3052d22a65394bc331e69cd57c5f7e32c312919842dc86",
+    "scripts/stage4_collect_teacher_probe.py": "753ea266bae76aefe2969d6154bca4c0aa08989787444b25238f9dba61661702",
+    "scripts/stage4_failure_audit.py": "d9b96a58345c1cf79d777f466794c8b6c21016d09e8b92072c493d332af7597c",
+    "scripts/stage4_offline.py": "cd9ab4d50cec5d7c4c8467e4dcf29e518c2485892e36e5d374634ca6b8f13637",
+    "scripts/stage4_offline_collect.py": "a9cfbeab65700f3a208e03fe18074f0c97fc5a49b96ea8a0be1288110deb84e6",
+    "scripts/stage4_offline_export.py": "0e0f01606dad725bd2e5e47af71c9c0ac65b87c6961d12316109457e1ff77203",
+    "scripts/stage4_offline_native.py": "327c86296dda703d9f8e05430e05cb7ecae93130f700c8e26260bc135501c00e",
+    "scripts/stage4_runtime.py": "6f9df3cfc35c576cb8e6c0f642aaf911dd1dbdc47e3e9e70c5854bf9e8385cf9",
+    "scripts/stage4_supervision.py": "fff3407f98bcdfdc4d369f02ace70658e64e124859411313be30d403f03ede2f",
+    "scripts/stage4_vllm.py": "de32eaa9ec472214c28f52c44c7a6636189322366d88559eed6cb83446626bb0",
+    "scripts/stage4b_smoke.py": "d09683e6092415d1b6792da1b4c0261f50e569f8611134fcf049d45c86d860d7",
+    "stateguard/dagger/data.py": "ee653891746a15b1ce2dbcbbda9d7984017e50c3c660a868fa055a3f6092d726",
+    "stateguard/dagger/live.py": "c3936759248ce28ab069f740a0762bfd0f0900387b1e82ac51c4e2b2c651258c",
+    "stateguard/dagger/training.py": "0a20c67fd4cf8a7febede0437c11af2af7b5ec1c677185c61984c0352dcc04d2",
+    "tests/test_stage4_collect.py": "59f9e70f0c50d2cde18662bb6015ec05708ef879935eb931bc64ddcd81358189",
+    "tests/test_stage4_failure_audit.py": "59a65b24b1ef9ab4c94f3dcc131cf0839adf42f22bbfda11d6a431351a3d6b3c",
+    "tests/test_stage4_offline.py": "fbb9e9dba6bc834dd2ddfe4db8d7935ac9a90ed9aadf7b0a61a35df899afcda7",
+    "tests/test_stage4_supervision.py": "79359081ea4938b50556638d84bf19ef0e99ca9f226fdc924f7e2e865636817b"
+  },
+  "timestamp_utc": "2026-12-05T10:34:35.753174+00:00"
+}

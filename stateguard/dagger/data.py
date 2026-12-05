@@ -41,13 +41,14 @@ def export_record(record):
 
 
 class Aggregate:
-    def __init__(self, directory, split_tasks, *, max_per_cluster=2):
+    def __init__(self, directory, split_tasks, *, max_per_cluster=2, key_function=cluster_key):
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
         self.splits = split_tasks
         if max_per_cluster is not None and max_per_cluster < 1:
             raise ValueError('max_per_cluster must be >= 1 or None')
         self.max_per_cluster = max_per_cluster
+        self.key_function = key_function
         values = [task for tasks in split_tasks.values() for task in tasks]
         if len(values) != len(set(values)):
             raise ValueError('Task splits overlap')
@@ -73,7 +74,7 @@ class Aggregate:
                     raise ValueError('Conflicting persisted teacher target')
                 if row['example_id'] not in self.examples:
                     self.examples[row['example_id']] = row
-                    self.cluster_counts[cluster_key(row)] += 1
+                    self.cluster_counts[self.key_function(row)] += 1
         if self.pruned_path.exists():
             for line in self.pruned_path.read_text().splitlines():
                 if not line.strip():
@@ -93,7 +94,7 @@ class Aggregate:
             if self.examples[key] != example:
                 raise ValueError('Conflicting label for same immutable decision')
             return False, 'duplicate_decision'
-        ckey = cluster_key(example)
+        ckey = self.key_function(example)
         if self.max_per_cluster is not None and self.cluster_counts[ckey] >= self.max_per_cluster:
             pruned_row = dict(
                 example_id=key,

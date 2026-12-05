@@ -102,12 +102,12 @@ def category(attempt):
     return "full" if score == 1 else "zero" if score == 0 else "partial"
 
 
-def transport(events):
+def transport(events, student_port=8110):
     dispatch, end = {}, {}
     counts = Counter()
     for row in events:
         k = (row["endpoint"], row["call"])
-        check(row["endpoint"] in (8110, 8112), "Unknown endpoint")
+        check(row["endpoint"] in (student_port, 8112), "Unknown endpoint")
         if row["event"] == "dispatch":
             check(k not in dispatch, "Repeated HTTP dispatch")
             dispatch[k] = row
@@ -279,7 +279,7 @@ def terminal_frame_failure(attempt, episode):
     return marker in str(cause)
 
 
-def attempt_counts(root, a, tools):
+def attempt_counts(root, a, tools, *, student_port=8110):
     archive, native, equivalent = tools
     output = Counter()
     attempt = local(root, a["attempt_dir"])
@@ -289,7 +289,7 @@ def attempt_counts(root, a, tools):
     vm = attempt / "vm_lifecycle.jsonl"
     if not net.exists():
         check(not a.get("http_8110") and checked_score(a) is None, "Missing HTTP journal")
-    output.update(transport(optional_rows(net)))
+    output.update(transport(optional_rows(net), student_port=student_port))
     check(
         a["teacher_enabled"] is False
         and a["teacher_http_calls"] == 0
@@ -297,7 +297,7 @@ def attempt_counts(root, a, tools):
         and not output["8112_calls"],
         "Teacher firewall failed",
     )
-    check(output["8110_calls"] == a["http_8110"], "HTTP count mismatch")
+    check(output[f"{student_port}_calls"] == a[f"http_{student_port}"], "HTTP count mismatch")
     output["vm_seconds"] += vm_seconds(optional_rows(vm))
     if checked_score(a) is not None:
         check(output["vm_seconds"] > 0, "Scored episode lacks observed VM time")

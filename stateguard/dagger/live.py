@@ -36,6 +36,16 @@ def controller_settings(config, mode):
     return settings
 
 
+def training_rescue(snapshot, proposal, label):
+    """Use the aligned teacher action only for a live, train-only intervention."""
+    if label.action['mode'] == 'ACT':
+        if snapshot.data()['progress_alert']:
+            return 'public_progress_alert'
+        if not proposal.get('valid_schema'):
+            return 'invalid_student_schema'
+    return None
+
+
 class LiveRuntime:
     def __init__(self, config):
         self.config = config
@@ -84,6 +94,12 @@ class LiveRuntime:
 
     def collect(self, task, adapter, version, round_id, directory, *, mode, detector_mode,
                 defer_teacher_labels=False):
+        takeover = self.config.get('teacher_takeover', False)
+        if takeover and (mode != 'train' or defer_teacher_labels):
+            raise TeacherFirewallError('Teacher takeover requires online training labels')
+        if takeover and (self.config['episode_limits']['takeover_events'] != 1
+                         or self.config['episode_limits']['takeover_actions'] not in (1, 2)):
+            raise TeacherFirewallError('Training takeover requires one event and at most two actions')
         start = time.monotonic()
         assert_host_resources()
         controller = self.detector(detector_mode)  # Reject bad configuration before GPU/VM allocation.
@@ -108,7 +124,7 @@ class LiveRuntime:
                                 native_acceptance=mode == 'eval')
             oracle = TeacherOracle(teacher, mode=mode, teacher_enabled=(mode == 'train')) if teacher else None
             collector = Collector(student, env, controller, Limits(**limits), root/'episode', mode=mode,
-                teacher=oracle,
+                teacher=oracle, takeover=training_rescue if takeover else None,
                 query_policy=QueryPolicy(
                     self.config['normal_query_probability'],
                     self.config['seed']+round_id,
