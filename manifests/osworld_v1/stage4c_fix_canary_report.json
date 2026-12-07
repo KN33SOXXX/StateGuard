@@ -1,0 +1,877 @@
+{
+  "phase": "Clean 4C ten-task canary",
+  "code_commit": "f928f8e49f60ec1f1841d3a910c253fe5fe792f9",
+  "parent_commit": "454bdf82adcc4a9f0812c3c6281d12e890e98880",
+  "test_regression": {
+    "passed": true,
+    "source_tree": "4a33ae187b58dd06ad54e75164993b059e23a7e7",
+    "files": [
+      "integrations/structagent/dagger.py",
+      "integrations/structagent/overlay/lib_episode_budget.py",
+      "scripts/full_mas_task.py",
+      "scripts/stage4_offline_export.py",
+      "scripts/stage4_offline_native.py",
+      "scripts/stage4_supervision.py",
+      "stateguard/dagger/data.py",
+      "stateguard/dagger/export_filter.py",
+      "stateguard/dagger/teacher.py",
+      "stateguard/dagger/training.py",
+      "tests/test_dagger_pipeline.py",
+      "tests/test_stage4_dagger_export.py",
+      "tests/test_stage4_offline.py",
+      "tests/test_stage4_offline_recovery.py",
+      "tests/test_stage4_training.py"
+    ],
+    "environments": {
+      "3.10.22": {
+        "passed": 478,
+        "warnings": 1,
+        "skipped": 0,
+        "seconds": 114.36,
+        "log_sha256": "8f9067394224e44a25dc79c1ed171fed5a81e6eecbf9550ee16d27fed4783b79"
+      },
+      "3.11.15": {
+        "passed": 478,
+        "warnings": 1,
+        "skipped": 0,
+        "seconds": 85.24,
+        "log_sha256": "731297f8dcbd2884feb7d176261c6296f928b05b2955ce7cd3b6f38bb849852f"
+      }
+    },
+    "cuda_visible": false,
+    "real_model_calls": 0,
+    "vm_runs": 0,
+    "coverage": "Project tests and five offline scripts/test_ suites."
+  },
+  "selection": {
+    "task_ids": [
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "510f64c8-9bcc-4be1-8d30-638705850618",
+      "4127319a-8b79-4410-b58a-7a151e15f3d7",
+      "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "37608790-6147-45d0-9f20-1137bb35703d",
+      "59f21cfb-0120-4326-b255-a5b827b38967",
+      "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "930fdb3b-11a8-46fe-9bac-577332e2640e"
+    ],
+    "group_a_full": [
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "510f64c8-9bcc-4be1-8d30-638705850618",
+      "4127319a-8b79-4410-b58a-7a151e15f3d7"
+    ],
+    "old_pure_probe_stratified": [
+      "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "37608790-6147-45d0-9f20-1137bb35703d",
+      "59f21cfb-0120-4326-b255-a5b827b38967",
+      "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "930fdb3b-11a8-46fe-9bac-577332e2640e"
+    ],
+    "extra_domains_in_order": [
+      "os",
+      "libreoffice_calc",
+      "vlc",
+      "gimp",
+      "multi_apps",
+      "libreoffice_impress",
+      "vs_code"
+    ],
+    "selection_method": "All three Group A full in official manifest order, then lexicographically smallest eligible task ID per predeclared domain excluding previous selections.",
+    "source_test_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+    "postmortem_evidence_sha256": "abce884fbc975ec715e6c5be52f0a7b64e89490e9d18c00bc410dc20ef894e24",
+    "old_4c_pure_probe_pool_count": 45,
+    "pre_new_weights": true
+  },
+  "selection_sha256": "10f40a05328547a89e84525cec133228855571abc98815b64da17d8ff8091298",
+  "new_collection_tasks": 0,
+  "export": {
+    "retained_samples": 51,
+    "retained_modes": {
+      "ACT": 51,
+      "PROBE": 0,
+      "FINISH": 0,
+      "ABSTAIN": 0
+    },
+    "retained_probe_with_nonempty_controls": 0,
+    "rejected_label_counts": {
+      "recovery_wait_excluded": 19
+    },
+    "disposition": {
+      "earlier_unscored_attempt": 352,
+      "score_excluded": 642,
+      "retained": 51,
+      "recovery_wait_excluded": 19,
+      "execution_error": 1
+    },
+    "examples_sha256": "337f95dcdf126572f0af6d7c657f5db2eb1a8b1ffb5a1506c58b4ef3585e2f63"
+  },
+  "audit": {
+    "passed": true,
+    "checked": 51,
+    "passed_rows": 51,
+    "maximum_length": 6035,
+    "budget_tokens": 8192,
+    "overlength": 0,
+    "image_truncations": 0,
+    "private_input_fields": 0,
+    "prompt_mask_failures": 0
+  },
+  "training": {
+    "config": {
+      "examples": 51,
+      "per_device_train_batch_size": 1,
+      "world_size": 1,
+      "gradient_accumulation_steps": 4,
+      "effective_batch_size": 4,
+      "target_epochs": 1.5,
+      "learning_rate": 5e-06,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.15,
+      "warmup_steps": 3,
+      "max_grad_norm": 1.0,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "resume_from_previous_adapter": false,
+      "max_prompt_length": 8192,
+      "bf16": true,
+      "vision_frozen": true,
+      "low_cpu_mem_usage": true,
+      "dataloader_num_workers": 0
+    },
+    "metric_groups": {
+      "old": {
+        "updates": 88,
+        "examples": 70,
+        "epochs": 1.2571428571428571,
+        "loss_first": 0.7617996335029602,
+        "loss_last": 0.5361117124557495,
+        "loss_min": 0.009008670225739479,
+        "loss_max": 1.0294106006622314,
+        "loss_first_half_mean": 0.4689427124844356,
+        "loss_last_half_mean": 0.3418839259962128,
+        "pre_clip_grad_norm_p50": 4.065364599227905,
+        "pre_clip_grad_norm_max": 50.97325134277344,
+        "clipped": 85,
+        "grad_clip_ratio": 0.9659090909090909,
+        "finite": true
+      },
+      "clean": {
+        "updates": 19,
+        "examples": 51,
+        "epochs": 1.4705882352941178,
+        "loss_first": 0.8398066759109497,
+        "loss_last": 0.8076982498168945,
+        "loss_min": 0.4198792576789856,
+        "loss_max": 0.9610942602157593,
+        "loss_first_half_mean": 0.8456393281618754,
+        "loss_last_half_mean": 0.7629471182823181,
+        "pre_clip_grad_norm_p50": 7.5031352043151855,
+        "pre_clip_grad_norm_max": 13.928916931152344,
+        "clipped": 19,
+        "grad_clip_ratio": 1.0,
+        "finite": true
+      }
+    },
+    "adapter_sha256": "f04d963688510eddd53556daf2dff1c8a702b23e2a0c8953c73dcd1ef88b0b2d",
+    "gpu": 3,
+    "audited_examples_sha256": "337f95dcdf126572f0af6d7c657f5db2eb1a8b1ffb5a1506c58b4ef3585e2f63"
+  },
+  "eval": {
+    "groups": {
+      "clean": {
+        "tasks": 10,
+        "full": 2,
+        "partial": 0,
+        "zero": 8,
+        "unscored": 0,
+        "success_rate": 0.2,
+        "decisions": 162,
+        "modes": {
+          "ACT": 135,
+          "PROBE": 25,
+          "FINISH": 2,
+          "ABSTAIN": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "probe_rate": 0.15432098765432098,
+        "act_rate": 0.8333333333333334,
+        "schema_valid_count": 162,
+        "schema_valid_rate": 1.0,
+        "step0_probe": 1,
+        "whole_25_probe_nonempty": 1
+      },
+      "old": {
+        "tasks": 10,
+        "full": 1,
+        "partial": 0,
+        "zero": 9,
+        "unscored": 0,
+        "success_rate": 0.1,
+        "decisions": 250,
+        "modes": {
+          "ACT": 3,
+          "PROBE": 247,
+          "FINISH": 0,
+          "ABSTAIN": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "probe_rate": 0.988,
+        "act_rate": 0.012,
+        "schema_valid_count": 250,
+        "schema_valid_rate": 1.0,
+        "step0_probe": 9,
+        "whole_25_probe_nonempty": 8
+      },
+      "group_a": {
+        "tasks": 10,
+        "full": 3,
+        "partial": 0,
+        "zero": 7,
+        "unscored": 0,
+        "success_rate": 0.3,
+        "decisions": 166,
+        "modes": {
+          "ACT": 140,
+          "PROBE": 25,
+          "FINISH": 1,
+          "ABSTAIN": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "probe_rate": 0.15060240963855423,
+        "act_rate": 0.8433734939759037,
+        "schema_valid_count": 166,
+        "schema_valid_rate": 1.0,
+        "step0_probe": 2,
+        "whole_25_probe_nonempty": 0
+      }
+    },
+    "paired": [
+      {
+        "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+        "domain": "libreoffice_writer",
+        "macro": "Office",
+        "stratum": "group_a_full",
+        "clean": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 1.0,
+          "decisions": 9,
+          "schema_valid": 9,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 9,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+        "domain": "multi_apps",
+        "macro": "Multi-Apps",
+        "stratum": "group_a_full",
+        "clean": {
+          "score": 1.0,
+          "decisions": 20,
+          "schema_valid": 20,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 19,
+            "PROBE": 0,
+            "FINISH": 1,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 1,
+            "PROBE": 24,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "group_a": {
+          "score": 1.0,
+          "decisions": 12,
+          "schema_valid": 12,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 12,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "domain": "os",
+        "macro": "OS",
+        "stratum": "group_a_full",
+        "clean": {
+          "score": 1.0,
+          "decisions": 4,
+          "schema_valid": 4,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 3,
+            "PROBE": 0,
+            "FINISH": 1,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 1.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 2,
+            "PROBE": 23,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "group_a": {
+          "score": 1.0,
+          "decisions": 5,
+          "schema_valid": 5,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 4,
+            "PROBE": 0,
+            "FINISH": 1,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "domain": "os",
+        "macro": "OS",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 23,
+          "schema_valid": 23,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 23,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 9,
+            "PROBE": 16,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "domain": "libreoffice_calc",
+        "macro": "Office",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 14,
+          "schema_valid": 14,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 14,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 18,
+          "schema_valid": 18,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 18,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+        "domain": "vlc",
+        "macro": "Daily",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 23,
+          "schema_valid": 23,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 23,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 16,
+          "schema_valid": 16,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 16,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+        "domain": "gimp",
+        "macro": "Prof.",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 16,
+          "schema_valid": 16,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 16,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 16,
+            "PROBE": 9,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+        "domain": "multi_apps",
+        "macro": "Multi-Apps",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 11,
+          "schema_valid": 11,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 11,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 13,
+          "schema_valid": 13,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 13,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "domain": "libreoffice_impress",
+        "macro": "Office",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 8,
+          "schema_valid": 8,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 8,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 21,
+          "schema_valid": 21,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 21,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      },
+      {
+        "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+        "domain": "vs_code",
+        "macro": "Prof.",
+        "stratum": "old_25_probe",
+        "clean": {
+          "score": 0.0,
+          "decisions": 18,
+          "schema_valid": 18,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 18,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        },
+        "old": {
+          "score": 0.0,
+          "decisions": 25,
+          "schema_valid": 25,
+          "first_mode": "PROBE",
+          "step0_probe": 1,
+          "modes": {
+            "ACT": 0,
+            "PROBE": 25,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": true
+        },
+        "group_a": {
+          "score": 0.0,
+          "decisions": 22,
+          "schema_valid": 22,
+          "first_mode": "ACT",
+          "step0_probe": 0,
+          "modes": {
+            "ACT": 22,
+            "PROBE": 0,
+            "FINISH": 0,
+            "ABSTAIN": 0,
+            "invalid": 0,
+            "missing": 0
+          },
+          "whole_25_probe_nonempty": false
+        }
+      }
+    ],
+    "gates": {
+      "probe_and_no_whole_episode_collapse": false,
+      "act_and_schema": true,
+      "paired_evidence_complete": true,
+      "all_scored_and_zero_teacher": true
+    },
+    "all_four_passed": false,
+    "ability_retention": {
+      "s0_full_tasks": 3,
+      "retained_by_clean": 2,
+      "retained_by_old": 1,
+      "new_clean_full_outside_s0_full": 0
+    },
+    "unchanged_all_three_full": false,
+    "reference_old_4c_80_probe_rate": 0.891,
+    "config": {
+      "teacher_enabled": false,
+      "teacher_takeover": false,
+      "detector_mode": "off",
+      "concurrency": 2,
+      "thread_profile": "16",
+      "limits": {
+        "decisions": 25,
+        "environment_attempts": 30,
+        "seconds": 1200,
+        "teacher_queries": 0,
+        "takeover_events": 0,
+        "takeover_actions": 0,
+        "reobservations": 1,
+        "max_actions_per_burst": 5
+      },
+      "max_attempts": 3,
+      "sampling": {
+        "enable_thinking": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_tokens": 512,
+        "seed": 0
+      }
+    },
+    "native_scorer_attempts": 10,
+    "http_8110": 0,
+    "http_8112": 0,
+    "http_8114": 162,
+    "launch_mode": "native",
+    "loaded_weights_sha256": "f04d963688510eddd53556daf2dff1c8a702b23e2a0c8953c73dcd1ef88b0b2d",
+    "gpu": 4,
+    "native_report_sha256": "74047c7192610a3444d7f4f6b8e2dba9d4eff1e9156ed4be5e60a323937b01be",
+    "coordinator_sha256": "9063d9ec9b4d30e01a6555fa1b6e71f5c0ed7761d27d970ec4bc081d3bba5701",
+    "worker_sha256": "80dd95e06a93ef8b3a635e74212f4a03953bf953d33a61a9fa32754cb3d2189c"
+  },
+  "final_host": {
+    "inventory": {
+      "running": 37,
+      "total": 40,
+      "exact_ids": true,
+      "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146"
+    },
+    "gpu_memory_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "root_free_gib": 7.105411529541016,
+    "ram_available_gib": 49.13003921508789,
+    "port8114_released": true,
+    "removed_rpc_directory": true,
+    "original_service_listeners_and_pids_unchanged": {
+      "8110": true,
+      "8112": true
+    }
+  },
+  "remaining_70_started": false,
+  "stage5a_started": false,
+  "original_4c_reports_sha256": {
+    "stage4c_offline_sft_report.md": "feee2c52e2fba4fb0d424db336cc1e027e9f9d0ab68ba13158f9ffa3f1eb03e9",
+    "stage4c_offline_sft_report.json": "1ff6076e7cae25f34bdbd33540cedad7fd1fe8eaf7b959e13c469b6b483bf26b"
+  }
+}
