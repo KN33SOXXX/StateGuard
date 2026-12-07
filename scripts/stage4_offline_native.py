@@ -15,8 +15,10 @@ import traceback
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from integrations.structagent.overlay import lib_episode_budget as collection_episode
 from stage4_offline import CODE, LIMITS, OFFICIAL_TRAIN_SHA256, PAPER, TASK_ID, digest, jsonl, read, registered_rows, require, write
 from stage4_offline_export import source_operations, target_from_code
+from stateguard.dagger.export_filter import recovery_wait_response
 
 
 def append(path,row):
@@ -76,6 +78,7 @@ class Recorder:
         self.history=[]
         self.seq=0
         self.operations=[]
+        self.recovery_wait=None
 
     def snapshot(self,raw,history):
         from PIL import Image
@@ -126,7 +129,21 @@ class Recorder:
         entry=dict(step_id=self.directory.name+"-"+key,environment_attempt=attempt,decision=self.budget.decisions,
                    source=source,status=status,action=action,snapshot_id=snapshot.id if snapshot else None,
                    student_input=snapshot.data() if snapshot else None,source_operations=list(operations))
+        if source=="main_loop" and action=="WAIT":
+            entry["recovery_wait"]=self.recovery_wait
         append(self.directory/"offline_steps.jsonl",entry)
+
+    def record_policy_stop(self, stop):
+        reason = stop.reason
+        if reason == "verification_budget" and str(stop.details.get("explanation", "")).startswith(
+                "Progressive verification unknown: JSONDecodeError:"):
+            reason = "progressive_verifier_json_exhausted"
+        elif reason != "empty_type_compiled_without_action":
+            return False
+        self.budget.reason = reason
+        write(self.directory/"policy_stop.json", dict(reason=reason, native_reason=stop.reason,
+              details=stop.details, decision=self.budget.decisions, environment_attempt=self.budget.attempts))
+        return True
 
     def wrap_env(self,original):
         def step(env,action,*args,**kwargs):
@@ -138,6 +155,10 @@ class Recorder:
             target,reason=target_from_code(action,operations)
             if self.gui_only and reason:
                 self.record(str(number),None,action,source,"gui_rejected",number,operations)
+                if (reason == "outside_student_action_schema" and "type" in operations
+                        and isinstance(action, str) and action.strip() == "import pyautogui\nimport time"):
+                    raise collection_episode.EpisodeStopped("empty_type_compiled_without_action",
+                                                            source_operations=list(operations))
                 # Never pass the compiled script to DesktopEnv. Native task handling retains the failure.
                 raise ValueError("GUI-only training policy proposed a non-student action")
             before=None
@@ -169,6 +190,7 @@ class Recorder:
                 # Save only existing public input to handle native planner DONE, which can bypass env.step.
                 n=recorder.budget.attempts
                 recorder.operations=[]
+                recorder.recovery_wait=None
                 history=recorder.history[-8:]
                 env=kwargs.get("env",args[0] if args else None)
                 raw=recorder.observe_public(dict(screenshot=obs.get("screenshot"),accessibility_tree=obs.get("accessibility_tree")),env)
@@ -182,6 +204,7 @@ class Recorder:
                             args=(public,*args[1:])
                 result=super().predict(instruction,obs,*args,**kwargs)
                 recorder.operations=source_operations(result[0])
+                recorder.recovery_wait=recovery_wait_response(result[0])
                 if getattr(self,"all_done_after_step",False):
                     same=(n==recorder.budget.attempts)
                     before=recorder.snapshot(raw,history) if same else None
@@ -237,7 +260,8 @@ def run_episode(run,directory,task,cfg,row,client,native,core,guard,meter):
             os.environ["DOMAIN_CODING_GATE"]="1"
         transport=meter.verify_installed_sdk(directory)  # installed SDK MockTransport, outside policy receipts
         settings=native.load_module(core.NATIVE/"scripts/run_fusion_local60.py","offline_native_settings")
-        lib,one,cmd,entry,opts=core.bounded_loop(native,budget,directory,settings)
+        lib,one,cmd,entry,opts=core.bounded_loop(native,budget,directory,settings,
+                policy_stop=(collection_episode.EpisodeStopped, recorder.record_policy_stop))
         write(directory/"config.json",dict(gui_only=cfg["gui_only"],assets=assets,sdk=transport,command=cmd,
                                           limits=LIMITS,host=health,manifest_sha256=cfg["manifest_sha256"]))
         runner=entry["run_env_tasks"]
@@ -343,6 +367,10 @@ def worker(opts):
                 require(assets==[{k:v for k,v in a.items() if k!="sha256"} for a in task["offline_assets"]],
                         "Declared cache differs from native setup and evaluator")
             sys.path[:0]=[str(core.M2),str(core.NATIVE),str(core.NATIVE/"vendor")]
+            # The native strategy imports this top-level name. Bind the checked-in
+            # episode boundary before loading the deployed agent in this one-task process.
+            require(sys.modules.setdefault("lib_episode_budget", collection_episode) is collection_episode,
+                    "A different native episode boundary was already imported")
             import native_task as native
             import native_http_meter as meter
             require(native.VM.is_file() and native.PAPER==PAPER,"Missing frozen native VM base")

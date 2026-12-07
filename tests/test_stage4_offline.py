@@ -220,6 +220,55 @@ def test_native_planner_terminal_uses_pre_predict_and_drops_ambiguous_internal_s
     assert example_from_step(ambiguous,task,tmp_path)==(None,"execution_ambiguous_after_internal_action")
 
 
+def test_historical_wait_labels_join_native_decision_and_keep_terminal(tmp_path):
+    task=cli.train_rows(cli.OFFICIAL_TRAIN)[0]
+    manifest=tmp_path/"subset.json"
+    subset(manifest,[task])
+    run=tmp_path/"run"
+    run.mkdir()
+    cfg=dict(run_commit="a"*40,manifest_sha256=cli.digest(manifest),gui_only=False)
+    record_config(run,manifest,cfg)
+    directory=make_attempt(run,task,cfg,1,1,0)
+    trace=directory/"offline_steps.jsonl"
+    origin=next(iter(cli.jsonl(trace)))
+    existing=origin["student_input"]
+    blank=dict(existing,observation=dict(existing["observation"],controls="tag\ttext\tstate\n"))
+    visible_clock=dict(existing,observation=dict(existing["observation"],
+                      controls="tag\ttext\tstate\nlabel\tDec 7, 10:22\t-"))
+    trajectory=directory/"native_result/traj.jsonl"
+    unchanged=trace.read_bytes()
+    cases=[
+        (3,existing,"<Impossible>"),
+        (4,blank,"DONE rejected by ledger; deferring to next turn for replan."),
+        (5,visible_clock,"Thought: wait for the window\nAction: wait()"),
+        (6,blank,"Action: wait()"),
+        (7,blank,None),
+    ]
+    for i,inp,response in cases:
+        step=dict(origin,step_id=f"wait-{i}",environment_attempt=i,decision=i,action="WAIT",
+                  source_operations=[],student_input=inp,snapshot_id=Snapshot(canonical(inp)).id)
+        step.pop("recovery_wait",None)  # The original 4C schema has no such field.
+        append(trace,step)
+        append(directory/"environment_actions.jsonl",dict(stage="returned",attempt=i,action="WAIT"))
+        if response:
+            append(trajectory,dict(step_num=i,action="WAIT",response=response))
+    append(trace,dict(origin,step_id="terminal",environment_attempt=None,decision=8,action="DONE",source="planner_done"))
+    before=trace.read_bytes()
+    assert before.startswith(unchanged)
+    out=tmp_path/"clean"
+    report=export_run(cli.args_parser().parse_args(["export","--run",str(run),"--output",str(out),"--scores","full"]))
+    assert trace.read_bytes()==before
+    assert report["retained_modes"]==dict(ACT=1,PROBE=1,FINISH=1,ABSTAIN=0)
+    assert report["retained_probe_with_nonempty_controls"]==0
+    assert report["rejected_label_counts"]=={
+        "recovery_wait_excluded":2,"probe_with_nonempty_controls_excluded":1,"probe_origin_unverified":1,
+    }
+    rejections=list(cli.jsonl(out/"rejected_samples.jsonl"))
+    assert [r["native_traj_line"] for r in rejections]==[1,2,3,None]
+    assert all(set(r)=={"task_id","attempt_id","step_id","decision","reason","native_traj_line"} for r in rejections)
+    assert set(r["example_id"] for r in cli.jsonl(out/"examples.jsonl"))=={origin["step_id"],"wait-6","terminal"}
+
+
 def test_separately_declared_training_universe_is_frozen_and_cannot_include_test(tmp_path):
     task=cli.train_rows(cli.OFFICIAL_TRAIN)[0]
     uid="00000000-0000-0000-0000-000000000100"

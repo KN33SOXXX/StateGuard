@@ -40,7 +40,7 @@ def test_teacher_snapshot_has_no_live_tools(tmp_path):
     assert snapshot(tmp_path).data()['student_memory'] == {}
 
 
-@pytest.mark.parametrize('behavior', ['action', 'wait', 'wrong_image'])
+@pytest.mark.parametrize('behavior', ['action', 'wait', 'wrong_image', 'recovery_wait', 'planner_finish'])
 def test_concrete_mas_label_boundary(monkeypatch, tmp_path, behavior):
     module = ModuleType('mm_agents.structagent.loop')
 
@@ -59,9 +59,14 @@ def test_concrete_mas_label_boundary(monkeypatch, tmp_path, behavior):
             backend.meter.receipts.extend([
                 dict(usage={}, status='returned', elapsed_seconds=.1),
                 dict(usage={'total_tokens':None}, status='http_error', elapsed_seconds=.1)])
+            if behavior == 'planner_finish':
+                self.all_done_after_step = True
+                return 'Planner decided DONE — task is complete.', ["pyautogui.hotkey('Escape')"]
             self._pa_call_actor(instruction, '', obs['screenshot'] if behavior != 'wrong_image' else b'annotated', (1920, 1080))
             if behavior == 'wait':
                 env.step('WAIT')
+            if behavior == 'recovery_wait':
+                return '<Impossible>', ['WAIT']
             return 'response', ['import pyautogui\npyautogui.click(30, 40)']
 
     module.StructAgent = MAS
@@ -75,7 +80,9 @@ def test_concrete_mas_label_boundary(monkeypatch, tmp_path, behavior):
         assert label.status == 'abstain'
     else:
         assert label.status == 'expert_labeled'
-        assert label.action['mode'] == ('PROBE' if behavior == 'wait' else 'ACT')
+        expected = {'wait':'PROBE', 'recovery_wait':'PROBE', 'planner_finish':'FINISH'}
+        assert label.action['mode'] == expected.get(behavior, 'ACT')
+        assert label.recovery_wait is {'wait':False, 'recovery_wait':True}.get(behavior)
     assert label.snapshot_id == snap.id and label.query_cost['maintenance_included']
     assert label.query_cost['usage_unknown'] == 2 and label.query_cost['tokens_known'] == 0
 

@@ -9,6 +9,9 @@ import re
 import tempfile
 
 from stage4_offline import digest, jsonl, read, registered_rows, require
+from stateguard.dagger.export_filter import (
+    PROBE_REJECTION_REASONS, has_control_data, probe_exclusion, recovery_wait_response,
+)
 
 
 GUI_OPERATIONS = {"click", "left_double", "right_single", "drag", "type", "hotkey", "scroll", "wait", "finished", "impossible"}
@@ -79,6 +82,9 @@ def example_from_step(step, task, directory):
             (task["id"],task["domain"],task["instruction"],"train"),"Step and train manifest identity differ")
     snapshot=Snapshot(canonical(data))
     require(snapshot.id == step["snapshot_id"],"Pre-action input digest changed")
+    reason = probe_exclusion(target, data["observation"]["controls"], recovery_wait=step.get("recovery_wait"))
+    if reason:
+        return None, reason
     path=Path(data["observation"]["image"]).resolve()
     require(path.is_relative_to((directory/"public_frames").resolve()), "Raw frame outside its own episode")
     with Image.open(path) as img:
@@ -133,7 +139,26 @@ def native_result(row,directory):
     return score
 
 
-def checked_steps(directory):
+def native_wait_receipts(directory, native_result_dir):
+    """Historical captures omitted the teacher response. One predict call owns a decision's outer actions."""
+    receipts = {}
+    if native_result_dir is None:
+        return receipts
+    path = (directory/native_result_dir/"traj.jsonl").resolve()
+    require(path.is_relative_to(directory.resolve()), "Native trajectory outside its attempt")
+    for line, row in enumerate(jsonl(path) if path.is_file() else (), 1):
+        if row.get("action") != "WAIT":
+            continue
+        decision = row["step_num"]
+        marker = recovery_wait_response(row.get("response"))
+        if decision in receipts:
+            require(receipts[decision][0] == marker, "Conflicting WAIT origins within one native decision")
+        else:
+            receipts[decision] = (marker, line)
+    return receipts
+
+
+def checked_steps(directory, native_result_dir=None):
     raw={}
     actions=directory/"environment_actions.jsonl"
     for rec in jsonl(actions) if actions.is_file() else ():
@@ -142,6 +167,7 @@ def checked_steps(directory):
             require(idx not in raw,"Duplicate returned action")
             raw[idx]=rec["action"]
     seen=set()
+    wait_receipts=None
     trace=directory/"offline_steps.jsonl"
     for step in jsonl(trace) if trace.is_file() else ():
         idx=step["environment_attempt"]
@@ -153,6 +179,15 @@ def checked_steps(directory):
         seen.add(idx)
         if step["status"]=="returned":
             require(idx in raw and raw[idx]==step["action"],"Captured target differs from executed native action")
+            if step["source"]=="main_loop" and step["action"]=="WAIT":
+                if wait_receipts is None:
+                    wait_receipts=native_wait_receipts(directory,native_result_dir)
+                recorded=step.get("recovery_wait")
+                native_flag,line=wait_receipts.get(step["decision"],(None,None))
+                if recorded is not None and native_flag is not None:
+                    require(recorded is native_flag,"WAIT provenance differs from native trajectory")
+                step=dict(step,recovery_wait=native_flag if native_flag is not None else recorded,
+                          native_traj_line=line)
         yield step
     require(raw.keys() <= seen,"Returned native action lacks pre-action capture")
 
@@ -175,6 +210,8 @@ def export_run(opts):
     temp=tempfile.TemporaryDirectory(dir=destination.parent,prefix=".offline-export-")
     work=Path(temp.name)
     distribution,reasons,tasks_by_score=Counter(),Counter(),Counter()
+    modes,rejected_labels=Counter(),Counter()
+    kept_probe_with_controls=0
     charged=counts_by_port()
     kept=0
     cutoff=False
@@ -184,8 +221,8 @@ def export_run(opts):
 
     try:
         with ExitStack() as stack:
-            examples,details,task_details=[stack.enter_context((work/name).open("x")) for name in
-                                          ("examples.jsonl","filter_details.jsonl","task_filter.jsonl")]
+            examples,details,task_details,rejected=[stack.enter_context((work/name).open("x")) for name in
+                    ("examples.jsonl","filter_details.jsonl","task_filter.jsonl","rejected_samples.jsonl")]
             for t in tasks:
                 past=attempts(run,t)
                 if not past:
@@ -224,7 +261,7 @@ def export_run(opts):
                         else "task_excluded" if t["id"] in exclude or include and t["id"] not in include else None)
                 log(task_details,dict(task_id=t["id"],score_class=score,native_score=a.get("native_score"),
                                      attempts=len(past),charged_8112=task_cost["8112"]["calls"],reason=reason))
-                for step in checked_steps(d):
+                for step in checked_steps(d,a.get("native_result_dir")):
                     item,why=None,reason
                     if why is None and opts.max_samples is not None and kept>=opts.max_samples:
                         why="sample_limit"
@@ -234,15 +271,25 @@ def export_run(opts):
                         log(examples,item)
                         kept+=1
                         target=item["target"]
+                        modes[target["mode"]]+=1
+                        if target["mode"]=="PROBE" and has_control_data(item["student_input"]["observation"]["controls"]):
+                            kept_probe_with_controls+=1
                         if target["mode"]=="ACT":
                             distribution.update(x["op"] for x in target["actions"])
                         else:
                             distribution[target["mode"]]+=1
                     reasons[why or "retained"]+=1
                     log(details,dict(task_id=t["id"],attempt_id=d.name,step_id=step["step_id"],reason=why or "retained"))
+                    if why in PROBE_REJECTION_REASONS:
+                        rejected_labels[why]+=1
+                        log(rejected,dict(task_id=t["id"],attempt_id=d.name,step_id=step["step_id"],
+                                          decision=step["decision"],reason=why,native_traj_line=step.get("native_traj_line")))
         total=sum(distribution.values())
         summary=dict(task_count=len(tasks),score_counts=dict(tasks_by_score),retained_samples=kept,
                      disposition=dict(reasons),action_distribution=dict(distribution),
+                     retained_modes={mode:modes[mode] for mode in ("ACT","PROBE","FINISH","ABSTAIN")},
+                     retained_probe_with_nonempty_controls=kept_probe_with_controls,
+                     rejected_label_counts=dict(rejected_labels),
                      action_proportions={k:v/total for k,v in distribution.items()},
                      max_samples=opts.max_samples,max_teacher_http=opts.max_teacher_http,
                      budget_policy="frozen-manifest whole-task prefix; all attempts and excluded tasks charged",

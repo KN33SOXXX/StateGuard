@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from stateguard.dagger.budget import Budget
 from stateguard.dagger.contracts import Snapshot, canonical, digest
 from stateguard.dagger.data import Aggregate
+from stateguard.dagger.export_filter import recovery_wait_response
 from stateguard.dagger.frozen_detector import control_rows
 from stateguard.dagger.policy import encode_snapshot, student_messages
 from stateguard.dagger.training import HFUpdater, encode_supervision
@@ -137,6 +138,45 @@ def official_cluster_key(example):
     controls=digest(sorted(control_rows(inp["observation"].get("controls",""))))
     return inp["task_id"],controls,digest(example["target"])
 
+def recover_probe_origin(record, records_path):
+    """Join legacy decision exports to the private label receipt of the same snapshot."""
+    label=record.get("teacher_target") or {}
+    if ((label.get("action") or {}).get("mode")!="PROBE" or label.get("recovery_wait") is not None
+            or not record["teacher_query"]["queried"]):
+        return record
+    snapshot=Snapshot(canonical(record["student_input"]))
+    if snapshot.id!=record["snapshot_id"] or snapshot.id!=label.get("snapshot_id"):
+        return record
+    path=Path(records_path)
+    if path.name=="export_input.jsonl" and record.get("source")=="dagger":
+        tid=record["student_input"]["task_id"]
+        aid=record["attempt_id"]
+        if (not tid or not aid or any(Path(v).name!=v or v in (".","..") for v in (tid,aid))
+                or record["task_id"]!=tid or record["student_input"]["scope"]["episode_id"]!="rollout_"+aid):
+            raise ValueError("Invalid collection attempt identity")
+        labels=path.parent/"attempts"/tid/aid/("rollout_"+aid)/"teacher/labels"
+    elif path.name=="decisions.jsonl" and path.parent.name=="episode":
+        labels=path.parent.parent/"teacher/labels"
+    elif path.name=="labeled_decisions.jsonl":
+        labels=path.parent/"worker/labels"
+    else:
+        return record
+    native=labels/snapshot.id/"label.json"
+    if not native.is_file():
+        return record
+    proof=read(native)
+    original=proof["label"]
+    if (proof["snapshot_id"]!=snapshot.id or any(original.get(k)!=label.get(k)
+            for k in ("snapshot_id","action","status","evidence_refs","uses_additional_observation","alignment"))):
+        raise ValueError("Native teacher receipt differs from the decision label")
+    if proof.get("codes")==["WAIT"]:
+        origin=recovery_wait_response(proof.get("response"))
+    elif proof.get("observation_request")=="Teacher requested a future transition; emit a public probe instead":
+        origin=False
+    else:
+        origin=None
+    return dict(record,teacher_target=dict(label,recovery_wait=origin))
+
 def export(records,manifest,output):
     if output.exists():
         raise FileExistsError("Choose a fresh export directory; completed collections are reusable")
@@ -145,7 +185,7 @@ def export(records,manifest,output):
     excluded=Counter()
     with (output/"export_decisions.jsonl").open("x") as handle:
         for record in rows(records):
-            ok, reason=agg.add(record)
+            ok, reason=agg.add(recover_probe_origin(record,records))
             if not ok: excluded[reason]+=1
             handle.write(canonical(dict(decision_id=record["decision_id"],accepted=ok,reason=reason))+"\n")
     agg.pruned_path.touch(exist_ok=True)
@@ -156,27 +196,26 @@ def export(records,manifest,output):
     save(output/"export_summary.json",summary)
     return summary
 
-def train(examples, manifest, model, audit_file, out, epochs):
+def train(examples, manifest, model, audit_file, out, epochs=1.5, **overrides):
+    from stateguard.dagger.training import fresh_training_config, training_step_metrics
+
     gate=read(audit_file)
     data=list(rows(examples))
     if (not gate["passed"] or gate["examples_sha256"]!=sha(examples) or gate["manifest_sha256"]!=sha(manifest)
-        or gate["model_path"]!=str(model) or gate["passed_rows"]!=len(data) or not data
-        or not 1.0<=epochs<=1.5):
-        raise ValueError("Training inputs differ from the causal audit or epoch bounds")
+        or gate["model_path"]!=str(model) or gate["passed_rows"]!=len(data) or not data):
+        raise ValueError("Training inputs differ from the causal audit")
+    cfg=fresh_training_config(len(data),model,epochs=epochs,**overrides)
+    steps=cfg["max_updates_per_round"]
+    if int(os.environ.get("WORLD_SIZE","1"))!=1 or int(os.environ.get("LOCAL_RANK","-1")) not in (-1,0):
+        raise ValueError("Single-card training only")
     observed=host_sample()
     check_resources(observed)
     baseline=clean_inventory()
     out.mkdir(parents=True,exist_ok=False)
-    steps=max(1,round(len(data)*epochs))
-    cfg=dict(model_path=str(model),max_prompt_length=8192,max_completion_length=512,learning_rate=1e-5,seed=0,
-             gradient_accumulation_steps=1,target_epochs=epochs,max_updates_per_round=steps,
-             resume_from_previous_adapter=False,step_budget_mode="epoch",save_strategy="no")
+    save(out/"train_config.json",cfg)
     allowance=out/"allowance.json"
     save(allowance,dict(authorization_ref="stage4_official_train",gpu_ids=[3],limits={"updates":steps},
                         deadline_unix=time.time()+48*3600))
-    # Exposing one CUDA device also makes Trainer run on a single process.
-    if int(os.environ.get("WORLD_SIZE","1"))!=1 or int(os.environ.get("LOCAL_RANK","-1")) not in (-1,0):
-        raise ValueError("Single-card training only")
     with ResourceMonitor(out,[3]) as mon:
         result=HFUpdater(cfg,Budget(allowance)).update(data,None,out/"update")
     if result["status"]!="exported" or result["updates"]!=steps or result["rejected_examples"]:
@@ -185,14 +224,10 @@ def train(examples, manifest, model, audit_file, out, epochs):
     actual=sha(path/"adapter_model.safetensors")
     if actual!=result["adapter_files"]["adapter_model.safetensors"]:
         raise ValueError("Trainer output digest mismatch")
-    logs=[x for x in result["train_logs"] if "loss" in x]
-    grads=[read(out/"update"/f"optimizer_{i}.json")["grad_norm"] for i in range(1,steps+1)]
-    if len(logs)!=steps or any(not math.isfinite(v) for v in [*(x["loss"] for x in logs),*grads]):
-        raise ValueError("Finite per-step loss and gradients required")
-    summary=dict(updates=steps,examples=len(data),target_epochs=epochs,realized_epochs=steps/len(data),
-                 loss_start=logs[0]["loss"],loss_end=logs[-1]["loss"],gradient_norms=grads,
-                 loss_curve=[x["loss"] for x in logs],torch_gpu_peak_allocated_mib=result["gpu_peak_mem_mb"],
-                 resource_monitor=mon.summary(),original_inventory=baseline)
+    receipts=[read(out/"update"/f"optimizer_{i}.json") for i in range(1,steps+1)]
+    summary=training_step_metrics(result["train_logs"],receipts,cfg)
+    summary.update(torch_gpu_peak_allocated_mib=result["gpu_peak_mem_mb"],resource_monitor=mon.summary(),
+                   original_inventory=baseline,train_config_sha256=sha(out/"train_config.json"))
     save(out/"train_metrics.json",summary)
     save(out/"adapter_manifest.json",dict(model_path=str(model),adapter=str(path),adapter_sha256=actual,
         adapter_config_sha256=sha(path/"adapter_config.json"),base_weight_index_sha256=sha(model/"model.safetensors.index.json"),
@@ -212,7 +247,19 @@ def main():
         else: q.add_argument("--examples",type=Path,required=True)
         if name=="train":
             q.add_argument("--audit",type=Path,required=True)
-            q.add_argument("--epochs",type=float,default=1.25)
+            q.add_argument("--epochs",type=float,default=1.5)
+            q.add_argument("--gradient-accumulation-steps","--effective-batch-size",type=int,
+                           help="One example per microbatch; defaults to 4 below 100 examples, otherwise 8")
+            q.add_argument("--learning-rate",type=float,default=5e-6)
+            q.add_argument("--lr-scheduler-type",default="cosine",
+                           choices=("linear","cosine","constant","constant_with_warmup","cosine_with_restarts","polynomial"))
+            warm=q.add_mutually_exclusive_group()
+            warm.add_argument("--warmup-ratio",type=float,default=0.15)
+            warm.add_argument("--warmup-steps",type=int)
+            q.add_argument("--max-grad-norm",type=float,default=1.0)
+            q.add_argument("--lora-r",type=int,default=16)
+            q.add_argument("--lora-alpha",type=int,default=32)
+            q.add_argument("--lora-dropout",type=float,default=0.0)
     args=p.parse_args()
     isolate(TRAIN,"3" if args.command=="train" else "")
     root=output_path(args.output)
@@ -227,7 +274,11 @@ def main():
         def stop(*_):
             raise SystemExit(143)
         signal.signal(signal.SIGTERM,stop)
-        result=train(args.examples,args.manifest,model,args.audit,root,args.epochs)
+        result=train(args.examples,args.manifest,model,args.audit,root,args.epochs,
+                     gradient_accumulation_steps=args.gradient_accumulation_steps,learning_rate=args.learning_rate,
+                     lr_scheduler_type=args.lr_scheduler_type,warmup_ratio=args.warmup_ratio,
+                     warmup_steps=args.warmup_steps,max_grad_norm=args.max_grad_norm,lora_r=args.lora_r,
+                     lora_alpha=args.lora_alpha,lora_dropout=args.lora_dropout)
     print(json.dumps({k:v for k,v in result.items() if k!="rows"},ensure_ascii=False))
 
 if __name__=="__main__":

@@ -3,7 +3,7 @@ import json
 import signal
 import time
 import traceback
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 
@@ -69,6 +69,32 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+@contextmanager
+def recording_deadline(seconds):
+    """Limit the recording close without extending an existing scoring/worker deadline."""
+    started = time.monotonic()
+    remaining, interval = signal.getitimer(signal.ITIMER_REAL)
+    if not remaining:
+        with EpisodeBudget(seconds, 1):
+            yield
+        return
+    if remaining <= seconds:
+        # The earlier clock retains its own handler and exception semantics.
+        yield
+        return
+    previous = signal.getsignal(signal.SIGALRM)
+    def expired(signum, frame):
+        raise EpisodeStopped('recording_cleanup_timeout')
+    signal.signal(signal.SIGALRM, expired)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+        signal.setitimer(signal.ITIMER_REAL, max(0.000001, remaining - (time.monotonic() - started)), interval)
+
+
 def run_episode(agent, directory, callback, cleanup, seconds, max_calls, cleanup_seconds=20):
     """End one episode on a limit/error and allow the queue to advance.
 
@@ -111,8 +137,12 @@ def run_episode(agent, directory, callback, cleanup, seconds, max_calls, cleanup
     with (directory / 'traj.jsonl').open('a') as stream:
         stream.write(json.dumps({'event': 'episode_terminated', **record}) + '\n')
     try:
-        with EpisodeBudget(cleanup_seconds, 1):
-            cleanup()
+        # Native OSWorld also closes the recording when evaluate() returns its
+        # unavailable sentinel. A successfully saved recording needs no second close.
+        recording = directory / 'recording.mp4'
+        if not (reason == 'evaluator_no_score' and recording.is_file() and recording.stat().st_size):
+            with recording_deadline(cleanup_seconds):
+                cleanup()
     except (EpisodeStopped, Exception) as exc:
         record['cleanup_error'] = f'{type(exc).__name__}: {exc}'
         write_json(directory / 'termination.json', record)

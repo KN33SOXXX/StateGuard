@@ -207,12 +207,19 @@ def enforce_container(client, peers, directory, commit, guard, receipts, native)
     return leases()
 
 
-def bounded_loop(native, budget, directory, settings):
+def bounded_loop(native, budget, directory, settings, *, policy_stop=None):
     import lib_run_single
     require(Path(lib_run_single.__file__).resolve() == NATIVE/"lib_run_single.py", "Unexpected native loop")
     scope = dict(vars(lib_run_single), _budget=budget, _action_cap=native.ACTIONS,
                  _WallStop=native.WallStop, _EnvironmentCap=native.EnvironmentCap)
     source = native.bounded_source(inspect.getsource(lib_run_single.run_single_example))
+    if policy_stop is not None:
+        stop_type, record_stop = policy_stop
+        scope.update(_PolicyStop=stop_type, _record_stop=record_stop)
+        score = "    _budget.begin_scoring()\n"
+        require(source.count(score) == 1, "Native scoring boundary changed")
+        source = source.replace(score, "    except _PolicyStop as stop:\n"
+                                "        if not _record_stop(stop):\n            raise\n" + score)
     exec(compile(source, str(NATIVE/"lib_run_single.py"), "exec"), scope)
     cmd, entry, args = native.native_entry(settings, directory)
     require((args.temperature, args.top_p, args.max_tokens, args.screen_width, args.screen_height,

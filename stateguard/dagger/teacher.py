@@ -26,12 +26,29 @@ class TeacherLabel:
     reason: str | None = None
     completion_supported: bool = False
     query_cost: dict = field(default_factory=dict)
+    recovery_wait: bool | None = None
 
     def to_dict(self):
         return asdict(self)
 
 
-def usable_label(snapshot, label):
+def _accepted_finish(snapshot, record):
+    """Read the same-decision independent acceptance recorded by Collector.run."""
+    if not record:
+        return False
+    student = record.get('student_proposal') or {}
+    outcome = record.get('outcome_for_audit_only') or {}
+    score = outcome.get('native_score')
+    return (record.get('snapshot_id') == snapshot.id
+            and record.get('stratum') == 'terminal_claim'
+            and record.get('execution') == [] and record.get('takeover_reason') is None
+            and student.get('valid_schema') is True
+            and student.get('decision') == {'mode':'FINISH', 'actions':[]}
+            and outcome.get('status') == 'native_scored' and outcome.get('task_success') is True
+            and type(score) in (int,float) and score == 1)
+
+
+def usable_label(snapshot, label, *, terminal_record=None):
     if label is None or label.status != 'expert_labeled':
         return False, 'no_usable_teacher_target'
     if label.snapshot_id != snapshot.id:
@@ -45,8 +62,10 @@ def usable_label(snapshot, label):
     except Exception as exc:
         return False, 'invalid_teacher_action:' + type(exc).__name__
     if action['mode'] in {'FINISH', 'ABSTAIN'}:
-        # No hidden/native score is available at this decision boundary. Do not
-        # accept a teacher's own approval flag as independent public evidence.
+        # Online labels have no independent verdict. A completed decision can
+        # confirm a matching teacher FINISH afterwards, solely for export.
+        if action['mode'] == 'FINISH' and _accepted_finish(snapshot, terminal_record):
+            return True, None
         return False, 'terminal_label_requires_public_acceptance_contract'
     return True, None
 

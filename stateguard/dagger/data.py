@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 
 from .contracts import Snapshot, canonical, digest
+from .export_filter import PROBE_REJECTION_REASONS, has_control_data, probe_exclusion
 from .frozen_detector import control_rows
 from .policy import student_messages
 from .teacher import TeacherLabel, usable_label
@@ -30,14 +31,21 @@ def export_record(record):
     if snapshot.data()['split'] != 'train':
         return None, 'not_training_split'
     label = TeacherLabel(**record['teacher_target']) if record.get('teacher_target') else None
-    accepted, reason = usable_label(snapshot, label)
+    accepted, reason = usable_label(snapshot, label, terminal_record=record)
     if not record['teacher_query']['queried'] or not accepted:
         return None, reason or 'not_queried'
-    return dict(example_id=record['decision_id'], snapshot_id=snapshot.id,
+    reason = probe_exclusion(label.action, record['student_input']['observation']['controls'],
+                             recovery_wait=label.recovery_wait)
+    if reason:
+        return None, reason
+    example = dict(example_id=record['decision_id'], snapshot_id=snapshot.id,
         student_input=snapshot.data(), target=label.action,
         loss_mask=dict(prompt=0, image=0, history=0, student_candidate=0, teacher_action=1),
         source_record=record['decision_id'], round_id=record['round_id'],
-        stratum=record['stratum'], target_evidence_refs=label.evidence_refs), None
+        stratum=record['stratum'], target_evidence_refs=label.evidence_refs)
+    if label.action['mode'] == 'PROBE':
+        example['recovery_wait'] = label.recovery_wait
+    return example, None
 
 
 class Aggregate:
@@ -61,6 +69,13 @@ class Aggregate:
         self.path = self.directory / 'examples.jsonl'
         self.pairs_audit_path = self.directory / 'correction_pairs_audit.jsonl'
         self.pruned_path = self.directory / 'pruned_clusters.jsonl'
+        self.rejected_path = self.directory / 'rejected_samples.jsonl'
+        self.rejected_labels = {}
+        self.rejected_path.touch(exist_ok=True)
+        with self.rejected_path.open() as handle:
+            for line in handle:
+                row = json.loads(line)
+                self.rejected_labels[row['decision_id']] = row
         self.examples = {}
         self.cluster_counts = defaultdict(int)
         self.pruned_count = 0
@@ -70,6 +85,10 @@ class Aggregate:
                 row = json.loads(line)
                 if row['student_input']['split'] != 'train' or row['student_input']['task_id'] not in split_tasks['train']:
                     raise ValueError('Non-training row in aggregate')
+                exclusion = probe_exclusion(row['target'], row['student_input']['observation']['controls'],
+                                            recovery_wait=row.get('recovery_wait'))
+                if exclusion:
+                    raise ValueError(f'Existing aggregate contains {exclusion}; re-export its decision records')
                 if row['example_id'] in self.examples and row != self.examples[row['example_id']]:
                     raise ValueError('Conflicting persisted teacher target')
                 if row['example_id'] not in self.examples:
@@ -86,10 +105,23 @@ class Aggregate:
     def add(self, record):
         example, reason = export_record(record)
         if example is None:
+            if reason in PROBE_REJECTION_REASONS:
+                key = record['decision_id']
+                row = dict(decision_id=key, snapshot_id=record['snapshot_id'],
+                           task_id=record['student_input']['task_id'], reason=reason)
+                prior = self.rejected_labels.get(key)
+                if key in self.examples or (prior is not None and prior != row):
+                    raise ValueError('Conflicting probe evidence for the same decision')
+                if prior is None:
+                    with self.rejected_path.open('a') as handle:
+                        handle.write(canonical(row) + '\n')
+                    self.rejected_labels[key] = row
             return False, reason
         if example['student_input']['task_id'] not in self.splits.get('train', []):
             return False, 'task_not_in_frozen_training_split'
         key = example['example_id']
+        if key in self.rejected_labels:
+            raise ValueError('Conflicting probe evidence for the same decision')
         if key in self.examples:
             if self.examples[key] != example:
                 raise ValueError('Conflicting label for same immutable decision')
@@ -133,9 +165,12 @@ class Aggregate:
         modes = Counter()
         ops = Counter()
         tasks = Counter()
+        probes_with_controls = 0
         for row in self.examples.values():
             target = row['target']
             modes[target.get('mode', 'UNKNOWN')] += 1
+            if target['mode'] == 'PROBE' and has_control_data(row['student_input']['observation']['controls']):
+                probes_with_controls += 1
             tasks[row['student_input']['task_id']] += 1
             for act in target.get('actions', []):
                 ops[act.get('op', 'unknown')] += 1
@@ -146,6 +181,9 @@ class Aggregate:
             pruned_count=self.pruned_count,
             pruned_reasons=dict(self.pruned_reasons),
             modes=dict(sorted(modes.items())),
+            retained_modes={mode: modes[mode] for mode in ('ACT', 'PROBE', 'FINISH', 'ABSTAIN')},
+            retained_probe_with_nonempty_controls=probes_with_controls,
+            rejected_label_counts=dict(Counter(row['reason'] for row in self.rejected_labels.values())),
             ops=dict(sorted(ops.items())),
             tasks=dict(sorted(tasks.items())),
         )

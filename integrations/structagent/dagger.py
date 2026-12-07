@@ -17,6 +17,7 @@ import uuid
 
 from stateguard.dagger.actions import action_code, from_mas_actions
 from stateguard.dagger.contracts import Observation, Progress, canonical
+from stateguard.dagger.export_filter import recovery_wait_response
 from stateguard.dagger.teacher import TeacherLabel
 
 
@@ -391,18 +392,24 @@ class FusionTeacherBackend:
                         wall_step_idx=len(row['actual_history']))
                 if self.cache_ledger and getattr(agent, 'ledger', None) is not None:
                     self._ledger_cache[cache_key] = copy.deepcopy(agent.ledger)
-                raw.update(response=response, codes=codes, actor_image_hashes=hashes)
-                action = from_mas_actions(codes)
-                if not hashes or any(h != row['observation']['image_sha256'] for h in hashes):
+                # The native runner exits before executing the placeholder returned
+                # alongside all_done_after_step. Preserve the actual terminal claim.
+                done = getattr(agent, 'all_done_after_step', False) is True
+                raw.update(response=response, codes=codes, actor_image_hashes=hashes, all_done_after_step=done)
+                action = from_mas_actions(['DONE'] if done else codes)
+                if (not hashes and not done) or any(h != row['observation']['image_sha256'] for h in hashes):
                     raise TeacherAccessError('Actor used a different/annotated observation or no actor state')
                 label = TeacherLabel(snapshot.id, 'expert_labeled', action,
                     [row['observation']['image_sha256']], alignment='supported_by_student_input')
+                if action['mode'] == 'PROBE':
+                    label.recovery_wait = recovery_wait_response(response)
             except NeedsObservation as exc:
                 if self.cache_ledger and getattr(agent, 'ledger', None) is not None:
                     self._ledger_cache[cache_key] = copy.deepcopy(agent.ledger)
                 raw['observation_request'] = str(exc)
                 label = TeacherLabel(snapshot.id, 'expert_labeled', dict(mode='PROBE', actions=[]),
-                    [row['observation']['image_sha256']], alignment='supported_by_student_input', reason=str(exc))
+                    [row['observation']['image_sha256']], alignment='supported_by_student_input', reason=str(exc),
+                    recovery_wait=False)
             except Exception as exc:
                 if self.cache_ledger and getattr(agent, 'ledger', None) is not None:
                     self._ledger_cache[cache_key] = copy.deepcopy(agent.ledger)
