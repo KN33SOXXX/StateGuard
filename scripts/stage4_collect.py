@@ -21,7 +21,7 @@ import stage4_runtime as host
 from official_provider_lock import SHARED_LOCK, read_only_flock
 from official_shadow_guard import GUI, PAPER, Stop, append, baseline, inventory, read, record_controller, sha, write
 from official_test_receipts import SAMPLING, cleanup_attempt, own_provider_lifecycle, score_meter
-from stage4_collect_guard import RoleFirewall, reserve, teacher_transport
+from stage4_collect_guard import GuidedQuota, RoleFirewall, reserve, teacher_transport
 
 SCRIPT=Path(__file__).resolve()
 CODE=SCRIPT.parents[1]
@@ -112,7 +112,7 @@ def published_config(args,rows,root):
         require(type(launch.get('server_pid')) is int and launch['server_pid']>1,'Invalid 8114 PID')
         os.kill(launch['server_pid'],0)
         launch_binding={k:launch[k] for k in ('mode','adapter_sha256','loaded_weights_sha256','model_card')}
-    return dict(eval_launch=launch_binding,mode=args.command,smoke=args.smoke,round_id=args.round,group=None if train else args.group,
+    cfg = dict(eval_launch=launch_binding,mode=args.command,smoke=args.smoke,round_id=args.round,group=None if train else args.group,
                 task_ids=[r['id'] for r in rows],manifest=str(args.manifest.resolve()),manifest_sha256=sha(args.manifest),
                 training_universe_sha256=sha(getattr(args,'training_universe',None) or MAN/'train_manifest.json') if train or args.smoke else None,
                 run_commit=args.published_commit,thread_profile='16',teacher_enabled=train,
@@ -122,15 +122,31 @@ def published_config(args,rows,root):
                 student_port=8114 if isolated_student else 8110,model='stage4-student' if isolated_student else 'Qwen/Qwen3.5-9B',
                 endpoint=f"http://127.0.0.1:{8114 if isolated_student else 8110}/v1",ledger=str(ledger),
                 sampling=SAMPLING,limits=limits,calibration_sha256=sha(MAN/'calibration_v3_official.json'))
+    if getattr(args,'guided_collection',False):
+        require(train and not args.smoke and args.round==0 and args.teacher_takeover,
+                'Guided collection requires online round-zero training with teacher takeover')
+        cfg['limits'].update(teacher_queries=6,takeover_events=6,takeover_actions=6)
+        cfg.update(guided_collection=True,teacher_queries_total=min(324,6*len(rows)),
+                   teacher_http_per_task=30,teacher_http_total=min(1300,30*len(rows)),
+                   teacher_http_fair_floor=min(30,1300//len(rows)),early_step_query_cap=3,
+                   max_takeover_actions_per_episode=6,score_training_at_end=True)
+    return cfg
 
 
 def runtime_config(c):
+    if c['mode']!='collect':
+        require(not c['teacher_enabled'] and not c['teacher_takeover'] and not c.get('guided_collection'),
+                'Teacher access and takeover forbidden during evaluation')
     cfg=native.group_config('config2')  # Probe branch validates official calibration and never opens test manifest.
     frozen=MAN/'calibration_v3_official.json'
     require(sha(frozen)==sha(native.FROZEN)==c['calibration_sha256'],'Stage 3 active calibration hash differs')
     mode=c['detector_mode']
     cfg.update(episode_limits=c['limits'],teacher_takeover=c['teacher_takeover'],
                teacher=TEACHER,calibration_path=str(frozen) if mode=='active' else None)
+    if c.get('guided_collection'):
+        cfg.update(teacher=c['teacher_config'],early_step_query_cap=c['early_step_query_cap'],
+                   max_takeover_actions_per_episode=c['max_takeover_actions_per_episode'],
+                   score_training_at_end=c['score_training_at_end'])
     cfg['detector'].update(mode=mode,threshold=c['threshold'],threshold_provenance=read(frozen)['threshold_provenance'] if mode=='active' else None)
     cfg['vllm_student']=dict(base_url=c['endpoint'],base_model=c['model'])
     cfg['evaluation']['teacher_enabled']=False
@@ -156,6 +172,41 @@ def direction(directory):
     require(directory==root/'attempts'/meta['task_id']/meta['attempt_id'] and meta['task_id'] in c['task_ids']
             and meta['run_commit']==c['run_commit'] and meta['mode']==c['mode'],'Inconsistent private attempt scope')
     return root,c,meta
+
+
+@contextlib.contextmanager
+def query_accounting(c, directory, oracle_type, remote_type):
+    """Register a logical label once; the GUI worker meters each real transport separately."""
+    if c.get('guided_collection'):
+        quota = GuidedQuota(c,directory)
+        label = oracle_type.label_at_step
+        def remaining_at_step(oracle, step):
+            return quota.available(step,oracle.remaining_queries)
+        def registered_at_step(oracle, snapshot, decision_index):
+            quota.reserve_query(decision_index,snapshot.id)
+            return label(oracle,snapshot,decision_index)
+        with (patch.object(oracle_type,'remaining_queries_at_step',remaining_at_step),
+              patch.object(oracle_type,'label_at_step',registered_at_step)):
+            yield
+        return
+    original_remaining = oracle_type.remaining_queries
+    native_label = remote_type.label
+    ledger = Path(c['ledger']).with_name('teacher_query_ledger.jsonl')
+    task = directory.parent.name
+    def remaining(oracle):
+        allowance = original_remaining.fget(oracle)
+        if allowance is None:
+            return None
+        used = sum(r['task_id']==task for r in lines(ledger))
+        physical = sum(r['task_id']==task for r in lines(c['ledger']))
+        return min(allowance,c['limits']['teacher_queries']-used,c['teacher_http_per_task']-physical)
+    def registered_label(teacher,snapshot):
+        reserve(ledger,task,directory.name,c['task_ids'],c['limits']['teacher_queries'],
+                len(c['task_ids'])*c['limits']['teacher_queries'])
+        return native_label(teacher,snapshot)
+    with (patch.object(oracle_type,'remaining_queries',property(remaining)),
+          patch.object(remote_type,'label',registered_label)):
+        yield
 
 
 def episode(directory,peers,fw):
@@ -189,20 +240,6 @@ def episode(directory,peers,fw):
         require(role!='teacher' or c['teacher_enabled'],'Teacher worker forbidden')
         spec['args']=[str(GUI/'bin/python'),'-B',str(SCRIPT),'worker',role,str(directory)]
         return spec
-    native_label=workers.RemoteTeacher.label
-    remaining_property=live.TeacherOracle.remaining_queries
-    query_ledger=Path(c['ledger']).with_name('teacher_query_ledger.jsonl')
-    def quota(oracle):
-        remaining=remaining_property.fget(oracle)
-        if remaining is None:
-            return None
-        spent=sum(r['task_id']==task['id'] for r in lines(query_ledger))
-        http_spent=sum(r['task_id']==task['id'] for r in lines(c['ledger']))
-        return min(remaining,c['limits']['teacher_queries']-spent,c['teacher_http_per_task']-http_spent)
-    def registered_label(teacher,snapshot):
-        reserve(query_ledger,task['id'],directory.name,c['task_ids'],limits['teacher_queries'],
-                len(c['task_ids'])*limits['teacher_queries'])
-        return native_label(teacher,snapshot)
     old_run=Collector.run
     def run_until_cutoff(self,*a,**kw):
         self.limits=replace(self.limits,seconds=max(1e-6,fw.deadline-time.monotonic()))
@@ -214,8 +251,7 @@ def episode(directory,peers,fw):
     try:
         with (patch.object(live,'Budget',shadow.cpu_budget(live,caps(c),AUTH)),
               patch.object(workers,'worker_launch',launch_gui),patch.object(Collector,'run',run_until_cutoff),
-              patch.object(live.TeacherOracle,'remaining_queries',property(quota)),
-              patch.object(workers.RemoteTeacher,'label',registered_label),
+              query_accounting(c,directory,live.TeacherOracle,workers.RemoteTeacher),
               score_meter(directory,'16',c['run_commit']),record_controller(Controller,Journal,directory/'replay_events.jsonl'),
               fw.student()):
             runtime=live.LiveRuntime(cfg)

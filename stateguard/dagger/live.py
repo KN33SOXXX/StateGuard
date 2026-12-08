@@ -97,9 +97,17 @@ class LiveRuntime:
         takeover = self.config.get('teacher_takeover', False)
         if takeover and (mode != 'train' or defer_teacher_labels):
             raise TeacherFirewallError('Teacher takeover requires online training labels')
-        if takeover and (self.config['episode_limits']['takeover_events'] != 1
+        guided_cap = self.config.get('max_takeover_actions_per_episode') if takeover else None
+        if guided_cap is not None and (type(guided_cap) is not int or not 1 <= guided_cap <= 6
+                or self.config['episode_limits']['takeover_actions'] != guided_cap
+                or self.config['episode_limits']['takeover_events'] < guided_cap):
+            raise TeacherFirewallError('Guided takeover must have a matching one-to-six action limit')
+        if takeover and guided_cap is None and (self.config['episode_limits']['takeover_events'] != 1
                          or self.config['episode_limits']['takeover_actions'] not in (1, 2)):
             raise TeacherFirewallError('Training takeover requires one event and at most two actions')
+        score_training = mode == 'train' and self.config.get('score_training_at_end', False)
+        if (guided_cap is not None or score_training) and task['split'] != 'train':
+            raise TeacherFirewallError('Guided collection and training scores require a registered training task')
         start = time.monotonic()
         assert_host_resources()
         controller = self.detector(detector_mode)  # Reject bad configuration before GPU/VM allocation.
@@ -121,14 +129,16 @@ class LiveRuntime:
                 teacher = RemoteTeacher(self.config['runtime'], root/'teacher', self.budget,
                                         teacher_config=self.config.get('teacher'))
             env = RemoteDesktop(self.config['runtime'], task, root/'desktop', self.budget,
-                                native_acceptance=mode == 'eval')
+                                native_acceptance=(mode == 'eval' or score_training))
             oracle = TeacherOracle(teacher, mode=mode, teacher_enabled=(mode == 'train')) if teacher else None
             collector = Collector(student, env, controller, Limits(**limits), root/'episode', mode=mode,
-                teacher=oracle, takeover=training_rescue if takeover else None,
+                teacher=oracle, takeover=training_rescue if takeover and guided_cap is None else None,
+                max_takeover_actions_per_episode=guided_cap, score_training_at_end=score_training,
                 query_policy=QueryPolicy(
                     self.config['normal_query_probability'],
                     self.config['seed']+round_id,
                     first_round_probability=self.config.get('first_round_query_probability', 1.0),
+                    early_step_query_cap=self.config.get('early_step_query_cap'),
                 ))
             collector_started = True
             records, result = collector.run(task, episode_id=root.name, round_id=round_id, student_version=version)

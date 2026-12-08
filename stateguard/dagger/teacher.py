@@ -83,6 +83,14 @@ class TeacherOracle:
             return budget.remaining('teacher_queries') if budget.remaining('teacher_http_calls') > 0 else 0
         return None
 
+    def remaining_queries_at_step(self, decision_index):
+        """Overridable by the run's cross-attempt reservation ledger."""
+        return self.remaining_queries
+
+    def label_at_step(self, snapshot, decision_index):
+        """The transport may meter the step; the backend receives only the original snapshot."""
+        return self.label(snapshot)
+
     def label(self, snapshot):
         started = time.monotonic()
         try:
@@ -95,18 +103,28 @@ class TeacherOracle:
 
 
 class QueryPolicy:
-    def __init__(self, normal_probability=.25, seed=0, *, first_round_probability=1.0, deduplicate_loops=True):
+    def __init__(self, normal_probability=.25, seed=0, *, first_round_probability=1.0,
+                 deduplicate_loops=True, early_step_query_cap=None):
         if not 0 <= normal_probability <= 1 or not 0 <= first_round_probability <= 1:
             raise ValueError('Invalid query probability')
         self.probability = normal_probability
         self.first_round_probability = first_round_probability
         self.deduplicate_loops = deduplicate_loops
+        if early_step_query_cap is not None and (type(early_step_query_cap) is not int or early_step_query_cap < 0):
+            raise ValueError('early_step_query_cap must be a nonnegative integer')
+        self.early_step_query_cap = early_step_query_cap
         self.random = random.Random(seed)
         self._queried_loop_keys = set()
 
-    def choose(self, snapshot, proposal, remaining):
+    def choose(self, snapshot, proposal, remaining, *, decision_index=None, queries_used=None):
         if remaining <= 0:
             return dict(queried=False, probability=0, reason='teacher_budget_exhausted')
+        if self.early_step_query_cap is not None:
+            if (type(decision_index) is not int or decision_index < 0 or
+                    type(queries_used) is not int or queries_used < 0):
+                raise ValueError('Depth allocation needs a decision index and actual prior query count')
+            if decision_index < 5 and queries_used >= self.early_step_query_cap:
+                return dict(queried=False, probability=0, reason='early_step_query_cap')
         data = snapshot.data()
         alert_active = data['progress_alert'] is not None
         parse_err = not proposal.get('valid_schema')
@@ -132,6 +150,9 @@ class QueryPolicy:
 
         if event:
             probability, reason = 1.0, 'event_priority'
+        elif self.early_step_query_cap is not None and decision_index >= 5 and decision_index % 5:
+            # Reserve ordinary coverage for steps 5, 10, 15, ...; new alerts can query in between.
+            return dict(queried=False, probability=0, reason='between_late_coverage_steps')
         elif data['round_id'] == 0:
             probability = self.first_round_probability
             reason = 'first_round_coverage' if probability >= 1.0 else 'first_round_sampled'

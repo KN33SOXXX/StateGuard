@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+from collections import Counter
 import re
 import time
 from unittest.mock import patch
@@ -42,7 +43,35 @@ class RoleFirewall(MeteredStudent):
         super().require_destination(host,port)
 
 
-def reserve(path, task, attempt, task_ids, task_limit, total_limit):
+def reservation_rows(path):
+    """Readers see complete lines even while the other VM is appending a reservation."""
+    try:
+        reader = Path(path).open()
+    except FileNotFoundError:
+        return []
+    with reader:
+        fcntl.flock(reader, fcntl.LOCK_SH)
+        return [json.loads(line) for line in reader]
+
+
+def remaining_reservations(rows, task, task_ids, task_limit, total_limit, *,
+                           step=None, early_cap=None, fair_floor=0, completed=()):
+    by_task = Counter(r['task_id'] for r in rows)
+    scope = set(task_ids)
+    if task not in scope or not (set(by_task) | set(completed)) <= scope:
+        raise Stop('Unregistered teacher task')
+    room = min(task_limit - by_task[task], total_limit - len(rows))
+    if fair_floor:
+        other_open = scope - {task} - set(completed)
+        protected = sum(max(0,fair_floor - by_task[t]) for t in other_open)
+        room = min(room,total_limit-len(rows)-protected)
+    if early_cap is not None and step < 5:
+        room = min(room,early_cap-sum(r['task_id']==task and r['step']<5 for r in rows))
+    return max(0,room)
+
+
+def reserve(path, task, attempt, task_ids, task_limit, total_limit, *, step=None,
+            early_cap=None, snapshot_id=None, fair_floor=0, completed=()):
     """Append under the shared lock before dispatch; a killed worker cannot refund a request."""
     path = Path(path)
     if task not in task_ids:
@@ -51,15 +80,58 @@ def reserve(path, task, attempt, task_ids, task_limit, total_limit):
         fcntl.flock(f, fcntl.LOCK_EX)
         f.seek(0)
         rows = [json.loads(s) for s in f]
-        if any(r['task_id'] not in task_ids for r in rows):
-            raise Stop('Teacher reservation scope changed')
-        if len(rows) >= total_limit or sum(r['task_id']==task for r in rows) >= task_limit:
-            raise ValueError('Teacher HTTP limit reached')
+        if not remaining_reservations(rows,task,task_ids,task_limit,total_limit,step=step,early_cap=early_cap,
+                                      fair_floor=fair_floor,completed=completed):
+            raise ValueError('Teacher reservation limit reached')
         row = dict(call_id=uuid4().hex, task_id=task, attempt_id=attempt, unix=time.time(), port=8112)
+        if step is not None:
+            row['step'] = step
+        if snapshot_id is not None:
+            row['snapshot_id'] = snapshot_id
         f.write(json.dumps(row)+'\n')
         f.flush()
         os.fsync(f.fileno())
         return row
+
+
+class GuidedQuota:
+    """Persistent, distinct logical and transport pools, including previous attempts."""
+    def __init__(self, config, directory):
+        self.config = config
+        self.task, self.attempt = directory.parent.name, directory.name
+        self.http_path = Path(config['ledger'])
+        self.logical_path = self.http_path.with_name('teacher_query_ledger.jsonl')
+        # A worker owns one wave. Only earlier finished waves have released unused shares.
+        self.completed = set()
+        for path in self.http_path.parent.glob('attempts/*/*/attempt_disposition.json'):
+            prior = json.loads(path.read_bytes())
+            if prior['status'] in ('scored','unscored_exhausted'):
+                self.completed.add(path.parent.parent.name)
+
+    def logical(self, step):
+        if type(step) is not int or not 0 <= step < self.config['limits']['decisions']:
+            raise Stop('Invalid logical query decision index')
+        return dict(task_ids=self.config['task_ids'],task_limit=self.config['limits']['teacher_queries'],
+                    total_limit=self.config['teacher_queries_total'],step=step,early_cap=self.config['early_step_query_cap'])
+
+    def physical(self):
+        return dict(task_ids=self.config['task_ids'],task_limit=self.config['teacher_http_per_task'],
+                    total_limit=self.config['teacher_http_total'],fair_floor=self.config['teacher_http_fair_floor'],
+                    completed=self.completed)
+
+    def available(self, step, attempt_budget):
+        if attempt_budget is not None and attempt_budget <= 0:
+            return 0
+        if not remaining_reservations(reservation_rows(self.http_path),self.task,**self.physical()):
+            return 0
+        logical = remaining_reservations(reservation_rows(self.logical_path),self.task,**self.logical(step))
+        return min(logical,attempt_budget) if attempt_budget is not None else logical
+
+    def reserve_query(self, step, snapshot_id):
+        return reserve(self.logical_path,self.task,self.attempt,snapshot_id=snapshot_id,**self.logical(step))
+
+    def reserve_http(self, snapshot_id):
+        return reserve(self.http_path,self.task,self.attempt,snapshot_id=snapshot_id,**self.physical())
 
 
 def clean_prompt(messages, instruction=None):
@@ -119,6 +191,7 @@ def teacher_transport(fw, directory, config):
     from openai._base_client import SyncAPIClient
     from mm_agents import model_endpoints
     from mm_agents.structagent.loop import StructAgent
+    managed = GuidedQuota(config,directory) if config.get('guided_collection') else None
 
     class ScopedMeter(integration.TeacherMeter):
         @contextlib.contextmanager
@@ -129,13 +202,15 @@ def teacher_transport(fw, directory, config):
                 if (str(req.url)!='http://127.0.0.1:8112/v1/chat/completions' or req.method!='POST'
                         or body.get('model')!=MODEL or stream or body.get('stream') or body.get('tools')):
                     fw.deny('Unexpected teacher transport')
-                if time.monotonic()>=fw.deadline or self.budget.remaining('teacher_http_calls')<=0:
+                if (time.monotonic()>=fw.deadline or self.calls>=self.max_calls
+                        or self.budget.remaining('teacher_http_calls')<=0):
                     raise integration.TeacherAccessError('Teacher HTTP limit or deadline reached')
                 snapshot=SNAPSHOT.get()
                 if snapshot is None:
                     fw.deny('Teacher request outside a registered label')
-                row=reserve(config['ledger'],directory.parent.name,directory.name,config['task_ids'],
-                            config['teacher_http_per_task'],config['teacher_http_total'])
+                row=(managed.reserve_http(snapshot.id) if managed else
+                     reserve(config['ledger'],directory.parent.name,directory.name,config['task_ids'],
+                             config['teacher_http_per_task'],config['teacher_http_total']))
                 row.update(snapshot_id=snapshot.id)
                 self.budget.consume('teacher_http_calls')
                 self.calls+=1

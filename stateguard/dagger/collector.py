@@ -34,19 +34,32 @@ class Limits:
 
 class Collector:
     def __init__(self, student, environment, controller, limits, directory, *, mode='eval',
-                 teacher=None, query_policy=None, takeover=None):
+                 teacher=None, query_policy=None, takeover=None, max_takeover_actions_per_episode=None,
+                 score_training_at_end=False):
         if mode not in {'train', 'eval', 'calibration'}:
             raise ValueError('Invalid collector mode')
-        if mode != 'train' and (teacher is not None or takeover is not None or limits.teacher_queries):
+        if mode != 'train' and (teacher is not None or takeover is not None or limits.teacher_queries
+                                or limits.takeover_events or limits.takeover_actions
+                                or max_takeover_actions_per_episode is not None or score_training_at_end):
             raise ValueError('Independent inference must disable teacher queries and takeovers')
         if takeover and (not limits.takeover_events or not limits.takeover_actions):
             raise ValueError('Takeover requires explicit event/action limits')
+        if max_takeover_actions_per_episode is not None and (
+                type(max_takeover_actions_per_episode) is not int or not 1 <= max_takeover_actions_per_episode <= 6
+                or teacher is None or takeover is not None
+                or limits.takeover_events < max_takeover_actions_per_episode
+                or limits.takeover_actions != max_takeover_actions_per_episode):
+            raise ValueError('Guided collection requires a teacher and matching explicit limits of at most six actions')
         self.student, self.env, self.controller, self.limits = student, environment, controller, limits
         self.mode, self.teacher, self.takeover = mode, teacher, takeover
+        self.guided = max_takeover_actions_per_episode is not None
+        self.score_training_at_end = score_training_at_end
         self.query = query_policy or QueryPolicy()
         self.journal = Journal(directory)
 
     def run(self, task, *, episode_id, round_id=0, student_version='S0'):
+        if (self.guided or self.score_training_at_end) and task.get('split') != 'train':
+            raise ValueError('Guided collection and training scores require a training task')
         started = time.monotonic()
         deadline = started + self.limits.seconds
         history, memory, alert = [], {}, None
@@ -62,6 +75,16 @@ class Collector:
         result = dict(status='budget_stop', task_success=None, native_score=None)
         records = []
         event = 0
+
+        def scored(verdict):
+            if not self.score_training_at_end:
+                return verdict
+            score = verdict.get('native_score')
+            if score is None or score == -1:
+                return dict(status='native_score_unavailable', native_score=None, task_success=None)
+            if type(score) not in (int, float) or not 0 <= score <= 1:
+                raise ValueError('Invalid native training score')
+            return verdict
 
         def observe(retry=False):
             cost['observations'] += 1
@@ -136,16 +159,20 @@ class Collector:
                 query = dict(queried=False, probability=0, reason='independent_mode')
                 if self.mode == 'train' and self.teacher:
                     remaining = self.limits.teacher_queries - cost['teacher_queries']
-                    global_remaining = getattr(self.teacher, 'remaining_queries', None)
+                    distributed = getattr(self.query, 'early_step_query_cap', None) is not None
+                    step_quota = getattr(self.teacher, 'remaining_queries_at_step', None) if distributed else None
+                    global_remaining = (step_quota(decision_index) if step_quota else
+                                        getattr(self.teacher, 'remaining_queries', None))
                     if global_remaining is not None:
                         remaining = min(remaining, global_remaining)
-                    query = self.query.choose(snapshot, proposal,
-                        remaining)
+                    depth = dict(decision_index=decision_index, queries_used=cost['teacher_queries']) if distributed else {}
+                    query = self.query.choose(snapshot, proposal, remaining, **depth)
                     if query['queried'] and time.monotonic() < deadline:
                         cost['teacher_queries'] += 1
                         begin = time.monotonic()
                         try:
-                            label = self.teacher.label(snapshot)
+                            step_label = getattr(self.teacher, 'label_at_step', None) if distributed else None
+                            label = step_label(snapshot, decision_index) if step_label else self.teacher.label(snapshot)
                         except Exception as exc:
                             query['error'] = repr(exc)
                         cost['teacher_seconds'] += time.monotonic() - begin
@@ -159,12 +186,15 @@ class Collector:
                         cost[key] += label.query_cost.get(source, 0)
                 behavior = proposal.get('decision') if proposal.get('valid_schema') else None
                 executed_by, takeover_reason = 'student', None
-                if (self.takeover and accepted and cost['takeover_events'] < self.limits.takeover_events
-                        and len(label.action['actions']) <= self.limits.takeover_actions - cost['takeover_actions']):
-                    takeover_reason = self.takeover(snapshot, proposal, label)
+                left = self.limits.takeover_actions - cost['takeover_actions']
+                if accepted and label.action['mode'] == 'ACT' and left > 0 and cost['takeover_events'] < self.limits.takeover_events:
+                    if self.guided and label.recovery_wait is not True:
+                        takeover_reason = 'guided_teacher_action'
+                    elif self.takeover and len(label.action['actions']) <= left:
+                        takeover_reason = self.takeover(snapshot, proposal, label)
                     if takeover_reason:
-                        behavior, executed_by = label.action, 'teacher_takeover'
-                        cost['takeover_events'] += 1
+                        behavior = label.action
+                        executed_by = 'teacher_takeover'
                 record = dict(schema_version='dagger_v1', decision_id=decision_id, round_id=round_id,
                     snapshot_id=snapshot.id, student_input=snapshot.data(), student_proposal=proposal,
                     teacher_query=query, teacher_target=label.to_dict() if label else None,
@@ -189,7 +219,7 @@ class Collector:
                     if behavior['mode'] == 'FINISH':
                         begin = time.monotonic()
                         try:
-                            result = self.env.finish()
+                            result = scored(self.env.finish())
                         finally:
                             elapsed = time.monotonic()-begin
                             cost['native_evaluation_seconds'] += elapsed
@@ -225,12 +255,15 @@ class Collector:
                             self.journal.append('interventions.jsonl', signal)
                 else:
                     operations = behavior['actions']
-                    student_burst = executed_by == 'student'
-                    if student_burst:
+                    bounded_burst = executed_by == 'student' or self.guided
+                    if bounded_burst:
                         operations = operations[:self.limits.max_actions_per_burst]
                         dropped = len(behavior['actions']) - len(operations)
                         record.update(burst_truncated=bool(dropped), burst_truncated_count=dropped,
                                       burst_interrupted_reason=None, cancelled_remaining_operations=0)
+                        if executed_by == 'teacher_takeover':
+                            record['takeover_budget_truncated_count'] = max(0, len(operations) - left)
+                            operations = operations[:left]
                     consecutive_no_effect = 0
                     for operation_index, operation in enumerate(operations):
                         if cost['environment_attempts'] >= self.limits.environment_attempts or time.monotonic() >= deadline:
@@ -241,6 +274,11 @@ class Collector:
                         cost['takeover_actions'] += int(executed_by == 'teacher_takeover')
                         before_ref = observation.image_sha256
                         one = dict(mode='ACT', actions=[operation])
+                        if executed_by == 'teacher_takeover':
+                            cost['takeover_events'] += int(operation_index == 0)
+                            self.journal.append('takeover_dispatches.jsonl', dict(decision_id=decision_id,
+                                snapshot_id=snapshot.id, event=event, operation_index=operation_index,
+                                executed_by=executed_by, intended_action=one, before_ref=before_ref))
                         begin = time.monotonic()
                         try:
                             receipt = self.env.execute(operation)
@@ -268,8 +306,8 @@ class Collector:
                         memory = dict(last_event=event, last_execution_status=receipt['status'])
                         observation = next_obs
                         if receipt.get('terminal'):
-                            result = dict(status='environment_terminal', task_success=receipt.get('task_success'),
-                                          native_score=receipt.get('native_score'))
+                            result = scored(dict(status='environment_terminal', task_success=receipt.get('task_success'),
+                                                 native_score=receipt.get('native_score')))
                             record['outcome_for_audit_only'], terminal = result.copy(), True
                             break
                         if receipt.get('executed'):
@@ -296,10 +334,10 @@ class Collector:
                             consecutive_no_effect = consecutive_no_effect + 1 if no_effect else 0
                             if remaining and alert:
                                 record['cancelled_remaining_operations'] = remaining
-                                if student_burst:
+                                if bounded_burst:
                                     record['burst_interrupted_reason'] = 'stagnation_alert'
                                 break
-                            if student_burst and remaining and consecutive_no_effect >= self.controller.config.patience:
+                            if bounded_burst and remaining and consecutive_no_effect >= self.controller.config.patience:
                                 record.update(burst_interrupted_reason='consecutive_no_effect',
                                               cancelled_remaining_operations=remaining)
                                 # Uniform execution feedback, independent of the detector mode.
@@ -338,13 +376,14 @@ class Collector:
             self.journal.append('failures.jsonl', dict(first_error=repr(exc)))
             raise
         finally:
-            if (self.mode == 'eval' and result['native_score'] is None and
+            if ((self.mode == 'eval' or self.score_training_at_end) and result['native_score'] is None and
                     result['status'] in {'budget_stop', 'student_abstain', 'finish_claim_unverified'} and
                     hasattr(self.env, 'final_audit')):
                 begin = time.monotonic()
                 try:
                     audit = self.env.final_audit()
                     if audit:
+                        audit = scored(audit)
                         result.update(native_score=audit['native_score'], task_success=audit['task_success'],
                                       final_audit=audit)
                 except Exception as exc:
