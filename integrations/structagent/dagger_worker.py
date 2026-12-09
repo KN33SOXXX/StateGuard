@@ -70,7 +70,8 @@ def main():
                             env.reset(task_config=task_config)
                             desktop = DesktopAdapter(env, Path(args['directory'])/'observations',
                                 native_acceptance=args['native_acceptance'], task_id=task_id,
-                                attempt=os.environ.get('SG_CAL_ATTEMPT'))
+                                attempt=os.environ.get('SG_CAL_ATTEMPT'),
+                                capture_control_boxes=args.get('capture_control_boxes', False))
                         except BaseException:
                             env.close()
                             raise

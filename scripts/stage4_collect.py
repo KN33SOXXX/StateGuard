@@ -134,6 +134,12 @@ def published_config(args,rows,root):
 
 
 def runtime_config(c):
+    verified = c.get('verified_teacher_progress', False)
+    if verified or c.get('run_stage') == '5C':
+        require(c.get('run_stage')=='5C' and verified is True and c['mode']=='collect'
+                and c.get('guided_collection') and c['teacher_enabled'] and c['teacher_takeover']
+                and c['teacher_config']==dict(gui_only=True,cache_ledger=True,perceiver_enabled=True),
+                '5C requires verified online GUI-only guided collection with the native perceiver')
     if c['mode']!='collect':
         require(not c['teacher_enabled'] and not c['teacher_takeover'] and not c.get('guided_collection'),
                 'Teacher access and takeover forbidden during evaluation')
@@ -147,6 +153,8 @@ def runtime_config(c):
         cfg.update(teacher=c['teacher_config'],early_step_query_cap=c['early_step_query_cap'],
                    max_takeover_actions_per_episode=c['max_takeover_actions_per_episode'],
                    score_training_at_end=c['score_training_at_end'])
+    if verified:
+        cfg['verified_teacher_progress'] = True
     cfg['detector'].update(mode=mode,threshold=c['threshold'],threshold_provenance=read(frozen)['threshold_provenance'] if mode=='active' else None)
     cfg['vllm_student']=dict(base_url=c['endpoint'],base_model=c['model'])
     cfg['evaluation']['teacher_enabled']=False
@@ -154,7 +162,7 @@ def runtime_config(c):
     if c['teacher_enabled']:
         cfg['runtime']['teacher_environment']=dict(read(shadow.REFERENCE)['runtime']['teacher_environment'],
             VLLM_QWEN35_VL_URL='http://127.0.0.1:8112/v1',VLLM_QWEN35_27B_URL='http://127.0.0.1:8112/v1',
-            PERCEIVER_ENABLED='0',DOMAIN_CODING_GATE='1')
+            PERCEIVER_ENABLED='1' if cfg['teacher']['perceiver_enabled'] else '0',DOMAIN_CODING_GATE='1')
     return cfg
 
 

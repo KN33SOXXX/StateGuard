@@ -78,6 +78,7 @@ def test_scheduled_zero_lr_step_can_retain_weights():
 
 
 def test_training_entry_writes_resolved_config_and_audited_metrics(tmp_path, monkeypatch):
+    monkeypatch.delenv('PYTORCH_CUDA_ALLOC_CONF',raising=False)
     examples, manifest, audit = [tmp_path / name for name in ("rows.jsonl", "split.json", "audit.json")]
     examples.write_text('{"example_id":"x"}\n')
     manifest.write_text("{}")
@@ -113,3 +114,4 @@ def test_training_entry_writes_resolved_config_and_audited_metrics(tmp_path, mon
     assert metrics["pre_clip_grad_norm_max"] == 2.5 and metrics["grad_clip_ratio"] == 1.
     assert metrics["realized_epochs"] == 1. and metrics["train_config_sha256"] == supervision.sha(out/"train_config.json")
     assert json.loads((out/"train_metrics.json").read_text()) == metrics
+    assert json.loads((out/"train_config.json").read_text())['pytorch_cuda_alloc_conf']=='expandable_segments:True'

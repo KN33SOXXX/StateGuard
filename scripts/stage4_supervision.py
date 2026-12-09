@@ -17,11 +17,13 @@ from stateguard.dagger.export_filter import recovery_wait_response
 from stateguard.dagger.frozen_detector import control_rows
 from stateguard.dagger.policy import encode_snapshot, student_messages
 from stateguard.dagger.training import HFUpdater, encode_supervision
-from stage4_runtime import PAPER, TRAIN, ResourceMonitor, check_resources, clean_inventory, host_sample, isolate, output_path, save, sha
+from stage4_runtime import GUI, PAPER, TRAIN, ResourceMonitor, check_resources, clean_inventory, host_sample, isolate, output_path, save, sha
 
 DEFAULT_MANIFEST = Path(__file__).resolve().parents[1]/"manifests/osworld_v1/train_manifest.json"
 PRIVATE_FIELDS = {"teacher_action","teacher_target","teacher_reasoning","teacher_query","target_evidence_refs",
-                  "student_candidate","student_proposal","post_action_signal","native_score","evaluator","loss_mask"}
+                  "student_candidate","student_proposal","post_action_signal","native_score","evaluator","loss_mask",
+                  "verified_takeover","progress_evidence","progress_observed","terminal_proof","terminal_proposal",
+                  "outcome_for_audit_only","evaluator_evidence","final_audit"}
 
 def read(path):
     return json.loads(Path(path).read_bytes())
@@ -177,26 +179,44 @@ def recover_probe_origin(record, records_path):
         origin=None
     return dict(record,teacher_target=dict(label,recovery_wait=origin))
 
-def export(records,manifest,output):
+def export(records,manifest,output, *, require_verified_progress=False, native_root=None):
     if output.exists():
         raise FileExistsError("Choose a fresh export directory; completed collections are reusable")
+    context = None
+    if require_verified_progress:
+        from stage5c_verified_export import VerifiedCollection
+        context = VerifiedCollection(Path(records), Path(manifest), native_root or GUI.parent/'agent')
     output.mkdir(parents=True)
     agg=Aggregate(output,{"train":train_ids(manifest)},max_per_cluster=2,key_function=official_cluster_key)
     excluded=Counter()
     with (output/"export_decisions.jsonl").open("x") as handle:
         for record in rows(records):
-            ok, reason=agg.add(recover_probe_origin(record,records))
+            proof = None
+            if context:
+                record, proof = context.prepare(record)
+            row = recover_probe_origin(record,records)
+            ok, reason=agg.add(row,require_verified_progress=require_verified_progress,terminal_proof=proof)
             if not ok: excluded[reason]+=1
-            handle.write(canonical(dict(decision_id=record["decision_id"],accepted=ok,reason=reason))+"\n")
+            receipt = dict(decision_id=row["decision_id"],accepted=ok,reason=reason)
+            if proof:
+                receipt["terminal_proof"] = proof
+            handle.write(canonical(receipt)+"\n")
+    if context:
+        context.finish()
     agg.pruned_path.touch(exist_ok=True)
     agg.path.touch(exist_ok=True)
     summary=agg.action_distribution()
     summary.update(excluded=dict(excluded), source_sha256=sha(records), manifest_sha256=sha(manifest),
                    primitive_distribution=proportions(summary["ops"]),mode_distribution=proportions(summary["modes"]))
+    if context:
+        summary.update(require_verified_progress=True,canonical_index_sha256=sha(context.root/'canonical_attempts.json'),
+                       verified_run_config_sha256=sha(context.root/'run_config.json'),canonical_tasks=len(context.attempts))
     save(output/"export_summary.json",summary)
     return summary
 
 def train(examples, manifest, model, audit_file, out, epochs=1.5, **overrides):
+    # Set before HFUpdater or a torch CUDA allocator is initialized.
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF","expandable_segments:True")
     from stateguard.dagger.training import fresh_training_config, training_step_metrics
 
     gate=read(audit_file)
@@ -205,6 +225,7 @@ def train(examples, manifest, model, audit_file, out, epochs=1.5, **overrides):
         or gate["model_path"]!=str(model) or gate["passed_rows"]!=len(data) or not data):
         raise ValueError("Training inputs differ from the causal audit")
     cfg=fresh_training_config(len(data),model,epochs=epochs,**overrides)
+    cfg["pytorch_cuda_alloc_conf"] = os.environ["PYTORCH_CUDA_ALLOC_CONF"]
     steps=cfg["max_updates_per_round"]
     if int(os.environ.get("WORLD_SIZE","1"))!=1 or int(os.environ.get("LOCAL_RANK","-1")) not in (-1,0):
         raise ValueError("Single-card training only")
@@ -243,7 +264,9 @@ def main():
         q.add_argument("--manifest",type=Path,default=DEFAULT_MANIFEST)
         q.add_argument("--output",type=Path,required=True)
         q.add_argument("--model",type=Path)
-        if name=="export": q.add_argument("--records",type=Path,required=True)
+        if name=="export":
+            q.add_argument("--records",type=Path,required=True)
+            q.add_argument("--require-verified-progress",action="store_true")
         else: q.add_argument("--examples",type=Path,required=True)
         if name=="train":
             q.add_argument("--audit",type=Path,required=True)
@@ -265,7 +288,7 @@ def main():
     root=output_path(args.output)
     model=model_path(args.model)
     if args.command=="export":
-        result=export(args.records,args.manifest,root)
+        result=export(args.records,args.manifest,root,require_verified_progress=args.require_verified_progress)
         audit(root/"examples.jsonl",args.manifest,model,root)
     elif args.command=="audit":
         root.mkdir(parents=True,exist_ok=True)

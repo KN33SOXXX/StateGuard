@@ -20,11 +20,12 @@ TRAIN_SHA = '13eb6f2d3167fce2fee2aef8ceaed0f7447288df041ed277c5acf41090b9f841'
 # Tests import the scheduling and accounting helpers without host configuration.
 # A real invocation requires an explicitly configured root in load_gui().
 PAPER = Path(os.environ.get('SG_PAPER_ROOT', '.')).resolve()
-R0 = PAPER/'stage5b1_dagger_guided'
+VERIFIED = os.environ.get('GUIDED_RUN_STAGE') == '5C'
+R0 = PAPER/('stage5c_verified_dagger' if VERIFIED else 'stage5b1_dagger_guided')
 ROOT = R0/'collection'
 CODE = Path(__file__).resolve().parents[1]
 SELF = Path(__file__).resolve()
-GATE = R0/'tools/guided_gate.py'
+GATE = CODE/'scripts/stage5c_gate.py' if VERIFIED else R0/'tools/guided_gate.py'
 PILOT_IDS = (
     'adf5e2c3-64c7-4644-b7b6-d2f0167927e7',  # Writer bibliography entry
     '12382c62-0cd1-4bf2-bdc8-1d20bf9b2371',  # Calc named chart and worksheet
@@ -112,22 +113,28 @@ def training_selection(gui):
     cfg.update(concurrency=2,max_attempts_per_task=2,batches=[[r['id'] for r in b] for b in batches],
                coordinator_sha256=sha(SELF),gate_sha256=sha(GATE),gui_python=str(gui.GUI/'bin/python'),
                train_python=str(gui.host.TRAIN/'bin/python'),native_scoring='post-policy OSWorld evaluator',
-               run_stage='5B-1',train_test_disjoint=True,heldout_id_count=len(heldout),train_gimp_count=0,
+               run_stage='5C' if VERIFIED else '5B-1',train_test_disjoint=True,heldout_id_count=len(heldout),train_gimp_count=0,
                student_version='S0',controller_version=gui.native.VERSION)
+    if VERIFIED:
+        cfg.update(verified_teacher_progress=True, teacher_http_total=2400, teacher_http_per_task=55,
+                   teacher_http_fair_floor=2400//len(rows), pilot_http_limit=300,
+                   teacher_config=dict(gui_only=True,cache_ledger=True,perceiver_enabled=True))
     validate_config(cfg)
     return rows,cfg
 
 
 def validate_config(c):
     check(c['run_commit']==HEAD and c['coordinator_sha256']==sha(SELF) and c['gate_sha256']==sha(GATE)
-          and c['guided_collection'] is True and c['teacher_http_total']==1300 and c['teacher_http_per_task']==30
+          and c['guided_collection'] is True and c['teacher_http_total']==(2400 if VERIFIED else 1300)
+          and c['teacher_http_per_task']==(55 if VERIFIED else 30)
           and c['teacher_queries_total']==324 and c['limits']['teacher_queries']==6 and c['early_step_query_cap']==3
-          and c['teacher_http_fair_floor']==24
+          and c['teacher_http_fair_floor']==c['teacher_http_total']//54
+          and (not VERIFIED or (c.get('pilot_http_limit')==300 and c.get('verified_teacher_progress') is True and c['run_stage']=='5C'))
           and c['score_training_at_end'] is True and c['max_takeover_actions_per_episode']==6
           and c['manifest_sha256']==TRAIN_SHA and c['manifest']==str(CODE/'manifests/osworld_v1/train_manifest.json')
           and c['ledger']==str(ROOT/'teacher_http_ledger.jsonl') and c['student_port']==8110
           and c['teacher_takeover'] is True and c['teacher_enabled'] is True and c['mode']=='collect'
-          and c['teacher_config']==dict(gui_only=True,cache_ledger=True,perceiver_enabled=False)
+          and c['teacher_config']==dict(gui_only=True,cache_ledger=True,perceiver_enabled=VERIFIED)
           and c['detector_mode']=='active' and c['threshold']==.65 and c['concurrency']==2 and c['thread_profile']=='16'
           and c['limits']==dict(decisions=20,environment_attempts=25,seconds=1200,teacher_queries=6,
                                 takeover_events=6,takeover_actions=6,reobservations=1,max_actions_per_burst=5)
@@ -236,6 +243,8 @@ def ledger_bounds(cfg):
                   'Unregistered decision in logical ledger')
             early=Counter(r['task_id'] for r in entries if r['step']<5)
             check(max(early.values(),default=0)<=cfg['early_step_query_cap'],'Early-query allowance exceeded')
+        if key=='teacher_http_reserved' and cfg.get('pilot_http_limit') is not None:
+            check(sum(by_task[t] for t in cfg['batches'][0])<=cfg['pilot_http_limit'],'Pilot transport cap exceeded')
         counts[key]=len(entries)
     return counts
 
@@ -399,6 +408,16 @@ def run(gui):
                         continue
                     before=snapshot(gui)
                     started=time.time()
+                    if VERIFIED:
+                        start_file=ROOT/'batches'/f'batch_{number:02d}_start.json'
+                        if start_file.exists():
+                            first=read(start_file)
+                            check(first['run_commit']==HEAD and first['task_ids']==cfg['batches'][number],
+                                  'Batch start belongs to another run')
+                            before,started=first['before'],first['started_unix']
+                        else:
+                            save(start_file,dict(run_commit=HEAD,task_ids=cfg['batches'][number],
+                                                before=before,started_unix=started))
                     save(ROOT/'progress.json',dict(stage='collection',status='running',batch=number,
                             run_commit=HEAD,unix=started))
                     while True:
@@ -423,7 +442,7 @@ def run(gui):
 
 def load_gui():
     check(SELF==CODE/'scripts/stage5b1_collect.py' and R0.resolve()==R0
-          and Path(os.environ['R0V2_ROOT']).resolve()==R0,'Expected guided run installation')
+          and Path(os.environ['R5C_ROOT' if VERIFIED else 'R0V2_ROOT']).resolve()==R0,'Expected guided run installation')
     check(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and os.environ.get('SG_PAPER_ROOT')==str(PAPER),
           'CPU-only R0 environment required')
     pin(HEAD)

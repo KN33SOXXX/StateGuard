@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 
 from .contracts import Snapshot, canonical, digest
-from .export_filter import PROBE_REJECTION_REASONS, has_control_data, probe_exclusion
+from .export_filter import PROBE_REJECTION_REASONS, VERIFICATION_REASONS, has_control_data, probe_exclusion, verified_prefix
 from .frozen_detector import control_rows
 from .policy import student_messages
 from .teacher import TeacherLabel, usable_label
@@ -23,7 +23,7 @@ def cluster_key(example):
     return (student_input['task_id'], state_hash, target_hash)
 
 
-def export_record(record):
+def export_record(record, *, require_verified_progress=False, terminal_proof=None):
     snapshot = Snapshot(canonical(record['student_input']))
     student_messages(snapshot)  # validates raw image provenance and public fields
     if snapshot.id != record['snapshot_id']:
@@ -32,14 +32,29 @@ def export_record(record):
         return None, 'not_training_split'
     label = TeacherLabel(**record['teacher_target']) if record.get('teacher_target') else None
     accepted, reason = usable_label(snapshot, label, terminal_record=record)
+    # The native terminal receipt was joined by the exporter; never project it
+    # into a Snapshot or online TeacherOracle.
+    if require_verified_progress and label and label.action == {'mode':'FINISH','actions':[]}:
+        if (not isinstance(terminal_proof,dict) or terminal_proof.get('snapshot_id') != snapshot.id
+                or terminal_proof.get('final_frame_sha256') != record['student_input']['observation']['image_sha256']
+                or type(terminal_proof.get('native_score')) not in (float,int) or terminal_proof['native_score'] != 1
+                or not terminal_proof.get('native_finish_sha256') or not terminal_proof.get('teacher_receipt_sha256')):
+            return None, 'terminal_state_unverified'
+        if reason == 'terminal_label_requires_public_acceptance_contract':
+            accepted, reason = True, None
     if not record['teacher_query']['queried'] or not accepted:
         return None, reason or 'not_queried'
     reason = probe_exclusion(label.action, record['student_input']['observation']['controls'],
                              recovery_wait=label.recovery_wait)
     if reason:
         return None, reason
+    target = label.action
+    if require_verified_progress and target['mode'] != 'FINISH':
+        target, reason = verified_prefix(record, target)
+        if reason:
+            return None, reason
     example = dict(example_id=record['decision_id'], snapshot_id=snapshot.id,
-        student_input=snapshot.data(), target=label.action,
+        student_input=snapshot.data(), target=target,
         loss_mask=dict(prompt=0, image=0, history=0, student_candidate=0, teacher_action=1),
         source_record=record['decision_id'], round_id=record['round_id'],
         stratum=record['stratum'], target_evidence_refs=label.evidence_refs)
@@ -102,10 +117,10 @@ class Aggregate:
                 self.pruned_count += 1
                 self.pruned_reasons[item.get('reason', 'cluster_cap_exceeded')] += 1
 
-    def add(self, record):
-        example, reason = export_record(record)
+    def add(self, record, *, require_verified_progress=False, terminal_proof=None):
+        example, reason = export_record(record, require_verified_progress=require_verified_progress, terminal_proof=terminal_proof)
         if example is None:
-            if reason in PROBE_REJECTION_REASONS:
+            if reason in PROBE_REJECTION_REASONS or (require_verified_progress and reason in VERIFICATION_REASONS):
                 key = record['decision_id']
                 row = dict(decision_id=key, snapshot_id=record['snapshot_id'],
                            task_id=record['student_input']['task_id'], reason=reason)

@@ -92,7 +92,7 @@ def compute_training_steps(num_examples, cfg):
 
         def distance(groups_in_tail):
             seen = full_epochs + min(groups_in_tail * grad_accum, num_examples) / num_examples
-            return (seen > 1.5, seen < 1.25, abs(seen - target_epochs), groups_in_tail)
+            return (seen > 1.5, seen < min(1.25, target_epochs), abs(seen - target_epochs), groups_in_tail)
 
         steps = max(1, full_epochs * groups + min(candidates, key=distance))
     else:
@@ -111,8 +111,8 @@ def fresh_training_config(num_examples, model_path, *, epochs=1.5, gradient_accu
                           warmup_steps=None, lora_r=16, lora_alpha=32, lora_dropout=0.0,
                           max_grad_norm=1.0):
     """Resolve the single-GPU Stage 4 recipe after the causal audit has fixed N."""
-    if num_examples < 1 or not 1.25 <= epochs <= 1.5:
-        raise ValueError('A nonempty training set and 1.25–1.5 target epochs are required')
+    if num_examples < 1 or not 1.0 <= epochs <= 1.5:
+        raise ValueError('A nonempty training set and 1.0–1.5 target epochs are required')
     accum = gradient_accumulation_steps
     if accum is None:
         accum = 4 if num_examples < 100 else 8

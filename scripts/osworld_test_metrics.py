@@ -13,10 +13,6 @@ import tempfile
 
 SOURCES = {"model", "rule", "model+rule", "consecutive_probe"}
 GROUPS = {"A": "off", "B": "active"}
-TIME_OR_DECOR = re.compile(r"^(?:\d{1,2}[:∶]\d{2}(?::\d{2})?|--:--|\d+%|\s*)$")
-CONTENT = {"paragraph", "heading", "document-text", "table-cell", "list-item", "tree-item", "text", "entry"}
-SURFACES = {"dialog", "alert", "document-frame", "document-web", "document-text", "document-presentation"}
-DECOR = re.compile(r"\b(?:software updates?|can't update chrome|memory usage|download update)\b", re.I)
 SCORED = {"full", "partial", "zero"}
 
 
@@ -161,64 +157,13 @@ def vm_seconds(events):
 
 
 def semantic_rows(obs, native):
-    if not obs or not obs.get("valid") or not obs.get("controls"):
-        return set()
-    out = set()
-    for line in native.control_rows(obs["controls"]):
-        parts = line.split("\t", 2)
-        if len(parts) < 2:
-            continue
-        role, text = parts[:2]
-        state = parts[2] if len(parts) == 3 else ""
-        if text and not TIME_OR_DECOR.fullmatch(text) and not DECOR.search(text):
-            out.add((role, text, state))
-    return out
+    from stateguard.dagger.public_progress import semantic_rows as shared
+    return shared(obs, native)
 
 
 def state_evidence(op, before, after, signal, native, seen_states=()):
-    p = signal["progress"]
-    refs = set(p["evidence_refs"])
-    check(
-        not refs or refs <= {before["image_sha256"], after["image_sha256"]},
-        "Checkpoint cites unrelated observation",
-    )
-    supported = bool(refs) and p["target"] == signal["scope"]["node_id"]
-    explicit = supported and p["status"] == "progress_observed"
-    a, b = semantic_rows(before, native), semantic_rows(after, native)
-    old = {(r, t) for r, t, _ in a}
-    new = {(r, t) for r, t, _ in b}
-    op_name = op["op"]
-    # Require an oriented change in a named document/view, a named control state
-    # or task-facing content. Browser chrome, clocks, and generic redraws are insufficient.
-    target_state = bool(
-        {
-            (r, t, st)
-            for r, t, st in b - a
-            if (r, t) in old
-            and r in {"check-box", "radio-button", "table-cell", "page-tab", "list-item", "tree-item"}
-            and set(st.split(",")) & {"selected", "checked"}
-        }
-    )
-    surface = any(r in SURFACES for r, t in old ^ new)
-    typed = (
-        op_name == "write"
-        and bool(op.get("text", "").strip())
-        and any(
-            role in CONTENT and op["text"].strip().casefold() in text.casefold() for role, text in new - old
-        )
-    )
-    content_change = bool(a and b and (target_state or surface or typed))
-    old_content = {pair for pair in old if pair[0] in CONTENT}
-    new_content = {pair for pair in new if pair[0] in CONTENT}
-    scrolling = op_name == "scroll" and (
-        explicit or bool(a and b and new_content - old_content and old_content - new_content)
-    )
-    fresh = frozenset(b) not in seen_states
-    return (
-        explicit or fresh and (content_change or scrolling),
-        op_name == "wait" and supported and p["reasonable_wait"],
-        scrolling and (explicit or fresh),
-    )
+    from stateguard.dagger.public_progress import state_evidence as shared
+    return shared(op, before, after, signal, native, seen_states)
 
 
 def protected_step(event, operation, reasonable_wait, advancing_scroll, previous_scroll, controller_alert):

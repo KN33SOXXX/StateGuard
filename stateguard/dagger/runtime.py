@@ -176,7 +176,8 @@ class RemoteDesktop:
         self.worker = Worker(config, directory, budget)
         try:
             self.worker.request('open_desktop', task_path=task['task_path'], task_sha256=task['task_sha256'],
-                vm_image=config['vm_image'], directory=str(directory), native_acceptance=native_acceptance)
+                vm_image=config['vm_image'], directory=str(directory), native_acceptance=native_acceptance,
+                capture_control_boxes=config.get('capture_control_boxes', False))
         except BaseException:
             try:
                 self.worker.close()

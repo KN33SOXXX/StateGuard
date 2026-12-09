@@ -95,6 +95,10 @@ class LiveRuntime:
     def collect(self, task, adapter, version, round_id, directory, *, mode, detector_mode,
                 defer_teacher_labels=False):
         takeover = self.config.get('teacher_takeover', False)
+        verified = self.config.get('verified_teacher_progress', False)
+        if verified and (mode != 'train' or not takeover or defer_teacher_labels
+                or self.config.get('teacher') != dict(gui_only=True,cache_ledger=True,perceiver_enabled=True)):
+            raise TeacherFirewallError('Verified progress requires online GUI-only training and the native perceiver')
         if takeover and (mode != 'train' or defer_teacher_labels):
             raise TeacherFirewallError('Teacher takeover requires online training labels')
         guided_cap = self.config.get('max_takeover_actions_per_episode') if takeover else None
@@ -128,12 +132,14 @@ class LiveRuntime:
             if mode == 'train' and not defer_teacher_labels:
                 teacher = RemoteTeacher(self.config['runtime'], root/'teacher', self.budget,
                                         teacher_config=self.config.get('teacher'))
-            env = RemoteDesktop(self.config['runtime'], task, root/'desktop', self.budget,
+            desktop_runtime = dict(self.config['runtime'], capture_control_boxes=True) if verified else self.config['runtime']
+            env = RemoteDesktop(desktop_runtime, task, root/'desktop', self.budget,
                                 native_acceptance=(mode == 'eval' or score_training))
             oracle = TeacherOracle(teacher, mode=mode, teacher_enabled=(mode == 'train')) if teacher else None
             collector = Collector(student, env, controller, Limits(**limits), root/'episode', mode=mode,
                 teacher=oracle, takeover=training_rescue if takeover and guided_cap is None else None,
                 max_takeover_actions_per_episode=guided_cap, score_training_at_end=score_training,
+                verified_teacher_progress=verified,
                 query_policy=QueryPolicy(
                     self.config['normal_query_probability'],
                     self.config['seed']+round_id,

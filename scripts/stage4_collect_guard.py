@@ -13,12 +13,14 @@ from uuid import uuid4
 
 from official_shadow_guard import Stop, append
 from official_test_receipts import MeteredStudent
+from integrations.structagent.gui_keyboard import actor_response_evidence, gui_keyboard_overlay, source_evidence
 
 MODEL = 'Qwen/Qwen3.5-27B'
-GUI_STEPS = {'click','left_double','right_single','drag','type','hotkey','scroll','wait','finished','impossible'}
+GUI_STEPS = {'click','left_double','right_single','right_click','drag','type','press','hotkey','scroll','wait','finished','impossible'}
 FORBIDDEN = re.compile(r'\b(?:open_app|cli_run|edit_json|navigate|note_write|extract_info|(?:calc|impress|writer)_[\w*]+)\b', re.I)
 SCOPE = contextvars.ContextVar('stage4_teacher_dispatch', default=False)
 SNAPSHOT = contextvars.ContextVar('stage4_teacher_snapshot', default=None)
+LAST_TEACHER_HTTP = contextvars.ContextVar('stage5c_latest_teacher_http', default=None)
 
 
 class RoleFirewall(MeteredStudent):
@@ -55,12 +57,14 @@ def reservation_rows(path):
 
 
 def remaining_reservations(rows, task, task_ids, task_limit, total_limit, *,
-                           step=None, early_cap=None, fair_floor=0, completed=()):
+                           step=None, early_cap=None, fair_floor=0, completed=(), pilot_ids=(), pilot_limit=None):
     by_task = Counter(r['task_id'] for r in rows)
     scope = set(task_ids)
     if task not in scope or not (set(by_task) | set(completed)) <= scope:
         raise Stop('Unregistered teacher task')
     room = min(task_limit - by_task[task], total_limit - len(rows))
+    if pilot_limit is not None and task in pilot_ids:
+        room = min(room, pilot_limit - sum(by_task[t] for t in pilot_ids))
     if fair_floor:
         other_open = scope - {task} - set(completed)
         protected = sum(max(0,fair_floor - by_task[t]) for t in other_open)
@@ -71,7 +75,7 @@ def remaining_reservations(rows, task, task_ids, task_limit, total_limit, *,
 
 
 def reserve(path, task, attempt, task_ids, task_limit, total_limit, *, step=None,
-            early_cap=None, snapshot_id=None, fair_floor=0, completed=()):
+            early_cap=None, snapshot_id=None, fair_floor=0, completed=(), pilot_ids=(), pilot_limit=None):
     """Append under the shared lock before dispatch; a killed worker cannot refund a request."""
     path = Path(path)
     if task not in task_ids:
@@ -81,7 +85,7 @@ def reserve(path, task, attempt, task_ids, task_limit, total_limit, *, step=None
         f.seek(0)
         rows = [json.loads(s) for s in f]
         if not remaining_reservations(rows,task,task_ids,task_limit,total_limit,step=step,early_cap=early_cap,
-                                      fair_floor=fair_floor,completed=completed):
+                                      fair_floor=fair_floor,completed=completed,pilot_ids=pilot_ids,pilot_limit=pilot_limit):
             raise ValueError('Teacher reservation limit reached')
         row = dict(call_id=uuid4().hex, task_id=task, attempt_id=attempt, unix=time.time(), port=8112)
         if step is not None:
@@ -117,7 +121,8 @@ class GuidedQuota:
     def physical(self):
         return dict(task_ids=self.config['task_ids'],task_limit=self.config['teacher_http_per_task'],
                     total_limit=self.config['teacher_http_total'],fair_floor=self.config['teacher_http_fair_floor'],
-                    completed=self.completed)
+                    completed=self.completed,pilot_ids=self.config.get('batches',[[]])[0],
+                    pilot_limit=self.config.get('pilot_http_limit'))
 
     def available(self, step, attempt_budget):
         if attempt_budget is not None and attempt_budget <= 0:
@@ -149,7 +154,7 @@ def clean_prompt(messages, instruction=None):
         elif isinstance(content,list):
             content=[dict(item,text=gui(item['text'])) if item.get('type')=='text' else item for item in content]
         scoped.append(dict(message,content=content))
-    scope={'role':'system','content':'Use only screenshot-grounded clicks, double/right clicks, drag, typing, hotkeys, scroll or wait. To open or focus an application, use a visible dock/menu or a keyboard shortcut. Never execute commands or scripts.'}
+    scope={'role':'system','content':'Use only screenshot-grounded clicks, double/right clicks, drag, typing, single-key presses, hotkeys, scroll or wait. To open or focus an application, use a visible dock/menu or a keyboard shortcut. Never execute commands or scripts.'}
     if scoped and scoped[0]['role']=='system' and isinstance(scoped[0]['content'],str):
         scoped[0]['content']=scope['content']+'\n'+scoped[0]['content']
         return scoped
@@ -157,31 +162,33 @@ def clean_prompt(messages, instruction=None):
 
 
 @contextlib.contextmanager
-def gui_policy(StructAgent, *, rejection_sink=None, instruction=None):
+def gui_policy(StructAgent, *, rejection_sink=None, instruction=None, keyboard_sink=None, source_sink=None):
     """Mask native action menus, Step 0 focus and compiled actions inside one worker."""
     from mm_agents.structagent.core.actor import decomposer_actor as actor
+    from mm_agents.structagent.core.actor import action_compile as compiler
     from openai.resources.chat.completions import Completions
 
+    if source_sink is not None:
+        source_sink(source_evidence(actor,compiler))
     create=Completions.create
-    parse=actor._parse_decomposer_response_with_diagnostics
     def completion(client,*args,**kwargs):
         if args or 'messages' not in kwargs or kwargs.get('tools'):
             raise Stop('Unexpected GUI-only API or undeclared tools')
         snap=SNAPSHOT.get()
         task=snap.data()['instruction'] if snap else instruction
         return create(client, **dict(kwargs,messages=clean_prompt(kwargs['messages'],task)))
-    def parse_gui(*args,**kwargs):
-        accepted,rejected=parse(*args,**kwargs)
-        if rejected and rejection_sink is not None:
-            rejection_sink(rejected)
-        if rejected:
-            return [],rejected  # never accept only the benign half of a mixed batch
-        return accepted,rejected
     with (patch.object(actor,'_ALLOWED_ACTIONS',GUI_STEPS),
-          patch.object(actor,'_parse_decomposer_response_with_diagnostics',parse_gui),
+          gui_keyboard_overlay(actor,compiler,receipt_sink=keyboard_sink,get_call_id=LAST_TEACHER_HTTP.get),
           patch.object(StructAgent,'_activate_app_for_domain',lambda self,env,domain: None),
           patch.object(Completions,'create',completion)):
-        yield
+        parse=actor._parse_decomposer_response_with_diagnostics
+        def parse_gui(*args,**kwargs):
+            accepted,rejected=parse(*args,**kwargs)
+            if rejected and rejection_sink is not None:
+                rejection_sink(rejected)
+            return ([],rejected) if rejected else (accepted,rejected)
+        with patch.object(actor,'_parse_decomposer_response_with_diagnostics',parse_gui):
+            yield
 
 
 @contextlib.contextmanager
@@ -238,6 +245,15 @@ def teacher_transport(fw, directory, config):
                     stem.with_suffix('.response.json').write_text(json.dumps(receipt))
                     append(directory/'teacher_http.jsonl',dict(row,event='terminal',**{
                         k:v for k,v in receipt.items() if k not in ('raw','call_id')}))
+                    LAST_TEACHER_HTTP.set(row['call_id'])
+                    if any(m.get('role')=='system' and isinstance(m.get('content'),str)
+                           and '[GUI-ONLY] Emit exactly one JSON object' in m['content']
+                           for m in body.get('messages',[])):
+                        choices=(receipt.get('raw') or {}).get('choices') or []
+                        content=(choices[0].get('message') or {}).get('content') if choices else None
+                        append(directory/'keyboard_compile.jsonl',dict(
+                            event='actor_response',call_id=row['call_id'],snapshot_id=snapshot.id,
+                            http_status=receipt['status'],**actor_response_evidence(content)))
             with patch.object(SyncAPIClient,'_send_request',measured):
                 yield
 
@@ -254,7 +270,11 @@ def teacher_transport(fw, directory, config):
     def rejected(names):
         snap=SNAPSHOT.get()
         append(directory/'teacher_action_rejections.jsonl',dict(snapshot_id=snap.id,actions=names))
-    with (gui_policy(StructAgent,rejection_sink=rejected),
+    def keyboard(row):
+        append(directory/'keyboard_compile.jsonl',dict(row,snapshot_id=SNAPSHOT.get().id))
+    def sources(row):
+        (directory/'keyboard_runtime.json').write_text(json.dumps(row)+'\n')
+    with (gui_policy(StructAgent,rejection_sink=rejected,keyboard_sink=keyboard,source_sink=sources),
           patch.object(integration.FusionTeacherBackend,'label',scoped_label),
           patch.dict(model_endpoints._REGISTRY,{'qwen35-vl':(MODEL,'http://127.0.0.1:8112/v1')}),
           patch.object(integration,'TeacherMeter',ScopedMeter)):

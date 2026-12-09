@@ -35,12 +35,12 @@ class Limits:
 class Collector:
     def __init__(self, student, environment, controller, limits, directory, *, mode='eval',
                  teacher=None, query_policy=None, takeover=None, max_takeover_actions_per_episode=None,
-                 score_training_at_end=False):
+                 score_training_at_end=False, verified_teacher_progress=False):
         if mode not in {'train', 'eval', 'calibration'}:
             raise ValueError('Invalid collector mode')
         if mode != 'train' and (teacher is not None or takeover is not None or limits.teacher_queries
                                 or limits.takeover_events or limits.takeover_actions
-                                or max_takeover_actions_per_episode is not None or score_training_at_end):
+                                or max_takeover_actions_per_episode is not None or score_training_at_end or verified_teacher_progress):
             raise ValueError('Independent inference must disable teacher queries and takeovers')
         if takeover and (not limits.takeover_events or not limits.takeover_actions):
             raise ValueError('Takeover requires explicit event/action limits')
@@ -53,6 +53,9 @@ class Collector:
         self.student, self.env, self.controller, self.limits = student, environment, controller, limits
         self.mode, self.teacher, self.takeover = mode, teacher, takeover
         self.guided = max_takeover_actions_per_episode is not None
+        if verified_teacher_progress and not self.guided:
+            raise ValueError('Verified progress requires guided teacher takeover')
+        self.verified_teacher_progress = verified_teacher_progress
         self.score_training_at_end = score_training_at_end
         self.query = query_policy or QueryPolicy()
         self.journal = Journal(directory)
@@ -62,6 +65,8 @@ class Collector:
             raise ValueError('Guided collection and training scores require a training task')
         started = time.monotonic()
         deadline = started + self.limits.seconds
+        from .public_progress import EpisodeProgress
+        evidence_tracker = EpisodeProgress() if self.verified_teacher_progress else None
         history, memory, alert = [], {}, None
         scope = Scope(episode_id)
         cost = dict(student_calls=0, teacher_queries=0, environment_attempts=0,
@@ -291,15 +296,25 @@ class Collector:
                             before_ref=before_ref, after_ref=next_obs.image_sha256 if next_obs else None,
                             observation_sequence=next_obs.sequence if next_obs else observation.sequence)
                         record['execution'].append(execution)
-                        self.journal.append('transitions.jsonl', execution)
+                        try:
+                            progress = Progress()
+                            if next_obs is not None:
+                                progress = self.env.check_progress(operation, observation, next_obs, receipt)
+                                if not isinstance(progress, Progress):
+                                    raise TypeError('Public checkpoint must return Progress')
+                                if not set(progress.evidence_refs) <= {before_ref, next_obs.image_sha256}:
+                                    raise ValueError('Checkpoint used non-public or unrelated evidence')
+                            if evidence_tracker is not None and receipt.get('executed'):
+                                teacher_step = executed_by == 'teacher_takeover'
+                                evidence = evidence_tracker.transition(operation, observation, next_obs,
+                                                                       progress, scope, teacher=teacher_step)
+                                if teacher_step:
+                                    execution.update(progress_observed=evidence['progress_observed'], progress_evidence=evidence)
+                        finally:
+                            self.journal.append('transitions.jsonl', execution)
                         if next_obs is None:
                             result['status'], terminal = 'observation_failure', True
                             break
-                        progress = self.env.check_progress(operation, observation, next_obs, receipt)
-                        if not isinstance(progress, Progress):
-                            raise TypeError('Public checkpoint must return Progress')
-                        if not set(progress.evidence_refs) <= {before_ref, next_obs.image_sha256}:
-                            raise ValueError('Checkpoint used non-public or unrelated evidence')
                         history.append(dict(event=event, decision=one, executed_by=executed_by,
                             status=receipt['status'], after_ref=next_obs.image_sha256,
                             observation_sequence=next_obs.sequence))
@@ -365,6 +380,14 @@ class Collector:
                         action_changed=changed, terminal=terminal, success_not_inferred=True)
                     self.journal.append('interventions.jsonl', dict(event='response_outcome',
                         decision_id=decision_id, **record['intervention_outcome']))
+                if evidence_tracker is not None:
+                    landed = [x for x in record['execution'] if x.get('executed_by') == 'teacher_takeover'
+                              and x['receipt'].get('executed')]
+                    if landed:
+                        positive = sum(x['progress_observed'] for x in landed)
+                        record['progress_observed'] = positive > 0
+                        record['verified_takeover'] = dict(landed_actions=len(landed), progress_actions=positive,
+                            complete=all(x['progress_evidence']['complete'] for x in landed))
                 self.journal.append('decisions.jsonl', record)
                 records.append(record)
                 if terminal:
