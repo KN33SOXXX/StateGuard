@@ -23,6 +23,8 @@ DEFAULT_MANIFEST = Path(__file__).resolve().parents[1]/"manifests/osworld_v1/tra
 PRIVATE_FIELDS = {"teacher_action","teacher_target","teacher_reasoning","teacher_query","target_evidence_refs",
                   "student_candidate","student_proposal","post_action_signal","native_score","evaluator","loss_mask",
                   "verified_takeover","progress_evidence","progress_observed","terminal_proof","terminal_proposal",
+                  "progress_source","a11y_progress","visual_progress","visual_evidence","verified_source",
+                  "changed_pixels","changed_ratio","changed_bbox_xyxy","nuisance_only","rule_sha256",
                   "outcome_for_audit_only","evaluator_evidence","final_audit"}
 
 def read(path):
@@ -179,38 +181,72 @@ def recover_probe_origin(record, records_path):
         origin=None
     return dict(record,teacher_target=dict(label,recovery_wait=origin))
 
-def export(records,manifest,output, *, require_verified_progress=False, native_root=None):
+def export(records,manifest,output, *, require_verified_progress=False, native_root=None, pilot_replay=None, trial_overlay=None):
     if output.exists():
         raise FileExistsError("Choose a fresh export directory; completed collections are reusable")
-    context = None
-    if require_verified_progress:
-        from stage5c_verified_export import VerifiedCollection
-        context = VerifiedCollection(Path(records), Path(manifest), native_root or GUI.parent/'agent')
+    records=Path(records)
+    sources=[(records,trial_overlay)]
+    if pilot_replay:
+        from stage5c_v2_replay import PilotOverlay, PILOT
+        if trial_overlay or records.parent.name!="v2_continuation":
+            raise ValueError("Historical overlay requires the original pilot and its registered v2 continuation")
+        original=records.parent.parent
+        overlay=PilotOverlay(pilot_replay,original,manifest,passed=True)
+        config=read(records.parent/"run_config.json")
+        attempts=read(records.parent/"canonical_attempts.json")["attempts"]
+        if (config["run_commit"]!=overlay.meta["run_commit"] or config.get("verified_progress_version")!=2
+                or {a["task_id"] for a in attempts if a['canonical']}!=set(train_ids(manifest))-set(PILOT)
+                or set(PILOT).intersection(a["task_id"] for a in attempts)):
+            raise ValueError("Inconsistent continuation identity or repeated pilot task")
+        sources.insert(0,(original/"export_input.jsonl",overlay))
+    if (trial_overlay or pilot_replay) and not require_verified_progress:
+        raise ValueError("Replay evidence can only be used with verified-progress export")
+    contexts=[]
+    for path,overlay in sources:
+        ctx=None
+        if require_verified_progress:
+            from stage5c_verified_export import VerifiedCollection
+            ctx=VerifiedCollection(path,Path(manifest),native_root or GUI.parent/'agent')
+        contexts.append((path,overlay,ctx))
     output.mkdir(parents=True)
     agg=Aggregate(output,{"train":train_ids(manifest)},max_per_cluster=2,key_function=official_cluster_key)
-    excluded=Counter()
+    excluded=Counter(); bindings=[]
+    v2=None
+    if trial_overlay or pilot_replay or (require_verified_progress and read(records.parent/"run_config.json").get("verified_progress_version")==2):
+        from stage5c_v2_replay import ExportCounts
+        v2=ExportCounts(read(manifest)['tasks'])
     with (output/"export_decisions.jsonl").open("x") as handle:
-        for record in rows(records):
-            proof = None
-            if context:
-                record, proof = context.prepare(record)
-            row = recover_probe_origin(record,records)
-            ok, reason=agg.add(row,require_verified_progress=require_verified_progress,terminal_proof=proof)
-            if not ok: excluded[reason]+=1
-            receipt = dict(decision_id=row["decision_id"],accepted=ok,reason=reason)
-            if proof:
-                receipt["terminal_proof"] = proof
-            handle.write(canonical(receipt)+"\n")
-    if context:
-        context.finish()
+        for path,overlay,ctx in contexts:
+            for record in rows(path):
+                proof=None
+                if ctx:
+                    record,proof=ctx.prepare(record)
+                if overlay:
+                    record=overlay.apply(record)
+                row=recover_probe_origin(record,path)
+                ok,reason=agg.add(row,require_verified_progress=require_verified_progress,terminal_proof=proof)
+                if not ok: excluded[reason]+=1
+                receipt=dict(decision_id=row["decision_id"],accepted=ok,reason=reason)
+                if proof:receipt["terminal_proof"]=proof
+                if v2 and ok:
+                    receipt["verified_source"]=v2.add(row,agg.examples[row["decision_id"]]["target"],ctx,overlay)
+                handle.write(canonical(receipt)+"\n")
+            if ctx:
+                ctx.finish()
+                bindings.append(dict(run_commit=read(ctx.root/'run_config.json')['run_commit'], records_sha256=sha(path),
+                    canonical_tasks=len(ctx.attempts),canonical_index_sha256=sha(ctx.root/'canonical_attempts.json'),
+                    run_config_sha256=sha(ctx.root/'run_config.json'),overlay_sha256=overlay.meta['overlay_sha256'] if overlay else None))
+            if overlay:overlay.finish()
     agg.pruned_path.touch(exist_ok=True)
     agg.path.touch(exist_ok=True)
     summary=agg.action_distribution()
     summary.update(excluded=dict(excluded), source_sha256=sha(records), manifest_sha256=sha(manifest),
                    primitive_distribution=proportions(summary["ops"]),mode_distribution=proportions(summary["modes"]))
-    if context:
-        summary.update(require_verified_progress=True,canonical_index_sha256=sha(context.root/'canonical_attempts.json'),
-                       verified_run_config_sha256=sha(context.root/'run_config.json'),canonical_tasks=len(context.attempts))
+    if bindings:
+        summary.update(require_verified_progress=True,canonical_index_sha256=bindings[-1]['canonical_index_sha256'],
+                       verified_run_config_sha256=bindings[-1]['run_config_sha256'],canonical_tasks=sum(b['canonical_tasks'] for b in bindings))
+    if v2:
+        summary.update(source_bindings=bindings,verified_v2=v2.summary(),verified_progress_version=2)
     save(output/"export_summary.json",summary)
     return summary
 
@@ -267,6 +303,7 @@ def main():
         if name=="export":
             q.add_argument("--records",type=Path,required=True)
             q.add_argument("--require-verified-progress",action="store_true")
+            q.add_argument("--pilot-replay",type=Path,help="Sealed v2 replay of the six original 5C training tasks")
         else: q.add_argument("--examples",type=Path,required=True)
         if name=="train":
             q.add_argument("--audit",type=Path,required=True)
@@ -288,7 +325,8 @@ def main():
     root=output_path(args.output)
     model=model_path(args.model)
     if args.command=="export":
-        result=export(args.records,args.manifest,root,require_verified_progress=args.require_verified_progress)
+        result=export(args.records,args.manifest,root,require_verified_progress=args.require_verified_progress,
+                      pilot_replay=args.pilot_replay)
         audit(root/"examples.jsonl",args.manifest,model,root)
     elif args.command=="audit":
         root.mkdir(parents=True,exist_ok=True)

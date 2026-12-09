@@ -135,6 +135,15 @@ def published_config(args,rows,root):
 
 def runtime_config(c):
     verified = c.get('verified_teacher_progress', False)
+    version = c.get('verified_progress_version', 1)
+    require(type(version) is int and version in (1, 2), 'Unsupported verified-progress version')
+    if version == 2:
+        require(verified is True and c.get('max_takeover_decisions_per_episode') == 6
+                and 'max_takeover_actions_per_episode' not in c and c['limits']['takeover_events'] == 6
+                and c['limits']['takeover_actions'] == 0 and c['limits']['max_actions_per_burst'] == 5,
+                '5C-v2 requires six takeover decisions, a five-action burst and no episode atom quota')
+    else:
+        require('max_takeover_decisions_per_episode' not in c, 'Decision quota requires the 5C-v2 profile')
     if verified or c.get('run_stage') == '5C':
         require(c.get('run_stage')=='5C' and verified is True and c['mode']=='collect'
                 and c.get('guided_collection') and c['teacher_enabled'] and c['teacher_takeover']
@@ -151,8 +160,12 @@ def runtime_config(c):
                teacher=TEACHER,calibration_path=str(frozen) if mode=='active' else None)
     if c.get('guided_collection'):
         cfg.update(teacher=c['teacher_config'],early_step_query_cap=c['early_step_query_cap'],
-                   max_takeover_actions_per_episode=c['max_takeover_actions_per_episode'],
                    score_training_at_end=c['score_training_at_end'])
+        if version == 2:
+            cfg.update(max_takeover_decisions_per_episode=c['max_takeover_decisions_per_episode'],
+                       verified_progress_version=version)
+        else:
+            cfg['max_takeover_actions_per_episode']=c['max_takeover_actions_per_episode']
     if verified:
         cfg['verified_teacher_progress'] = True
     cfg['detector'].update(mode=mode,threshold=c['threshold'],threshold_provenance=read(frozen)['threshold_provenance'] if mode=='active' else None)

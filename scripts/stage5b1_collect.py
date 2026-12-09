@@ -20,9 +20,10 @@ TRAIN_SHA = '13eb6f2d3167fce2fee2aef8ceaed0f7447288df041ed277c5acf41090b9f841'
 # Tests import the scheduling and accounting helpers without host configuration.
 # A real invocation requires an explicitly configured root in load_gui().
 PAPER = Path(os.environ.get('SG_PAPER_ROOT', '.')).resolve()
-VERIFIED = os.environ.get('GUIDED_RUN_STAGE') == '5C'
+JOINT = os.environ.get('GUIDED_RUN_STAGE') == '5C-v2'
+VERIFIED = JOINT or os.environ.get('GUIDED_RUN_STAGE') == '5C'
 R0 = PAPER/('stage5c_verified_dagger' if VERIFIED else 'stage5b1_dagger_guided')
-ROOT = R0/'collection'
+ROOT = R0/'collection'/'v2_continuation' if JOINT else R0/'collection'
 CODE = Path(__file__).resolve().parents[1]
 SELF = Path(__file__).resolve()
 GATE = CODE/'scripts/stage5c_gate.py' if VERIFIED else R0/'tools/guided_gate.py'
@@ -34,6 +35,8 @@ PILOT_IDS = (
     'bb5e4c0d-f964-439c-97b6-bdb9747de3f4',  # Chrome search settings
     '81c425f5-78f3-4771-afd6-3d2973825947',  # Transfer a Calc table to Writer
 )
+if JOINT:
+    GATE = CODE/'scripts/stage5c_v2_batch.py'
 ID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
 
 
@@ -119,25 +122,36 @@ def training_selection(gui):
         cfg.update(verified_teacher_progress=True, teacher_http_total=2400, teacher_http_per_task=55,
                    teacher_http_fair_floor=2400//len(rows), pilot_http_limit=300,
                    teacher_config=dict(gui_only=True,cache_ledger=True,perceiver_enabled=True))
+    if JOINT:
+        from stage5c_v2_batch import pilot_binding
+        cfg.update(verified_progress_version=2,max_takeover_decisions_per_episode=6,
+                   inherited_pilot=pilot_binding(ROOT, CODE, HEAD, PILOT_IDS))
+        del cfg['max_takeover_actions_per_episode']
+        cfg['limits']['takeover_actions']=0
     validate_config(cfg)
     return rows,cfg
 
 
 def validate_config(c):
+    if JOINT:
+        check(c.get('verified_progress_version')==2 and c.get('max_takeover_decisions_per_episode')==6
+              and 'max_takeover_actions_per_episode' not in c, 'Invalid decision-based takeover quota')
+    else:
+        check(c['max_takeover_actions_per_episode']==6,'Invalid atomic takeover quota')
     check(c['run_commit']==HEAD and c['coordinator_sha256']==sha(SELF) and c['gate_sha256']==sha(GATE)
           and c['guided_collection'] is True and c['teacher_http_total']==(2400 if VERIFIED else 1300)
           and c['teacher_http_per_task']==(55 if VERIFIED else 30)
           and c['teacher_queries_total']==324 and c['limits']['teacher_queries']==6 and c['early_step_query_cap']==3
           and c['teacher_http_fair_floor']==c['teacher_http_total']//54
           and (not VERIFIED or (c.get('pilot_http_limit')==300 and c.get('verified_teacher_progress') is True and c['run_stage']=='5C'))
-          and c['score_training_at_end'] is True and c['max_takeover_actions_per_episode']==6
+          and c['score_training_at_end'] is True
           and c['manifest_sha256']==TRAIN_SHA and c['manifest']==str(CODE/'manifests/osworld_v1/train_manifest.json')
           and c['ledger']==str(ROOT/'teacher_http_ledger.jsonl') and c['student_port']==8110
           and c['teacher_takeover'] is True and c['teacher_enabled'] is True and c['mode']=='collect'
           and c['teacher_config']==dict(gui_only=True,cache_ledger=True,perceiver_enabled=VERIFIED)
           and c['detector_mode']=='active' and c['threshold']==.65 and c['concurrency']==2 and c['thread_profile']=='16'
           and c['limits']==dict(decisions=20,environment_attempts=25,seconds=1200,teacher_queries=6,
-                                takeover_events=6,takeover_actions=6,reobservations=1,max_actions_per_burst=5)
+                                takeover_events=6,takeover_actions=0 if JOINT else 6,reobservations=1,max_actions_per_burst=5)
           and c['batches'][0]==list(PILOT_IDS) and list(map(len,c['batches']))==[6,10,10,10,10,8]
           and c['task_ids']==[t for batch in c['batches'] for t in batch] and len(set(c['task_ids']))==54,
           'Guided run configuration mismatch')
@@ -245,7 +259,10 @@ def ledger_bounds(cfg):
             check(max(early.values(),default=0)<=cfg['early_step_query_cap'],'Early-query allowance exceeded')
         if key=='teacher_http_reserved' and cfg.get('pilot_http_limit') is not None:
             check(sum(by_task[t] for t in cfg['batches'][0])<=cfg['pilot_http_limit'],'Pilot transport cap exceeded')
-        counts[key]=len(entries)
+        inherited=cfg.get('inherited_pilot',{}).get(key,0)
+        check(not inherited or not set(by_task).intersection(cfg['batches'][0]),'Inherited pilot task rerun')
+        check(len(entries)+inherited<=total,'Cumulative reservation limit exceeded')
+        counts[key]=len(entries)+inherited
     return counts
 
 
@@ -332,7 +349,7 @@ def checkpoint(gui,batch,rows,cfg,all_rows,before,started):
     canonical=[a for a in attempts if a['canonical'] and a['task_id'] in ids]
     check([a['task_id'] for a in canonical]==ids,'Incomplete batch before health gate')
     bounds=ledger_bounds(cfg)
-    dispatched=sum(a['http_8112'] for a in attempts)
+    dispatched=sum(a['http_8112'] for a in attempts)+cfg.get('inherited_pilot',{}).get('teacher_http_dispatched',0)
     check(dispatched<=bounds['teacher_http_reserved'],'Unreserved teacher HTTP dispatch')
     dest=ROOT/'batches'/f'batch_{batch:02d}.json'
     if not dest.exists():
@@ -357,6 +374,8 @@ def permitted_tasks(cfg):
     """On restart a later task may exist only after all preceding gates passed."""
     allowed = set()
     for number, ids in enumerate(cfg['batches']):
+        if JOINT and number==0:
+            continue
         allowed.update(ids)
         path = ROOT/'batches'/f'batch_{number:02}_gate.json'
         if not path.exists():
@@ -398,6 +417,8 @@ def run(gui):
             recover(gui,client,rows)
             with gui.host.ResourceMonitor(ROOT,()):
                 for number,batch in enumerate(schedule(rows)):
+                    if JOINT and number==0:
+                        continue
                     gate_file=ROOT/'batches'/f'batch_{number:02d}_gate.json'
                     if gate_file.exists():
                         saved=read(gate_file)
@@ -432,9 +453,10 @@ def run(gui):
                         acquire_wave(gui,client,chosen,cfg,number,lease.fileno())
                     checkpoint(gui,number,batch,cfg,rows,before,started)
             checks=read(ROOT/'canonical_attempts.json')
-            check(sum(a['canonical'] for a in checks['attempts'])==54,'Missing canonical training attempts')
+            check(sum(a['canonical'] for a in checks['attempts'])==(48 if JOINT else 54),'Missing canonical training attempts')
             save(ROOT/'complete.json',dict(status='complete',run_commit=HEAD,task_ids=cfg['task_ids'],
                         manifest_sha256=TRAIN_SHA,canonical_index_sha256=sha(ROOT/'canonical_attempts.json'),
+                        **({'inherited_pilot':cfg['inherited_pilot']} if JOINT else {}),
                         export_input_sha256=sha(ROOT/'export_input.jsonl'),after=snapshot(gui),
                         **ledger_bounds(cfg),unix=time.time()))
             save(ROOT/'progress.json',dict(stage='collection',status='complete',batch=5,run_commit=HEAD,unix=time.time()))

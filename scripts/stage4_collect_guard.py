@@ -106,7 +106,10 @@ class GuidedQuota:
         self.http_path = Path(config['ledger'])
         self.logical_path = self.http_path.with_name('teacher_query_ledger.jsonl')
         # A worker owns one wave. Only earlier finished waves have released unused shares.
-        self.completed = set()
+        self.inherited = config.get('inherited_pilot', {})
+        self.completed = set(self.inherited.get('task_ids', []))
+        if self.task in self.completed:
+            raise Stop('Cannot reserve a new query for a sealed pilot task')
         for path in self.http_path.parent.glob('attempts/*/*/attempt_disposition.json'):
             prior = json.loads(path.read_bytes())
             if prior['status'] in ('scored','unscored_exhausted'):
@@ -116,11 +119,11 @@ class GuidedQuota:
         if type(step) is not int or not 0 <= step < self.config['limits']['decisions']:
             raise Stop('Invalid logical query decision index')
         return dict(task_ids=self.config['task_ids'],task_limit=self.config['limits']['teacher_queries'],
-                    total_limit=self.config['teacher_queries_total'],step=step,early_cap=self.config['early_step_query_cap'])
+                    total_limit=self.config['teacher_queries_total']-self.inherited.get('logical_queries_reserved',0),step=step,early_cap=self.config['early_step_query_cap'])
 
     def physical(self):
         return dict(task_ids=self.config['task_ids'],task_limit=self.config['teacher_http_per_task'],
-                    total_limit=self.config['teacher_http_total'],fair_floor=self.config['teacher_http_fair_floor'],
+                    total_limit=self.config['teacher_http_total']-self.inherited.get('teacher_http_reserved',0),fair_floor=self.config['teacher_http_fair_floor'],
                     completed=self.completed,pilot_ids=self.config.get('batches',[[]])[0],
                     pilot_limit=self.config.get('pilot_http_limit'))
 

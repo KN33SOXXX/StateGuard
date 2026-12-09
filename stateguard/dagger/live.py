@@ -8,7 +8,7 @@ import time
 import traceback
 
 from .budget import Budget, BudgetedStudent
-from .collector import Collector, Limits
+from .collector import Collector, Limits, decision_quota_matches
 from .contracts import Snapshot, canonical
 from .evaluation import intervention_metrics
 from .policy import HFStudent, VLLMStudent
@@ -96,6 +96,17 @@ class LiveRuntime:
                 defer_teacher_labels=False):
         takeover = self.config.get('teacher_takeover', False)
         verified = self.config.get('verified_teacher_progress', False)
+        progress_version = self.config.get('verified_progress_version', 1)
+        decision_cap = self.config.get('max_takeover_decisions_per_episode')
+        if type(progress_version) is not int or progress_version not in (1, 2):
+            raise TeacherFirewallError('Unsupported verified-progress version')
+        if (progress_version == 2) != (decision_cap is not None):
+            raise TeacherFirewallError('Verified v2 requires the guided takeover decision quota')
+        if decision_cap is not None and (not verified or not takeover or
+                self.config.get('max_takeover_actions_per_episode') is not None or
+                not decision_quota_matches(decision_cap, self.config['episode_limits']['takeover_events'],
+                                            self.config['episode_limits']['takeover_actions'])):
+            raise TeacherFirewallError('Verified v2 requires a matching guided takeover decision quota')
         if verified and (mode != 'train' or not takeover or defer_teacher_labels
                 or self.config.get('teacher') != dict(gui_only=True,cache_ledger=True,perceiver_enabled=True)):
             raise TeacherFirewallError('Verified progress requires online GUI-only training and the native perceiver')
@@ -106,11 +117,12 @@ class LiveRuntime:
                 or self.config['episode_limits']['takeover_actions'] != guided_cap
                 or self.config['episode_limits']['takeover_events'] < guided_cap):
             raise TeacherFirewallError('Guided takeover must have a matching one-to-six action limit')
-        if takeover and guided_cap is None and (self.config['episode_limits']['takeover_events'] != 1
+        guided = guided_cap is not None or decision_cap is not None
+        if takeover and not guided and (self.config['episode_limits']['takeover_events'] != 1
                          or self.config['episode_limits']['takeover_actions'] not in (1, 2)):
             raise TeacherFirewallError('Training takeover requires one event and at most two actions')
         score_training = mode == 'train' and self.config.get('score_training_at_end', False)
-        if (guided_cap is not None or score_training) and task['split'] != 'train':
+        if (guided or score_training) and task['split'] != 'train':
             raise TeacherFirewallError('Guided collection and training scores require a registered training task')
         start = time.monotonic()
         assert_host_resources()
@@ -137,9 +149,10 @@ class LiveRuntime:
                                 native_acceptance=(mode == 'eval' or score_training))
             oracle = TeacherOracle(teacher, mode=mode, teacher_enabled=(mode == 'train')) if teacher else None
             collector = Collector(student, env, controller, Limits(**limits), root/'episode', mode=mode,
-                teacher=oracle, takeover=training_rescue if takeover and guided_cap is None else None,
+                teacher=oracle, takeover=training_rescue if takeover and not guided else None,
                 max_takeover_actions_per_episode=guided_cap, score_training_at_end=score_training,
-                verified_teacher_progress=verified,
+                verified_teacher_progress=verified, verified_progress_version=progress_version,
+                max_takeover_decisions_per_episode=decision_cap,
                 query_policy=QueryPolicy(
                     self.config['normal_query_probability'],
                     self.config['seed']+round_id,

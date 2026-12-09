@@ -32,15 +32,21 @@ class Limits:
             raise ValueError('Explicit nonnegative bounded runtime limits required')
 
 
+def decision_quota_matches(cap, event_limit, atom_limit):
+    return type(cap) is int and 1 <= cap <= 6 and event_limit == cap and atom_limit == 0
+
+
 class Collector:
     def __init__(self, student, environment, controller, limits, directory, *, mode='eval',
                  teacher=None, query_policy=None, takeover=None, max_takeover_actions_per_episode=None,
-                 score_training_at_end=False, verified_teacher_progress=False):
+                 score_training_at_end=False, verified_teacher_progress=False,
+                 max_takeover_decisions_per_episode=None, verified_progress_version=1):
         if mode not in {'train', 'eval', 'calibration'}:
             raise ValueError('Invalid collector mode')
         if mode != 'train' and (teacher is not None or takeover is not None or limits.teacher_queries
                                 or limits.takeover_events or limits.takeover_actions
-                                or max_takeover_actions_per_episode is not None or score_training_at_end or verified_teacher_progress):
+                                or max_takeover_actions_per_episode is not None or max_takeover_decisions_per_episode is not None
+                                or score_training_at_end or verified_teacher_progress):
             raise ValueError('Independent inference must disable teacher queries and takeovers')
         if takeover and (not limits.takeover_events or not limits.takeover_actions):
             raise ValueError('Takeover requires explicit event/action limits')
@@ -50,9 +56,18 @@ class Collector:
                 or limits.takeover_events < max_takeover_actions_per_episode
                 or limits.takeover_actions != max_takeover_actions_per_episode):
             raise ValueError('Guided collection requires a teacher and matching explicit limits of at most six actions')
+        self.decision_quota = max_takeover_decisions_per_episode is not None
+        if self.decision_quota and (not decision_quota_matches(max_takeover_decisions_per_episode,
+                limits.takeover_events, limits.takeover_actions) or max_takeover_actions_per_episode is not None
+                or teacher is None or takeover is not None):
+            raise ValueError('Guided decision quota requires a teacher and a matching event limit without an atom quota')
+        if type(verified_progress_version) is not int or verified_progress_version not in (1, 2) or (
+                verified_progress_version == 2 and (not verified_teacher_progress or not self.decision_quota)):
+            raise ValueError('Verified progress v2 requires verified decision-quota training')
+        self.verified_progress_version = verified_progress_version
         self.student, self.env, self.controller, self.limits = student, environment, controller, limits
         self.mode, self.teacher, self.takeover = mode, teacher, takeover
-        self.guided = max_takeover_actions_per_episode is not None
+        self.guided = self.decision_quota or max_takeover_actions_per_episode is not None
         if verified_teacher_progress and not self.guided:
             raise ValueError('Verified progress requires guided teacher takeover')
         self.verified_teacher_progress = verified_teacher_progress
@@ -66,7 +81,9 @@ class Collector:
         started = time.monotonic()
         deadline = started + self.limits.seconds
         from .public_progress import EpisodeProgress
-        evidence_tracker = EpisodeProgress() if self.verified_teacher_progress else None
+        evidence_tracker = None
+        if self.verified_teacher_progress:
+            evidence_tracker = EpisodeProgress(v2=True) if self.verified_progress_version == 2 else EpisodeProgress()
         history, memory, alert = [], {}, None
         scope = Scope(episode_id)
         cost = dict(student_calls=0, teacher_queries=0, environment_attempts=0,
@@ -191,7 +208,9 @@ class Collector:
                         cost[key] += label.query_cost.get(source, 0)
                 behavior = proposal.get('decision') if proposal.get('valid_schema') else None
                 executed_by, takeover_reason = 'student', None
-                left = self.limits.takeover_actions - cost['takeover_actions']
+                # A v2 event owns a fresh burst. Legacy teacher policies share an episode atom quota.
+                left = (self.limits.max_actions_per_burst if self.decision_quota
+                        else self.limits.takeover_actions - cost['takeover_actions'])
                 if accepted and label.action['mode'] == 'ACT' and left > 0 and cost['takeover_events'] < self.limits.takeover_events:
                     if self.guided and label.recovery_wait is not True:
                         takeover_reason = 'guided_teacher_action'
@@ -272,6 +291,10 @@ class Collector:
                     consecutive_no_effect = 0
                     for operation_index, operation in enumerate(operations):
                         if cost['environment_attempts'] >= self.limits.environment_attempts or time.monotonic() >= deadline:
+                            if self.decision_quota and executed_by == 'teacher_takeover':
+                                record.update(burst_interrupted_reason=(
+                                    'environment_attempt_limit' if cost['environment_attempts'] >= self.limits.environment_attempts
+                                    else 'deadline'), cancelled_remaining_operations=len(operations) - operation_index)
                             terminal = True
                             break
                         event += 1
@@ -281,9 +304,12 @@ class Collector:
                         one = dict(mode='ACT', actions=[operation])
                         if executed_by == 'teacher_takeover':
                             cost['takeover_events'] += int(operation_index == 0)
-                            self.journal.append('takeover_dispatches.jsonl', dict(decision_id=decision_id,
+                            dispatch = dict(decision_id=decision_id,
                                 snapshot_id=snapshot.id, event=event, operation_index=operation_index,
-                                executed_by=executed_by, intended_action=one, before_ref=before_ref))
+                                executed_by=executed_by, intended_action=one, before_ref=before_ref)
+                            if self.decision_quota:
+                                dispatch['takeover_decision_number'] = cost['takeover_events']
+                            self.journal.append('takeover_dispatches.jsonl', dispatch)
                         begin = time.monotonic()
                         try:
                             receipt = self.env.execute(operation)
@@ -310,10 +336,15 @@ class Collector:
                                                                        progress, scope, teacher=teacher_step)
                                 if teacher_step:
                                     execution.update(progress_observed=evidence['progress_observed'], progress_evidence=evidence)
+                                    if self.verified_progress_version == 2:
+                                        execution['progress_source'] = evidence['progress_source']
                         finally:
                             self.journal.append('transitions.jsonl', execution)
                         if next_obs is None:
                             result['status'], terminal = 'observation_failure', True
+                            if self.decision_quota and executed_by == 'teacher_takeover' and operation_index + 1 < len(operations):
+                                record.update(burst_interrupted_reason='observation_failure',
+                                              cancelled_remaining_operations=len(operations) - operation_index - 1)
                             break
                         history.append(dict(event=event, decision=one, executed_by=executed_by,
                             status=receipt['status'], after_ref=next_obs.image_sha256,
@@ -324,6 +355,9 @@ class Collector:
                             result = scored(dict(status='environment_terminal', task_success=receipt.get('task_success'),
                                                  native_score=receipt.get('native_score')))
                             record['outcome_for_audit_only'], terminal = result.copy(), True
+                            if self.decision_quota and executed_by == 'teacher_takeover' and operation_index + 1 < len(operations):
+                                record.update(burst_interrupted_reason='environment_terminal',
+                                              cancelled_remaining_operations=len(operations) - operation_index - 1)
                             break
                         if receipt.get('executed'):
                             window_id = window.append(event, action_code(one), observation)
@@ -386,6 +420,9 @@ class Collector:
                     if landed:
                         positive = sum(x['progress_observed'] for x in landed)
                         record['progress_observed'] = positive > 0
+                        if self.verified_progress_version == 2:
+                            sources = {source for x in landed for source in x['progress_source'].split('+')}
+                            record['progress_source'] = '+'.join(s for s in ('a11y', 'visual') if s in sources) or 'none'
                         record['verified_takeover'] = dict(landed_actions=len(landed), progress_actions=positive,
                             complete=all(x['progress_evidence']['complete'] for x in landed))
                 self.journal.append('decisions.jsonl', record)
@@ -419,6 +456,8 @@ class Collector:
             except Exception as exc:
                 self.journal.append('cleanup_errors.jsonl', dict(error=repr(exc)))
                 result.setdefault('cleanup_error', repr(exc))
+            if self.decision_quota:
+                cost['takeover_decisions'] = cost['takeover_events']
             result.update(cost=cost, elapsed_seconds=time.monotonic() - started,
                           teacher_enabled=self.teacher is not None, mode=self.mode)
             self.journal.save('episode.json', result)
