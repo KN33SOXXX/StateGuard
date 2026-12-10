@@ -1,0 +1,598 @@
+{
+  "schema_version": 2,
+  "stage": "5C-v2",
+  "run_commit": "ac99d2e80e48966d0262d6d8f1a23c87b1dc3a6b",
+  "qa": {
+    "run_commit": "ac99d2e80e48966d0262d6d8f1a23c87b1dc3a6b",
+    "source_tree": "9f9bbc49693dd816d73ad3acca82e33ba0993051",
+    "base_commit": "5274ac59f4868d4f5d301995fd77c86cdcdce866",
+    "original_run_commit": "7d06e993486d16c23361302e6ffcdad27cbcd03e",
+    "rule_sha256": "9c7a17eee69a059854adc715b8431e2ad21bf4b97fc04578929e0ac1383db1ec",
+    "production_rule_module_sha256": "587b142e5aadeae43c7e1aaf7000a181de89fda9402abfd355e41832cf4a9676",
+    "suite_sha256": "10128803880c58527f1d09c1cf247a971490fb30ca5382c14da6d6067a874f16",
+    "regression_sha256": "4bc3ea3baa6999b1dfdae3bdd39249ce5b6776b84e3b12c4db4d5fae121533f5",
+    "cpu_only": true,
+    "vm_launches": 0,
+    "model_calls": 0,
+    "environments": {
+      "3.10.22": {
+        "passed": 579,
+        "skipped": 0,
+        "warnings": 1,
+        "seconds": 72.481,
+        "log_sha256": "078d33e9e296c3c7c22704a0d84dbe55cb53ab0c2f0e881fb45dc9eab66cbb71"
+      },
+      "3.11.15": {
+        "passed": 579,
+        "skipped": 0,
+        "warnings": 10,
+        "seconds": 82.89,
+        "log_sha256": "5101bfc7ddfcdbb686eae7b3782c8300bfcd79acfed40e8741856d9baacf6143"
+      }
+    }
+  },
+  "collection": {
+    "scores": {
+      "tasks": 54,
+      "full": 5,
+      "partial": 1,
+      "zero": 48,
+      "unscored": 0,
+      "score_sum": 5.997741464062708
+    },
+    "tasks": 54,
+    "reused": 6,
+    "new": 48,
+    "continuation_batches": [
+      {
+        "index": 1,
+        "tasks": 10,
+        "cumulative_teacher_calls": 353,
+        "gate_sha256": "75abd61ef5ca46b4158d507d6d2bff8d1aa1507cd07a4d4b11b2bf856a3aba28",
+        "host_receipt_sha256": "3c0304ecd91a1116473aa8b14af03b63897bd0a90ebaa400b22159e616dee767"
+      },
+      {
+        "index": 2,
+        "tasks": 10,
+        "cumulative_teacher_calls": 588,
+        "gate_sha256": "a580115b3cab44aebd3077b6852fe09e858591f945df14fcba09519c79d9acba",
+        "host_receipt_sha256": "389e8ca67267f60d27bee7f3e3a5ed39198812d2a982c5b562dc6f58e820b377"
+      },
+      {
+        "index": 3,
+        "tasks": 10,
+        "cumulative_teacher_calls": 818,
+        "gate_sha256": "95b66ad7bcb84046ff460dbdd9cbfda77197a15bd70b15af3eaa7278944edf54",
+        "host_receipt_sha256": "34252ee43476ec848f7044a57d75fb85520d973064ed4fc23f84901beebb9697"
+      },
+      {
+        "index": 4,
+        "tasks": 10,
+        "cumulative_teacher_calls": 1052,
+        "gate_sha256": "03c54166b9b7bf88734e38d68c598831b4b67c1d12909724a8adafe503734554",
+        "host_receipt_sha256": "9486849d032fbc599cd5071bf4c859aaa26129447276d687e8fcf6f79aba27a2"
+      },
+      {
+        "index": 5,
+        "tasks": 8,
+        "cumulative_teacher_calls": 1239,
+        "gate_sha256": "b02d1549c8addb0fea6feb9fca183cbbf154b1a398f0bc1ccae8e81d68953bcc",
+        "host_receipt_sha256": "e83c4e8ea11f91002f5a8e46f32130501a7af5817c5ab47bbeb76d5dc64751b2"
+      }
+    ],
+    "pilot": {
+      "old_positive": 10,
+      "old_unknown": 2,
+      "positive": 26,
+      "unknown": 0,
+      "landed": 29,
+      "retained_keyboard": {
+        "hotkey": 3,
+        "press": 0,
+        "write": 1
+      },
+      "trial_retained": 26
+    },
+    "progress": {
+      "landed_decisions": 271,
+      "positive_decisions": 245,
+      "unknown_decisions": 0,
+      "landed_atoms": 310,
+      "positive_atoms": 265,
+      "unknown_atoms": 0
+    },
+    "cost": {
+      "logical_queries_reserved": 315,
+      "teacher_http_reserved": 1239,
+      "teacher_http_dispatched": 1239,
+      "prompt_tokens_observed": 7084783,
+      "completion_tokens_observed": 379006
+    },
+    "manifest_sha256": "13eb6f2d3167fce2fee2aef8ceaed0f7447288df041ed277c5acf41090b9f841"
+  },
+  "dataset": {
+    "n": 240,
+    "threshold": 80,
+    "eligible": true,
+    "max_per_cluster": 2,
+    "unique_clusters": 236,
+    "pruned": 1,
+    "domains": {
+      "chrome": 5,
+      "libreoffice_calc": 51,
+      "libreoffice_impress": 61,
+      "libreoffice_writer": 24,
+      "multi_apps": 61,
+      "os": 25,
+      "thunderbird": 5,
+      "vlc": 0,
+      "vs_code": 8
+    },
+    "decision_sources": {
+      "a11y": 1,
+      "a11y+visual": 41,
+      "verified_terminal": 0,
+      "visual": 198
+    },
+    "atom_sources": {
+      "a11y": 1,
+      "a11y+visual": 41,
+      "none": 18,
+      "visual": 217
+    },
+    "depth": {
+      "0-4": 136,
+      "5+": 104
+    },
+    "inputs": {
+      "online_v2": 214,
+      "pilot_replay": 26
+    },
+    "units": {
+      "FINISH": 0,
+      "click": 181,
+      "doubleClick": 9,
+      "dragTo": 9,
+      "hotkey": 19,
+      "moveTo": 10,
+      "press": 8,
+      "rightClick": 0,
+      "scroll": 8,
+      "wait": 16,
+      "write": 17
+    },
+    "click": {
+      "total": 190,
+      "measured": 188,
+      "missing": 2,
+      "hits": 175
+    },
+    "nonempty_probe": 0,
+    "audit": {
+      "maximum_length": 7068,
+      "image_truncations": 0,
+      "overlength": 0,
+      "private_input_fields": 0,
+      "prompt_mask_failures": 0,
+      "passed": true,
+      "checked": 240,
+      "passed_rows": 240,
+      "budget_tokens": 8192
+    },
+    "hashes": {
+      "examples_sha256": "5e47493f1fbf6c1f54a8343624f8c719ea277ddb71db4c40ada0fcfff39591c2",
+      "audit_sha256": "cbc80b4f04cb5c9576014711ccb7d06d722e4e20c00e327b4943189cdd2d9fa4",
+      "export_summary_sha256": "adee940e683b656a31d44ea1384172170ef5dd23c23ddbe9fd72eae572443697",
+      "rejection_journal_sha256": "5c5cc0981cc647fcc9db2a269756ca7076716549fae48ed1f5e8aa6ae8019f9e"
+    }
+  },
+  "release": {
+    "running": 37,
+    "total": 40,
+    "inventory_matches_initial": true,
+    "gpu_memory_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "port_8114_free": true,
+    "root_free_bytes": 7719796736,
+    "ram_available_bytes": 52727865344,
+    "resident_listener_unchanged": {
+      "8110": true,
+      "8112": true
+    },
+    "passive_services": {
+      "8110": {
+        "listener_matches": true,
+        "log_verified": true,
+        "seen_http_200": true
+      },
+      "8112": {
+        "listener_matches": true,
+        "log_verified": true,
+        "seen_http_200": true
+      }
+    },
+    "passive_endpoint_requests": 0
+  },
+  "hashes": {
+    "offline_status": "9e94368575919ddb24d78181c57b24af0cae98acb30ae0606894804dcbf3453f",
+    "final_export_receipt": "83310e9962f96822d3fa528212c04aac214171cf1fea7d12f17fb86fc9d23072",
+    "continuation": "0db7f649d1b6df4a884065bb88828abfe6ee3a865783d48bc3c5b0d869f84f09",
+    "pilot_replay_gate": "b9a21a6a917d92377f81bac2f50153cf3033ea8217835dc194f1b9aade38c3c9",
+    "release_host": "22bd49af02965da72c272b875f071a04c53424b89c204747af6b563d4d1d9827"
+  },
+  "training": {
+    "retained": 240,
+    "epochs": 1.0,
+    "effective_batch_size": 8,
+    "updates": 30,
+    "adapter_sha256": "318bfc31d1e770ba189ed997d390b4450db457d237c560c1e86e1b55a77822ad",
+    "train_metrics_sha256": "16541d44734bfe239e9a65c058c379d65bb53064ec5ff6c54a20525c9d575dd4",
+    "pre_clip_grad_norm_p50": 3.7672886848449707,
+    "pre_clip_grad_norm_max": 10.84605884552002,
+    "grad_clip_ratio": 1.0,
+    "learning_rate": 1e-05,
+    "warmup_ratio": 0.15,
+    "scheduler": "cosine",
+    "fresh_lora": true,
+    "trained_gpu": 3,
+    "vision_frozen": true,
+    "bf16": true,
+    "max_prompt_length": 8192,
+    "first_loss": 1.5961889028549194,
+    "last_loss": 0.6904758214950562,
+    "peak_gpu3_mib": 42354,
+    "minimum_ram_bytes": 50175299584
+  },
+  "canary": {
+    "branch": "B",
+    "checks": {
+      "paired_full_gain": false,
+      "repeat": false,
+      "schema": true,
+      "no_whole25_probe": false,
+      "unscored_and_teacher_zero": true
+    },
+    "true_full": {
+      "denominator": 20,
+      "s1_v3_true_full": 2,
+      "group_a_true_full": 2,
+      "net_gain": 0,
+      "s1_v3_raw_full": 2,
+      "group_a_raw_full": 3
+    },
+    "raw_outcomes": {
+      "tasks": 20,
+      "full": 2,
+      "partial": 0,
+      "zero": 18,
+      "unscored": 0,
+      "score_sum": 2.0
+    },
+    "cases": [
+      {
+        "case": 1,
+        "domain": "libreoffice_writer",
+        "scope": "original_10",
+        "writer_excluded": true,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 1.0
+        }
+      },
+      {
+        "case": 2,
+        "domain": "multi_apps",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 1.0,
+          "s1_v2": 1.0,
+          "s1": 1.0,
+          "clean_4c": 1.0,
+          "old_4c": 0.0,
+          "group_a": 1.0
+        }
+      },
+      {
+        "case": 3,
+        "domain": "os",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 1.0,
+          "s1_v2": 0.0,
+          "s1": 1.0,
+          "clean_4c": 1.0,
+          "old_4c": 1.0,
+          "group_a": 1.0
+        }
+      },
+      {
+        "case": 4,
+        "domain": "os",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 5,
+        "domain": "libreoffice_calc",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 6,
+        "domain": "vlc",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 7,
+        "domain": "gimp",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 8,
+        "domain": "multi_apps",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 9,
+        "domain": "libreoffice_impress",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 10,
+        "domain": "vs_code",
+        "scope": "original_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "s1_v2": 0.0,
+          "s1": 0.0,
+          "clean_4c": 0.0,
+          "old_4c": 0.0,
+          "group_a": 0.0
+        }
+      },
+      {
+        "case": 11,
+        "domain": "chrome",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 12,
+        "domain": "chrome",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 13,
+        "domain": "chrome",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 14,
+        "domain": "gimp",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 15,
+        "domain": "gimp",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 16,
+        "domain": "gimp",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 17,
+        "domain": "libreoffice_impress",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 18,
+        "domain": "os",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 19,
+        "domain": "thunderbird",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      },
+      {
+        "case": 20,
+        "domain": "vs_code",
+        "scope": "added_10",
+        "writer_excluded": false,
+        "scores": {
+          "s1_v3": 0.0,
+          "group_a": 0.0,
+          "full_mas": 1.0
+        }
+      }
+    ],
+    "behavior_20": {
+      "s1_v3": {
+        "decisions": 442,
+        "executed_atoms": 404,
+        "progress_atoms": 12,
+        "repeat_atoms": 208,
+        "press": 37,
+        "hotkey": 1,
+        "write": 24,
+        "finish": 1,
+        "finish_native_returned": 1,
+        "unassessed_progress_atoms": 0,
+        "adjacent_repeat_complete": true,
+        "visible_progress_complete": true,
+        "adjacent_repeat": {
+          "numerator": 208,
+          "denominator": 404,
+          "rate": 0.5148514851485149
+        },
+        "visible_progress": {
+          "numerator": 12,
+          "denominator": 404,
+          "rate": 0.0297029702970297
+        }
+      },
+      "group_a": {
+        "decisions": 399,
+        "executed_atoms": 521,
+        "progress_atoms": 43,
+        "repeat_atoms": 200,
+        "press": 38,
+        "hotkey": 18,
+        "write": 29,
+        "finish": 1,
+        "finish_native_returned": 1,
+        "unassessed_progress_atoms": 0,
+        "adjacent_repeat_complete": true,
+        "visible_progress_complete": true,
+        "adjacent_repeat": {
+          "numerator": 200,
+          "denominator": 521,
+          "rate": 0.3838771593090211
+        },
+        "visible_progress": {
+          "numerator": 43,
+          "denominator": 521,
+          "rate": 0.08253358925143954
+        }
+      }
+    },
+    "schema": {
+      "numerator": 442,
+      "denominator": 442,
+      "rate": 1.0
+    },
+    "whole_25_probe_nonempty": 1,
+    "teacher_http_calls": 0,
+    "http_8114": 442,
+    "loaded_weights_sha256": "318bfc31d1e770ba189ed997d390b4450db457d237c560c1e86e1b55a77822ad",
+    "service_mode": "native",
+    "hashes": {
+      "manifest": "56ec1a7fc049ec3da86fadb70da079fc8669801ba7e5479b8522bb724a5fd66a",
+      "branch": "8a5aff7d5d67f6e4241cbe4ca5ef4140340e74ab6203c1ef00ac02339d49f364",
+      "paired": "3cab30e6ebd659d11c1036a9fb051c5fc0b74981c1b7763273fe00eddfe90477",
+      "canonical": "ca63a1ef61ab84cd099c463a0016eabc06ed8a037c95e6811541b61e001ff9e6",
+      "release": "bc2e98365bc15ddd390ef0a3069e99bc28c4b9ee2dc2fd646a133725234c7648",
+      "launch": "4390e1aa1c951d05b9f686415525f45ad03c5937c06f9f3064b72c7d5103118d"
+    }
+  },
+  "outcome": "canary_stopped"
+}
