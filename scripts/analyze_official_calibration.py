@@ -267,7 +267,7 @@ def review_index(path):
     return result
 
 
-def canonical_steps(native, root, attempt, reviews):
+def canonical_steps(native, root, attempt, reviews, *, expected_split="calibration"):
     ep = local_path(root, attempt["episode_dir"])
     replay = local_path(root, attempt["replay_events"])
     task = attempt["task_id"]
@@ -289,7 +289,7 @@ def canonical_steps(native, root, attempt, reviews):
         state = rec["student_input"]
         require((state["task_id"], state["domain"]) == (task, attempt["domain"]), "Decision task mismatch")
         require(
-            state["split"] == "calibration" and state["student_version"] == "S0", "Expected calibration S0"
+            state["split"] == expected_split and state["student_version"] == "S0", f"Expected {expected_split} S0"
         )
         require(
             not rec["teacher_query"]["queried"] and not rec["teacher_target"],
