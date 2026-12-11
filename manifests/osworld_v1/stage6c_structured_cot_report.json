@@ -1,0 +1,2313 @@
+{
+  "stage": "6C",
+  "template_parity": {
+    "passed": true,
+    "source_sha256": "0b27feb20f41eaf56da4c5267fd584829b9a1fb9e033b69db4d4ee3a6536b18a",
+    "source_tree": "6674ea541b7c62e63c23f3b34ed367405d62082f",
+    "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "renderer_sha256": "55cc98f4b695bdcd80fe971dd7a59f861de55dc5e2dc0e6b3d9f52a07eecf1c0",
+    "checks": {
+      "json_1": {
+        "prefix_sha256": "fd3dfb3830c2189e34f91ceba25a07da2669065994afa17950dae59b2cf3bc8c",
+        "prefix_token_ids_sha256": "3d9d68853e41aa3f54b2da853832095eb5da42ab279738422bc47ffe4653ffd1",
+        "target_sha256": "0bbeef882044022de9ec75fd269fef2d1a07ee115aa715fad3c96842fdfc1a7d",
+        "prefix_tokens": 96,
+        "prefix_bytes_equal": true,
+        "prefix_token_ids_equal": true,
+        "target_bytes_equal": true,
+        "live_meter_tokens_match": true
+      },
+      "prompt_control": {
+        "prefix_sha256": "fd3dfb3830c2189e34f91ceba25a07da2669065994afa17950dae59b2cf3bc8c",
+        "prefix_token_ids_sha256": "3d9d68853e41aa3f54b2da853832095eb5da42ab279738422bc47ffe4653ffd1",
+        "target_sha256": "0bbeef882044022de9ec75fd269fef2d1a07ee115aa715fad3c96842fdfc1a7d",
+        "prefix_tokens": 96,
+        "prefix_bytes_equal": true,
+        "prefix_token_ids_equal": true,
+        "target_bytes_equal": true,
+        "live_meter_tokens_match": true
+      },
+      "json_2": {
+        "prefix_sha256": "c1bbf4eab544807961ebb358a11a9d11ff9e1c15b128e5bb4efa9ac6395e003c",
+        "prefix_token_ids_sha256": "4990f83edffa3a7ac2c2f28ec23e1c8c711a4d3d2285e0c564e6c498d08855f4",
+        "target_sha256": "0bbeef882044022de9ec75fd269fef2d1a07ee115aa715fad3c96842fdfc1a7d",
+        "prefix_tokens": 89,
+        "prefix_bytes_equal": true,
+        "prefix_token_ids_equal": true,
+        "target_bytes_equal": true,
+        "live_meter_tokens_match": true
+      },
+      "A_multimodal_placeholder": {
+        "prefix_sha256": "e1e55e72ac94aea89b5726dc13edc1f0177710d19011f8066daddfd520ee1593",
+        "prefix_token_ids_sha256": "6d5813f401e0b5ffbc6802b3e7893070cff17440cdbf7fd5c864e6a1e4393004",
+        "target_sha256": "d33eb227093ff66166cda5c4bda36307db34ace2f0697967cde584618e1acd66",
+        "prefix_tokens": 408,
+        "prefix_bytes_equal": true,
+        "prefix_token_ids_equal": true,
+        "target_bytes_equal": true
+      },
+      "B_multimodal_placeholder": {
+        "prefix_sha256": "6c1d63dadf2748d4d441ed4eefe0d8fdc1cf59994978d306d918de47682a33fd",
+        "prefix_token_ids_sha256": "5f5967287b8c353853bec5bfbf0a42766df6cfc996cd6e5a8da24f611574a67c",
+        "target_sha256": "d33eb227093ff66166cda5c4bda36307db34ace2f0697967cde584618e1acd66",
+        "prefix_tokens": 504,
+        "prefix_bytes_equal": true,
+        "prefix_token_ids_equal": true,
+        "target_bytes_equal": true
+      }
+    },
+    "model_calls": 0,
+    "vm_episodes": 0
+  },
+  "status": "stopped",
+  "run_commit": "e77b0c59a1c5473c622a235f2b19153b350b2c65",
+  "regression": {
+    "run_commit": "e77b0c59a1c5473c622a235f2b19153b350b2c65",
+    "tree": "6674ea541b7c62e63c23f3b34ed367405d62082f",
+    "sha256": "0d283e79772a314870e3d33e69e80ad0ffe944d5b4037157a599a15428ffebd5",
+    "checks": {
+      "3.10.22": {
+        "historical_passed": 579,
+        "probe6a_passed": 82,
+        "probe6b_passed": 83,
+        "new_passed": 66,
+        "exit_code": 0,
+        "skipped": 0,
+        "total_passed": 810
+      },
+      "3.11.15": {
+        "historical_passed": 579,
+        "probe6a_passed": 82,
+        "probe6b_passed": 83,
+        "new_passed": 66,
+        "exit_code": 0,
+        "skipped": 0,
+        "total_passed": 810
+      }
+    }
+  },
+  "micro": {
+    "status": "complete",
+    "base_commit": "24fa61333a6d7190b42774c0a1eae2b9a3e0fbb0",
+    "legacy_runtime_commit": "30f66e7721d0c18c643d5c64a7ed93ff627418ab",
+    "selected_mode": "json_object",
+    "http_8110": 5,
+    "teacher_http_calls": 0,
+    "vm_episodes": 0,
+    "http_8114": 0,
+    "json_object_slow_on_matched_prompt": false,
+    "probes": [
+      {
+        "kind": "replay_a",
+        "http_status": 200,
+        "wall_seconds": 31.47127185203135,
+        "finish_reason": "stop",
+        "enable_thinking": true,
+        "max_tokens": 2048,
+        "json_object_requested": false,
+        "prior_failure_reproduced": false,
+        "valid_v2": null,
+        "separate_reasoning_nonempty": null,
+        "usage": {
+          "prompt_tokens": 4760,
+          "completion_tokens": 986,
+          "total_tokens": 5746
+        },
+        "visible_candidate_decodes": true,
+        "json_decoder_error": null,
+        "json_decoder_error_pos": null,
+        "unclosed_private_segment": false,
+        "parse_diagnostic": "parsed",
+        "source": {
+          "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "decision_number": 2,
+          "request_sha256": "e13826df4e84acd4a48fb1b500f1de88222452bbc895c618328946e8e8bb35a9",
+          "prior_finish": "stop",
+          "prior_parse": "invalid_json"
+        }
+      },
+      {
+        "kind": "replay_writer",
+        "http_status": 200,
+        "wall_seconds": 64.84240706078708,
+        "finish_reason": "length",
+        "enable_thinking": true,
+        "max_tokens": 2048,
+        "json_object_requested": false,
+        "prior_failure_reproduced": true,
+        "valid_v2": null,
+        "separate_reasoning_nonempty": null,
+        "usage": {
+          "prompt_tokens": 7607,
+          "completion_tokens": 2048,
+          "total_tokens": 9655
+        },
+        "visible_candidate_decodes": false,
+        "json_decoder_error": "expecting_quoted_key",
+        "json_decoder_error_pos": 47,
+        "unclosed_private_segment": false,
+        "parse_diagnostic": "incomplete_generation",
+        "source": {
+          "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+          "decision_number": 12,
+          "request_sha256": "6e8dba998bf1b7fa61195d191cef1491b1a345ef6f7b81c0f9a3f874390cd02d",
+          "prior_finish": "length",
+          "prior_parse": "incomplete_generation"
+        }
+      },
+      {
+        "kind": "json_1",
+        "http_status": 200,
+        "wall_seconds": 2.604240383952856,
+        "finish_reason": "stop",
+        "enable_thinking": false,
+        "max_tokens": 640,
+        "json_object_requested": true,
+        "prior_failure_reproduced": null,
+        "valid_v2": true,
+        "separate_reasoning_nonempty": false,
+        "usage": {
+          "prompt_tokens": 96,
+          "completion_tokens": 81,
+          "total_tokens": 177
+        },
+        "visible_candidate_decodes": true,
+        "json_decoder_error": null,
+        "json_decoder_error_pos": null,
+        "unclosed_private_segment": false,
+        "parse_diagnostic": null
+      },
+      {
+        "kind": "prompt_control",
+        "http_status": 200,
+        "wall_seconds": 2.5213482044637203,
+        "finish_reason": "stop",
+        "enable_thinking": false,
+        "max_tokens": 640,
+        "json_object_requested": false,
+        "prior_failure_reproduced": null,
+        "valid_v2": true,
+        "separate_reasoning_nonempty": false,
+        "usage": {
+          "prompt_tokens": 96,
+          "completion_tokens": 81,
+          "total_tokens": 177
+        },
+        "visible_candidate_decodes": true,
+        "json_decoder_error": null,
+        "json_decoder_error_pos": null,
+        "unclosed_private_segment": false,
+        "parse_diagnostic": null
+      },
+      {
+        "kind": "json_2",
+        "http_status": 200,
+        "wall_seconds": 1.2156834788620472,
+        "finish_reason": "stop",
+        "enable_thinking": false,
+        "max_tokens": 640,
+        "json_object_requested": true,
+        "prior_failure_reproduced": null,
+        "valid_v2": true,
+        "separate_reasoning_nonempty": false,
+        "usage": {
+          "prompt_tokens": 89,
+          "completion_tokens": 39,
+          "total_tokens": 128
+        },
+        "visible_candidate_decodes": true,
+        "json_decoder_error": null,
+        "json_decoder_error_pos": null,
+        "unclosed_private_segment": false,
+        "parse_diagnostic": null
+      }
+    ],
+    "source_sha256": "258af0c1acc16144a4958e1e5eadcd24c88fc980b8319cd73fed04368fd95ad5"
+  },
+  "sources": {
+    "prior_public_report_sha256": "e09b2d563885b2d14b9a1a0c34d24b6a072ad8b8f366c70eb96fb375dea5acac",
+    "selection_sha256": "56ec1a7fc049ec3da86fadb70da079fc8669801ba7e5479b8522bb724a5fd66a",
+    "test_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+    "legacy_reader_sha256": "1d0c26456ae5df393919631e7591cf484fc46f4c080997834870817c5e65b79f",
+    "report_generator_sha256": "f6f47eb53a97e85055772abf6c513965b1fa30a7bb0e465cb1cf8c675fcb442c",
+    "queue_sha256": "e8e9aef2778e17b9f67e5dc5cd64791984062e3934b47d5266529aed7ad3fd4f"
+  },
+  "protocol": {
+    "model": "Qwen/Qwen3.5-9B",
+    "enable_thinking": false,
+    "output_cap": 640,
+    "thought_max_words": 40,
+    "thought_max_sentences": 2,
+    "service_context": 32768,
+    "input_cap": 32128,
+    "detector_live": "off",
+    "teacher_http_calls": 0,
+    "train": false,
+    "concurrent_episodes": 2,
+    "threads": 16,
+    "max_decisions": 25,
+    "max_environment_attempts": 30,
+    "wall_seconds": 1200,
+    "max_attempts_per_task": 2
+  },
+  "groups": {
+    "B": {
+      "status": "stopped",
+      "scopes": {},
+      "scores": {
+        "8472fece-c7dd-4241-8d65-9b3cd1a0b568": 0,
+        "510f64c8-9bcc-4be1-8d30-638705850618": 1.0
+      },
+      "checkpoints": {
+        "2": {
+          "sha256": "d6717f19e9e78780187965b9ed3720e52811b2ccd7cd7ed6ca75b01908bf7d84",
+          "tasks": 2,
+          "attempts": 2
+        }
+      },
+      "gate": {
+        "thresholds": {
+          "schema_pass": 0.9,
+          "schema_stop_below": 0.8,
+          "length_max": 0.05,
+          "tool_semantic_max": 0.1,
+          "systematic_syntax_count": 2
+        },
+        "syntax_counts": {},
+        "systematic_syntax": false,
+        "reasons": [
+          "schema_below_80_percent",
+          "no_observed_tool_proposal"
+        ],
+        "status": "stop",
+        "passed": false,
+        "schema": {
+          "numerator": 4,
+          "denominator": 29,
+          "rate": 0.13793103448275862,
+          "complete": true
+        },
+        "length": {
+          "numerator": 0,
+          "denominator": 29,
+          "rate": 0.0,
+          "complete": true
+        },
+        "tool_rejection": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "complete": true
+        },
+        "counts": {
+          "started": 29,
+          "returned": 29,
+          "schema_valid": 4,
+          "dispatched": 29,
+          "length": 0,
+          "tool_proposal_decisions": 0,
+          "tool_semantic_rejected": 0,
+          "completion_tokens_observed": 2395,
+          "prompt_tokens_observed": 176072,
+          "returned_missing_usage": 0,
+          "unclassified_returns": 0
+        },
+        "per_task": {
+          "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+            "native_score": 0,
+            "counts": {
+              "started": 25,
+              "returned": 25,
+              "schema_valid": 0,
+              "dispatched": 25,
+              "length": 0,
+              "tool_proposal_decisions": 0,
+              "tool_semantic_rejected": 0,
+              "completion_tokens_observed": 2225,
+              "prompt_tokens_observed": 157841,
+              "returned_missing_usage": 0,
+              "unclassified_returns": 0
+            },
+            "schema": {
+              "numerator": 0,
+              "denominator": 25,
+              "rate": 0.0,
+              "complete": true
+            },
+            "length": {
+              "numerator": 0,
+              "denominator": 25,
+              "rate": 0.0,
+              "complete": true
+            },
+            "tool_rejection": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "complete": true
+            },
+            "completion_per_step": {
+              "numerator": 2225,
+              "denominator": 25,
+              "rate": 89.0,
+              "complete": true
+            },
+            "attempt_wall_seconds": 179.54196548461914,
+            "failure_diagnostics": {
+              "joined": 25,
+              "valid": 0,
+              "returned": 25,
+              "failures_with_diagnostic": 25,
+              "validation_counts": {
+                "thought_size_limit": 25
+              }
+            }
+          },
+          "510f64c8-9bcc-4be1-8d30-638705850618": {
+            "native_score": 1.0,
+            "counts": {
+              "started": 4,
+              "returned": 4,
+              "schema_valid": 4,
+              "dispatched": 4,
+              "length": 0,
+              "tool_proposal_decisions": 0,
+              "tool_semantic_rejected": 0,
+              "completion_tokens_observed": 170,
+              "prompt_tokens_observed": 18231,
+              "returned_missing_usage": 0,
+              "unclassified_returns": 0
+            },
+            "schema": {
+              "numerator": 4,
+              "denominator": 4,
+              "rate": 1.0,
+              "complete": true
+            },
+            "length": {
+              "numerator": 0,
+              "denominator": 4,
+              "rate": 0.0,
+              "complete": true
+            },
+            "tool_rejection": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "complete": true
+            },
+            "completion_per_step": {
+              "numerator": 170,
+              "denominator": 4,
+              "rate": 42.5,
+              "complete": true
+            },
+            "attempt_wall_seconds": 98.93867516517639,
+            "failure_diagnostics": {
+              "joined": 4,
+              "valid": 4,
+              "returned": 4,
+              "failures_with_diagnostic": 0,
+              "validation_counts": {}
+            }
+          }
+        },
+        "sha256": "1f8fd851d1a91b9f8e5e9e9596d2c635ba2683240ea703a7175a5a3a7f23135d"
+      },
+      "sources": {
+        "run_config": "bb0fb834d8fce6dcfd11cdd4f716f78813cc8fda56e920415ab1668e863f2e1b",
+        "modules": {
+          "probe_queue.py": "09a807f2c3122b4c50b8d4761332c79d3f2b1d700c5b36807d64a99bd0e3c2b7",
+          "probe_policy.py": "dfef6b23254eb85bd35ac31034c54568a0a71b925e9b275c81533e7ce05597f7",
+          "probe_tools.py": "cfb5b295fe52d0d883dbd73cdf724b157e628027e9d761e4c3d5cb1e886ca5a1",
+          "probe_guest_net.py": "432448333a26a02c454d977e8e508da2920bde0054d397898728b7cd2d792550",
+          "probe_protocol.py": "450e35d3941e9127effafb460cccdcb955b130df36f4f3c436adb1c068f9e8e6",
+          "stage6c_queue.py": "48a1581bbfdcd25890c8907a8046a70852b521eaa07ea6fd197c7222420cfa68",
+          "stage6b_queue.py": "421052380b8fa00be8c14f3d2c3e1423aa63ff1c976700213a44d3f0cfb083e0",
+          "stage6c_adapter.py": "dd74cb2d3a25bd5c85287b550a8c5812f8073a52d59f5613cd40860ea68fa420",
+          "stage6b_adapter.py": "be308ba5226200f1024186aeec59076ba68aefa9da312f9599229c4ab2691848",
+          "stage6c_protocol.py": "229b9f4eb132ae4693efb2cc6510d0c6813303dde977c86d1fcd0fde181ce09a",
+          "stage6b_protocol.py": "48539e46c44313c6bc1d67cbda66403a108368e46e2e5c75e9c532c014b9a4b8"
+        },
+        "index": "9cb6179f37dabacfffc0990048daef281321dfd801003e494692e27d4e2ad426",
+        "partial": "d842ec2ed1c4bf3ac62dfed271d5d62a46860240abe4c2cef36675137fb22e5b"
+      },
+      "partial": {
+        "tasks": 2,
+        "per_task": {
+          "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+            "native_score": 0,
+            "attempts": 1,
+            "http_8110": 25,
+            "cost": {
+              "mean_tokens_per_task": {
+                "numerator": 160066,
+                "denominator": 1,
+                "rate": 160066.0,
+                "complete": true
+              },
+              "mean_wall_seconds_per_task": {
+                "numerator": 179.54196548461914,
+                "denominator": 1,
+                "rate": 179.54196548461914,
+                "complete": true
+              },
+              "observed_http_calls": 25,
+              "observed_prompt_tokens": 157841,
+              "observed_completion_tokens": 2225,
+              "attempts": 1,
+              "vm_minutes": 2.8202160318692524,
+              "missing_prompt_calls": 0,
+              "missing_completion_calls": 0
+            }
+          },
+          "510f64c8-9bcc-4be1-8d30-638705850618": {
+            "native_score": 1.0,
+            "attempts": 1,
+            "http_8110": 4,
+            "cost": {
+              "mean_tokens_per_task": {
+                "numerator": 18401,
+                "denominator": 1,
+                "rate": 18401.0,
+                "complete": true
+              },
+              "mean_wall_seconds_per_task": {
+                "numerator": 98.93867516517639,
+                "denominator": 1,
+                "rate": 98.93867516517639,
+                "complete": true
+              },
+              "observed_http_calls": 4,
+              "observed_prompt_tokens": 18231,
+              "observed_completion_tokens": 170,
+              "attempts": 1,
+              "vm_minutes": 1.4997252742449443,
+              "missing_prompt_calls": 0,
+              "missing_completion_calls": 0
+            }
+          }
+        },
+        "behavior": {
+          "scope": "latest_observed_attempt_per_scheduled_task",
+          "task_count": 2,
+          "per_task": {
+            "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+              "schema_valid_rate": {
+                "numerator": 0,
+                "denominator": 25,
+                "rate": 0.0,
+                "complete": true
+              },
+              "completion_tokens_per_step": {
+                "numerator": 2225,
+                "denominator": 25,
+                "rate": 89.0,
+                "complete": true
+              },
+              "adjacent_repeat_rate": {
+                "numerator": 0,
+                "denominator": 0,
+                "rate": null,
+                "complete": true
+              },
+              "visible_progress_rate": {
+                "numerator": 0,
+                "denominator": 0,
+                "rate": null,
+                "complete": true
+              },
+              "tools": {
+                "attempted": {
+                  "gui": 0,
+                  "cli_run": 0,
+                  "open_app": 0,
+                  "office_tool": 0,
+                  "edit_json": 0,
+                  "note_write": 0,
+                  "navigate": 0
+                },
+                "landed": {
+                  "gui": 0,
+                  "cli_run": 0,
+                  "open_app": 0,
+                  "office_tool": 0,
+                  "edit_json": 0,
+                  "note_write": 0,
+                  "navigate": 0
+                },
+                "complete": true
+              },
+              "action_frequency": {
+                "click": 0,
+                "rightClick": 0,
+                "doubleClick": 0,
+                "moveTo": 0,
+                "dragTo": 0,
+                "scroll": 0,
+                "hotkey": 0,
+                "press": 0,
+                "write": 0,
+                "wait": 0,
+                "FINISH": 0
+              },
+              "action_journal_complete": true,
+              "proposal_journal_complete": true,
+              "source_sha256": {
+                "started": "47e4bb812fa5f7d63bf8b2fd19335c3b0d3b03b209379498c9d9d6edca76efcb",
+                "replies": "fbcc8f6c50da41791c9d0caab0cc9c4c0dec9b243a4524c38900d780780e22c7",
+                "episode": "d87eeddd3185a72d88d5af6eb2c70ac9642d352b3518cd59719460cf2ec8efe1",
+                "replay": "b0d37eac25553c36ad95e7c03bb61532dc25c796d111849c56dcba8af8168ecf",
+                "student_http": "c608061c146106e87eb18454bbfcdb5d92512c2bdcd3ea5e37b41a423a97bc4b"
+              }
+            },
+            "510f64c8-9bcc-4be1-8d30-638705850618": {
+              "schema_valid_rate": {
+                "numerator": 4,
+                "denominator": 4,
+                "rate": 1.0,
+                "complete": true
+              },
+              "completion_tokens_per_step": {
+                "numerator": 170,
+                "denominator": 4,
+                "rate": 42.5,
+                "complete": true
+              },
+              "adjacent_repeat_rate": {
+                "numerator": 1,
+                "denominator": 3,
+                "rate": 0.3333333333333333,
+                "complete": true
+              },
+              "visible_progress_rate": {
+                "numerator": 0,
+                "denominator": 3,
+                "rate": 0.0,
+                "complete": true
+              },
+              "tools": {
+                "attempted": {
+                  "gui": 3,
+                  "cli_run": 0,
+                  "open_app": 0,
+                  "office_tool": 0,
+                  "edit_json": 0,
+                  "note_write": 0,
+                  "navigate": 0
+                },
+                "landed": {
+                  "gui": 3,
+                  "cli_run": 0,
+                  "open_app": 0,
+                  "office_tool": 0,
+                  "edit_json": 0,
+                  "note_write": 0,
+                  "navigate": 0
+                },
+                "complete": true
+              },
+              "action_frequency": {
+                "click": 0,
+                "rightClick": 0,
+                "doubleClick": 0,
+                "moveTo": 0,
+                "dragTo": 0,
+                "scroll": 0,
+                "hotkey": 0,
+                "press": 2,
+                "write": 1,
+                "wait": 0,
+                "FINISH": 1
+              },
+              "action_journal_complete": true,
+              "proposal_journal_complete": true,
+              "source_sha256": {
+                "started": "3aee0345dabc2fc13272f6d8c402abeb565054e0482c51483b38f8c80cb8ebdc",
+                "replies": "6be00bdadb88e5b5086394015844bbf81a4950f532f42ceeee7ca7edbfb06166",
+                "episode": "9180c32fca59ec7511cefd4f1873d4738556839a6d38f67dc9135063c2512fe6",
+                "actions": "8e7d94b2bfebc55dc84e66a4b85cb621d70acb3c7e049577048ca6931092c574",
+                "replay": "3246705a6ee88d36cd5befc8188f10b58d36c30ca99c6ea15a4155fd48aa5b69",
+                "student_http": "0fa8d010c0ba82dcb9dfd3a01b8ca57c344fa2ba7aac0dd9f0ff6a913ba70534"
+              }
+            }
+          },
+          "aggregate": {
+            "schema_valid_rate": {
+              "numerator": 4,
+              "denominator": 29,
+              "rate": 0.13793103448275862,
+              "complete": true
+            },
+            "completion_tokens_per_step": {
+              "numerator": 2395,
+              "denominator": 29,
+              "rate": 82.58620689655173,
+              "complete": true
+            },
+            "adjacent_repeat_rate": {
+              "numerator": 1,
+              "denominator": 3,
+              "rate": 0.3333333333333333,
+              "complete": true
+            },
+            "visible_progress_rate": {
+              "numerator": 0,
+              "denominator": 3,
+              "rate": 0.0,
+              "complete": true
+            },
+            "tools": {
+              "attempted": {
+                "gui": 3,
+                "cli_run": 0,
+                "open_app": 0,
+                "office_tool": 0,
+                "edit_json": 0,
+                "note_write": 0,
+                "navigate": 0
+              },
+              "landed": {
+                "gui": 3,
+                "cli_run": 0,
+                "open_app": 0,
+                "office_tool": 0,
+                "edit_json": 0,
+                "note_write": 0,
+                "navigate": 0
+              },
+              "complete": true
+            },
+            "action_frequency": {
+              "click": 0,
+              "rightClick": 0,
+              "doubleClick": 0,
+              "moveTo": 0,
+              "dragTo": 0,
+              "scroll": 0,
+              "hotkey": 0,
+              "press": 2,
+              "write": 1,
+              "wait": 0,
+              "FINISH": 1
+            },
+            "action_journal_complete": true,
+            "proposal_journal_complete": true
+          }
+        }
+      },
+      "input_cap": 32128,
+      "diagnostics": {
+        "per_task": {
+          "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+            "joined": 25,
+            "valid": 0,
+            "returned": 25,
+            "failures_with_diagnostic": 25,
+            "validation_counts": {
+              "thought_size_limit": 25
+            }
+          },
+          "510f64c8-9bcc-4be1-8d30-638705850618": {
+            "joined": 4,
+            "valid": 4,
+            "returned": 4,
+            "failures_with_diagnostic": 0,
+            "validation_counts": {}
+          }
+        },
+        "started_decisions": 29,
+        "returned": 29,
+        "joined": 29,
+        "valid_joined": 4,
+        "invalid_joined": 25,
+        "started_without_join": 0,
+        "failures_with_diagnostic": 25,
+        "buckets": [
+          {
+            "finish_reason": "stop",
+            "validation_reason": "thought_size_limit",
+            "json_error_code": "none",
+            "tool_semantic_rejected": false,
+            "count": 25
+          }
+        ]
+      }
+    },
+    "A": {
+      "status": "not_run",
+      "scopes": {},
+      "scores": {},
+      "checkpoints": {},
+      "gate": null,
+      "sources": {},
+      "partial": null
+    }
+  },
+  "first_two": {
+    "historical_6b_b": {
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+        "native_score": 0,
+        "counts": {
+          "started": 25,
+          "returned": 25,
+          "schema_valid": 14,
+          "dispatched": 25,
+          "length": 9,
+          "tool_proposal_decisions": 2,
+          "tool_semantic_rejected": 0,
+          "completion_tokens_observed": 28148,
+          "prompt_tokens_observed": 186220,
+          "returned_missing_usage": 0,
+          "unclassified_returns": 0
+        },
+        "schema": {
+          "numerator": 14,
+          "denominator": 25,
+          "rate": 0.56,
+          "complete": true
+        },
+        "length": {
+          "numerator": 9,
+          "denominator": 25,
+          "rate": 0.36,
+          "complete": true
+        },
+        "tool_rejection": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0,
+          "complete": true
+        },
+        "completion_per_step": {
+          "numerator": 28148,
+          "denominator": 25,
+          "rate": 1125.92,
+          "complete": true
+        },
+        "attempt_wall_seconds": 1122.508094072342
+      },
+      "510f64c8-9bcc-4be1-8d30-638705850618": {
+        "native_score": 1.0,
+        "counts": {
+          "started": 3,
+          "returned": 3,
+          "schema_valid": 3,
+          "dispatched": 3,
+          "length": 0,
+          "tool_proposal_decisions": 1,
+          "tool_semantic_rejected": 0,
+          "completion_tokens_observed": 528,
+          "prompt_tokens_observed": 15951,
+          "returned_missing_usage": 0,
+          "unclassified_returns": 0
+        },
+        "schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0,
+          "complete": true
+        },
+        "length": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0,
+          "complete": true
+        },
+        "tool_rejection": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0,
+          "complete": true
+        },
+        "completion_per_step": {
+          "numerator": 528,
+          "denominator": 3,
+          "rate": 176.0,
+          "complete": true
+        },
+        "attempt_wall_seconds": 112.00365686416626
+      }
+    },
+    "current_6c_b": {
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+        "native_score": 0,
+        "counts": {
+          "started": 25,
+          "returned": 25,
+          "schema_valid": 0,
+          "dispatched": 25,
+          "length": 0,
+          "tool_proposal_decisions": 0,
+          "tool_semantic_rejected": 0,
+          "completion_tokens_observed": 2225,
+          "prompt_tokens_observed": 157841,
+          "returned_missing_usage": 0,
+          "unclassified_returns": 0
+        },
+        "schema": {
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "complete": true
+        },
+        "length": {
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "complete": true
+        },
+        "tool_rejection": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "complete": true
+        },
+        "completion_per_step": {
+          "numerator": 2225,
+          "denominator": 25,
+          "rate": 89.0,
+          "complete": true
+        },
+        "attempt_wall_seconds": 179.54196548461914,
+        "failure_diagnostics": {
+          "joined": 25,
+          "valid": 0,
+          "returned": 25,
+          "failures_with_diagnostic": 25,
+          "validation_counts": {
+            "thought_size_limit": 25
+          }
+        }
+      },
+      "510f64c8-9bcc-4be1-8d30-638705850618": {
+        "native_score": 1.0,
+        "counts": {
+          "started": 4,
+          "returned": 4,
+          "schema_valid": 4,
+          "dispatched": 4,
+          "length": 0,
+          "tool_proposal_decisions": 0,
+          "tool_semantic_rejected": 0,
+          "completion_tokens_observed": 170,
+          "prompt_tokens_observed": 18231,
+          "returned_missing_usage": 0,
+          "unclassified_returns": 0
+        },
+        "schema": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0,
+          "complete": true
+        },
+        "length": {
+          "numerator": 0,
+          "denominator": 4,
+          "rate": 0.0,
+          "complete": true
+        },
+        "tool_rejection": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "complete": true
+        },
+        "completion_per_step": {
+          "numerator": 170,
+          "denominator": 4,
+          "rate": 42.5,
+          "complete": true
+        },
+        "attempt_wall_seconds": 98.93867516517639,
+        "failure_diagnostics": {
+          "joined": 4,
+          "valid": 4,
+          "returned": 4,
+          "failures_with_diagnostic": 0,
+          "validation_counts": {}
+        }
+      }
+    }
+  },
+  "table": {
+    "original": {
+      "group_a": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 3,
+          "writer_removed": 1,
+          "true_full": 2,
+          "partial": 0,
+          "zero": 7,
+          "unscored": 0
+        },
+        "schema_valid_rate": {
+          "numerator": 166,
+          "denominator": 166,
+          "rate": 1.0,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 62,
+          "denominator": 249,
+          "rate": 0.24899598393574296,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 31,
+          "denominator": 249,
+          "rate": 0.12449799196787148,
+          "complete": true
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 249,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "classified_tasks": 10,
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 7184,
+            "denominator": 166,
+            "rate": 43.27710843373494,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 785244,
+            "denominator": 10,
+            "rate": 78524.4,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 3044.510466814041,
+            "denominator": 10,
+            "rate": 304.45104668140414,
+            "complete": true
+          },
+          "observed_http_calls": 166,
+          "observed_prompt_tokens": 778060,
+          "observed_completion_tokens": 7184
+        },
+        "length_rate": {
+          "numerator": 0,
+          "denominator": 166,
+          "rate": 0.0,
+          "complete": true
+        }
+      },
+      "s1_v3": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "partial": 0,
+          "zero": 8,
+          "unscored": 0
+        },
+        "schema_valid_rate": {
+          "numerator": 206,
+          "denominator": 206,
+          "rate": 1.0,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 72,
+          "denominator": 188,
+          "rate": 0.3829787234042553,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 4,
+          "denominator": 188,
+          "rate": 0.02127659574468085,
+          "complete": true
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 188,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "classified_tasks": 10,
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 5262,
+            "denominator": 206,
+            "rate": 25.54368932038835,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 943357,
+            "denominator": 10,
+            "rate": 94335.7,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2818.0087361335754,
+            "denominator": 10,
+            "rate": 281.80087361335757,
+            "complete": true
+          },
+          "observed_http_calls": 206,
+          "observed_prompt_tokens": 938095,
+          "observed_completion_tokens": 5262
+        },
+        "length_rate": {
+          "numerator": 0,
+          "denominator": 206,
+          "rate": 0.0,
+          "complete": true
+        }
+      },
+      "probe_a": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "partial": 0,
+          "zero": 8,
+          "unscored": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "classified_tasks": 10,
+          "complete": true,
+          "attempted": {
+            "gui": 141,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 141,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "all_attempts_attempted": {
+            "gui": 141,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "all_attempts_landed": {
+            "gui": 141,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "cost": {
+          "mean_tokens_per_task": {
+            "numerator": 1129898,
+            "denominator": 10,
+            "rate": 112989.8,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 3516.048388004303,
+            "denominator": 10,
+            "rate": 351.6048388004303,
+            "complete": true
+          },
+          "observed_http_calls": 178,
+          "observed_prompt_tokens": 1086713,
+          "observed_completion_tokens": 43185,
+          "attempts": 10,
+          "vm_minutes": 57.031156818072,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "mean_completion_per_step": {
+            "numerator": 43185,
+            "denominator": 178,
+            "rate": 242.6123595505618,
+            "complete": true
+          }
+        },
+        "schema_valid_rate": {
+          "numerator": 119,
+          "denominator": 178,
+          "rate": 0.6685393258426966,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 44,
+          "denominator": 141,
+          "rate": 0.3120567375886525,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 16,
+          "denominator": 141,
+          "rate": 0.11347517730496454,
+          "complete": true
+        },
+        "length_rate": {
+          "numerator": 2,
+          "denominator": 178,
+          "rate": 0.011235955056179775,
+          "complete": true
+        }
+      },
+      "a_struct": null,
+      "b_struct": null,
+      "full_mas": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 5,
+          "writer_removed": 0,
+          "true_full": 5,
+          "partial": 0,
+          "zero": 4,
+          "unscored": 1
+        },
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "native_exact_repeat_rate": {
+          "numerator": 22,
+          "denominator": 139,
+          "rate": 0.15827338129496402,
+          "complete": true
+        },
+        "tools": {
+          "level": "canonical_native_returned_commands",
+          "classified_tasks": 10,
+          "complete": true,
+          "landed": {
+            "gui_atomic": 80,
+            "gui_sequence": 9,
+            "native_wait": 5,
+            "cli_run": 21,
+            "open_app": 0,
+            "libreoffice_wrapper": 7,
+            "unknown": 0
+          }
+        },
+        "cost": {
+          "mean_completion_per_step": null,
+          "mean_tokens_per_task": {
+            "numerator": 5250613,
+            "denominator": 10,
+            "rate": null,
+            "complete": false
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 13948.271708726883,
+            "denominator": 10,
+            "rate": 1394.8271708726884,
+            "complete": true
+          },
+          "observed_http_calls": 607,
+          "observed_prompt_tokens": 5069813,
+          "observed_completion_tokens": 180800
+        },
+        "length_rate": null
+      }
+    },
+    "added": {
+      "group_a": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 0,
+          "writer_removed": 0,
+          "true_full": 0,
+          "partial": 0,
+          "zero": 10,
+          "unscored": 0
+        },
+        "schema_valid_rate": {
+          "numerator": 231,
+          "denominator": 233,
+          "rate": 0.9914163090128756,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 138,
+          "denominator": 272,
+          "rate": 0.5073529411764706,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 12,
+          "denominator": 272,
+          "rate": 0.04411764705882353,
+          "complete": true
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 272,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "classified_tasks": 10,
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 7521,
+            "denominator": 233,
+            "rate": 32.27896995708154,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 1093213,
+            "denominator": 10,
+            "rate": 109321.3,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2616.837758541107,
+            "denominator": 10,
+            "rate": 261.6837758541107,
+            "complete": true
+          },
+          "observed_http_calls": 233,
+          "observed_prompt_tokens": 1085692,
+          "observed_completion_tokens": 7521
+        },
+        "length_rate": {
+          "numerator": 2,
+          "denominator": 233,
+          "rate": 0.008583690987124463,
+          "complete": true
+        }
+      },
+      "s1_v3": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 0,
+          "writer_removed": 0,
+          "true_full": 0,
+          "partial": 0,
+          "zero": 10,
+          "unscored": 0
+        },
+        "schema_valid_rate": {
+          "numerator": 236,
+          "denominator": 236,
+          "rate": 1.0,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 136,
+          "denominator": 216,
+          "rate": 0.6296296296296297,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 8,
+          "denominator": 216,
+          "rate": 0.037037037037037035,
+          "complete": true
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 216,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "classified_tasks": 10,
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 6058,
+            "denominator": 236,
+            "rate": 25.66949152542373,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 1066828,
+            "denominator": 10,
+            "rate": 106682.8,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2615.2647774219513,
+            "denominator": 10,
+            "rate": 261.52647774219514,
+            "complete": true
+          },
+          "observed_http_calls": 236,
+          "observed_prompt_tokens": 1060770,
+          "observed_completion_tokens": 6058
+        },
+        "length_rate": {
+          "numerator": 0,
+          "denominator": 236,
+          "rate": 0.0,
+          "complete": true
+        }
+      },
+      "probe_a": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 0,
+          "writer_removed": 0,
+          "true_full": 0,
+          "partial": 0,
+          "zero": 10,
+          "unscored": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "classified_tasks": 10,
+          "complete": true,
+          "attempted": {
+            "gui": 107,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 107,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "all_attempts_attempted": {
+            "gui": 107,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "all_attempts_landed": {
+            "gui": 107,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "cost": {
+          "mean_tokens_per_task": {
+            "numerator": 1299718,
+            "denominator": 10,
+            "rate": 129971.8,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2891.1424565315247,
+            "denominator": 10,
+            "rate": 289.11424565315247,
+            "complete": true
+          },
+          "observed_http_calls": 250,
+          "observed_prompt_tokens": 1263910,
+          "observed_completion_tokens": 35808,
+          "attempts": 10,
+          "vm_minutes": 46.700472899278004,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "mean_completion_per_step": {
+            "numerator": 35808,
+            "denominator": 250,
+            "rate": 143.232,
+            "complete": true
+          }
+        },
+        "schema_valid_rate": {
+          "numerator": 104,
+          "denominator": 250,
+          "rate": 0.416,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 46,
+          "denominator": 107,
+          "rate": 0.42990654205607476,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 15,
+          "denominator": 107,
+          "rate": 0.14018691588785046,
+          "complete": true
+        },
+        "length_rate": {
+          "numerator": 0,
+          "denominator": 250,
+          "rate": 0.0,
+          "complete": true
+        }
+      },
+      "a_struct": null,
+      "b_struct": null,
+      "full_mas": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 10,
+          "writer_removed": 0,
+          "true_full": 10,
+          "partial": 0,
+          "zero": 0,
+          "unscored": 0
+        },
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "native_exact_repeat_rate": {
+          "numerator": 5,
+          "denominator": 85,
+          "rate": 0.058823529411764705,
+          "complete": true
+        },
+        "tools": {
+          "level": "canonical_native_returned_commands",
+          "classified_tasks": 10,
+          "complete": true,
+          "landed": {
+            "gui_atomic": 66,
+            "gui_sequence": 11,
+            "native_wait": 8,
+            "cli_run": 0,
+            "open_app": 0,
+            "libreoffice_wrapper": 0,
+            "unknown": 0
+          }
+        },
+        "cost": {
+          "mean_completion_per_step": null,
+          "mean_tokens_per_task": {
+            "numerator": 2575723,
+            "denominator": 10,
+            "rate": null,
+            "complete": false
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 7780.54802441597,
+            "denominator": 10,
+            "rate": 778.054802441597,
+            "complete": true
+          },
+          "observed_http_calls": 351,
+          "observed_prompt_tokens": 2490207,
+          "observed_completion_tokens": 85516
+        },
+        "length_rate": null
+      }
+    },
+    "all": {
+      "group_a": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 3,
+          "writer_removed": 1,
+          "true_full": 2,
+          "partial": 0,
+          "zero": 17,
+          "unscored": 0
+        },
+        "schema_valid_rate": {
+          "numerator": 397,
+          "denominator": 399,
+          "rate": 0.9949874686716792,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 200,
+          "denominator": 521,
+          "rate": 0.3838771593090211,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 43,
+          "denominator": 521,
+          "rate": 0.08253358925143954,
+          "complete": true
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 521,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "classified_tasks": 20,
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 14705,
+            "denominator": 399,
+            "rate": 36.854636591478695,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 1878457,
+            "denominator": 20,
+            "rate": 93922.85,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5661.348225355148,
+            "denominator": 20,
+            "rate": 283.0674112677574,
+            "complete": true
+          },
+          "observed_http_calls": 399,
+          "observed_prompt_tokens": 1863752,
+          "observed_completion_tokens": 14705
+        },
+        "length_rate": {
+          "numerator": 2,
+          "denominator": 399,
+          "rate": 0.005012531328320802,
+          "complete": true
+        }
+      },
+      "s1_v3": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "partial": 0,
+          "zero": 18,
+          "unscored": 0
+        },
+        "schema_valid_rate": {
+          "numerator": 442,
+          "denominator": 442,
+          "rate": 1.0,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 208,
+          "denominator": 404,
+          "rate": 0.5148514851485149,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 12,
+          "denominator": 404,
+          "rate": 0.0297029702970297,
+          "complete": true
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 404,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "classified_tasks": 20,
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 11320,
+            "denominator": 442,
+            "rate": 25.61085972850679,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 2010185,
+            "denominator": 20,
+            "rate": 100509.25,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5433.273513555527,
+            "denominator": 20,
+            "rate": 271.6636756777763,
+            "complete": true
+          },
+          "observed_http_calls": 442,
+          "observed_prompt_tokens": 1998865,
+          "observed_completion_tokens": 11320
+        },
+        "length_rate": {
+          "numerator": 0,
+          "denominator": 442,
+          "rate": 0.0,
+          "complete": true
+        }
+      },
+      "probe_a": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "partial": 0,
+          "zero": 18,
+          "unscored": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "classified_tasks": 20,
+          "complete": true,
+          "attempted": {
+            "gui": 248,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 248,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "all_attempts_attempted": {
+            "gui": 248,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "all_attempts_landed": {
+            "gui": 248,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "cost": {
+          "mean_tokens_per_task": {
+            "numerator": 2429616,
+            "denominator": 20,
+            "rate": 121480.8,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 6407.190844535828,
+            "denominator": 20,
+            "rate": 320.3595422267914,
+            "complete": true
+          },
+          "observed_http_calls": 428,
+          "observed_prompt_tokens": 2350623,
+          "observed_completion_tokens": 78993,
+          "attempts": 20,
+          "vm_minutes": 103.73162971735,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "mean_completion_per_step": {
+            "numerator": 78993,
+            "denominator": 428,
+            "rate": 184.56308411214954,
+            "complete": true
+          }
+        },
+        "schema_valid_rate": {
+          "numerator": 223,
+          "denominator": 428,
+          "rate": 0.5210280373831776,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 90,
+          "denominator": 248,
+          "rate": 0.3629032258064516,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 31,
+          "denominator": 248,
+          "rate": 0.125,
+          "complete": true
+        },
+        "length_rate": {
+          "numerator": 2,
+          "denominator": 428,
+          "rate": 0.004672897196261682,
+          "complete": true
+        }
+      },
+      "a_struct": null,
+      "b_struct": null,
+      "full_mas": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 15,
+          "writer_removed": 0,
+          "true_full": 15,
+          "partial": 0,
+          "zero": 4,
+          "unscored": 1
+        },
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "native_exact_repeat_rate": {
+          "numerator": 27,
+          "denominator": 224,
+          "rate": 0.12053571428571429,
+          "complete": true
+        },
+        "tools": {
+          "level": "canonical_native_returned_commands",
+          "classified_tasks": 20,
+          "complete": true,
+          "landed": {
+            "gui_atomic": 146,
+            "gui_sequence": 20,
+            "native_wait": 13,
+            "cli_run": 21,
+            "open_app": 0,
+            "libreoffice_wrapper": 7,
+            "unknown": 0
+          }
+        },
+        "cost": {
+          "mean_completion_per_step": null,
+          "mean_tokens_per_task": {
+            "numerator": 7826336,
+            "denominator": 20,
+            "rate": null,
+            "complete": false
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 21728.819733142853,
+            "denominator": 20,
+            "rate": 1086.4409866571427,
+            "complete": true
+          },
+          "observed_http_calls": 958,
+          "observed_prompt_tokens": 7560020,
+          "observed_completion_tokens": 266316
+        },
+        "length_rate": null
+      }
+    }
+  },
+  "paired_tasks": [
+    {
+      "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "domain": "libreoffice_writer",
+      "scope": "original",
+      "historical": {
+        "group_a": 1.0,
+        "s1_v3": 0.0,
+        "full_mas": 0.0,
+        "probe_a": 0
+      },
+      "measured": {
+        "B": {
+          "observed": true,
+          "native_score": 0
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+      "domain": "multi_apps",
+      "scope": "original",
+      "historical": {
+        "group_a": 1.0,
+        "s1_v3": 1.0,
+        "full_mas": 0.0,
+        "probe_a": 1.0
+      },
+      "measured": {
+        "B": {
+          "observed": true,
+          "native_score": 1.0
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+      "domain": "os",
+      "scope": "original",
+      "historical": {
+        "group_a": 1.0,
+        "s1_v3": 1.0,
+        "full_mas": 1.0,
+        "probe_a": 1.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "domain": "os",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+      "domain": "libreoffice_calc",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+      "domain": "vlc",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "domain": "gimp",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "domain": "multi_apps",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": null,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "domain": "libreoffice_impress",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 0.0,
+        "probe_a": 0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+      "domain": "vs_code",
+      "scope": "original",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 0.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "domain": "chrome",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "domain": "chrome",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "domain": "chrome",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "domain": "gimp",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+      "domain": "gimp",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+      "domain": "gimp",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "domain": "libreoffice_impress",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+      "domain": "os",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "dd84e895-72fd-4023-a336-97689ded257c",
+      "domain": "thunderbird",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    },
+    {
+      "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+      "domain": "vs_code",
+      "scope": "added",
+      "historical": {
+        "group_a": 0.0,
+        "s1_v3": 0.0,
+        "full_mas": 1.0,
+        "probe_a": 0.0
+      },
+      "measured": {
+        "B": {
+          "observed": false,
+          "native_score": null
+        },
+        "A": {
+          "observed": false,
+          "native_score": null
+        }
+      }
+    }
+  ],
+  "paired_new_ten": {
+    "planned_tasks": 10,
+    "observed_pairs": 0,
+    "both_scored": 0,
+    "missing_pairs": [
+      "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "e2dd0213-26db-4349-abe5-d5667bfd725c",
+      "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+      "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "e0df059f-28a6-4169-924f-b9623e7184cc",
+      "dd84e895-72fd-4023-a336-97689ded257c",
+      "9d425400-e9b2-4424-9a4b-d4c7abac4140"
+    ],
+    "a_only_true_full": [],
+    "b_only_true_full": [],
+    "both_true_full": [],
+    "unscored_counterpart": []
+  },
+  "offline_detector": null,
+  "release": {
+    "passed": true,
+    "running": 37,
+    "total": 40,
+    "exact_ids": true,
+    "gpu_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "release_unix": 1796997473.1897175,
+    "port_8114_free": true,
+    "root_free_bytes": 7839629312,
+    "ram_available_bytes": 52433870848,
+    "resident_identity_and_previous_http_200": true,
+    "passive_requests": 0,
+    "release_sha256": "32c70dbaac31f2d7e48c0851696a0de54f948fba6a7399d6be09728be79efcae",
+    "passive_sha256": "320571a706a8efb243229b7c7b69d3fa93cc2c5a5256db00e748f60c74ca6147"
+  }
+}
