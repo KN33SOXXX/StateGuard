@@ -32,21 +32,34 @@ def response_format(mode):
     return {'type': 'json_object'} if mode == 'json_object' else None
 
 
-def short_thought(value):
-    if not isinstance(value, str) or not value.strip() or any(ord(c) < 32 for c in value):
+def thought_metrics(value):
+    if not isinstance(value, str):
+        return dict(thought_word_count=None, thought_char_count=None, thought_sentence_count=None,
+                    thought_soft_budget_exceeded=None)
+    # Apply the exact historical word and sentence segmentation only as a
+    # measurement in 6C-v2. Character count includes all original whitespace.
+    segmented = re.sub(r'([\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])', r' \1 ', value.strip())
+    words = len(re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*", segmented, re.UNICODE))
+    pieces = re.split(r'(?<!\d)\.(?:\.+)?|\.(?!\d)|[!?。！？]+', value.strip())
+    sentences = sum(bool(s.strip()) for s in pieces)
+    return dict(thought_word_count=words, thought_char_count=len(value), thought_sentence_count=sentences,
+                thought_soft_budget_exceeded=words > 40 or sentences > 2)
+
+
+def short_thought(value, *, soft=False):
+    if not isinstance(value, str):
         raise paired.InvalidFinal('invalid_thought')
-    # The prompt requests ordinary English. Count contiguous word forms and
-    # count East Asian characters separately when a response omits spaces.
-    text = value.strip()
-    segmented = re.sub(r'([\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])', r' \1 ', text)
-    words = re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*", segmented, re.UNICODE)
-    pieces = re.split(r'(?<!\d)\.(?:\.+)?|\.(?!\d)|[!?。！？]+', text)
-    if not words or len(words) > 40 or sum(bool(s.strip()) for s in pieces) > 2:
+    if soft:
+        return value
+    if not value.strip() or any(ord(c) < 32 for c in value):
+        raise paired.InvalidFinal('invalid_thought')
+    metric = thought_metrics(value)
+    if not metric['thought_word_count'] or metric['thought_soft_budget_exceeded']:
         raise paired.InvalidFinal('thought_size_limit')
-    return text
+    return value.strip()
 
 
-def canonical_target(thought, decision):
+def canonical_target(thought, decision, *, soft=False):
     """Canonical UTF-8 training target for a validated V2 decision; no EOS or newline."""
     if set(decision) != {'mode', 'actions'}:
         raise paired.InvalidFinal('wrong_decision_shape')
@@ -57,7 +70,10 @@ def canonical_target(thought, decision):
         if set(atom) - {'op', *fields}:
             raise paired.InvalidFinal('unknown_field')
         ops.append({'op': name, **{k: atom[k] for k in fields if k in atom}})
-    return paired.compact({'thought': short_thought(thought), 'mode': decision['mode'], 'actions': ops})
+    target = paired.compact({'thought': short_thought(thought, soft=soft), 'mode': decision['mode'], 'actions': ops})
+    # JSON can carry UTF-16 surrogate escapes even when the original Unicode
+    # scalar cannot be printed directly as UTF-8. Preserve its exact value.
+    return target.encode('utf-8', 'backslashreplace').decode('utf-8') if soft else target
 
 
 def canonical_target_bytes(thought, decision):
@@ -119,39 +135,63 @@ def decode(raw):
     return obj
 
 
-def classify_choice(ch, validator):
+def op_evidence(atom, index):
+    op = paired.op_name(atom)
+    return {'index': index, 'op': op, 'kind': op if op in paired.TOOLS else 'gui'} if op else None
+
+
+def classify_choice(ch, validator, *, soft=False):
     message = ch.get('message')
     raw = message.get('content') if isinstance(message, dict) else None
     raw = raw if isinstance(raw, str) else ''
     diag = dict(valid_schema=False, envelope_valid=False, proposed_tools=[], tool_semantic_rejected=False)
+    if soft:
+        diag.update(thought_metrics(None), thought_validation='string_only', proposed_ops=[],
+                    semantic_rejected_ops=[], proposal_evidence='unavailable')
     finish = ch.get('finish_reason')
     inline_private = bool(re.search(r'</?think\s*>', raw, re.I))
     try:
         if finish != 'stop':
             raise paired.InvalidFinal('incomplete_generation')
-        if inline_private:
+        if inline_private and not soft:
             raise paired.InvalidFinal('private_channel_marker')
-        obj = decode(raw)
+        try:
+            obj = decode(raw)
+        except (ValueError, RecursionError):
+            # A fully parsed JSON document may quote the literal "<think>".
+            # Standalone private blocks and mixed/ambiguous output can never
+            # supply an action, even when they contain a valid-looking object.
+            if inline_private:
+                raise paired.InvalidFinal('private_channel_marker') from None
+            raise
         if not isinstance(obj, dict):
             raise paired.InvalidFinal('wrong_decision_shape')
         raw_actions = obj.get('actions')
+        if soft:
+            diag.update(thought_metrics(obj.get('thought')))
+            if isinstance(raw_actions, list):
+                recognized = [r for i, atom in enumerate(raw_actions) if (r := op_evidence(atom, i))]
+                diag.update(proposed_ops=recognized,
+                            proposal_evidence='complete' if len(recognized) == len(raw_actions) else 'partial')
         if isinstance(raw_actions, list):
             diag['proposed_tools'] = [{'kind': op, 'name': op} for atom in raw_actions
                                       if (op := paired.op_name(atom)) in paired.TOOLS]
         if next(iter(obj), None) != 'thought' or set(obj) != {'thought', 'mode', 'actions'}:
             raise paired.InvalidFinal('thought_first_contract')
-        thought = short_thought(obj['thought'])
+        thought = short_thought(obj['thought'], soft=soft)
         if not isinstance(obj['mode'], str) or not isinstance(raw_actions, list):
             raise paired.InvalidFinal('wrong_decision_shape')
         mode = obj['mode'].upper()
         if mode not in ('ACT', 'PROBE', 'FINISH', 'ABSTAIN'):
             raise paired.InvalidFinal('unknown_mode')
         atoms = []
-        for atom in raw_actions:
+        for index, atom in enumerate(raw_actions):
             try:
                 atoms.append(paired.action_op(atom))
             except paired.InvalidFinal:
                 diag['tool_semantic_rejected'] = paired.op_name(atom) in paired.TOOLS
+                if soft and (identified := op_evidence(atom, index)):
+                    diag['semantic_rejected_ops'].append(identified)
                 raise
         if len(atoms) > 5 or (diag['proposed_tools'] and len(atoms) != 1):
             raise paired.InvalidFinal('v2_action_count_or_mixed_tool')
@@ -159,11 +199,24 @@ def classify_choice(ch, validator):
         # JSON normalization may encounter a non-finite numeric literal (1e999).
         normalized = paired.compact(action)
         decision, envelope, semantic, reason, proposals = validator(action, normalized)
+        if soft:
+            if not proposals:
+                proposals = diag['proposed_tools']
+            if semantic and len(atoms) == 1:
+                diag['semantic_rejected_ops'] = diag['proposed_ops']
+            elif decision is None and reason in ('gui_action_policy', 'action_schema'):
+                # A failing multi-atom GUI decision does not implicate peers.
+                # Recheck each GUI signature offline, never dispatching an action.
+                for i, atom in enumerate(atoms):
+                    if atom['op'] in paired.GUI:
+                        one = dict(mode='ACT', actions=[atom])
+                        if validator(one, paired.compact(one))[0] is None:
+                            diag['semantic_rejected_ops'].append(op_evidence(atom, i))
         diag.update(envelope_valid=envelope, tool_semantic_rejected=semantic, proposed_tools=proposals)
         if decision is None:
             raise paired.InvalidFinal(reason)
         diag.update(valid_schema=True, reason=None)
-        return canonical_target(thought, decision), diag
+        return canonical_target(thought, decision, soft=soft), diag
     except json.JSONDecodeError as exc:
         err = _KEYWORDS.get(exc.msg, 'json_syntax_error')
         diag.update(failure(raw, 'invalid_json', error=err, pos=exc.pos))
@@ -174,7 +227,7 @@ def classify_choice(ch, validator):
     return '', diag
 
 
-def public_response(raw):
+def public_response(raw, *, soft=False):
     """Used by the meter *before* its archival copy. Only a validated final retains text."""
     source = json.loads(raw)
     validator = _VALIDATOR.get()
@@ -184,7 +237,7 @@ def public_response(raw):
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
         raise ValueError('Expected one backend choice')
     ch = choices[0]
-    text, diagnostic = classify_choice(ch, validator)
+    text, diagnostic = classify_choice(ch, validator, soft=soft)
     finish = ch.get('finish_reason')
     choice = dict(index=0, finish_reason=finish if finish in ('stop', 'length') else 'other',
                   message=dict(role='assistant', content=text), stage6c=diagnostic)

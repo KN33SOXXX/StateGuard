@@ -36,7 +36,7 @@ def system_prompt(menu, offered):
 
 def append(directory, name, row):
     with (Path(directory) / name).open('a') as handle:
-        handle.write(actions.compact(row) + '\n')
+        handle.write(actions.compact(row).encode('utf-8', 'backslashreplace').decode('utf-8') + '\n')
 
 
 def check_context(directory, snapshot, group, client, observed=None):
@@ -67,7 +67,7 @@ def make_payload(model, messages, mode):
     return payload
 
 
-def generate(base, group, client, snapshot, directory, mode, messages, call_index):
+def generate(base, group, client, snapshot, directory, mode, messages, call_index, *, soft=False):
     if (client.base_url, client.model_name) != (base.WIRE_BASE, base.WIRE_MODEL):
         raise ValueError('Unexpected student endpoint or weights')
     check_context(directory, snapshot, group, client)
@@ -82,6 +82,8 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
     if 'stage6c' not in ch:
         raise paired.InputContextError('missing_sanitized_response')
     d = ch['stage6c']
+    if soft != (d.get('thought_validation') == 'string_only'):
+        raise paired.InputContextError('mismatched_thought_validation')
     counts = body['usage']
     check_context(directory, snapshot, group, client, counts.get('prompt_tokens'))
     usage = ({k: counts[k] for k in ('prompt_tokens', 'completion_tokens')}
@@ -102,6 +104,10 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
                   parse_diagnostic='parsed' if valid else d['reason'], extraction='v2_json' if valid else None,
                   valid_schema=valid, finish_reason=ch['finish_reason'], usage=usage,
                   policy_outcome='accepted' if valid else ('policy_rejected' if d['envelope_valid'] else 'schema_invalid'))
+    if soft:
+        for key in ('thought_validation', 'thought_word_count', 'thought_char_count', 'thought_sentence_count',
+                    'thought_soft_budget_exceeded', 'proposal_evidence', 'proposed_ops', 'semantic_rejected_ops'):
+            record[key] = d[key]
     if not valid:
         for key in ('json_error_msg', 'json_error_pos', 'raw_len', 'raw_head_120', 'raw_tail_120'):
             record[key] = d[key]
@@ -111,7 +117,7 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
 
 
 @contextmanager
-def student_context(base, group, receipt_dir, mode, domain, task_id):
+def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=False):
     wire.sampling(mode)
     meta = json.loads((Path(receipt_dir) / 'attempt.json').read_bytes())
     if (meta['task_id'], meta['domain']) != (task_id, domain):
@@ -144,7 +150,7 @@ def student_context(base, group, receipt_dir, mode, domain, task_id):
         def generate_current(registered_group, client, snapshot, folder, _legacy_mode):
             if registered_group != group or Path(folder) != Path(receipt_dir):
                 raise paired.InputContextError('mismatched_registration')
-            return generate(base, group, client, snapshot, receipt_dir, mode, messages, next(calls))
+            return generate(base, group, client, snapshot, receipt_dir, mode, messages, next(calls), soft=soft)
 
         with wire.validation_scope(validate), patch.object(base, 'domain_tool_prompt', lambda _: ''), patch.object(
                 base, 'generation', generate_current), base.install_student(group, receipt_dir, reasoning_mode='native'):
