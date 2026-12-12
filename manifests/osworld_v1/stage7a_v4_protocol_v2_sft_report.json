@@ -1,0 +1,3963 @@
+{
+  "stage": "7A-v4",
+  "run_commit": "c4449436c9dc99a17110d72769f4215bef75bf59",
+  "status": "stopped",
+  "stop_reason": "Batch 0 两题活体门禁未通过，止于步骤 3。",
+  "continuation": {
+    "phase": "native_collection",
+    "state": "stopped",
+    "returncode": 2
+  },
+  "offline_export_recovery": {
+    "run_commit": "c4449436c9dc99a17110d72769f4215bef75bf59",
+    "stage": "7A-v4",
+    "previous_status": "failed",
+    "root_cause": "offline_311_missing_pure_python_dependencies",
+    "phase": "native_collection",
+    "batch0_task_count": 2,
+    "batch0_attempt_sha256": {
+      "47a74cd76e274022ac2e58883318a945": "075d875d93a397e9958d7ffe7a6aa547c253e40d53149c53f60676db99ca7fc4",
+      "87c896d8f0a54e4a83b1f22c23de91a9": "c7f5f4a5f745f07d9857ea5849d7db642107297ea749e1e1889f79950e1461da"
+    },
+    "batch0_checkpoint_sha256": "d82004543d17bedddebf6e000352887eb50583867f885db846855d14d230cc08",
+    "teacher_dispatched_before_restore": 35,
+    "extra_export_dependencies": {
+      "backoff": "2.2.1",
+      "google-api-core": "2.33.0",
+      "google-auth": "2.62.0",
+      "proto-plus": "1.28.2"
+    },
+    "export_deps_sha256": "9fa7cf86caee88cac0763f8ba829bc39819065a335a48d96519c4e40c11012b5"
+  },
+  "baseline_retry_audit": {
+    "task_count": 20,
+    "attempt_count": 21,
+    "retried_tasks": 1,
+    "attempts": [
+      {
+        "number": 1,
+        "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+        "attempt_id": "9c7273c481314d67bdcf8790ff4e8648",
+        "status": "unscored",
+        "native_status": "native_environment_failure",
+        "native_score": null,
+        "http_8110": 2,
+        "http_8112": 0,
+        "http_8114": 0,
+        "prompt_tokens": 12818,
+        "completion_tokens": 96,
+        "source_sha256": "a8c75f73d3d495ada5d355daaa41c4ef9bee7cd4ad3c65dc3efcf7662a01d113"
+      },
+      {
+        "number": 2,
+        "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+        "attempt_id": "3b698502fea2411b89265acd554528d0",
+        "status": "scored",
+        "native_status": "budget_stop",
+        "native_score": 0,
+        "http_8110": 25,
+        "http_8112": 0,
+        "http_8114": 0,
+        "prompt_tokens": 183720,
+        "completion_tokens": 1258,
+        "source_sha256": "589854d23fd1edef576944ee851ba1574ca1e5b1c9b90521832143b678f9a852"
+      }
+    ]
+  },
+  "inherited_v3_report_sha256": "46dc21368c12d3601db0c51e24fb51d495cbae1cf9952ce06efba127d86cfd0a",
+  "historical_action_compilation": {
+    "compilable": 210,
+    "compilation_proof": {
+      "cli_explicit_root_count": 1,
+      "literal_gui_round_trip": 168,
+      "native_office_library_content_hash": 41
+    },
+    "compiled_atoms": {
+      "cli_run": 1,
+      "click": 124,
+      "doubleClick": 5,
+      "dragTo": 5,
+      "hotkey": 19,
+      "moveTo": 5,
+      "office_tool": 41,
+      "press": 6,
+      "scroll": 13,
+      "wait": 14,
+      "write": 8
+    },
+    "compiled_steps_by_kind": {
+      "cli_run": 1,
+      "gui": 168,
+      "office_tool": 41
+    },
+    "excluded_steps": {
+      "cli_copy_destination_directory_not_proven": 4,
+      "cli_current_directory_not_witnessed": 10,
+      "native_office_policy": 10,
+      "native_tool_program_differs": 1,
+      "path_outside_workspace": 2,
+      "unsupported_shell_syntax": 1
+    },
+    "ignored_waits": 22,
+    "nonwait": 238,
+    "returned": 260
+  },
+  "rejection_diagnosis": {
+    "stage": "7A-v4",
+    "source": "stage7a_v3_four_task_gate",
+    "source_gate_sha256": "206930cf74ce5fbe4a4c6c67d14cc4938e63319cf482adcc481a1be114535b09",
+    "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+    "proposal": {
+      "mode": "ACT",
+      "actions": [
+        {
+          "op": "open_app",
+          "app": "files"
+        }
+      ]
+    },
+    "canonical_action_sha256": "7ad159afa0a44bb9029d628092fbb7b07007704c99d77fb74b3b83b5a935ff9b",
+    "matched_rejections": 25,
+    "envelope_valid_count": 0,
+    "semantic_rejected_count": 25,
+    "repeated_adjacent_pairs": 24,
+    "raw_response_text_used": false,
+    "verified_native_app_ids": [
+      "chrome",
+      "libreoffice_calc",
+      "libreoffice_impress",
+      "libreoffice_writer",
+      "os",
+      "vs_code"
+    ],
+    "old_native_resolution": null,
+    "invalid_field": "actions[0].app",
+    "validator": "enum",
+    "reason": "invalid_tool_signature",
+    "diagnosis": "25 个动作哈希全部精确匹配。旧原生登记表不含 Files；app 字段名称合法，取值 files 不在枚举，逐工具和整条决策校验均失败。",
+    "old_policy_sha256": "081332f08cf380827be02f4e734435ed0ff105668bb89bb5eea2addecef1f653",
+    "old_feedback_sha256": "5894bb596b9e58d685ca232065ec4b7acdb23568bf4016002232b7405c4fefbf",
+    "endpoint_requests": 0,
+    "containers_started": 0
+  },
+  "comparison_gates": {
+    "6C-v2": [
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "domain": "os",
+        "manifest_position": 3,
+        "full_mas": 1.0,
+        "native_score": 0.0,
+        "valid": 1,
+        "started": 25,
+        "length": 0,
+        "returned": 25,
+        "rejected": 23,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "v2_action_count_or_mixed_tool": 1,
+          "native_office_policy": 23
+        }
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "domain": "os",
+        "manifest_position": 4,
+        "full_mas": 1.0,
+        "native_score": 0,
+        "valid": 0,
+        "started": 25,
+        "length": 0,
+        "returned": 25,
+        "rejected": 0,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "v2_action_count_or_mixed_tool": 25
+        }
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "domain": "libreoffice_impress",
+        "manifest_position": 9,
+        "full_mas": 0.0,
+        "native_score": 0,
+        "valid": 17,
+        "started": 25,
+        "length": 7,
+        "returned": 25,
+        "rejected": 0,
+        "proposals": 1,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "v2_action_count_or_mixed_tool": 1,
+          "incomplete_generation": 7
+        }
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "domain": "libreoffice_calc",
+        "manifest_position": 5,
+        "full_mas": 1.0,
+        "native_score": 0.0,
+        "valid": 0,
+        "started": 25,
+        "length": 0,
+        "returned": 25,
+        "rejected": 25,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "native_office_policy": 25
+        }
+      }
+    ],
+    "7A-v2": [
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "native_score": 0.0,
+        "valid": 1,
+        "started": 25,
+        "returned": 25,
+        "length": 0,
+        "rejected": 24,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "native_score": 1,
+        "valid": 2,
+        "started": 12,
+        "returned": 12,
+        "length": 0,
+        "rejected": 10,
+        "proposals": 11,
+        "cli_run": 1,
+        "office_tool": 0
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "native_score": 1,
+        "valid": 3,
+        "started": 3,
+        "returned": 3,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 2,
+        "cli_run": 0,
+        "office_tool": 2
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "native_score": 0.0,
+        "valid": 0,
+        "started": 25,
+        "returned": 25,
+        "length": 0,
+        "rejected": 25,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0
+      }
+    ],
+    "7A-v3": [
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "native_score": 0.0,
+        "valid": 3,
+        "started": 3,
+        "returned": 3,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 2,
+        "cli_run": 1,
+        "office_tool": 0
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "native_score": 0,
+        "valid": 0,
+        "started": 25,
+        "returned": 25,
+        "length": 0,
+        "rejected": 25,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "native_score": 1,
+        "valid": 3,
+        "started": 4,
+        "returned": 4,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 3,
+        "cli_run": 0,
+        "office_tool": 2
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "native_score": 1.0,
+        "valid": 25,
+        "started": 25,
+        "returned": 25,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 5,
+        "cli_run": 0,
+        "office_tool": 3
+      }
+    ],
+    "7A-v4": [
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "native_score": 0.0,
+        "valid": 2,
+        "started": 2,
+        "returned": 2,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 1,
+        "cli_run": 1,
+        "office_tool": 0
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "native_score": 1,
+        "valid": 6,
+        "started": 8,
+        "returned": 8,
+        "length": 0,
+        "rejected": 2,
+        "proposals": 5,
+        "cli_run": 2,
+        "office_tool": 0
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "native_score": 1,
+        "valid": 3,
+        "started": 4,
+        "returned": 4,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 3,
+        "cli_run": 0,
+        "office_tool": 2
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "native_score": 1.0,
+        "valid": 18,
+        "started": 18,
+        "returned": 18,
+        "length": 0,
+        "rejected": 0,
+        "proposals": 3,
+        "cli_run": 0,
+        "office_tool": 2
+      }
+    ]
+  },
+  "stage7av4_gate": {
+    "run_commit": "c4449436c9dc99a17110d72769f4215bef75bf59",
+    "thresholds": {
+      "schema_min": 0.8,
+      "length_max": 0.05,
+      "tool_rejection_max": 0.2,
+      "native_full_min": 2
+    },
+    "per_task": {
+      "4127319a-8b79-4410-b58a-7a151e15f3d7": {
+        "native_score": 0.0,
+        "attempt_id": "67478ddb5e8042a0808828ef263b101e",
+        "attempt_count": 1,
+        "counts": {
+          "started": 2,
+          "schema_valid": 2,
+          "returned": 2,
+          "dispatched": 2,
+          "unclassified_returns": 0,
+          "length": 0,
+          "envelope_valid": 2,
+          "prompt_tokens_observed": 9776,
+          "completion_tokens_observed": 85,
+          "returned_missing_usage": 0,
+          "finish_reason_stop": 2,
+          "tool_proposal_decisions": 1,
+          "tool_semantic_rejected": 0,
+          "tool_rejected_valid_envelope": 0,
+          "thought_observed": 2,
+          "thought_soft_budget_exceeded": 0,
+          "accepted_thought_observed": 2,
+          "accepted_thought_soft_budget_exceeded": 0,
+          "thought_word_count_sum": 36,
+          "thought_char_count_sum": 194,
+          "thought_sentence_count_sum": 4,
+          "proposal_evidence_complete": 2,
+          "gui_proposed_atoms": 0,
+          "gui_proposed_decisions": 0,
+          "gui_semantic_rejected_atoms": 0,
+          "gui_semantic_rejected_decisions": 0,
+          "cli_run_proposed_atoms": 1,
+          "cli_run_proposed_decisions": 1,
+          "cli_run_semantic_rejected_atoms": 0,
+          "cli_run_semantic_rejected_decisions": 0,
+          "open_app_proposed_atoms": 0,
+          "open_app_proposed_decisions": 0,
+          "open_app_semantic_rejected_atoms": 0,
+          "open_app_semantic_rejected_decisions": 0,
+          "office_tool_proposed_atoms": 0,
+          "office_tool_proposed_decisions": 0,
+          "office_tool_semantic_rejected_atoms": 0,
+          "office_tool_semantic_rejected_decisions": 0,
+          "edit_json_proposed_atoms": 0,
+          "edit_json_proposed_decisions": 0,
+          "edit_json_semantic_rejected_atoms": 0,
+          "edit_json_semantic_rejected_decisions": 0
+        },
+        "attempted": {
+          "cli_run": 1
+        },
+        "landed": {
+          "cli_run": 1
+        },
+        "failures": {},
+        "first_rejection": {
+          "status": "no_rejection",
+          "next_valid": null,
+          "action_changed": null
+        },
+        "escalation": {
+          "shown": 0,
+          "next_valid": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "action_changed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        }
+      },
+      "23393935-50c7-4a86-aeea-2b78fd089c5c": {
+        "native_score": 1,
+        "attempt_id": "905a46c6686f4dc2af8d172d1147f06a",
+        "attempt_count": 1,
+        "counts": {
+          "started": 8,
+          "schema_valid": 6,
+          "returned": 8,
+          "dispatched": 8,
+          "unclassified_returns": 0,
+          "length": 0,
+          "envelope_valid": 8,
+          "prompt_tokens_observed": 38796,
+          "completion_tokens_observed": 503,
+          "returned_missing_usage": 0,
+          "finish_reason_stop": 8,
+          "tool_proposal_decisions": 5,
+          "tool_semantic_rejected": 2,
+          "tool_rejected_valid_envelope": 2,
+          "thought_observed": 8,
+          "thought_soft_budget_exceeded": 6,
+          "thought_word_count_sum": 177,
+          "thought_char_count_sum": 1005,
+          "thought_sentence_count_sum": 22,
+          "proposal_evidence_complete": 8,
+          "gui_proposed_atoms": 2,
+          "gui_proposed_decisions": 2,
+          "gui_semantic_rejected_atoms": 0,
+          "gui_semantic_rejected_decisions": 0,
+          "cli_run_proposed_atoms": 4,
+          "cli_run_proposed_decisions": 4,
+          "cli_run_semantic_rejected_atoms": 2,
+          "cli_run_semantic_rejected_decisions": 2,
+          "open_app_proposed_atoms": 1,
+          "open_app_proposed_decisions": 1,
+          "open_app_semantic_rejected_atoms": 0,
+          "open_app_semantic_rejected_decisions": 0,
+          "office_tool_proposed_atoms": 0,
+          "office_tool_proposed_decisions": 0,
+          "office_tool_semantic_rejected_atoms": 0,
+          "office_tool_semantic_rejected_decisions": 0,
+          "edit_json_proposed_atoms": 0,
+          "edit_json_proposed_decisions": 0,
+          "edit_json_semantic_rejected_atoms": 0,
+          "edit_json_semantic_rejected_decisions": 0,
+          "accepted_thought_observed": 6,
+          "accepted_thought_soft_budget_exceeded": 4
+        },
+        "attempted": {
+          "open_app": 1,
+          "gui": 2,
+          "cli_run": 2
+        },
+        "landed": {
+          "open_app": 1,
+          "gui": 2,
+          "cli_run": 2
+        },
+        "failures": {
+          "path_outside_workspace": 1,
+          "unsupported_shell_syntax": 1
+        },
+        "first_rejection": {
+          "status": "next_classified",
+          "first_decision": 1,
+          "first_policy_call": 1,
+          "first_reason": "path_outside_workspace",
+          "next_valid": false,
+          "action_changed": true,
+          "next_reason": "unsupported_shell_syntax",
+          "next_policy_call": 2
+        },
+        "escalation": {
+          "shown": 0,
+          "next_valid": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "action_changed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        }
+      },
+      "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+        "native_score": 1,
+        "attempt_id": "c35ad4348518436e9039ca800c8c56f0",
+        "attempt_count": 1,
+        "counts": {
+          "started": 4,
+          "schema_valid": 3,
+          "returned": 4,
+          "dispatched": 4,
+          "unclassified_returns": 0,
+          "length": 0,
+          "envelope_valid": 3,
+          "prompt_tokens_observed": 26192,
+          "completion_tokens_observed": 242,
+          "returned_missing_usage": 0,
+          "finish_reason_stop": 4,
+          "tool_proposal_decisions": 3,
+          "tool_semantic_rejected": 0,
+          "tool_rejected_valid_envelope": 0,
+          "thought_observed": 4,
+          "thought_soft_budget_exceeded": 0,
+          "thought_word_count_sum": 81,
+          "thought_char_count_sum": 412,
+          "thought_sentence_count_sum": 8,
+          "proposal_evidence_complete": 4,
+          "gui_proposed_atoms": 0,
+          "gui_proposed_decisions": 0,
+          "gui_semantic_rejected_atoms": 0,
+          "gui_semantic_rejected_decisions": 0,
+          "cli_run_proposed_atoms": 0,
+          "cli_run_proposed_decisions": 0,
+          "cli_run_semantic_rejected_atoms": 0,
+          "cli_run_semantic_rejected_decisions": 0,
+          "open_app_proposed_atoms": 0,
+          "open_app_proposed_decisions": 0,
+          "open_app_semantic_rejected_atoms": 0,
+          "open_app_semantic_rejected_decisions": 0,
+          "office_tool_proposed_atoms": 4,
+          "office_tool_proposed_decisions": 3,
+          "office_tool_semantic_rejected_atoms": 0,
+          "office_tool_semantic_rejected_decisions": 0,
+          "edit_json_proposed_atoms": 0,
+          "edit_json_proposed_decisions": 0,
+          "edit_json_semantic_rejected_atoms": 0,
+          "edit_json_semantic_rejected_decisions": 0,
+          "accepted_thought_observed": 3,
+          "accepted_thought_soft_budget_exceeded": 0
+        },
+        "attempted": {
+          "office_tool": 2
+        },
+        "landed": {
+          "office_tool": 2
+        },
+        "failures": {
+          "v2_action_count_or_mixed_tool": 1
+        },
+        "first_rejection": {
+          "status": "next_classified",
+          "first_decision": 1,
+          "first_policy_call": 1,
+          "first_reason": "v2_action_count_or_mixed_tool",
+          "next_valid": true,
+          "action_changed": true,
+          "next_reason": null,
+          "next_policy_call": 2
+        },
+        "escalation": {
+          "shown": 0,
+          "next_valid": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "action_changed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        }
+      },
+      "37608790-6147-45d0-9f20-1137bb35703d": {
+        "native_score": 1.0,
+        "attempt_id": "2f509379dcce47a79db53378e2952099",
+        "attempt_count": 1,
+        "counts": {
+          "started": 18,
+          "schema_valid": 18,
+          "returned": 18,
+          "dispatched": 18,
+          "unclassified_returns": 0,
+          "length": 0,
+          "envelope_valid": 18,
+          "prompt_tokens_observed": 139975,
+          "completion_tokens_observed": 938,
+          "returned_missing_usage": 0,
+          "finish_reason_stop": 18,
+          "tool_proposal_decisions": 3,
+          "tool_semantic_rejected": 0,
+          "tool_rejected_valid_envelope": 0,
+          "thought_observed": 18,
+          "thought_soft_budget_exceeded": 0,
+          "accepted_thought_observed": 18,
+          "accepted_thought_soft_budget_exceeded": 0,
+          "thought_word_count_sum": 406,
+          "thought_char_count_sum": 2192,
+          "thought_sentence_count_sum": 36,
+          "proposal_evidence_complete": 18,
+          "gui_proposed_atoms": 14,
+          "gui_proposed_decisions": 14,
+          "gui_semantic_rejected_atoms": 0,
+          "gui_semantic_rejected_decisions": 0,
+          "cli_run_proposed_atoms": 0,
+          "cli_run_proposed_decisions": 0,
+          "cli_run_semantic_rejected_atoms": 0,
+          "cli_run_semantic_rejected_decisions": 0,
+          "open_app_proposed_atoms": 0,
+          "open_app_proposed_decisions": 0,
+          "open_app_semantic_rejected_atoms": 0,
+          "open_app_semantic_rejected_decisions": 0,
+          "office_tool_proposed_atoms": 3,
+          "office_tool_proposed_decisions": 3,
+          "office_tool_semantic_rejected_atoms": 0,
+          "office_tool_semantic_rejected_decisions": 0,
+          "edit_json_proposed_atoms": 0,
+          "edit_json_proposed_decisions": 0,
+          "edit_json_semantic_rejected_atoms": 0,
+          "edit_json_semantic_rejected_decisions": 0
+        },
+        "attempted": {
+          "office_tool": 3,
+          "gui": 14
+        },
+        "landed": {
+          "office_tool": 2,
+          "gui": 14
+        },
+        "failures": {},
+        "first_rejection": {
+          "status": "no_rejection",
+          "next_valid": null,
+          "action_changed": null
+        },
+        "escalation": {
+          "shown": 0,
+          "next_valid": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "action_changed": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    "counts": {
+      "started": 32,
+      "schema_valid": 29,
+      "returned": 32,
+      "dispatched": 32,
+      "unclassified_returns": 0,
+      "length": 0,
+      "envelope_valid": 31,
+      "prompt_tokens_observed": 214739,
+      "completion_tokens_observed": 1768,
+      "returned_missing_usage": 0,
+      "finish_reason_stop": 32,
+      "tool_proposal_decisions": 12,
+      "tool_semantic_rejected": 2,
+      "tool_rejected_valid_envelope": 2,
+      "thought_observed": 32,
+      "thought_soft_budget_exceeded": 6,
+      "accepted_thought_observed": 29,
+      "accepted_thought_soft_budget_exceeded": 4,
+      "thought_word_count_sum": 700,
+      "thought_char_count_sum": 3803,
+      "thought_sentence_count_sum": 70,
+      "proposal_evidence_complete": 32,
+      "gui_proposed_atoms": 16,
+      "gui_proposed_decisions": 16,
+      "gui_semantic_rejected_atoms": 0,
+      "gui_semantic_rejected_decisions": 0,
+      "cli_run_proposed_atoms": 5,
+      "cli_run_proposed_decisions": 5,
+      "cli_run_semantic_rejected_atoms": 2,
+      "cli_run_semantic_rejected_decisions": 2,
+      "open_app_proposed_atoms": 1,
+      "open_app_proposed_decisions": 1,
+      "open_app_semantic_rejected_atoms": 0,
+      "open_app_semantic_rejected_decisions": 0,
+      "office_tool_proposed_atoms": 7,
+      "office_tool_proposed_decisions": 6,
+      "office_tool_semantic_rejected_atoms": 0,
+      "office_tool_semantic_rejected_decisions": 0,
+      "edit_json_proposed_atoms": 0,
+      "edit_json_proposed_decisions": 0,
+      "edit_json_semantic_rejected_atoms": 0,
+      "edit_json_semantic_rejected_decisions": 0
+    },
+    "landed": {
+      "cli_run": 3,
+      "open_app": 1,
+      "gui": 16,
+      "office_tool": 4
+    },
+    "passed": true,
+    "checks": {
+      "schema": true,
+      "length": true,
+      "tool_semantics": true,
+      "cli_or_office_landed": true,
+      "native_score": true
+    },
+    "full": 3,
+    "correction": {
+      "tasks": 4,
+      "first_rejections": 2,
+      "no_rejection": 2,
+      "no_next_decision": 0,
+      "next_unobserved": 0,
+      "classified_next": 2,
+      "unknown_rewrite": 0,
+      "next_valid": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5
+      },
+      "next_valid_per_started": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5
+      },
+      "changed": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "changed_and_valid": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5
+      }
+    }
+  },
+  "gate_details": {
+    "gate_action_summary": {
+      "per_task": {
+        "4127319a-8b79-4410-b58a-7a151e15f3d7": {
+          "valid_modes": {
+            "ACT": 1,
+            "FINISH": 1
+          },
+          "accepted_operations": {
+            "cli_run_find": 1
+          },
+          "execution_attempts": {
+            "cli_run": 1
+          },
+          "successful": {
+            "cli_run": 1
+          }
+        },
+        "23393935-50c7-4a86-aeea-2b78fd089c5c": {
+          "valid_modes": {
+            "ACT": 5,
+            "FINISH": 1
+          },
+          "accepted_operations": {
+            "open_app": 1,
+            "click": 1,
+            "doubleClick": 1,
+            "cli_run_find": 1,
+            "cli_run_ls": 1
+          },
+          "execution_attempts": {
+            "open_app": 1,
+            "click": 1,
+            "doubleClick": 1,
+            "cli_run": 2
+          },
+          "successful": {
+            "open_app": 1,
+            "click": 1,
+            "doubleClick": 1,
+            "cli_run": 2
+          }
+        },
+        "37608790-6147-45d0-9f20-1137bb35703d": {
+          "valid_modes": {
+            "ACT": 17,
+            "FINISH": 1
+          },
+          "accepted_operations": {
+            "calc_split_text": 3,
+            "scroll": 12,
+            "click": 2
+          },
+          "execution_attempts": {
+            "calc_split_text": 3,
+            "scroll": 12,
+            "click": 2
+          },
+          "successful": {
+            "calc_split_text": 2,
+            "scroll": 12,
+            "click": 2
+          }
+        },
+        "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+          "valid_modes": {
+            "ACT": 2,
+            "FINISH": 1
+          },
+          "accepted_operations": {
+            "impress_set_notes": 1,
+            "impress_set_background": 1
+          },
+          "execution_attempts": {
+            "impress_set_notes": 1,
+            "impress_set_background": 1
+          },
+          "successful": {
+            "impress_set_notes": 1,
+            "impress_set_background": 1
+          }
+        }
+      }
+    },
+    "current_rejection_details": {
+      "source_gate_sha256": "249339a8490ec3114cb13d558d561011ab54510862030e09b04acbf4d0ab83d6",
+      "per_task": {
+        "4127319a-8b79-4410-b58a-7a151e15f3d7": {
+          "rejected_decisions": 0,
+          "categories": [],
+          "comparable_after_rejection": 0,
+          "action_changed": 0,
+          "next_valid_on_comparable": 0,
+          "max_consecutive_same_rejected_action": 0
+        },
+        "23393935-50c7-4a86-aeea-2b78fd089c5c": {
+          "rejected_decisions": 2,
+          "categories": [
+            {
+              "kind": "cli_run",
+              "name": "cli_run",
+              "reason": "path_outside_workspace",
+              "proposed_atoms": 1
+            },
+            {
+              "kind": "cli_run",
+              "name": "cli_run",
+              "reason": "unsupported_shell_syntax",
+              "proposed_atoms": 1
+            }
+          ],
+          "comparable_after_rejection": 2,
+          "action_changed": 2,
+          "next_valid_on_comparable": 1,
+          "max_consecutive_same_rejected_action": 1
+        },
+        "37608790-6147-45d0-9f20-1137bb35703d": {
+          "rejected_decisions": 0,
+          "categories": [],
+          "comparable_after_rejection": 0,
+          "action_changed": 0,
+          "next_valid_on_comparable": 0,
+          "max_consecutive_same_rejected_action": 0
+        },
+        "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+          "rejected_decisions": 1,
+          "categories": [
+            {
+              "kind": "office_tool",
+              "name": "office_tool",
+              "reason": "v2_action_count_or_mixed_tool",
+              "proposed_atoms": 2
+            }
+          ],
+          "comparable_after_rejection": 1,
+          "action_changed": 1,
+          "next_valid_on_comparable": 1,
+          "max_consecutive_same_rejected_action": 1
+        }
+      },
+      "source": "registered_tool_name_and_kind_from_probe_policy",
+      "model_http_calls": 0
+    },
+    "wire_feedback_audit": {
+      "per_task": {
+        "4127319a-8b79-4410-b58a-7a151e15f3d7": {
+          "next_wire_request_after_rejection": 0,
+          "reason_visible_in_actual_user_message": 0,
+          "user_text_changed": 0,
+          "escalation_warnings_at_last_user_text": 0,
+          "exact_historical_action": []
+        },
+        "23393935-50c7-4a86-aeea-2b78fd089c5c": {
+          "next_wire_request_after_rejection": 2,
+          "reason_visible_in_actual_user_message": 2,
+          "user_text_changed": 2,
+          "escalation_warnings_at_last_user_text": 0,
+          "exact_historical_action": [
+            {
+              "decision": 3,
+              "valid": true,
+              "reason": null
+            }
+          ]
+        },
+        "37608790-6147-45d0-9f20-1137bb35703d": {
+          "next_wire_request_after_rejection": 0,
+          "reason_visible_in_actual_user_message": 0,
+          "user_text_changed": 0,
+          "escalation_warnings_at_last_user_text": 0,
+          "exact_historical_action": []
+        },
+        "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+          "next_wire_request_after_rejection": 1,
+          "reason_visible_in_actual_user_message": 1,
+          "user_text_changed": 1,
+          "escalation_warnings_at_last_user_text": 0,
+          "exact_historical_action": []
+        }
+      },
+      "file_manager_execution": {
+        "4127319a-8b79-4410-b58a-7a151e15f3d7": {},
+        "23393935-50c7-4a86-aeea-2b78fd089c5c": {
+          "attempted": 1,
+          "executed": 1,
+          "focus_confirmed": 1,
+          "manager_nautilus": 1
+        },
+        "37608790-6147-45d0-9f20-1137bb35703d": {},
+        "841b50aa-df53-47bd-a73a-22d3a9f73160": {}
+      },
+      "observed_calls": 3,
+      "model_http_calls": 0
+    }
+  },
+  "gate_all_attempt_costs": {},
+  "historical_baselines": {
+    "commit": "49cce4ac53a6c84ba65b8eb53b410ea63369aa3a",
+    "report_sha256": "333d9a5fcf26078b2496e323ed19d0cda575e49da6336741f75faeb122e143bc",
+    "b_receipt_sha256": "94022a8cd36ff73e700cb437c9a0c9bdb14cc0ecb9c791fbd0fb886da36d4618",
+    "frozen_manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+    "gate": [
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "domain": "os",
+        "manifest_position": 3,
+        "full_mas": 1.0,
+        "native_score": 0.0,
+        "valid": 1,
+        "started": 25,
+        "length": 0,
+        "returned": 25,
+        "rejected": 23,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "v2_action_count_or_mixed_tool": 1,
+          "native_office_policy": 23
+        }
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "domain": "os",
+        "manifest_position": 4,
+        "full_mas": 1.0,
+        "native_score": 0,
+        "valid": 0,
+        "started": 25,
+        "length": 0,
+        "returned": 25,
+        "rejected": 0,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "v2_action_count_or_mixed_tool": 25
+        }
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "domain": "libreoffice_impress",
+        "manifest_position": 9,
+        "full_mas": 0.0,
+        "native_score": 0,
+        "valid": 17,
+        "started": 25,
+        "length": 7,
+        "returned": 25,
+        "rejected": 0,
+        "proposals": 1,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "v2_action_count_or_mixed_tool": 1,
+          "incomplete_generation": 7
+        }
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "domain": "libreoffice_calc",
+        "manifest_position": 5,
+        "full_mas": 1.0,
+        "native_score": 0.0,
+        "valid": 0,
+        "started": 25,
+        "length": 0,
+        "returned": 25,
+        "rejected": 25,
+        "proposals": 25,
+        "cli_run": 0,
+        "office_tool": 0,
+        "failures": {
+          "native_office_policy": 25
+        }
+      }
+    ],
+    "scopes": {
+      "original": {
+        "group_a": {
+          "outcomes": {
+            "tasks": 10,
+            "raw_full": 3,
+            "writer_removed": 1,
+            "true_full": 2,
+            "partial": 0,
+            "zero": 7,
+            "unscored": 0
+          },
+          "schema_valid_rate": {
+            "numerator": 166,
+            "denominator": 166,
+            "rate": 1.0,
+            "complete": true
+          },
+          "adjacent_repeat_rate": {
+            "numerator": 62,
+            "denominator": 249,
+            "rate": 0.24899598393574296,
+            "complete": true
+          },
+          "visible_progress_rate": {
+            "numerator": 31,
+            "denominator": 249,
+            "rate": 0.12449799196787148,
+            "complete": true
+          },
+          "tools": {
+            "level": "student_executed_atoms",
+            "landed": {
+              "gui": 249,
+              "cli_run": 0,
+              "open_app": 0,
+              "office_tool": 0,
+              "edit_json": 0,
+              "note_write": 0,
+              "navigate": 0
+            },
+            "classified_tasks": 10,
+            "complete": true
+          },
+          "cost": {
+            "mean_completion_per_step": {
+              "numerator": 7184,
+              "denominator": 166,
+              "rate": 43.27710843373494,
+              "complete": true
+            },
+            "mean_tokens_per_task": {
+              "numerator": 785244,
+              "denominator": 10,
+              "rate": 78524.4,
+              "complete": true
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 3044.510466814041,
+              "denominator": 10,
+              "rate": 304.45104668140414,
+              "complete": true
+            },
+            "observed_http_calls": 166,
+            "observed_prompt_tokens": 778060,
+            "observed_completion_tokens": 7184
+          },
+          "length_rate": {
+            "numerator": 0,
+            "denominator": 166,
+            "rate": 0.0,
+            "complete": true
+          }
+        },
+        "s1_v3": {
+          "outcomes": {
+            "tasks": 10,
+            "raw_full": 2,
+            "writer_removed": 0,
+            "true_full": 2,
+            "partial": 0,
+            "zero": 8,
+            "unscored": 0
+          },
+          "schema_valid_rate": {
+            "numerator": 206,
+            "denominator": 206,
+            "rate": 1.0,
+            "complete": true
+          },
+          "adjacent_repeat_rate": {
+            "numerator": 72,
+            "denominator": 188,
+            "rate": 0.3829787234042553,
+            "complete": true
+          },
+          "visible_progress_rate": {
+            "numerator": 4,
+            "denominator": 188,
+            "rate": 0.02127659574468085,
+            "complete": true
+          },
+          "tools": {
+            "level": "student_executed_atoms",
+            "landed": {
+              "gui": 188,
+              "cli_run": 0,
+              "open_app": 0,
+              "office_tool": 0,
+              "edit_json": 0,
+              "note_write": 0,
+              "navigate": 0
+            },
+            "classified_tasks": 10,
+            "complete": true
+          },
+          "cost": {
+            "mean_completion_per_step": {
+              "numerator": 5262,
+              "denominator": 206,
+              "rate": 25.54368932038835,
+              "complete": true
+            },
+            "mean_tokens_per_task": {
+              "numerator": 943357,
+              "denominator": 10,
+              "rate": 94335.7,
+              "complete": true
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 2818.0087361335754,
+              "denominator": 10,
+              "rate": 281.80087361335757,
+              "complete": true
+            },
+            "observed_http_calls": 206,
+            "observed_prompt_tokens": 938095,
+            "observed_completion_tokens": 5262
+          },
+          "length_rate": {
+            "numerator": 0,
+            "denominator": 206,
+            "rate": 0.0,
+            "complete": true
+          }
+        },
+        "full_mas": {
+          "outcomes": {
+            "tasks": 10,
+            "raw_full": 5,
+            "writer_removed": 0,
+            "true_full": 5,
+            "partial": 0,
+            "zero": 4,
+            "unscored": 1
+          },
+          "schema_valid_rate": null,
+          "adjacent_repeat_rate": null,
+          "visible_progress_rate": null,
+          "native_exact_repeat_rate": {
+            "numerator": 22,
+            "denominator": 139,
+            "rate": 0.15827338129496402,
+            "complete": true
+          },
+          "tools": {
+            "level": "canonical_native_returned_commands",
+            "classified_tasks": 10,
+            "complete": true,
+            "landed": {
+              "gui_atomic": 80,
+              "gui_sequence": 9,
+              "native_wait": 5,
+              "cli_run": 21,
+              "open_app": 0,
+              "libreoffice_wrapper": 7,
+              "unknown": 0
+            }
+          },
+          "cost": {
+            "mean_completion_per_step": null,
+            "mean_tokens_per_task": {
+              "numerator": 5250613,
+              "denominator": 10,
+              "rate": null,
+              "complete": false
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 13948.271708726883,
+              "denominator": 10,
+              "rate": 1394.8271708726884,
+              "complete": true
+            },
+            "observed_http_calls": 607,
+            "observed_prompt_tokens": 5069813,
+            "observed_completion_tokens": 180800
+          },
+          "length_rate": null
+        }
+      },
+      "added": {
+        "group_a": {
+          "outcomes": {
+            "tasks": 10,
+            "raw_full": 0,
+            "writer_removed": 0,
+            "true_full": 0,
+            "partial": 0,
+            "zero": 10,
+            "unscored": 0
+          },
+          "schema_valid_rate": {
+            "numerator": 231,
+            "denominator": 233,
+            "rate": 0.9914163090128756,
+            "complete": true
+          },
+          "adjacent_repeat_rate": {
+            "numerator": 138,
+            "denominator": 272,
+            "rate": 0.5073529411764706,
+            "complete": true
+          },
+          "visible_progress_rate": {
+            "numerator": 12,
+            "denominator": 272,
+            "rate": 0.04411764705882353,
+            "complete": true
+          },
+          "tools": {
+            "level": "student_executed_atoms",
+            "landed": {
+              "gui": 272,
+              "cli_run": 0,
+              "open_app": 0,
+              "office_tool": 0,
+              "edit_json": 0,
+              "note_write": 0,
+              "navigate": 0
+            },
+            "classified_tasks": 10,
+            "complete": true
+          },
+          "cost": {
+            "mean_completion_per_step": {
+              "numerator": 7521,
+              "denominator": 233,
+              "rate": 32.27896995708154,
+              "complete": true
+            },
+            "mean_tokens_per_task": {
+              "numerator": 1093213,
+              "denominator": 10,
+              "rate": 109321.3,
+              "complete": true
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 2616.837758541107,
+              "denominator": 10,
+              "rate": 261.6837758541107,
+              "complete": true
+            },
+            "observed_http_calls": 233,
+            "observed_prompt_tokens": 1085692,
+            "observed_completion_tokens": 7521
+          },
+          "length_rate": {
+            "numerator": 2,
+            "denominator": 233,
+            "rate": 0.008583690987124463,
+            "complete": true
+          }
+        },
+        "s1_v3": {
+          "outcomes": {
+            "tasks": 10,
+            "raw_full": 0,
+            "writer_removed": 0,
+            "true_full": 0,
+            "partial": 0,
+            "zero": 10,
+            "unscored": 0
+          },
+          "schema_valid_rate": {
+            "numerator": 236,
+            "denominator": 236,
+            "rate": 1.0,
+            "complete": true
+          },
+          "adjacent_repeat_rate": {
+            "numerator": 136,
+            "denominator": 216,
+            "rate": 0.6296296296296297,
+            "complete": true
+          },
+          "visible_progress_rate": {
+            "numerator": 8,
+            "denominator": 216,
+            "rate": 0.037037037037037035,
+            "complete": true
+          },
+          "tools": {
+            "level": "student_executed_atoms",
+            "landed": {
+              "gui": 216,
+              "cli_run": 0,
+              "open_app": 0,
+              "office_tool": 0,
+              "edit_json": 0,
+              "note_write": 0,
+              "navigate": 0
+            },
+            "classified_tasks": 10,
+            "complete": true
+          },
+          "cost": {
+            "mean_completion_per_step": {
+              "numerator": 6058,
+              "denominator": 236,
+              "rate": 25.66949152542373,
+              "complete": true
+            },
+            "mean_tokens_per_task": {
+              "numerator": 1066828,
+              "denominator": 10,
+              "rate": 106682.8,
+              "complete": true
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 2615.2647774219513,
+              "denominator": 10,
+              "rate": 261.52647774219514,
+              "complete": true
+            },
+            "observed_http_calls": 236,
+            "observed_prompt_tokens": 1060770,
+            "observed_completion_tokens": 6058
+          },
+          "length_rate": {
+            "numerator": 0,
+            "denominator": 236,
+            "rate": 0.0,
+            "complete": true
+          }
+        },
+        "full_mas": {
+          "outcomes": {
+            "tasks": 10,
+            "raw_full": 10,
+            "writer_removed": 0,
+            "true_full": 10,
+            "partial": 0,
+            "zero": 0,
+            "unscored": 0
+          },
+          "schema_valid_rate": null,
+          "adjacent_repeat_rate": null,
+          "visible_progress_rate": null,
+          "native_exact_repeat_rate": {
+            "numerator": 5,
+            "denominator": 85,
+            "rate": 0.058823529411764705,
+            "complete": true
+          },
+          "tools": {
+            "level": "canonical_native_returned_commands",
+            "classified_tasks": 10,
+            "complete": true,
+            "landed": {
+              "gui_atomic": 66,
+              "gui_sequence": 11,
+              "native_wait": 8,
+              "cli_run": 0,
+              "open_app": 0,
+              "libreoffice_wrapper": 0,
+              "unknown": 0
+            }
+          },
+          "cost": {
+            "mean_completion_per_step": null,
+            "mean_tokens_per_task": {
+              "numerator": 2575723,
+              "denominator": 10,
+              "rate": null,
+              "complete": false
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 7780.54802441597,
+              "denominator": 10,
+              "rate": 778.054802441597,
+              "complete": true
+            },
+            "observed_http_calls": 351,
+            "observed_prompt_tokens": 2490207,
+            "observed_completion_tokens": 85516
+          },
+          "length_rate": null
+        }
+      },
+      "all": {
+        "group_a": {
+          "outcomes": {
+            "tasks": 20,
+            "raw_full": 3,
+            "writer_removed": 1,
+            "true_full": 2,
+            "partial": 0,
+            "zero": 17,
+            "unscored": 0
+          },
+          "schema_valid_rate": {
+            "numerator": 397,
+            "denominator": 399,
+            "rate": 0.9949874686716792,
+            "complete": true
+          },
+          "adjacent_repeat_rate": {
+            "numerator": 200,
+            "denominator": 521,
+            "rate": 0.3838771593090211,
+            "complete": true
+          },
+          "visible_progress_rate": {
+            "numerator": 43,
+            "denominator": 521,
+            "rate": 0.08253358925143954,
+            "complete": true
+          },
+          "tools": {
+            "level": "student_executed_atoms",
+            "landed": {
+              "gui": 521,
+              "cli_run": 0,
+              "open_app": 0,
+              "office_tool": 0,
+              "edit_json": 0,
+              "note_write": 0,
+              "navigate": 0
+            },
+            "classified_tasks": 20,
+            "complete": true
+          },
+          "cost": {
+            "mean_completion_per_step": {
+              "numerator": 14705,
+              "denominator": 399,
+              "rate": 36.854636591478695,
+              "complete": true
+            },
+            "mean_tokens_per_task": {
+              "numerator": 1878457,
+              "denominator": 20,
+              "rate": 93922.85,
+              "complete": true
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 5661.348225355148,
+              "denominator": 20,
+              "rate": 283.0674112677574,
+              "complete": true
+            },
+            "observed_http_calls": 399,
+            "observed_prompt_tokens": 1863752,
+            "observed_completion_tokens": 14705
+          },
+          "length_rate": {
+            "numerator": 2,
+            "denominator": 399,
+            "rate": 0.005012531328320802,
+            "complete": true
+          }
+        },
+        "s1_v3": {
+          "outcomes": {
+            "tasks": 20,
+            "raw_full": 2,
+            "writer_removed": 0,
+            "true_full": 2,
+            "partial": 0,
+            "zero": 18,
+            "unscored": 0
+          },
+          "schema_valid_rate": {
+            "numerator": 442,
+            "denominator": 442,
+            "rate": 1.0,
+            "complete": true
+          },
+          "adjacent_repeat_rate": {
+            "numerator": 208,
+            "denominator": 404,
+            "rate": 0.5148514851485149,
+            "complete": true
+          },
+          "visible_progress_rate": {
+            "numerator": 12,
+            "denominator": 404,
+            "rate": 0.0297029702970297,
+            "complete": true
+          },
+          "tools": {
+            "level": "student_executed_atoms",
+            "landed": {
+              "gui": 404,
+              "cli_run": 0,
+              "open_app": 0,
+              "office_tool": 0,
+              "edit_json": 0,
+              "note_write": 0,
+              "navigate": 0
+            },
+            "classified_tasks": 20,
+            "complete": true
+          },
+          "cost": {
+            "mean_completion_per_step": {
+              "numerator": 11320,
+              "denominator": 442,
+              "rate": 25.61085972850679,
+              "complete": true
+            },
+            "mean_tokens_per_task": {
+              "numerator": 2010185,
+              "denominator": 20,
+              "rate": 100509.25,
+              "complete": true
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 5433.273513555527,
+              "denominator": 20,
+              "rate": 271.6636756777763,
+              "complete": true
+            },
+            "observed_http_calls": 442,
+            "observed_prompt_tokens": 1998865,
+            "observed_completion_tokens": 11320
+          },
+          "length_rate": {
+            "numerator": 0,
+            "denominator": 442,
+            "rate": 0.0,
+            "complete": true
+          }
+        },
+        "full_mas": {
+          "outcomes": {
+            "tasks": 20,
+            "raw_full": 15,
+            "writer_removed": 0,
+            "true_full": 15,
+            "partial": 0,
+            "zero": 4,
+            "unscored": 1
+          },
+          "schema_valid_rate": null,
+          "adjacent_repeat_rate": null,
+          "visible_progress_rate": null,
+          "native_exact_repeat_rate": {
+            "numerator": 27,
+            "denominator": 224,
+            "rate": 0.12053571428571429,
+            "complete": true
+          },
+          "tools": {
+            "level": "canonical_native_returned_commands",
+            "classified_tasks": 20,
+            "complete": true,
+            "landed": {
+              "gui_atomic": 146,
+              "gui_sequence": 20,
+              "native_wait": 13,
+              "cli_run": 21,
+              "open_app": 0,
+              "libreoffice_wrapper": 7,
+              "unknown": 0
+            }
+          },
+          "cost": {
+            "mean_completion_per_step": null,
+            "mean_tokens_per_task": {
+              "numerator": 7826336,
+              "denominator": 20,
+              "rate": null,
+              "complete": false
+            },
+            "mean_wall_seconds_per_task": {
+              "numerator": 21728.819733142853,
+              "denominator": 20,
+              "rate": 1086.4409866571427,
+              "complete": true
+            },
+            "observed_http_calls": 958,
+            "observed_prompt_tokens": 7560020,
+            "observed_completion_tokens": 266316
+          },
+          "length_rate": null
+        }
+      }
+    },
+    "tasks": [
+      {
+        "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+        "scope": "original",
+        "domain": "libreoffice_writer",
+        "historical": {
+          "group_a": 1.0,
+          "s1_v3": 0.0,
+          "full_mas": 0.0,
+          "probe_a": 0
+        }
+      },
+      {
+        "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+        "scope": "original",
+        "domain": "multi_apps",
+        "historical": {
+          "group_a": 1.0,
+          "s1_v3": 1.0,
+          "full_mas": 0.0,
+          "probe_a": 1.0
+        }
+      },
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "scope": "original",
+        "domain": "os",
+        "historical": {
+          "group_a": 1.0,
+          "s1_v3": 1.0,
+          "full_mas": 1.0,
+          "probe_a": 1.0
+        }
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "scope": "original",
+        "domain": "os",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0
+        }
+      },
+      {
+        "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+        "scope": "original",
+        "domain": "libreoffice_calc",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+        "scope": "original",
+        "domain": "vlc",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0
+        }
+      },
+      {
+        "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+        "scope": "original",
+        "domain": "gimp",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+        "scope": "original",
+        "domain": "multi_apps",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": null,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+        "scope": "original",
+        "domain": "libreoffice_impress",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 0.0,
+          "probe_a": 0
+        }
+      },
+      {
+        "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+        "scope": "original",
+        "domain": "vs_code",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 0.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+        "scope": "added",
+        "domain": "chrome",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+        "scope": "added",
+        "domain": "chrome",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+        "scope": "added",
+        "domain": "chrome",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+        "scope": "added",
+        "domain": "gimp",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+        "scope": "added",
+        "domain": "gimp",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+        "scope": "added",
+        "domain": "gimp",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+        "scope": "added",
+        "domain": "libreoffice_impress",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0
+        }
+      },
+      {
+        "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+        "scope": "added",
+        "domain": "os",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "dd84e895-72fd-4023-a336-97689ded257c",
+        "scope": "added",
+        "domain": "thunderbird",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      },
+      {
+        "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+        "scope": "added",
+        "domain": "vs_code",
+        "historical": {
+          "group_a": 0.0,
+          "s1_v3": 0.0,
+          "full_mas": 1.0,
+          "probe_a": 0.0
+        }
+      }
+    ]
+  },
+  "s0_v4": {
+    "scopes": {
+      "original": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 4,
+          "writer_removed": 0,
+          "true_full": 4,
+          "zero": 6,
+          "partial": 0,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 74,
+            "cli_run": 8,
+            "open_app": 3,
+            "office_tool": 4,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 10971,
+            "denominator": 132,
+            "rate": 83.11363636363636,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2330.2468225955963,
+            "denominator": 10,
+            "rate": 233.02468225955963,
+            "complete": true
+          }
+        },
+        "schema_valid_rate": {
+          "numerator": 113,
+          "denominator": 132,
+          "rate": 0.8560606060606061,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 28,
+          "denominator": 90,
+          "rate": 0.3111111111111111,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 5,
+          "denominator": 90,
+          "rate": 0.05555555555555555,
+          "complete": true
+        }
+      },
+      "added": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "zero": 8,
+          "partial": 0,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 167,
+            "cli_run": 2,
+            "open_app": 2,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 39706,
+            "denominator": 204,
+            "rate": 194.63725490196077,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 3441.338565826416,
+            "denominator": 10,
+            "rate": 344.1338565826416,
+            "complete": true
+          }
+        },
+        "schema_valid_rate": {
+          "numerator": 169,
+          "denominator": 204,
+          "rate": 0.8284313725490197,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 85,
+          "denominator": 171,
+          "rate": 0.49707602339181284,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 12,
+          "denominator": 171,
+          "rate": 0.07017543859649122,
+          "complete": true
+        }
+      },
+      "all": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 6,
+          "writer_removed": 0,
+          "true_full": 6,
+          "zero": 14,
+          "partial": 0,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 241,
+            "cli_run": 10,
+            "open_app": 5,
+            "office_tool": 4,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 50677,
+            "denominator": 336,
+            "rate": 150.82440476190476,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5771.585388422012,
+            "denominator": 20,
+            "rate": 288.5792694211006,
+            "complete": true
+          }
+        },
+        "schema_valid_rate": {
+          "numerator": 282,
+          "denominator": 336,
+          "rate": 0.8392857142857143,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 113,
+          "denominator": 261,
+          "rate": 0.4329501915708812,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 17,
+          "denominator": 261,
+          "rate": 0.06513409961685823,
+          "complete": true
+        }
+      }
+    },
+    "native_scores": {
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568": 0,
+      "510f64c8-9bcc-4be1-8d30-638705850618": 1.0,
+      "4127319a-8b79-4410-b58a-7a151e15f3d7": 0.0,
+      "23393935-50c7-4a86-aeea-2b78fd089c5c": 1,
+      "37608790-6147-45d0-9f20-1137bb35703d": 1.0,
+      "59f21cfb-0120-4326-b255-a5b827b38967": 0,
+      "72f83cdc-bf76-4531-9a1b-eb893a13f8aa": 0.0,
+      "185f29bd-5da0-40a6-b69c-ba7f4e0324ef": 0.0,
+      "841b50aa-df53-47bd-a73a-22d3a9f73160": 1,
+      "930fdb3b-11a8-46fe-9bac-577332e2640e": 0.0,
+      "2ad9387a-65d8-4e33-ad5b-7580065a27ca": 0.0,
+      "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3": 0.0,
+      "af630914-714e-4a24-a7bb-f9af687d3b91": 1.0,
+      "77b8ab4d-994f-43ac-8930-8ca087d7c4b4": 0.0,
+      "e2dd0213-26db-4349-abe5-d5667bfd725c": 0.0,
+      "f723c744-e62c-4ae6-98d1-750d3cd7d79d": 0.0,
+      "c59742c0-4323-4b9d-8a02-723c251deaa0": 0,
+      "e0df059f-28a6-4169-924f-b9623e7184cc": 1.0,
+      "dd84e895-72fd-4023-a336-97689ded257c": 0.0,
+      "9d425400-e9b2-4424-9a4b-d4c7abac4140": 0.0
+    },
+    "calls": 338,
+    "provenance": {
+      "manifest_sha256": "dc734dce1fadb5f8aefe90e73c04d7b3b7dfd3c0967da89e08784260a8a876bd",
+      "selection_sha256": "56ec1a7fc049ec3da86fadb70da079fc8669801ba7e5479b8522bb724a5fd66a",
+      "run_config_sha256": "0758ae937ef772a30910f28039a21c123ec91f9efaf133c8c3184b0789f5d70c",
+      "canonical_index_sha256": "f65238ef35d679c5ea1de0a5befa8052ef76d5e85c9690fec2f3d6ee00c42519"
+    },
+    "per_task": {
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+        "native_score": 0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 21,
+          "executed_actions": 26,
+          "repeat_actions": 13,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 26,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 26,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "moveTo": 1,
+          "click": 24,
+          "press": 1
+        },
+        "action_frequency": {
+          "press": 1,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 178885,
+          "completion_tokens_observed": 5260,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 5260,
+            "denominator": 25,
+            "rate": 210.4,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 5260,
+            "denominator": 25,
+            "rate": 210.4,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 427.0428423881531,
+          "vm_minutes": 6.844178505738577,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 427.0428423881531,
+            "denominator": 1,
+            "rate": 427.0428423881531,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 184145,
+            "denominator": 1,
+            "rate": 184145.0,
+            "complete": true
+          }
+        }
+      },
+      "510f64c8-9bcc-4be1-8d30-638705850618": {
+        "native_score": 1.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 3,
+          "schema_valid": 3,
+          "executed_actions": 1,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 0,
+            "cli_run": 1,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 0,
+            "cli_run": 1,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "cli_run": 1
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 3,
+          "returned_calls": 3,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 16473,
+          "completion_tokens_observed": 126,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 126,
+            "denominator": 3,
+            "rate": 42.0,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 126,
+            "denominator": 3,
+            "rate": 42.0,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 115.7531418800354,
+          "vm_minutes": 1.6726129015286764,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 115.7531418800354,
+            "denominator": 1,
+            "rate": 115.7531418800354,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 16599,
+            "denominator": 1,
+            "rate": 16599.0,
+            "complete": true
+          }
+        }
+      },
+      "4127319a-8b79-4410-b58a-7a151e15f3d7": {
+        "native_score": 0.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 2,
+          "schema_valid": 2,
+          "executed_actions": 1,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 0,
+            "cli_run": 1,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 0,
+            "cli_run": 1,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "cli_run": 1
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 2,
+          "returned_calls": 2,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 9776,
+          "completion_tokens_observed": 85,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 85,
+            "denominator": 2,
+            "rate": 42.5,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 85,
+            "denominator": 2,
+            "rate": 42.5,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 87.78215551376343,
+          "vm_minutes": 1.2607898910840352,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 87.78215551376343,
+            "denominator": 1,
+            "rate": 87.78215551376343,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 9861,
+            "denominator": 1,
+            "rate": 9861.0,
+            "complete": true
+          }
+        }
+      },
+      "23393935-50c7-4a86-aeea-2b78fd089c5c": {
+        "native_score": 1,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 8,
+          "schema_valid": 6,
+          "executed_actions": 5,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 2,
+            "cli_run": 2,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 2,
+            "cli_run": 2,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "open_app": 1,
+          "click": 1,
+          "doubleClick": 1,
+          "cli_run": 2
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 8,
+          "returned_calls": 8,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 38796,
+          "completion_tokens_observed": 503,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 503,
+            "denominator": 8,
+            "rate": 62.875,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 503,
+            "denominator": 8,
+            "rate": 62.875,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 124.61935067176819,
+          "vm_minutes": 1.863747767607371,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 124.61935067176819,
+            "denominator": 1,
+            "rate": 124.61935067176819,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 39299,
+            "denominator": 1,
+            "rate": 39299.0,
+            "complete": true
+          }
+        }
+      },
+      "37608790-6147-45d0-9f20-1137bb35703d": {
+        "native_score": 1.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 18,
+          "schema_valid": 18,
+          "executed_actions": 16,
+          "repeat_actions": 6,
+          "observed_progress_actions": 3,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 14,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 3,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 14,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 2,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "office_tool": 2,
+          "scroll": 12,
+          "click": 2
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 18,
+          "returned_calls": 18,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 139975,
+          "completion_tokens_observed": 938,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 938,
+            "denominator": 18,
+            "rate": 52.111111111111114,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 938,
+            "denominator": 18,
+            "rate": 52.111111111111114,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 320.8852393627167,
+          "vm_minutes": 5.008331298828125,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 320.8852393627167,
+            "denominator": 1,
+            "rate": 320.8852393627167,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 140913,
+            "denominator": 1,
+            "rate": 140913.0,
+            "complete": true
+          }
+        }
+      },
+      "59f21cfb-0120-4326-b255-a5b827b38967": {
+        "native_score": 0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 12,
+          "schema_valid": 11,
+          "executed_actions": 9,
+          "repeat_actions": 6,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 9,
+            "cli_run": 1,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 9,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 7,
+          "doubleClick": 2
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 12,
+          "returned_calls": 12,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 53983,
+          "completion_tokens_observed": 646,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 646,
+            "denominator": 12,
+            "rate": 53.833333333333336,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 646,
+            "denominator": 12,
+            "rate": 53.833333333333336,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 192.7854266166687,
+          "vm_minutes": 3.0409467577934266,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 192.7854266166687,
+            "denominator": 1,
+            "rate": 192.7854266166687,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 54629,
+            "denominator": 1,
+            "rate": 54629.0,
+            "complete": true
+          }
+        }
+      },
+      "72f83cdc-bf76-4531-9a1b-eb893a13f8aa": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 23,
+          "executed_actions": 23,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 23,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 23,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 23
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 145889,
+          "completion_tokens_observed": 1309,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1309,
+            "denominator": 25,
+            "rate": 52.36,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1309,
+            "denominator": 25,
+            "rate": 52.36,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 338.3106122016907,
+          "vm_minutes": 5.44371246099472,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 338.3106122016907,
+            "denominator": 1,
+            "rate": 338.3106122016907,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 147198,
+            "denominator": 1,
+            "rate": 147198.0,
+            "complete": true
+          }
+        }
+      },
+      "185f29bd-5da0-40a6-b69c-ba7f4e0324ef": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 23,
+          "executed_actions": 5,
+          "repeat_actions": 3,
+          "observed_progress_actions": 1,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 0,
+            "cli_run": 4,
+            "open_app": 1,
+            "office_tool": 7,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 0,
+            "cli_run": 4,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "open_app": 1,
+          "cli_run": 4
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 222911,
+          "completion_tokens_observed": 1330,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1330,
+            "denominator": 25,
+            "rate": 53.2,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1330,
+            "denominator": 25,
+            "rate": 53.2,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 471.54544377326965,
+          "vm_minutes": 7.688273676236471,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 471.54544377326965,
+            "denominator": 1,
+            "rate": 471.54544377326965,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 224241,
+            "denominator": 1,
+            "rate": 224241.0,
+            "complete": true
+          }
+        }
+      },
+      "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+        "native_score": 1,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 4,
+          "schema_valid": 3,
+          "executed_actions": 2,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 0,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 2,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 0,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 2,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "office_tool": 2
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 4,
+          "returned_calls": 4,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 26192,
+          "completion_tokens_observed": 242,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 242,
+            "denominator": 4,
+            "rate": 60.5,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 242,
+            "denominator": 4,
+            "rate": 60.5,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 130.69282960891724,
+          "vm_minutes": 1.8500114361445108,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 130.69282960891724,
+            "denominator": 1,
+            "rate": 130.69282960891724,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 26434,
+            "denominator": 1,
+            "rate": 26434.0,
+            "complete": true
+          }
+        }
+      },
+      "930fdb3b-11a8-46fe-9bac-577332e2640e": {
+        "native_score": 0.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 10,
+          "schema_valid": 3,
+          "executed_actions": 2,
+          "repeat_actions": 0,
+          "observed_progress_actions": 1,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 0,
+            "cli_run": 0,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 0,
+            "cli_run": 0,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "open_app": 1,
+          "edit_json": 1
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 10,
+          "returned_calls": 10,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 60573,
+          "completion_tokens_observed": 532,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 532,
+            "denominator": 10,
+            "rate": 53.2,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 532,
+            "denominator": 10,
+            "rate": 53.2,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 120.82978057861328,
+          "vm_minutes": 1.856238599618276,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 120.82978057861328,
+            "denominator": 1,
+            "rate": 120.82978057861328,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 61105,
+            "denominator": 1,
+            "rate": 61105.0,
+            "complete": true
+          }
+        }
+      },
+      "2ad9387a-65d8-4e33-ad5b-7580065a27ca": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 2,
+          "executed_actions": 2,
+          "repeat_actions": 0,
+          "observed_progress_actions": 1,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 2,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 2,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 2
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 140852,
+          "completion_tokens_observed": 23653,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 23653,
+            "denominator": 25,
+            "rate": 946.12,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 23653,
+            "denominator": 25,
+            "rate": 946.12,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 858.3398199081421,
+          "vm_minutes": 14.157332503795624,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 858.3398199081421,
+            "denominator": 1,
+            "rate": 858.3398199081421,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 164505,
+            "denominator": 1,
+            "rate": 164505.0,
+            "complete": true
+          }
+        }
+      },
+      "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3": {
+        "native_score": 0.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 16,
+          "schema_valid": 15,
+          "executed_actions": 14,
+          "repeat_actions": 7,
+          "observed_progress_actions": 2,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 14,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 14,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 4,
+          "write": 2,
+          "press": 8
+        },
+        "action_frequency": {
+          "press": 8,
+          "hotkey": 0,
+          "write": 2,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 16,
+          "returned_calls": 16,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 90456,
+          "completion_tokens_observed": 1619,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1619,
+            "denominator": 16,
+            "rate": 101.1875,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1619,
+            "denominator": 16,
+            "rate": 101.1875,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 203.59519481658936,
+          "vm_minutes": 3.222419544061025,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 203.59519481658936,
+            "denominator": 1,
+            "rate": 203.59519481658936,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 92075,
+            "denominator": 1,
+            "rate": 92075.0,
+            "complete": true
+          }
+        }
+      },
+      "af630914-714e-4a24-a7bb-f9af687d3b91": {
+        "native_score": 1.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 9,
+          "schema_valid": 8,
+          "executed_actions": 7,
+          "repeat_actions": 0,
+          "observed_progress_actions": 4,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 6,
+            "cli_run": 0,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 6,
+            "cli_run": 0,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "open_app": 1,
+          "click": 6
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 9,
+          "returned_calls": 9,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 49932,
+          "completion_tokens_observed": 458,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 458,
+            "denominator": 9,
+            "rate": 50.888888888888886,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 458,
+            "denominator": 9,
+            "rate": 50.888888888888886,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 124.70692563056946,
+          "vm_minutes": 1.9208624442418416,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 124.70692563056946,
+            "denominator": 1,
+            "rate": 124.70692563056946,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 50390,
+            "denominator": 1,
+            "rate": 50390.0,
+            "complete": true
+          }
+        }
+      },
+      "77b8ab4d-994f-43ac-8930-8ca087d7c4b4": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 19,
+          "executed_actions": 21,
+          "repeat_actions": 12,
+          "observed_progress_actions": 2,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 21,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 21,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "hotkey": 2,
+          "write": 3,
+          "click": 15,
+          "press": 1
+        },
+        "action_frequency": {
+          "press": 1,
+          "hotkey": 2,
+          "write": 3,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 153885,
+          "completion_tokens_observed": 7081,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 7081,
+            "denominator": 25,
+            "rate": 283.24,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 7081,
+            "denominator": 25,
+            "rate": 283.24,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 478.96819496154785,
+          "vm_minutes": 7.796368177731832,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 478.96819496154785,
+            "denominator": 1,
+            "rate": 478.96819496154785,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 160966,
+            "denominator": 1,
+            "rate": 160966.0,
+            "complete": true
+          }
+        }
+      },
+      "e2dd0213-26db-4349-abe5-d5667bfd725c": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 24,
+          "executed_actions": 27,
+          "repeat_actions": 15,
+          "observed_progress_actions": 2,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 27,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 27,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 24,
+          "dragTo": 1,
+          "press": 2
+        },
+        "action_frequency": {
+          "press": 2,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 147086,
+          "completion_tokens_observed": 1541,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1541,
+            "denominator": 25,
+            "rate": 61.64,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1541,
+            "denominator": 25,
+            "rate": 61.64,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 380.4310426712036,
+          "vm_minutes": 6.150868976116181,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 380.4310426712036,
+            "denominator": 1,
+            "rate": 380.4310426712036,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 148627,
+            "denominator": 1,
+            "rate": 148627.0,
+            "complete": true
+          }
+        }
+      },
+      "f723c744-e62c-4ae6-98d1-750d3cd7d79d": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 23,
+          "executed_actions": 23,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 23,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 23,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 23
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 146116,
+          "completion_tokens_observed": 1282,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1282,
+            "denominator": 25,
+            "rate": 51.28,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1282,
+            "denominator": 25,
+            "rate": 51.28,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 315.5027449131012,
+          "vm_minutes": 5.083883726596833,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 315.5027449131012,
+            "denominator": 1,
+            "rate": 315.5027449131012,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 147398,
+            "denominator": 1,
+            "rate": 147398.0,
+            "complete": true
+          }
+        }
+      },
+      "c59742c0-4323-4b9d-8a02-723c251deaa0": {
+        "native_score": 0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 25,
+          "executed_actions": 25,
+          "repeat_actions": 18,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 25,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 25,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 25
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 27,
+          "returned_calls": 27,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 196538,
+          "completion_tokens_observed": 1354,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1354,
+            "denominator": 27,
+            "rate": 50.148148148148145,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1354,
+            "denominator": 27,
+            "rate": 50.148148148148145,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 446.8060255050659,
+          "vm_minutes": 6.990093394120534,
+          "attempts": 2,
+          "mean_wall_seconds_per_task": {
+            "numerator": 446.8060255050659,
+            "denominator": 1,
+            "rate": 446.8060255050659,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 197892,
+            "denominator": 1,
+            "rate": 197892.0,
+            "complete": true
+          }
+        }
+      },
+      "e0df059f-28a6-4169-924f-b9623e7184cc": {
+        "native_score": 1.0,
+        "native_status": "native_scored",
+        "canonical_counts": {
+          "student_decisions": 4,
+          "schema_valid": 3,
+          "executed_actions": 2,
+          "repeat_actions": 0,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 0,
+            "cli_run": 2,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 0,
+            "cli_run": 2,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "cli_run": 2
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 1
+        },
+        "cost": {
+          "http_8110": 4,
+          "returned_calls": 4,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 16312,
+          "completion_tokens_observed": 224,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 224,
+            "denominator": 4,
+            "rate": 56.0,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 224,
+            "denominator": 4,
+            "rate": 56.0,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 104.44965553283691,
+          "vm_minutes": 1.5836866656939188,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 104.44965553283691,
+            "denominator": 1,
+            "rate": 104.44965553283691,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 16536,
+            "denominator": 1,
+            "rate": 16536.0,
+            "complete": true
+          }
+        }
+      },
+      "dd84e895-72fd-4023-a336-97689ded257c": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 25,
+          "executed_actions": 25,
+          "repeat_actions": 21,
+          "observed_progress_actions": 0,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 25,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 25,
+            "cli_run": 0,
+            "open_app": 0,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "click": 25
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 159285,
+          "completion_tokens_observed": 1283,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1283,
+            "denominator": 25,
+            "rate": 51.32,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1283,
+            "denominator": 25,
+            "rate": 51.32,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 264.6069676876068,
+          "vm_minutes": 4.24944037993749,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 264.6069676876068,
+            "denominator": 1,
+            "rate": 264.6069676876068,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 160568,
+            "denominator": 1,
+            "rate": 160568.0,
+            "complete": true
+          }
+        }
+      },
+      "9d425400-e9b2-4424-9a4b-d4c7abac4140": {
+        "native_score": 0.0,
+        "native_status": "budget_stop",
+        "canonical_counts": {
+          "student_decisions": 25,
+          "schema_valid": 25,
+          "executed_actions": 25,
+          "repeat_actions": 12,
+          "observed_progress_actions": 1,
+          "unassessed_visible_atoms": 0,
+          "missing_action_journal": 0
+        },
+        "tool_frequency": {
+          "attempted": {
+            "gui": 24,
+            "cli_run": 0,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "landed": {
+            "gui": 24,
+            "cli_run": 0,
+            "open_app": 1,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          }
+        },
+        "landed_operations": {
+          "open_app": 1,
+          "click": 24
+        },
+        "action_frequency": {
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "FINISH": 0
+        },
+        "cost": {
+          "http_8110": 25,
+          "returned_calls": 25,
+          "missing_terminal": 0,
+          "errored_calls": 0,
+          "interrupted_calls": 0,
+          "prompt_tokens_observed": 177503,
+          "completion_tokens_observed": 1307,
+          "missing_prompt_calls": 0,
+          "missing_completion_calls": 0,
+          "output_tokens_per_measured_call": {
+            "numerator": 1307,
+            "denominator": 25,
+            "rate": 52.28,
+            "complete": true
+          },
+          "completion_tokens_per_returned_call": {
+            "numerator": 1307,
+            "denominator": 25,
+            "rate": 52.28,
+            "complete": true
+          },
+          "all_attempt_wall_seconds": 263.9319941997528,
+          "vm_minutes": 4.2463405648867285,
+          "attempts": 1,
+          "mean_wall_seconds_per_task": {
+            "numerator": 263.9319941997528,
+            "denominator": 1,
+            "rate": 263.9319941997528,
+            "complete": true
+          },
+          "mean_tokens_per_task": {
+            "numerator": 178810,
+            "denominator": 1,
+            "rate": 178810.0,
+            "complete": true
+          }
+        }
+      }
+    }
+  },
+  "offline_sft_v4": null,
+  "batch0": {
+    "passed": false,
+    "status": "stopped",
+    "selected_tasks": 2,
+    "full_tasks": 1,
+    "totals": {
+      "bound_non_wait": 14,
+      "compiled_non_wait": 9,
+      "native_wait": 0,
+      "non_wait": 14,
+      "returned_env_steps": 14,
+      "terminal_candidates": 1,
+      "terminal_required": 1
+    },
+    "binding_rate": 1.0,
+    "action_compilation_rate": 0.6428571428571429,
+    "missing_bound_pre_action_observation": 0,
+    "modes": {
+      "ACT": 1,
+      "FINISH": 1
+    },
+    "verified_token_ranges": {
+      "max_image_tokens": 2040,
+      "max_total_tokens": 7045,
+      "min_image_tokens": 2040,
+      "min_total_tokens": 5080
+    },
+    "training_samples_written": 0,
+    "random_real_frame": {
+      "task_id": "13584542-872b-42d8-b299-866967b5c3ef",
+      "event": 3,
+      "prompt_tokens": 5040,
+      "target_tokens": 40,
+      "total_tokens": 5080,
+      "image_tokens": 2040,
+      "labels_sha256": "b833469f0388ce2809fb73a7c302212de1dc550abb657bafd00b5030f596d621",
+      "template_prefix_sha256": "1a0ac31949a40721211205ec4d174c5430f9d76c6c531aea519009eafc510349"
+    },
+    "tasks": {
+      "01b269ae-2111-4a07-81fd-3fcd711993b0": [
+        {
+          "native_score": 1.0,
+          "returned_env_steps": 1,
+          "native_wait": 0,
+          "non_wait": 1,
+          "bound_non_wait": 1,
+          "compiled_non_wait": 1,
+          "binding_failures": {},
+          "compilation_failures": {},
+          "candidate_exclusions": {},
+          "terminal_required": 1,
+          "terminal_candidates": 1
+        }
+      ],
+      "13584542-872b-42d8-b299-866967b5c3ef": [
+        {
+          "native_score": 0.0,
+          "returned_env_steps": 13,
+          "native_wait": 0,
+          "non_wait": 13,
+          "bound_non_wait": 13,
+          "compiled_non_wait": 8,
+          "binding_failures": {},
+          "compilation_failures": {
+            "local_file_command": 5
+          },
+          "candidate_exclusions": {},
+          "terminal_required": 0,
+          "terminal_candidates": 0
+        }
+      ]
+    }
+  },
+  "collection": null,
+  "last_native_checkpoint": {
+    "batch": 0,
+    "task_ids": [
+      "13584542-872b-42d8-b299-866967b5c3ef",
+      "01b269ae-2111-4a07-81fd-3fcd711993b0"
+    ],
+    "outcomes": {
+      "full": 1,
+      "partial": 0,
+      "zero": 1,
+      "missing": 0
+    }
+  },
+  "native_usage": {
+    "endpoints": {
+      "8110": {
+        "http_calls": 32,
+        "http_errors": 0,
+        "send_errors": 0,
+        "unfinished_calls": 0,
+        "missing_usage_calls": 0,
+        "streaming_calls": 0,
+        "observed_prompt_tokens": 321993,
+        "observed_completion_tokens": 6562,
+        "observed_request_seconds": 268.96703105419874,
+        "prompt_tokens": 321993,
+        "completion_tokens": 6562
+      },
+      "8112": {
+        "http_calls": 35,
+        "http_errors": 0,
+        "send_errors": 0,
+        "unfinished_calls": 0,
+        "missing_usage_calls": 0,
+        "streaming_calls": 0,
+        "observed_prompt_tokens": 197591,
+        "observed_completion_tokens": 11142,
+        "observed_request_seconds": 662.8339451551437,
+        "prompt_tokens": 197591,
+        "completion_tokens": 11142
+      }
+    },
+    "teacher_limit": 3200,
+    "teacher_reserved": 35,
+    "teacher_dispatched": 35,
+    "reservations_without_dispatch": 0
+  },
+  "export": null,
+  "training_input_audit": null,
+  "training": null,
+  "usage": {
+    "baseline_http_8110": 338,
+    "full_mas_http_8110": 32,
+    "full_mas_http_8112": 35,
+    "sft_http_8114": 0,
+    "native_tasks_with_sealed_scores": 2
+  },
+  "regression": {
+    "3.10.22": 1006,
+    "3.11.15": 1006
+  },
+  "release": {
+    "passed": true,
+    "running": 37,
+    "total": 40,
+    "exact_ids": true,
+    "gpu_memory_mib": {
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "root_free_gib": 7.281,
+    "ram_available_gib": 48.724,
+    "port_8114_free": true,
+    "resident_listeners_match": {
+      "8110": true,
+      "8112": true
+    }
+  },
+  "passive_health": {
+    "unix": 1797089647.1736212,
+    "passed": true,
+    "services": {
+      "8110": {
+        "listener_identity_matches": true,
+        "regular_log_verified": true,
+        "seen_http_200_in_tail": true
+      },
+      "8112": {
+        "listener_identity_matches": true,
+        "regular_log_verified": true,
+        "seen_http_200_in_tail": true
+      }
+    },
+    "endpoint_requests_issued": 0,
+    "online_stage_directories_absent": false
+  },
+  "receipt_sha256": {
+    "baseline_retry_audit.json": "dfa272dd83783f9b94fe0f9e796e48b230860eac0b962f80f1ed2f480d6db512",
+    "checkpoint_04.json": "9c2460b6381f4f007cea46889f187a8afc74ac8207525bf7a895c6eb7c8a3f04",
+    "continuation.json": "3b2e878fa80c2da5b487294fa4716fb811d20ccd681dd1adf684aff1298da1bc",
+    "current_rejection_details.json": "fa2dd82bf47b0a040b50838f62e3ac7cda5bef7f630aa43b32e47347d3a3cb97",
+    "export_deps_receipt.json": "9fa7cf86caee88cac0763f8ba829bc39819065a335a48d96519c4e40c11012b5",
+    "gate_04.json": "249339a8490ec3114cb13d558d561011ab54510862030e09b04acbf4d0ab83d6",
+    "gate_action_summary.json": "d270d62cec55de66d80b47a1b3d9b7bfa1dff518c2a02c2d4b46d6afd90d6a74",
+    "initial_host.json": "7a462041c5f43a8f06b77d7a808c284526fa70a1ceef7fa4bbe4853c7bb28ffe",
+    "native_mas_train_54/attempts/01b269ae-2111-4a07-81fd-3fcd711993b0/47a74cd76e274022ac2e58883318a945/attempt.json": "075d875d93a397e9958d7ffe7a6aa547c253e40d53149c53f60676db99ca7fc4",
+    "native_mas_train_54/attempts/01b269ae-2111-4a07-81fd-3fcd711993b0/47a74cd76e274022ac2e58883318a945/native_http.jsonl": "dcb94872ad15952a598004b6ba1c595cd80d9e08c726da1e401837e9d2947acd",
+    "native_mas_train_54/attempts/13584542-872b-42d8-b299-866967b5c3ef/87c896d8f0a54e4a83b1f22c23de91a9/attempt.json": "c7f5f4a5f745f07d9857ea5849d7db642107297ea749e1e1889f79950e1461da",
+    "native_mas_train_54/attempts/13584542-872b-42d8-b299-866967b5c3ef/87c896d8f0a54e4a83b1f22c23de91a9/native_http.jsonl": "ea16058fbe0844239f1a7b7e3ec896004e82d0f907e9e108f20b0ddcb36a6b8e",
+    "native_mas_train_54/batch0_smoke.json": "d6d6ab6e551b1d83e9a818a37e4ed9fc6c8b4a1cfbed1de511d66b82d2404bdf",
+    "native_mas_train_54/checkpoints/batch_00.json": "d82004543d17bedddebf6e000352887eb50583867f885db846855d14d230cc08",
+    "native_mas_train_54/collection_stop.json": "dcb50b31b75d8fc6be746e54c40c69ff1c2857bd9a12ce54dee9d538a15d8c72",
+    "native_mas_train_54/run_config.json": "925caa933eedf29f8c4fac21049eaf01c360ffca7d512aa3d611eeb7dede08eb",
+    "native_mas_train_54/teacher_reservations.jsonl": "1909aed941691f8a091231622b2a45a0b4a109bf0f423ccb4d3b7fec9da671f3",
+    "native_mas_train_54/waves/batch_00_wave_01.plan.complete.json": "0e322d091a9a6ca78f97c76f90c49955c8eed70fca79719d6834ab193eab6349",
+    "offline_export_recovery.json": "4723488bf1cbb7b001ce11a3624b0ff01d7426d49a88ea46e8ff449dd5058f0b",
+    "paired_queue.json": "7b70ea64a69d26ce263244b3e1ddbacf1d777d60b45a781a7698a41cae03ff83",
+    "passive_health.json": "a5df2c06990fb492a5ea752ce4bd36200e421afae720d3677e1603f62222b03d",
+    "regression.json": "1ef209bc798aa4aa9e7ec53875307c40094af6e4849a2d35f7a292e07bbabc02",
+    "rejection_diagnosis.json": "fee13f6046ee328fa3a700682d5ded6039794ad807d747c741083c2840dd348f",
+    "release_host.json": "29453dfa19592eddf8dfb67ef313a60c5b439d1fd5ac94905190f56037b77b89",
+    "s0_v2_canary_20/attempts/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/0677ac085aba4d5fbae9fdf6b7294e0a/attempt.json": "029b1ab05a288630795e8976c4fb281f755ce3617900199ef96f981152f538ae",
+    "s0_v2_canary_20/attempts/185f29bd-5da0-40a6-b69c-ba7f4e0324ef/0677ac085aba4d5fbae9fdf6b7294e0a/stage7av3_feedback.jsonl": "bf2037bcb32c7a5c979196c6fb97244ed15f0e286f605510ed70952896384c88",
+    "s0_v2_canary_20/attempts/23393935-50c7-4a86-aeea-2b78fd089c5c/905a46c6686f4dc2af8d172d1147f06a/attempt.json": "de23856c7bbfc15224ffcdb75dc9fe00c0ace48b1c341649b821e76a77d8559d",
+    "s0_v2_canary_20/attempts/23393935-50c7-4a86-aeea-2b78fd089c5c/905a46c6686f4dc2af8d172d1147f06a/stage7av3_feedback.jsonl": "e18ef0fc5c58a3acbc9fa418587f55c0fefd23227f15c7bde7ffd72eb52b0cf8",
+    "s0_v2_canary_20/attempts/2ad9387a-65d8-4e33-ad5b-7580065a27ca/b62c42c9b4fb4ac293c3b696d0d572b4/attempt.json": "04d74a2e26c860d1f4644b61dddb6170a7b47fb628a94cdea7e9a44f73895d5f",
+    "s0_v2_canary_20/attempts/2ad9387a-65d8-4e33-ad5b-7580065a27ca/b62c42c9b4fb4ac293c3b696d0d572b4/stage7av3_feedback.jsonl": "21ec60f6196ec13198e3ca3330413223e853bd0cf9b4b6d1f0fb2e4d6355e43b",
+    "s0_v2_canary_20/attempts/2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3/d29f3c34bbe840fe968efcc84d3b59b9/attempt.json": "cccd72737956467587584bab631f03148af537c8dcd117d28df443f1f2b5fbf8",
+    "s0_v2_canary_20/attempts/2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3/d29f3c34bbe840fe968efcc84d3b59b9/stage7av3_feedback.jsonl": "060a764e253a64c66e79de67540006d05daa1d827210790e9f34960a56e2934f",
+    "s0_v2_canary_20/attempts/37608790-6147-45d0-9f20-1137bb35703d/2f509379dcce47a79db53378e2952099/attempt.json": "04f19f1580305bde224dd26141d92da5264ced71f62a65e2246fcdc16b5e4319",
+    "s0_v2_canary_20/attempts/37608790-6147-45d0-9f20-1137bb35703d/2f509379dcce47a79db53378e2952099/stage7av3_feedback.jsonl": "efb459e29a6d3673c1d0652aee64ff119daf049e245d40deb6a76b46d0f3051f",
+    "s0_v2_canary_20/attempts/4127319a-8b79-4410-b58a-7a151e15f3d7/67478ddb5e8042a0808828ef263b101e/attempt.json": "e09370fc889bc77125d829a13295623e9f6bbacc2aff799ab8012489ebaa2e32",
+    "s0_v2_canary_20/attempts/4127319a-8b79-4410-b58a-7a151e15f3d7/67478ddb5e8042a0808828ef263b101e/stage7av3_feedback.jsonl": "72143a455e7ea3fa6fde90d7c26dc89faa7957f9c30e5877b88339cbe28e0961",
+    "s0_v2_canary_20/attempts/510f64c8-9bcc-4be1-8d30-638705850618/0b623fdafc7d40fcab15053f4f295a3e/attempt.json": "c6f17d48856dc3aadc757acc042d18675a5dd35410062b0b432ac124415431e6",
+    "s0_v2_canary_20/attempts/510f64c8-9bcc-4be1-8d30-638705850618/0b623fdafc7d40fcab15053f4f295a3e/stage7av3_feedback.jsonl": "952b5bcf4bcd312e68269bc39a1367d3399e415bf2d942ca97f64b3bb9fc3f71",
+    "s0_v2_canary_20/attempts/59f21cfb-0120-4326-b255-a5b827b38967/5face13b03e6402382bf6737e6e8935a/attempt.json": "1953701b7b2caea4f7ff7702e8d7038cd3a299b978c2bc44b54c2f5c0cac731d",
+    "s0_v2_canary_20/attempts/59f21cfb-0120-4326-b255-a5b827b38967/5face13b03e6402382bf6737e6e8935a/stage7av3_feedback.jsonl": "cbd13e9ffcb4b5f855e092fb7e5622ff2cd540478af7bd109b22fdb7224fe60f",
+    "s0_v2_canary_20/attempts/72f83cdc-bf76-4531-9a1b-eb893a13f8aa/47fb8278d6fa46d99990e11344b3916c/attempt.json": "c3b0d75aeb986cce7ab8922a8521900be8efb7e9a62f4d71dd57b012a61beca5",
+    "s0_v2_canary_20/attempts/72f83cdc-bf76-4531-9a1b-eb893a13f8aa/47fb8278d6fa46d99990e11344b3916c/stage7av3_feedback.jsonl": "031db4a69af5e8d25777b2f7080fd4b2f4f8476f364ea10bad794a73be687999",
+    "s0_v2_canary_20/attempts/77b8ab4d-994f-43ac-8930-8ca087d7c4b4/501dd0fe06eb422a8ab8935aa65e7052/attempt.json": "68e59781d0bc19fa804e7bfd240607a90fff432f7bcd487db6ab8892d3c9d421",
+    "s0_v2_canary_20/attempts/77b8ab4d-994f-43ac-8930-8ca087d7c4b4/501dd0fe06eb422a8ab8935aa65e7052/stage7av3_feedback.jsonl": "43e3d7e14b4d49514cadfbfbefc8eacc2c0cf23272eb947a83946d9e8ab893f5",
+    "s0_v2_canary_20/attempts/841b50aa-df53-47bd-a73a-22d3a9f73160/c35ad4348518436e9039ca800c8c56f0/attempt.json": "0271cddd82bcdd92ae7635e8a67fd3a57821c5c54ac33587222dec53a781e2bb",
+    "s0_v2_canary_20/attempts/841b50aa-df53-47bd-a73a-22d3a9f73160/c35ad4348518436e9039ca800c8c56f0/stage7av3_feedback.jsonl": "c644d3c6c09f434329d2b08c2255d29362442f4ef3462ddf5cb3e1881af92673",
+    "s0_v2_canary_20/attempts/8472fece-c7dd-4241-8d65-9b3cd1a0b568/b7db0075d23547088cc559238747a671/attempt.json": "5deea9ed9f387cdbcb8414e1c559c9b58604a13e03922f2794eb5486e017161c",
+    "s0_v2_canary_20/attempts/8472fece-c7dd-4241-8d65-9b3cd1a0b568/b7db0075d23547088cc559238747a671/stage7av3_feedback.jsonl": "109bd581b3dc7e870348d8dcddf058bf2e078c0739f4370dbb7d74a84c025cc8",
+    "s0_v2_canary_20/attempts/930fdb3b-11a8-46fe-9bac-577332e2640e/39423fbfbf704afc8b3af35eafb71db0/attempt.json": "b5ac44baf0cf32bd91d86a519f9f9301a1b7195ea0c7fe1bb0e2f36cdb309106",
+    "s0_v2_canary_20/attempts/930fdb3b-11a8-46fe-9bac-577332e2640e/39423fbfbf704afc8b3af35eafb71db0/stage7av3_feedback.jsonl": "fb5dd2e91c202abdd8183a35b2e2ac11e9f135082336fa569cb6247e2d492dbc",
+    "s0_v2_canary_20/attempts/9d425400-e9b2-4424-9a4b-d4c7abac4140/7bf3772aed8f4df68f034769fc484069/attempt.json": "6f7bb8c1bdc4fd715c69fb58258c231aca00bcc3692b9665f25a0c697dc6a343",
+    "s0_v2_canary_20/attempts/9d425400-e9b2-4424-9a4b-d4c7abac4140/7bf3772aed8f4df68f034769fc484069/stage7av3_feedback.jsonl": "f6e0d9ac3b0112dfedf33f7404a19f7b5a4c1594eeb24d8eeb6222ee9bc06a6a",
+    "s0_v2_canary_20/attempts/af630914-714e-4a24-a7bb-f9af687d3b91/6dc6e017d6b24e8d99504d812a346e31/attempt.json": "b1a4410d8eb06bd7f22e5e43e6405696a340f3d38bed959cde26307068950dcf",
+    "s0_v2_canary_20/attempts/af630914-714e-4a24-a7bb-f9af687d3b91/6dc6e017d6b24e8d99504d812a346e31/stage7av3_feedback.jsonl": "bef2c8f5dabb2bf233356700f79b0a9aaf7462bcb5bafc38f5e6481a08ff0e0f",
+    "s0_v2_canary_20/attempts/c59742c0-4323-4b9d-8a02-723c251deaa0/3b698502fea2411b89265acd554528d0/attempt.json": "589854d23fd1edef576944ee851ba1574ca1e5b1c9b90521832143b678f9a852",
+    "s0_v2_canary_20/attempts/c59742c0-4323-4b9d-8a02-723c251deaa0/3b698502fea2411b89265acd554528d0/stage7av3_feedback.jsonl": "ff6bb78b628252c887ed6441f73b0d11a379c16c9973709080b29e060c90f073",
+    "s0_v2_canary_20/attempts/c59742c0-4323-4b9d-8a02-723c251deaa0/9c7273c481314d67bdcf8790ff4e8648/stage7av3_feedback.jsonl": "aa7ec39d1f560d07f60a42d796aa505516d9f47516be4b69750e75f36597faa6",
+    "s0_v2_canary_20/attempts/dd84e895-72fd-4023-a336-97689ded257c/f8ec88b6645345dd9ce1a1d5541dfcc4/attempt.json": "284509d1d76720c3d5c26c2e2248393808aeb0a8f26c2cf7314e072fc7b8dcf9",
+    "s0_v2_canary_20/attempts/dd84e895-72fd-4023-a336-97689ded257c/f8ec88b6645345dd9ce1a1d5541dfcc4/stage7av3_feedback.jsonl": "e5d27cd3442a4f7a8692382b53b84ae1d3d1867c78c14f2cb5da0d22ebbaa02b",
+    "s0_v2_canary_20/attempts/e0df059f-28a6-4169-924f-b9623e7184cc/6affce5d72174da59f196cb23b5e6ffc/attempt.json": "9a766a30ba3d3a589810a3ecadda4303b5ab531509131cce7720a89a694b419f",
+    "s0_v2_canary_20/attempts/e0df059f-28a6-4169-924f-b9623e7184cc/6affce5d72174da59f196cb23b5e6ffc/stage7av3_feedback.jsonl": "49c1e7813d7c7226279fd79b5022f74db3c7c2b74339fc6ff9e74fc289680c9f",
+    "s0_v2_canary_20/attempts/e2dd0213-26db-4349-abe5-d5667bfd725c/a6dbceee19d04d509e1bdb2bf85379e1/attempt.json": "3cda64869608b53e4e1aaa508820b7bef804a9323ab0fbc1a453e562ad6d8037",
+    "s0_v2_canary_20/attempts/e2dd0213-26db-4349-abe5-d5667bfd725c/a6dbceee19d04d509e1bdb2bf85379e1/stage7av3_feedback.jsonl": "ad18d435f3a921044e0f2c93ce39f9d8c4dfb94d5acedda088978119a0fe3906",
+    "s0_v2_canary_20/attempts/f723c744-e62c-4ae6-98d1-750d3cd7d79d/de564a5b72c7424599ec6e8ddbdf23d0/attempt.json": "3bc7492ee4cf282e4ba65d2fa3ecdea21c3e97b61116caf62904d5d613704861",
+    "s0_v2_canary_20/attempts/f723c744-e62c-4ae6-98d1-750d3cd7d79d/de564a5b72c7424599ec6e8ddbdf23d0/stage7av3_feedback.jsonl": "9ab1a77de9b7318e6f4c943cee4da402ca3fad711644ee65034118e815ea535d",
+    "s0_v2_canary_20/batch_checks.jsonl": "26a4ff63129e6df182492eeff320cafde7584ad07123d0665ab4d0b9658f9eeb",
+    "s0_v2_canary_20/checkpoint_12.json": "684d51464f74e31b51433b8dc2c095d9facabfbbc0bcdcbb07de43653266d492",
+    "s0_v2_canary_20/checkpoint_20.json": "1fd98bcdb5c69178abbd655ca0055b24cf7cc4fb2e93a4c23c51773e4d300f0e",
+    "s0_v2_canary_20/report.json": "779b6319d5bd4424e7e29d5eb7c61101f0af64c10b528f6eea4ceab05be30d62",
+    "s0_v2_canary_20/run_config.json": "0758ae937ef772a30910f28039a21c123ec91f9efaf133c8c3184b0789f5d70c",
+    "s0_v2_canary_20/wave_decisions.jsonl": "c31d6d83223be623dd71754daa71a7de92b53a02b711ff2f72c684430aecb292",
+    "s0_v2_canary_20/waves.jsonl": "ca4bb6f8ae879f4dfed373b76b45b319d1a4a81b28709a9e3802d7234da68781",
+    "wire_feedback_audit.json": "ad909aee2576e70f94039a4c9958944a0ff6bea4e52e3008094ed127f25e93d9"
+  }
+}
