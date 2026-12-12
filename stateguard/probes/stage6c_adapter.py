@@ -34,45 +34,59 @@ def system_prompt(menu, offered):
     )
 
 
+def render_messages(original, snapshot, group, domain, task_id, prompt):
+    data = snapshot.data()
+    if (data['task_id'], data['domain']) != (task_id, domain):
+        raise ValueError('Snapshot identity differs from registration')
+    # The legacy adapter supplies only the image, current controls,
+    # last eight events and actual returned tool feedback.
+    convo, geo = original(group, snapshot, 'native')
+    convo[0]['content'] = prompt
+    if group == 'A':
+        text = next(p for p in convo[-1]['content'] if p['type'] == 'text')
+        text['text'] += '\nPrior guest tool results: []'
+    return convo, geo
+
+
 def append(directory, name, row):
     with (Path(directory) / name).open('a') as handle:
         handle.write(actions.compact(row).encode('utf-8', 'backslashreplace').decode('utf-8') + '\n')
 
 
-def check_context(directory, snapshot, group, client, observed=None):
+def check_context(directory, snapshot, group, client, observed=None, *, protocol=wire):
     reason = None
-    if (client.max_prompt_length, client.max_new_tokens) != (wire.MAX_PROMPT_TOKENS, wire.MAX_COMPLETION_TOKENS):
+    if (client.max_prompt_length, client.max_new_tokens) != (protocol.MAX_PROMPT_TOKENS, protocol.MAX_COMPLETION_TOKENS):
         reason = 'client_budget_mismatch'
-    elif observed is not None and observed > wire.MAX_PROMPT_TOKENS:
+    elif observed is not None and observed > protocol.MAX_PROMPT_TOKENS:
         reason = 'returned_usage_exceeds_served_budget'
     if reason:
         try:
             with (Path(directory) / 'prompt_context_error.json').open('x') as out:
                 out.write(actions.compact(dict(status='input_context_error', group=group, snapshot_id=snapshot.id,
-                    reason=reason, served_context_tokens=wire.SERVED_CONTEXT_TOKENS, max_prompt_tokens=wire.MAX_PROMPT_TOKENS,
-                    max_completion_tokens=wire.MAX_COMPLETION_TOKENS, configured_max_prompt_tokens=client.max_prompt_length,
+                    reason=reason, served_context_tokens=protocol.SERVED_CONTEXT_TOKENS, max_prompt_tokens=protocol.MAX_PROMPT_TOKENS,
+                    max_completion_tokens=protocol.MAX_COMPLETION_TOKENS, configured_max_prompt_tokens=client.max_prompt_length,
                     configured_max_completion_tokens=client.max_new_tokens, observed_prompt_tokens=observed,
                     request_dispatched=observed is not None)) + '\n')
         finally:
             raise paired.InputContextError(reason)
 
 
-def make_payload(model, messages, mode):
-    sample = wire.sampling(mode)
+def make_payload(model, messages, mode, *, protocol=wire):
+    sample = protocol.sampling(mode)
     payload = dict(model=model, messages=messages, temperature=sample['temperature'], top_p=sample['top_p'],
                    seed=sample['seed'], max_tokens=sample['max_tokens'], chat_template_kwargs={'enable_thinking': False})
-    fmt = wire.response_format(mode)
+    fmt = protocol.response_format(mode)
     if fmt:
         payload['response_format'] = fmt
     return payload
 
 
-def generate(base, group, client, snapshot, directory, mode, messages, call_index, *, soft=False):
+def generate(base, group, client, snapshot, directory, mode, messages, call_index, *, soft=False, protocol=wire):
     if (client.base_url, client.model_name) != (base.WIRE_BASE, base.WIRE_MODEL):
         raise ValueError('Unexpected student endpoint or weights')
-    check_context(directory, snapshot, group, client)
+    check_context(directory, snapshot, group, client, protocol=protocol)
     convo, geo = messages(snapshot)
-    payload = make_payload(base.WIRE_MODEL, convo, mode)
+    payload = make_payload(base.WIRE_MODEL, convo, mode, protocol=protocol)
     req = base.request.Request(base.WIRE_BASE + '/chat/completions', data=json.dumps(payload).encode(),
                                method='POST', headers={'Content-Type': 'application/json'})
     with base.request.urlopen(req, timeout=client.timeout) as res:
@@ -85,7 +99,7 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
     if soft != (d.get('thought_validation') == 'string_only'):
         raise paired.InputContextError('mismatched_thought_validation')
     counts = body['usage']
-    check_context(directory, snapshot, group, client, counts.get('prompt_tokens'))
+    check_context(directory, snapshot, group, client, counts.get('prompt_tokens'), protocol=protocol)
     usage = ({k: counts[k] for k in ('prompt_tokens', 'completion_tokens')}
              if 'prompt_tokens' in counts and 'completion_tokens' in counts else None)
     valid = d['valid_schema']
@@ -108,6 +122,9 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
         for key in ('thought_validation', 'thought_word_count', 'thought_char_count', 'thought_sentence_count',
                     'thought_soft_budget_exceeded', 'proposal_evidence', 'proposed_ops', 'semantic_rejected_ops'):
             record[key] = d[key]
+    if 'normalizations' in d:
+        record['normalizations'] = d['normalizations']
+        record['input_action_count'] = d['input_action_count']
     if not valid:
         for key in ('json_error_msg', 'json_error_pos', 'raw_len', 'raw_head_120', 'raw_tail_120'):
             record[key] = d[key]
@@ -117,8 +134,8 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
 
 
 @contextmanager
-def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=False):
-    wire.sampling(mode)
+def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=False, protocol=wire, prompt_builder=system_prompt):
+    protocol.sampling(mode)
     meta = json.loads((Path(receipt_dir) / 'attempt.json').read_bytes())
     if (meta['task_id'], meta['domain']) != (task_id, domain):
         raise ValueError('Attempt identity differs from registration')
@@ -126,21 +143,11 @@ def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=Fal
         cfg = paired.schemas(base.schema, group, domain, offered)
         original = base.messages
         menu = tools.domain_tool_prompt(domain) if offered else ''
-        prompt = system_prompt(menu, offered)
+        prompt = prompt_builder(menu, offered)
         calls = count(1)
 
         def messages(snapshot):
-            data = snapshot.data()
-            if (data['task_id'], data['domain']) != (task_id, domain):
-                raise ValueError('Snapshot identity differs from registration')
-            # The legacy adapter supplies only the image, current controls,
-            # last eight events and actual returned tool feedback.
-            convo, geo = original(group, snapshot, 'native')
-            convo[0]['content'] = prompt
-            if group == 'A':
-                text = next(p for p in convo[-1]['content'] if p['type'] == 'text')
-                text['text'] += '\nPrior guest tool results: []'
-            return convo, geo
+            return render_messages(original, snapshot, group, domain, task_id, prompt)
 
         def validate(action, normalized):
             result = paired.classify(base, group, action, cfg, domain, task_id)
@@ -150,7 +157,7 @@ def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=Fal
         def generate_current(registered_group, client, snapshot, folder, _legacy_mode):
             if registered_group != group or Path(folder) != Path(receipt_dir):
                 raise paired.InputContextError('mismatched_registration')
-            return generate(base, group, client, snapshot, receipt_dir, mode, messages, next(calls), soft=soft)
+            return generate(base, group, client, snapshot, receipt_dir, mode, messages, next(calls), soft=soft, protocol=protocol)
 
         with wire.validation_scope(validate), patch.object(base, 'domain_tool_prompt', lambda _: ''), patch.object(
                 base, 'generation', generate_current), base.install_student(group, receipt_dir, reasoning_mode='native'):

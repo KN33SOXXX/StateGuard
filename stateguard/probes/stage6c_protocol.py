@@ -140,7 +140,7 @@ def op_evidence(atom, index):
     return {'index': index, 'op': op, 'kind': op if op in paired.TOOLS else 'gui'} if op else None
 
 
-def classify_choice(ch, validator, *, soft=False):
+def classify_choice(ch, validator, *, soft=False, normalize=None):
     message = ch.get('message')
     raw = message.get('content') if isinstance(message, dict) else None
     raw = raw if isinstance(raw, str) else ''
@@ -166,6 +166,11 @@ def classify_choice(ch, validator, *, soft=False):
             raise
         if not isinstance(obj, dict):
             raise paired.InvalidFinal('wrong_decision_shape')
+        if normalize is not None:
+            original = obj.get('actions')
+            diag['input_action_count'] = len(original) if isinstance(original, list) else None
+            obj, adjustments = normalize(obj)
+            diag['normalizations'] = adjustments
         raw_actions = obj.get('actions')
         if soft:
             diag.update(thought_metrics(obj.get('thought')))
@@ -173,6 +178,9 @@ def classify_choice(ch, validator, *, soft=False):
                 recognized = [r for i, atom in enumerate(raw_actions) if (r := op_evidence(atom, i))]
                 diag.update(proposed_ops=recognized,
                             proposal_evidence='complete' if len(recognized) == len(raw_actions) else 'partial')
+                if normalize is not None and 'defer_gui_after_tool' in adjustments:
+                    # Deferred GUI atoms were proposed but are never dispatched.
+                    diag['proposed_ops'].extend(op_evidence(a, i) for i, a in enumerate(original[1:], 1))
         if isinstance(raw_actions, list):
             diag['proposed_tools'] = [{'kind': op, 'name': op} for atom in raw_actions
                                       if (op := paired.op_name(atom)) in paired.TOOLS]
@@ -203,7 +211,7 @@ def classify_choice(ch, validator, *, soft=False):
             if not proposals:
                 proposals = diag['proposed_tools']
             if semantic and len(atoms) == 1:
-                diag['semantic_rejected_ops'] = diag['proposed_ops']
+                diag['semantic_rejected_ops'] = [r for r in diag['proposed_ops'] if r['index'] == 0]
             elif decision is None and reason in ('gui_action_policy', 'action_schema'):
                 # A failing multi-atom GUI decision does not implicate peers.
                 # Recheck each GUI signature offline, never dispatching an action.
@@ -227,7 +235,7 @@ def classify_choice(ch, validator, *, soft=False):
     return '', diag
 
 
-def public_response(raw, *, soft=False):
+def public_response(raw, *, soft=False, normalize=None):
     """Used by the meter *before* its archival copy. Only a validated final retains text."""
     source = json.loads(raw)
     validator = _VALIDATOR.get()
@@ -237,7 +245,7 @@ def public_response(raw, *, soft=False):
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
         raise ValueError('Expected one backend choice')
     ch = choices[0]
-    text, diagnostic = classify_choice(ch, validator, soft=soft)
+    text, diagnostic = classify_choice(ch, validator, soft=soft, normalize=normalize)
     finish = ch.get('finish_reason')
     choice = dict(index=0, finish_reason=finish if finish in ('stop', 'length') else 'other',
                   message=dict(role='assistant', content=text), stage6c=diagnostic)
