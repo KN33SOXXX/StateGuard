@@ -88,7 +88,7 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
     convo, geo = messages(snapshot)
     payload = make_payload(base.WIRE_MODEL, convo, mode, protocol=protocol)
     if feedback is not None:
-        feedback.confirm_prompt(payload['messages'])
+        feedback.prepare_prompt(payload['messages'])
     req = base.request.Request(base.WIRE_BASE + '/chat/completions', data=json.dumps(payload).encode(),
                                method='POST', headers={'Content-Type': 'application/json'})
     with base.request.urlopen(req, timeout=client.timeout) as res:

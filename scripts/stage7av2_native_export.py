@@ -21,6 +21,7 @@ from stateguard.dagger.policy import student_messages
 
 STAGE = old.PAPER / "stage7a_v2_protocol_v2_sft"
 STAGE_NAME = "7A-v2"
+SMOKE_COMPILE_PERCENT = 80
 TRAIN = STAGE / "native_mas_train_54"
 DEST = STAGE / "dataset_sft_v2"
 CONTROL = {"WAIT":"PROBE","DONE":"FINISH","FAIL":"ABSTAIN"}
@@ -373,7 +374,8 @@ def run(root, destination, registered, smoke, compile_action, render, visible):
         compiled=totals["compiled_non_wait"]
         all_finishes=modes["FINISH"]==totals["terminal_required"]
         if smoke:
-            passed=(den>0 and bound==den and 5*compiled>=4*den and sample_receipt is not None and all_finishes)
+            passed=(den>0 and bound==den and 100*compiled>=SMOKE_COMPILE_PERCENT*den
+                    and sample_receipt is not None and all_finishes)
         else:
             passed=(sum(x==1 for x in scores)>=8 and sum(modes.values())>=50 and all_finishes)
         counts={k:ops[k] for k in ("gui","cli_run","open_app","office_tool","edit_json")}

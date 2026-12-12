@@ -86,11 +86,16 @@ class RejectionHistory:
             if not any(p.get('type')=='text' and self.history_marker in p['text'] for p in content):
                 raise InputContextError('rejection_history_missing_from_request')
 
+    prepare_prompt = confirm_prompt
+
+    def describe_rejection(self, diagnostic, snapshot):
+        return rejection(diagnostic)
+
     def record(self, call, snapshot, diagnostic):
         valid = diagnostic['valid_schema']
         reason = None
         if not valid:
-            reason, hint = rejection(diagnostic)
+            reason, hint = self.describe_rejection(diagnostic, snapshot)
             after = len(snapshot.data()['actual_history'])
             self.rejections.append((after, call, {'policy_call': call, 'feedback': hint}))
         return dict(policy_call=call, snapshot_id=snapshot.id, valid_schema=valid, reason_code=reason,
