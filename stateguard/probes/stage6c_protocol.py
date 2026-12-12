@@ -1,6 +1,7 @@
 """Public Protocol V2 for a visible screen description, intended action and desktop response."""
 from contextlib import contextmanager
 from contextvars import ContextVar
+import hashlib
 import json
 import re
 
@@ -140,11 +141,13 @@ def op_evidence(atom, index):
     return {'index': index, 'op': op, 'kind': op if op in paired.TOOLS else 'gui'} if op else None
 
 
-def classify_choice(ch, validator, *, soft=False, normalize=None):
+def classify_choice(ch, validator, *, soft=False, normalize=None, fingerprint_actions=False):
     message = ch.get('message')
     raw = message.get('content') if isinstance(message, dict) else None
     raw = raw if isinstance(raw, str) else ''
     diag = dict(valid_schema=False, envelope_valid=False, proposed_tools=[], tool_semantic_rejected=False)
+    if fingerprint_actions:
+        diag['action_sha256'] = None
     if soft:
         diag.update(thought_metrics(None), thought_validation='string_only', proposed_ops=[],
                     semantic_rejected_ops=[], proposal_evidence='unavailable')
@@ -166,6 +169,10 @@ def classify_choice(ch, validator, *, soft=False, normalize=None):
             raise
         if not isinstance(obj, dict):
             raise paired.InvalidFinal('wrong_decision_shape')
+        if fingerprint_actions and isinstance(obj.get('mode'), str) and isinstance(obj.get('actions'), list):
+            proposal = {'mode': obj['mode'], 'actions': obj['actions']}
+            digest_input = json.dumps(proposal, sort_keys=True, separators=(',', ':'), allow_nan=False)
+            diag['action_sha256'] = hashlib.sha256(digest_input.encode('ascii')).hexdigest()
         if normalize is not None:
             original = obj.get('actions')
             diag['input_action_count'] = len(original) if isinstance(original, list) else None
@@ -235,7 +242,7 @@ def classify_choice(ch, validator, *, soft=False, normalize=None):
     return '', diag
 
 
-def public_response(raw, *, soft=False, normalize=None):
+def public_response(raw, *, soft=False, normalize=None, fingerprint_actions=False):
     """Used by the meter *before* its archival copy. Only a validated final retains text."""
     source = json.loads(raw)
     validator = _VALIDATOR.get()
@@ -245,7 +252,7 @@ def public_response(raw, *, soft=False, normalize=None):
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
         raise ValueError('Expected one backend choice')
     ch = choices[0]
-    text, diagnostic = classify_choice(ch, validator, soft=soft, normalize=normalize)
+    text, diagnostic = classify_choice(ch, validator, soft=soft, normalize=normalize, fingerprint_actions=fingerprint_actions)
     finish = ch.get('finish_reason')
     choice = dict(index=0, finish_reason=finish if finish in ('stop', 'length') else 'other',
                   message=dict(role='assistant', content=text), stage6c=diagnostic)

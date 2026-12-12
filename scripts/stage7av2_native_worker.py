@@ -22,6 +22,8 @@ from scripts.stage7av2_bound_capture import install_capture
 
 ROOT=original.PAPER/"stage7a_v2_protocol_v2_sft"
 RUN=ROOT/"native_mas_train_54"
+STAGE_NAME="7A-v2"
+ROOT_ENV="R7AV2_ROOT"
 TRAIN=CODE/"manifests/osworld_v1/train_manifest.json"
 EXPECTED_GATE_PREFIXES={"4127319a","23393935","841b50aa","37608790"}
 CAP=3200
@@ -60,7 +62,7 @@ def selected(task_id,native_root,group,head):
     cfg=original.read(RUN/"run_config.json")
     require(not train.keys() & test.keys() and not any(r["domain"]=="gimp" for r in train.values()),
             "Frozen training split overlaps the evaluation split")
-    require(cfg["stage"]=="7A-v2" and cfg["train_manifest_sha256"]==DIGESTS["train"] and
+    require(cfg["stage"]==STAGE_NAME and cfg["train_manifest_sha256"]==DIGESTS["train"] and
             cfg["capture_bound_observations"] is True and cfg["gui_only"] is False and cfg["run_commit"]==head and
             cfg["batches"]==schedule and type(group) is int and 0<=group<len(schedule) and task_id in schedule[group],
             "Training task outside the registered batch")
@@ -140,7 +142,7 @@ def teacher_allowance(directory,attempt,meter):
 def run(args):
     head=args.controller_commit
     require(args.capture_bound_observations and re.fullmatch("[a-f0-9]{40}",head)
-            and Path(os.environ.get("R7AV2_ROOT",""))==ROOT and ROOT.resolve()==ROOT
+            and Path(os.environ.get(ROOT_ENV,""))==ROOT and ROOT.resolve()==ROOT
             and os.environ.get("CUDA_VISIBLE_DEVICES")=="","Unexpected native training registration")
     require(sys.version_info[:3]==(3,10,22),"Use the registered GUI Python environment")
     args.published_commit=original.PUBLISHED
@@ -153,13 +155,14 @@ def run(args):
         if path.name=="run_config.json":
             record=dict(record)
             record.pop("test_manifest_sha256")
-            record.update(stage="7A-v2",source_split="train",train_manifest_sha256=DIGESTS["train"],
+            record.update(stage=STAGE_NAME,source_split="train",train_manifest_sha256=DIGESTS["train"],
                           capture_bound_observations=True,gui_only=False,run_commit=head)
         return write(path,record)
     def episode(args,task,directory,row,native,guard,meter,*rest):
         # native.set_environment restores the frozen role profile before this point.
-        os.environ.update(R7AV2_ROOT=str(ROOT),SG_DETECTOR_TORCH_THREADS="16",OPENBLAS_NUM_THREADS="16")
-        with teacher_allowance(RUN,args.attempt_id,meter),install_capture(native,task,directory,enabled=True), \
+        os.environ[ROOT_ENV]=str(ROOT)
+        os.environ.update(SG_DETECTOR_TORCH_THREADS="16",OPENBLAS_NUM_THREADS="16")
+        with teacher_allowance(RUN,args.attempt_id,meter),install_capture(native,task,directory,enabled=True,stage_root=ROOT), \
                 patch.object(original,"PUBLISHED",head),patch.object(original,"write",write_config):
             return source(args,task,directory,row,native,guard,meter,*rest)
     with ExitStack() as hooks:

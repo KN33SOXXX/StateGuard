@@ -30,7 +30,7 @@ def verify_adapter_tensors(model, adapter):
         raise ValueError('Reloaded adapter tensors differ from export')
 
 
-def student_messages(snapshot: Snapshot, *, history_limit: int = 8):
+def student_messages(snapshot: Snapshot, *, history_limit: int = 8, display_history=None):
     data = snapshot.data()
     allowed = {'task_id', 'instruction', 'domain', 'scope', 'observation', 'actual_history',
                'student_memory', 'progress_alert', 'round_id', 'student_version', 'split'}
@@ -47,7 +47,8 @@ def student_messages(snapshot: Snapshot, *, history_limit: int = 8):
     messages[0]['content'] += (' Use hotkey with separate key names for combinations, never press("ctrl+a"). '
         'Use current screenshot evidence to locate controls. A recovery alert is not proof of failure. '
         'PROBE obtains a fresh public observation. FINISH is a claim, not a reward.')
-    hist = data['actual_history'][-history_limit:] if history_limit > 0 else []
+    events = data['actual_history'] if display_history is None else display_history
+    hist = events[-history_limit:] if history_limit > 0 else []
     messages[1]['content'] += ('\nPublic controls:\n' + observation.controls[:6000] +
         '\nActual history:\n' + json.dumps(hist) +
         '\nOwn memory:\n' + json.dumps(data['student_memory']) +

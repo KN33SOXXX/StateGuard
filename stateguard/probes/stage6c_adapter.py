@@ -81,12 +81,14 @@ def make_payload(model, messages, mode, *, protocol=wire):
     return payload
 
 
-def generate(base, group, client, snapshot, directory, mode, messages, call_index, *, soft=False, protocol=wire):
+def generate(base, group, client, snapshot, directory, mode, messages, call_index, *, soft=False, protocol=wire, feedback=None):
     if (client.base_url, client.model_name) != (base.WIRE_BASE, base.WIRE_MODEL):
         raise ValueError('Unexpected student endpoint or weights')
     check_context(directory, snapshot, group, client, protocol=protocol)
     convo, geo = messages(snapshot)
     payload = make_payload(base.WIRE_MODEL, convo, mode, protocol=protocol)
+    if feedback is not None:
+        feedback.confirm_prompt(payload['messages'])
     req = base.request.Request(base.WIRE_BASE + '/chat/completions', data=json.dumps(payload).encode(),
                                method='POST', headers={'Content-Type': 'application/json'})
     with base.request.urlopen(req, timeout=client.timeout) as res:
@@ -129,12 +131,15 @@ def generate(base, group, client, snapshot, directory, mode, messages, call_inde
         for key in ('json_error_msg', 'json_error_pos', 'raw_len', 'raw_head_120', 'raw_tail_120'):
             record[key] = d[key]
     append(directory, 'probe_policy.jsonl', record)
+    if feedback is not None:
+        append(directory, 'stage7av3_feedback.jsonl', feedback.record(call_index, snapshot, d))
     return dict(valid_schema=valid, decision=action, schema_error=d['reason'], text=text, usage=usage,
                 terminated=ch['finish_reason'] == 'stop', public_description=None)
 
 
 @contextmanager
-def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=False, protocol=wire, prompt_builder=system_prompt):
+def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=False, protocol=wire, prompt_builder=system_prompt,
+                    feedback_factory=None):
     protocol.sampling(mode)
     meta = json.loads((Path(receipt_dir) / 'attempt.json').read_bytes())
     if (meta['task_id'], meta['domain']) != (task_id, domain):
@@ -145,9 +150,13 @@ def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=Fal
         menu = tools.domain_tool_prompt(domain) if offered else ''
         prompt = prompt_builder(menu, offered)
         calls = count(1)
+        feedback = feedback_factory() if feedback_factory is not None else None
 
         def messages(snapshot):
-            return render_messages(original, snapshot, group, domain, task_id, prompt)
+            if feedback is None:
+                return render_messages(original, snapshot, group, domain, task_id, prompt)
+            with feedback.for_prompt(base, snapshot):
+                return render_messages(original, snapshot, group, domain, task_id, prompt)
 
         def validate(action, normalized):
             result = paired.classify(base, group, action, cfg, domain, task_id)
@@ -157,7 +166,8 @@ def student_context(base, group, receipt_dir, mode, domain, task_id, *, soft=Fal
         def generate_current(registered_group, client, snapshot, folder, _legacy_mode):
             if registered_group != group or Path(folder) != Path(receipt_dir):
                 raise paired.InputContextError('mismatched_registration')
-            return generate(base, group, client, snapshot, receipt_dir, mode, messages, next(calls), soft=soft, protocol=protocol)
+            return generate(base, group, client, snapshot, receipt_dir, mode, messages, next(calls), soft=soft, protocol=protocol,
+                            feedback=feedback)
 
         with wire.validation_scope(validate), patch.object(base, 'domain_tool_prompt', lambda _: ''), patch.object(
                 base, 'generation', generate_current), base.install_student(group, receipt_dir, reasoning_mode='native'):

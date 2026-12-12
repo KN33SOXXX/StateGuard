@@ -206,13 +206,14 @@ def capture_source(bounded):
 
 
 @contextmanager
-def install_capture(native, task, attempt_dir, *, enabled, policy=None):
+def install_capture(native, task, attempt_dir, *, enabled, policy=None, stage_root=None):
     """Bind to the native Budget and original env.step for this training attempt."""
     if not enabled:
         yield
         return
     registered=manifest("train").get(task["id"])
-    base=Path(os.environ["R7AV2_ROOT"])/"native_mas_train_54/attempts"/task["id"]
+    stage_root = Path(os.environ["R7AV2_ROOT"]) if stage_root is None else stage_root
+    base=stage_root/"native_mas_train_54/attempts"/task["id"]
     directory=Path(attempt_dir)
     if (not registered or (registered["instruction"],registered["domain"])!=(task["instruction"],task["domain"])
             or directory.resolve()!=directory or directory.parent!=base or not re.fullmatch(r"[a-f0-9]{32}",directory.name)):

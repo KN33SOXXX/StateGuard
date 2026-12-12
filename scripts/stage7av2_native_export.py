@@ -20,6 +20,7 @@ from stateguard.dagger.contracts import canonical
 from stateguard.dagger.policy import student_messages
 
 STAGE = old.PAPER / "stage7a_v2_protocol_v2_sft"
+STAGE_NAME = "7A-v2"
 TRAIN = STAGE / "native_mas_train_54"
 DEST = STAGE / "dataset_sft_v2"
 CONTROL = {"WAIT":"PROBE","DONE":"FINISH","FAIL":"ABSTAIN"}
@@ -214,14 +215,17 @@ def inspect_attempt(folder, native, task, score, compile_action, on_candidate, v
 
 
 class Renderer:
-    def __init__(self, base):
+    def __init__(self, base, *, protocol=None):
+        if protocol is None:
+            from stateguard.probes import stage7a_protocol as protocol
+        self.protocol = protocol
         self.base = base
         self.templates = None
 
     def __call__(self, candidate):
-        from stateguard.probes import stage7a_protocol as api
         from stateguard.probes import stage6b_adapter as paired
 
+        api = self.protocol
         c = candidate
         tid, domain = c.task["id"], c.task["domain"]
         if self.templates is None:
@@ -250,7 +254,7 @@ class Renderer:
 
 def attempts(root, registered, smoke):
     cfg = old.read(old.contained(root,root/"run_config.json"))
-    require(cfg.get("stage")=="7A-v2" and cfg.get("gui_only") is False and cfg.get("capture_bound_observations") is True
+    require(cfg.get("stage")==STAGE_NAME and cfg.get("gui_only") is False and cfg.get("capture_bound_observations") is True
             and cfg.get("train_manifest_sha256")==old.DIGESTS["train"], "Unregistered collection configuration")
     tasks = {d.name for d in (root/"attempts").iterdir() if d.is_dir()}
     if smoke:
@@ -373,7 +377,7 @@ def run(root, destination, registered, smoke, compile_action, render, visible):
         else:
             passed=(sum(x==1 for x in scores)>=8 and sum(modes.values())>=50 and all_finishes)
         counts={k:ops[k] for k in ("gui","cli_run","open_app","office_tool","edit_json")}
-        result=dict(stage="7A-v2",status="passed" if passed else "stopped",passed=passed,smoke=smoke,
+        result=dict(stage=STAGE_NAME,status="passed" if passed else "stopped",passed=passed,smoke=smoke,
                     source_split="train",selected_tasks=len(rows_by_task),full_tasks=sum(x==1 for x in scores),
                     totals=totals,binding_rate=bound/den if den else None,action_compilation_rate=compiled/den if den else None,
                     missing_bound_pre_action_observation=sum(r["binding_failures"].get("missing_bound_pre_action_observation",0)
@@ -396,7 +400,7 @@ def run(root, destination, registered, smoke, compile_action, render, visible):
     return result
 
 
-def main(argv=None):
+def main(argv=None, *, protocol=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run-include-nonzero",action="store_true",
                         help="Audit the two registered live tasks, including all scores, without writing samples")
@@ -416,7 +420,7 @@ def main(argv=None):
     from scripts.stage7av2_action_audit import compile_step, load_base
     base=load_base()
     result=run(TRAIN,DEST,train,args.dry_run_include_nonzero,
-               lambda task,code,response,hint:compile_step(base,task,code,response,hint),Renderer(base),base.visible_boxes)
+               lambda task,code,response,hint:compile_step(base,task,code,response,hint),Renderer(base,protocol=protocol),base.visible_boxes)
     print(json.dumps(result,sort_keys=True,allow_nan=False))
     return 0 if result["passed"] else 2
 
