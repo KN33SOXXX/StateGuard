@@ -106,8 +106,15 @@ def verify_source():
 def export_binding():
     cfg = verify_source()
     sys.path[:0] = [str(CODE), str(CODE / "scripts"), str(DEPS)]
-    from scripts import stage7av2_action_audit as compiler, stage7av2_native_export as exporter
+    from scripts import stage7av2_action_audit as compiler
     from stateguard.probes import stage7av4_protocol as protocol
+    # Import only the offline row writer from the reviewed release. The protocol,
+    # action compiler and their dependencies still come from the frozen checkout.
+    with patch.object(sys, "path", [str(ROOT), *sys.path]):
+        from release.scripts import stage7av2_native_export as exporter
+    require(Path(exporter.__file__).resolve() == ROOT / "release/scripts/stage7av2_native_export.py"
+            and Path(protocol.__file__).resolve() == CODE / "stateguard/probes/stage7av4_protocol.py",
+            "Unexpected offline writer or runtime")
 
     original_attempts = exporter.attempts
     original_run = exporter.run

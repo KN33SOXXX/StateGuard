@@ -322,13 +322,13 @@ def run(root, destination, registered, smoke, compile_action, render, visible):
     rng = random.Random(0)
     rows_by_task = defaultdict(list)
     modes, ops, domains = Counter(), Counter(), dict.fromkeys(DOMAIN_SET,0)
-    length_exclusions = 0
+    length_exclusions = []
     token_stats = dict(min_total_tokens=None,max_total_tokens=None,min_image_tokens=None,max_image_tokens=None)
     sample_receipt = None
     def account(candidate, row):
-        nonlocal length_exclusions
         if row is None:
-            length_exclusions += 1
+            length_exclusions.append(dict(task_id=candidate.task["id"], event=candidate.event,
+                                          mode=candidate.decision["mode"]))
             return
         check_supervision(candidate,row)
         types = candidate.decision["actions"]
@@ -377,6 +377,12 @@ def run(root, destination, registered, smoke, compile_action, render, visible):
             passed=(den>0 and bound==den and 100*compiled>=SMOKE_COMPILE_PERCENT*den
                     and sample_receipt is not None and all_finishes)
         else:
+            if STAGE_NAME == "7A-v5":
+                # Every required terminal must be witnessed and validated. A fully
+                # rendered target over the context cap cannot enter supervision.
+                oversized = sum(r["mode"] == "FINISH" for r in length_exclusions)
+                all_finishes = (totals["terminal_candidates"] == totals["terminal_required"]
+                                == modes["FINISH"] + oversized)
             passed=(sum(x==1 for x in scores)>=8 and sum(modes.values())>=50 and all_finishes)
         counts={k:ops[k] for k in ("gui","cli_run","open_app","office_tool","edit_json")}
         result=dict(stage=STAGE_NAME,status="passed" if passed else "stopped",passed=passed,smoke=smoke,
@@ -385,12 +391,14 @@ def run(root, destination, registered, smoke, compile_action, render, visible):
                     missing_bound_pre_action_observation=sum(r["binding_failures"].get("missing_bound_pre_action_observation",0)
                                                               for r in details),
                     modes={m:modes[m] for m in ("ACT","FINISH")},
-                    landed_atoms=counts,domains=domains,over_8192_exclusions=length_exclusions,verified_token_ranges=token_stats,
+                    landed_atoms=counts,domains=domains,over_8192_exclusions=len(length_exclusions),verified_token_ranges=token_stats,
                     validated_templates=sum(modes.values()),random_act_pool=eligible,random_real_frame=sample_receipt,
                     supervision_audit=dict(accepted_samples=sum(modes.values()),image_truncations=0,
                         prompt_mask_anomalies=0,private_fields_in_accepted_rows=0,heldout_tasks=0),
                     training_samples_written=0,heldout_samples_written=0,model_http_calls=0,
                     tasks=dict(rows_by_task))
+        if not smoke and STAGE_NAME == "7A-v5":
+            result["excluded_over_context"] = length_exclusions
         if not smoke and passed:
             stream.flush()
             os.fsync(stream.fileno())

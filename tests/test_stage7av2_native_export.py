@@ -222,6 +222,34 @@ class Export7av2(unittest.TestCase):
         self.assertEqual(len(result["domains"]),9)
         self.assertEqual(json.loads((self.dest/"export_audit.json").read_bytes()),result)
 
+    def test_v5_full_export_excludes_long_rows_but_requires_terminal_evidence(self):
+        self.tasks={str(i):dict(self.tasks["beta"], id=str(i)) for i in range(8)}
+        write(self.source/"run_config.json", dict(stage="7A-v5", train_manifest_sha256=export.old.DIGESTS["train"],
+                                                  gui_only=False, capture_bound_observations=True))
+        folders = {tid:self.episode(tid, 1, (CODE,)*6, True)[0] for tid in self.tasks}
+        write(self.source/"report.json",dict(tasks={t:dict(domain=self.tasks[t]["domain"], native_score=1,
+              history=[dict(number=1,native_score=1)]) for t in self.tasks}))
+
+        def limited(c):
+            if c.task["id"] == "0" and c.event in ("FINISH", 2):
+                return None
+            return render(c)
+
+        with patch.object(export, "STAGE_NAME", "7A-v5"):
+            result = export.run(self.source, self.dest, self.tasks, False, compiler, limited, visible)
+            self.assertTrue(result["passed"])
+            self.assertEqual(result["training_samples_written"], 54)
+            self.assertEqual(result["modes"], {"ACT":47, "FINISH":7})
+            self.assertEqual(result["totals"]["terminal_candidates"], 8)
+            self.assertEqual([item["event"] for item in result["excluded_over_context"]], [2, "FINISH"])
+            for filename in ("bound_capture_rows.jsonl", "bound_capture_journal.jsonl"):
+                path = folders["1"] / filename
+                jsonl(path, [r for r in export.old.lines(path) if r["event"] != "FINISH"])
+            other = self.root / "no_terminal"
+            failed = export.run(self.source, other, self.tasks, False, compiler, limited, visible)
+            self.assertFalse(failed["passed"])
+            self.assertFalse(other.exists())
+
     def test_supervision_refuses_private_fields(self):
         self.episode("alpha")
         self.episode("beta")
