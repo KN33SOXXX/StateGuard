@@ -1,4 +1,5 @@
-"""Stage 7B replay invariants, with no model calls, GPUs, or desktop workers."""
+"""Stage 7B-v2 replay invariants, with no model calls, GPUs, or desktop workers."""
+from collections import Counter
 from dataclasses import asdict
 from hashlib import sha256
 import json
@@ -32,10 +33,29 @@ class Rules(unittest.TestCase):
             self.assertIsNone(export.tier(score, export.FINISH, "none", None)[0])
         self.assertIsNone(export.tier(None, decision("cli_run"), "none", "returned")[0])
 
-    def test_visual_only_is_a_hard_veto(self):
+    def test_visual_only_is_a_hard_veto_for_gui(self):
         for score in (0., .9):
-            for target in [decision(), decision("open_app"), None]:
-                self.assertEqual(export.tier(score, target, "visual", "returned"), (None, export.VISUAL))
+            self.assertEqual(export.tier(score, decision(), "visual", "returned"), (None, export.VISUAL))
+            self.assertEqual(export.tier(score, None, "visual", "returned"), (None, "uncompilable_or_non_act"))
+
+    def test_visual_tool_requires_success_and_never_falls_back_to_gui(self):
+        for op in export.TOOLS:
+            for score in (0, .25):
+                self.assertEqual(export.tier(score, decision(op), "visual", "returned"), (2, None))
+                for source in ("visual", "a11y", "a11y+visual", "none"):
+                    self.assertEqual(export.tier(score, decision(op), source, "unknown"),
+                                     (None, "tool_success_not_confirmed"))
+
+    def test_recheck_backend_receipt_before_counting_success(self):
+        base = SimpleNamespace(result_info=lambda op, data: (data["verdict"], ""))
+        receipt = dict(status="returned", executed=True, tool_receipt=dict(verdict="returned"),
+                       probe_tool=dict(dispatched=True, kind="office_tool", outcome="returned"))
+        self.assertEqual(export.confirmed_outcome(base, "office_tool", receipt), "returned")
+        for change in (dict(tool_receipt={"verdict":"failed"}), dict(status="failed"),
+                       dict(probe_tool=dict(receipt["probe_tool"], kind="cli_run")),
+                       dict(probe_tool=dict(receipt["probe_tool"], dispatched=False))):
+            with self.assertRaises(ValueError):
+                export.confirmed_outcome(base, "office_tool", dict(receipt, **change))
 
     def test_gui_needs_strict_a11y(self):
         self.assertIsNone(export.tier(.5, decision(), "none", "returned")[0])
@@ -61,8 +81,8 @@ class Rules(unittest.TestCase):
                 export.tier(score, decision(), "a11y", None)
 
     def test_inclusive_batch0_boundaries(self):
-        self.assertTrue(export.gate(True, 4, 4, 3, 2, 0))
-        for bad in [(0, 0, 0, 2, 0), (4, 3, 3, 2, 0), (4, 4, 2, 2, 0), (4, 4, 4, 1, 0), (4, 4, 4, 2, 1)]:
+        self.assertTrue(export.gate(True, 4, 4, 3, 4, 0))
+        for bad in [(0, 0, 0, 4, 0), (4, 3, 3, 4, 0), (4, 4, 2, 4, 0), (4, 4, 4, 3, 0), (4, 4, 4, 4, 1)]:
             self.assertFalse(export.gate(True, *bad))
 
     def test_stop_before_training(self):
@@ -95,15 +115,76 @@ class Rules(unittest.TestCase):
         self.assertEqual(add("third"), "max_per_cluster")
         self.assertEqual(len(agg.d1), 2)
 
-    def test_cannot_hide_rejected_proposals_behind_successful_landings(self):
+    def pilot(self):
         agg = export.Aggregation([])
-        agg.d1 = [sample("x"), sample("y")]
-        agg.retained = [dict(native_score=0, progress_source="a11y", matched_student_wire=True)] * 2
-        totals = dict(landed=2, bound=2, compiled=2, proposed=4, proposed_compiled=2, terminal=0, retained=2)
+        for i, (op, progress) in enumerate([("office_tool", "visual"), ("click", "visual"),
+                                           ("press", "a11y"), ("office_tool", "none"), ("click", "a11y+visual")]):
+            image = str(i)
+            target = decision(op)
+            outcome = "returned" if op == "office_tool" else None
+            category, reason = export.tier(0, target, progress, outcome)
+            if reason:
+                agg.reject("a", "attempt", i, reason)
+                continue
+            inp = dict(task_id="a", observation=dict(controls="entry\tCalc", image_sha256=image))
+            candidate = SimpleNamespace(snapshot=Snapshot(canonical(inp)), decision=target)
+            self.assertIsNone(agg.accept(sample(image, action=target), candidate, category, progress, 0, True, outcome))
+        totals = dict(landed=5, bound=5, compiled=5, proposed=5, proposed_compiled=5, terminal=0, retained=4,
+                      raw_proposed=5, raw_compiled=5, teacher_burst_truncated_decisions=0,
+                      teacher_execution_failures=0, missing_bound_capture=0, tier1=0, tier2a=2, tier2b=2)
+        return agg, totals
+
+    def test_calc_restored_and_gui_visual_rejected_in_same_zero_scored_episode(self):
+        agg, totals = self.pilot()
+        report = export.summarize(agg, [], {"a": [totals]}, True, ["os"])
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["tier2a_visual_only_retained"], 1)
+        self.assertEqual(report["D1"]["tier2a"]["landed_atoms"]["office_tool"], 2)
+        self.assertEqual(report["D1"]["tier2b"]["landed_atoms"]["gui"], 2)
+        self.assertEqual(report["zero_score_gui_visual_only_written"], 0)
+        self.assertEqual(report["rejections"], {export.VISUAL: 1})
+
+    def test_cannot_hide_rejected_proposals_behind_successful_landings(self):
+        agg, totals = self.pilot()
+        totals.update(proposed=10, raw_proposed=10)
         report = export.summarize(agg, [], {"a": [totals]}, True, ["os"])
         self.assertEqual(report["landed_compilation_rate"], 1.)
         self.assertEqual(report["action_compilation_rate"], .5)
+        self.assertFalse(report["raw_action_compilation_passed"])
+        self.assertTrue(report["template_and_causal_audit_passed"])
         self.assertFalse(report["passed"])
+
+    def test_truncated_and_untruncated_counts_remain_distinct(self):
+        item = dict(proposed=5, compiled=5, raw_proposed=6, raw_compiled=0, teacher_burst_truncated_decisions=1)
+        output = Counter()
+        export.count_proposal(output, item)
+        self.assertEqual(output["raw_proposed"], 6)
+        self.assertEqual(output["proposed_compiled"], 5)
+        for change in [dict(raw_proposed=5), dict(compiled=4), dict(raw_compiled=5), dict(teacher_burst_truncated_decisions=0)]:
+            with self.assertRaises(ValueError):
+                export.count_proposal(output, dict(item, **change))
+        agg, totals = self.pilot()
+        totals.update(output)
+        report = export.summarize(agg, [], {"a": [totals]}, True, ["os"])
+        self.assertEqual(report["action_compilation_rate"], 1.)
+        self.assertEqual(report["untruncated_action_compilation_rate"], 0.)
+        self.assertEqual(report["teacher_burst_truncated_decisions"], 1)
+
+    def test_template_check_independent_of_compilation(self):
+        for change in [dict(image_tokens=2039), dict(total_tokens=8193)]:
+            agg, totals = self.pilot()
+            agg.d1[0].update(change)
+            report = export.summarize(agg, [], {"a": [totals]}, True, ["os"])
+            self.assertFalse(report["passed"])
+            self.assertFalse(report["template_and_causal_audit_passed"])
+            self.assertTrue(report["raw_action_compilation_passed"])
+
+    def test_mixed_release_config_is_rejected_before_any_replay(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "run_config.json").write_text(json.dumps(dict(run_commit=export.RUNTIME, pipeline_commit="old")))
+            with self.assertRaisesRegex(ValueError, "release mismatch"):
+                list(export.registered_attempts(root, {}, True, "new"))
 
     def test_duplicate_receipt_ids(self):
         with self.assertRaises(ValueError):

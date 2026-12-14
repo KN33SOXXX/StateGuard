@@ -1,4 +1,5 @@
 """No VM, GPU, SDK or network. Exercise the actual mixed collector on native-size PNGs."""
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from PIL import Image
 from integrations.structagent.dagger import FusionTeacherBackend
 from scripts.stage7a_native_mas_to_v2_export import FINAL, manifest
 from scripts import stage7b_online as online
+from stateguard.dagger.actions import action_schema
 from stateguard.dagger import collector
 from stateguard.dagger.contracts import Observation, Progress, canonical
 from stateguard.dagger.geometry import boxes_path
@@ -32,7 +34,8 @@ def test_teacher_uses_real_frozen_mixed_validator(frozen_office):
     action = online.compile_teacher(frozen_office, row, ["native wrapper"],
                                     "Action: open_app(app='files')", False, receipt)
     assert action == dict(mode="ACT", actions=[dict(op="open_app", app="files")])
-    assert receipt == dict(proposed=1, compiled=1, reason=None)
+    assert receipt == dict(proposed=1, compiled=1, reason=None, raw_proposed=1,
+                           raw_compiled=1, teacher_burst_truncated_decisions=0)
     with unittest.TestCase().assertRaises(ValueError):
         online.compile_teacher(frozen_office, row, ["native wrapper"],
                                "Action: open_app(app='Terminal')", False, receipt)
@@ -40,7 +43,21 @@ def test_teacher_uses_real_frozen_mixed_validator(frozen_office):
     codes = ["import pyautogui\npyautogui.write('name')", "import pyautogui\npyautogui.press('enter')"]
     submit = online.compile_teacher(frozen_office, row, codes, "", False, receipt)
     assert submit == dict(mode="ACT", actions=BURST[-2:])
-    assert receipt == dict(proposed=2, compiled=2, reason=None)
+    assert receipt == dict(proposed=2, compiled=2, reason=None, raw_proposed=2,
+                           raw_compiled=2, teacher_burst_truncated_decisions=0)
+
+
+def test_real_frozen_overlong_and_disallowed_app(frozen_office):
+    row = dict(TASK, task_id=TASK["id"])
+    receipt = {}
+    codes = [f"pyautogui.click({i}, 7)" for i in range(6)]
+    expected = [dict(op="click", x=i, y=7) for i in range(5)]
+    assert online.compile_teacher(frozen_office, row, codes, "", False, receipt)["actions"] == expected
+    assert receipt["raw_proposed"] == 6 and receipt["teacher_burst_truncated_decisions"] == 1
+    with unittest.TestCase().assertRaises(ValueError):
+        online.compile_teacher(frozen_office, row, ["wrapper"], "Action: open_app(app='os')", False, receipt)
+    assert receipt["compiled"] == receipt["teacher_burst_truncated_decisions"] == 0
+    assert receipt["reason"] == "invalid_tool_signature"
 
 
 def rows(path):
@@ -143,6 +160,66 @@ class OnlineTests(unittest.TestCase):
             self.assertLessEqual(a["decision_dispatched_ns"], b["returned_ns"])
             self.assertNotIn("native_score", canonical(a))
 
+    def compile_gui(self, codes, receipt):
+        from stateguard.probes import stage7av4_protocol as api
+        base = SimpleNamespace(schema=lambda *args: action_schema())
+        with patch.object(api, "binding", return_value=nullcontext((None, set()))):
+            return online.compile_teacher(base, dict(TASK, task_id=TASK["id"]), codes, "", False, receipt)
+
+    def test_oversize_gui_burst_prefix_is_exactly_the_label_execution_and_bound_frames(self):
+        receipt = {}
+        codes = ["import pyautogui\n" + "\n".join(f"pyautogui.click({x}, 1)" for x in range(6))]
+        decision = self.compile_gui(codes, receipt)
+        expected = [dict(op="click", x=x, y=1) for x in range(5)]
+        self.assertEqual(receipt, dict(proposed=5, compiled=5, raw_proposed=6, raw_compiled=0,
+                                       reason=None, teacher_burst_truncated_decisions=1))
+        self.assertEqual(decision, dict(mode="ACT", actions=expected))
+        records, result = self.roll([decision])
+        self.assertEqual(records[0]["teacher_target"]["action"], decision)
+        self.assertEqual(self.desktop.actions, expected)
+        self.assertEqual(result["cost"]["takeover_actions"], 5)
+        self.assertEqual([r["compiled_decision"]["actions"][0]
+                          for r in rows(self.folder / "bound_capture_rows.jsonl")], expected)
+
+    def test_gui_burst_does_not_hide_invalid_suffix_or_native_tool(self):
+        from jsonschema import ValidationError
+        prefix = ["pyautogui.click(42, 133)"] * 5
+        for tail in ("pyautogui.click(1920, 12)", "open_app(app='files')", "WAIT"):
+            receipt = {}
+            with self.assertRaises((ValueError, ValidationError)):
+                self.compile_gui([*prefix, tail], receipt)
+            self.assertEqual(receipt["raw_proposed"], 6)
+            self.assertEqual(receipt["proposed"], 6)
+            self.assertEqual(receipt["compiled"], 0)
+            self.assertEqual(receipt["teacher_burst_truncated_decisions"], 0)
+
+    def test_gui_complete_validation_across_native_list_cap(self):
+        receipt = {}
+        codes = [f"pyautogui.click({x}, 1)" for x in range(17)]
+        self.assertEqual(len(self.compile_gui(codes, receipt)["actions"]), 5)
+        self.assertEqual(receipt["raw_proposed"], 17)
+        self.assertEqual(receipt["teacher_burst_truncated_decisions"], 1)
+
+    def test_teacher_actor_receives_signature_table_and_student_remains_frozen(self):
+        from stateguard.probes import stage7a_protocol as v2, stage7av4_protocol as api
+        def native(**kwargs):
+            return kwargs
+        actor = SimpleNamespace(_call_decomposer=native)
+        earlier = api.system_prompt("", set(v2._SIGNATURES))
+        with online.teacher_actor_prompt(actor):
+            result = actor._call_decomposer(system_prompt="original", model="test")
+            self.assertEqual(result["model"], "test")
+            prompt = result["system_prompt"]
+            self.assertTrue(prompt.startswith("original\n\n"))
+            self.assertIn("at most 5 pure GUI", prompt)
+            self.assertIn("exactly 1 non-GUI", prompt)
+            self.assertIn(", ".join(api.APPS), prompt)
+            self.assertIn("Never use os or terminal", prompt)
+            table, = [line for line in prompt.splitlines() if "tool signatures" in line]
+            self.assertTrue(all(signature in table for signature in v2._SIGNATURES.values()))
+            self.assertEqual(earlier, api.system_prompt("", set(v2._SIGNATURES)))
+        self.assertIs(actor._call_decomposer, native)
+
     def test_refuse_an_over_budget_burst_before_first_dispatch(self):
         records, result = self.roll([ACT], env_limit=3)
         self.assertEqual(self.desktop.actions, [CLICK])
@@ -160,7 +237,8 @@ class OnlineTests(unittest.TestCase):
         row = dict(TASK, task_id=TASK["id"])
         receipt = {}
         self.assertEqual(online.compile_teacher(None, row, ["WAIT"], "", True, receipt), DONE)
-        self.assertEqual(receipt, dict(proposed=0, compiled=0, reason="terminal"))
+        self.assertEqual(receipt, dict(proposed=0, compiled=0, reason="terminal", raw_proposed=0,
+                                       raw_compiled=0, teacher_burst_truncated_decisions=0))
         with self.assertRaises(ValueError):
             online.compile_teacher(None, dict(row, split="test"), ["DONE"], "", True, {})
         with self.assertRaises(ValueError):

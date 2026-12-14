@@ -7,6 +7,7 @@ for evaluation. No model clients or desktop instances are created here.
 """
 from __future__ import annotations
 
+import ast
 from contextlib import contextmanager
 from hashlib import sha256
 import inspect
@@ -81,29 +82,91 @@ def specialize(fn, substitutions, **bindings):
     return scope[fn.__name__]
 
 
+def actor_guidance():
+    """Keep the native actor's wire format. Bind the allowed names to the frozen policy."""
+    from stateguard.probes.stage7a_protocol import _SIGNATURES
+    from stateguard.probes.stage7av4_protocol import APPS
+
+    return (
+        "For this decision return at most 5 pure GUI atoms or exactly 1 non-GUI tool call. "
+        "Never mix tools with GUI actions. Count every key, wait and pointer operation. "
+        "Observe the next screen before continuing a longer sequence.\n"
+        "B-Struct-v2 tool signatures (? optional): " + " | ".join(_SIGNATURES.values()) + "\n"
+        "Use only tools enabled for this task. Keep the actor JSON format with named fields. "
+        "For office_tool use the listed native calc_*, writer_* or impress_* action with flat fields. "
+        "For open_app choose app from [" + ", ".join(APPS) + "] only. "
+        "For a folder use files and optional file_path. Never use os or terminal as app IDs. "
+        "Use visible GUI controls for system settings. Omit unused optional parameters."
+    )
+
+
+@contextmanager
+def teacher_actor_prompt(actor):
+    """Apply to the snapshot teacher's actor only, including its retry path."""
+    original = actor._call_decomposer
+    guidance = actor_guidance()
+
+    def constrained(*args, **kwargs):
+        prompt = kwargs.get("system_prompt")
+        check(isinstance(prompt, str), "Expected named teacher actor system prompt")
+        return original(*args, **dict(kwargs, system_prompt=prompt + "\n\n" + guidance))
+
+    with patch.object(actor, "_call_decomposer", constrained):
+        yield
+
+
+def gui_batches(codes, receipt):
+    """Validate every literal GUI statement, even beyond the native parser's per-list cap."""
+    from stateguard.dagger.actions import from_mas_actions
+
+    check(codes, "Missing native GUI action")
+    nodes = [node for code in codes for node in ast.parse(code).body]
+    n = sum(not isinstance(node, ast.Import) for node in nodes)
+    check(n > 0, "No GUI operations")
+    receipt.update(proposed=n, raw_proposed=n)
+    if n <= LIMITS["max_actions_per_burst"]:
+        return [from_mas_actions(codes)]
+    # Split on literal statements, not code strings. One native command can
+    # produce several GUI atoms. Nothing here executes a teacher program.
+    batches, chunk, count = [], [], 0
+    for node in nodes:
+        if not isinstance(node, ast.Import):
+            if count == LIMITS["max_actions_per_burst"]:
+                batches.append(from_mas_actions(chunk))
+                chunk, count = [], 0
+            count += 1
+        chunk.append(ast.unparse(node))
+    batches.append(from_mas_actions(chunk))
+    return batches
+
+
 def compile_teacher(base, row, codes, response, done, receipt):
     """Read literal teacher actions. Only the frozen student executor compiles guest programs."""
     from scripts.stage7a_native_mas_to_v2_export import recorded_tool
     from stateguard.dagger.actions import from_mas_actions
+    from stateguard.probes.stage6b_protocol import GUI
     from stateguard.probes import stage7av4_protocol as api
     from stateguard.probes import stage6b_adapter as paired
 
     training_task(row)
+    receipt.update(proposed=0, compiled=0, raw_proposed=0, raw_compiled=0,
+                   teacher_burst_truncated_decisions=0)
     if done or codes == ["DONE"]:
-        receipt.update(proposed=0, compiled=0, reason="terminal")
+        receipt.update(reason="terminal")
         return dict(mode="FINISH", actions=[])
     if codes in (["WAIT"], ["FAIL"]):
-        receipt.update(proposed=0, compiled=0, reason="native_control")
+        receipt.update(reason="native_control")
         return from_mas_actions(codes)
-    receipt.update(proposed=len(codes or []), compiled=0, reason="unrepresentable_teacher_action")
+    receipt.update(proposed=len(codes or []), raw_proposed=len(codes or []), reason="unrepresentable_teacher_action")
     tool = recorded_tool(response)
     if tool is not None:
         check(len(codes) == 1 and codes[0] not in ("WAIT", "FAIL", "DONE", "IMPOSSIBLE"),
               "Mixed or missing native tool dispatch")
-        decision = dict(mode="ACT", actions=[tool])
+        batches = [dict(mode="ACT", actions=[tool])]
     else:
-        decision = from_mas_actions(codes)
-    receipt["proposed"] = len(decision["actions"])
+        batches = gui_batches(codes, receipt)
+        check(all(b["mode"] == "ACT" and b["actions"] and all(a["op"] in GUI for a in b["actions"])
+                  for b in batches), "Only pure GUI bursts may be shortened")
     tid, domain = row["task_id"], row["domain"]
     with api.binding(base, domain, tid) as (_, offered):
         schema = paired.schemas(base.schema, "B", domain, offered)
@@ -112,16 +175,29 @@ def compile_teacher(base, row, codes, response, done, receipt):
             return (*paired.classify(base, "B", value, schema, domain, tid),
                     paired.proposed_tools(dict(proposed_tools=[]), text, schema))
 
-        content = json.dumps(dict(thought="Perform the selected action.", **decision), allow_nan=False)
-        accepted, diagnostic = api.classify_choice(dict(message=dict(content=content), finish_reason="stop"), validate)
-        if not diagnostic["valid_schema"]:
-            receipt["reason"] = diagnostic["reason"]
-            raise ValueError("Rejected teacher action: " + diagnostic["reason"])
-        target = json.loads(accepted)
-        check(target["mode"] == "ACT" and 1 <= len(target["actions"]) == receipt["proposed"] <= 5,
-              "Never truncate a teacher burst")
-        receipt.update(compiled=receipt["proposed"], reason=None)
-        return dict(mode="ACT", actions=target["actions"])
+        checked = []
+        for decision in batches:
+            content = json.dumps(dict(thought="Perform the selected action.", **decision), allow_nan=False)
+            accepted, diagnostic = api.classify_choice(dict(message=dict(content=content), finish_reason="stop"), validate)
+            if not diagnostic["valid_schema"]:
+                receipt["reason"] = diagnostic["reason"]
+                raise ValueError("Rejected teacher action: " + diagnostic["reason"])
+            target = json.loads(accepted)
+            check(target["mode"] == "ACT" and 1 <= len(target["actions"]) == len(decision["actions"]) <= 5,
+                  "Teacher action count changed during validation")
+            checked.extend(target["actions"])
+        check(len(checked) == receipt["raw_proposed"], "Lost native operations")
+        limit = LIMITS["max_actions_per_burst"]
+        truncated = len(checked) > limit
+        if truncated:
+            check(tool is None and all(a["op"] in GUI for a in checked), "Cannot truncate tool calls")
+        # An overlong proposal would have failed the unmodified V2 validator
+        # as a whole. Only the selected prefix becomes a takeover label.
+        actions = checked[:limit]
+        receipt.update(proposed=len(actions), compiled=len(actions), reason=None,
+                       raw_compiled=0 if truncated else len(checked),
+                       teacher_burst_truncated_decisions=int(truncated))
+        return dict(mode="ACT", actions=actions)
 
 
 def teacher_label(fn, base):
@@ -151,10 +227,12 @@ def mixed_policy(StructAgent, *, rejection_sink=None, keyboard_sink=None, source
     from stage4_collect_guard import LAST_TEACHER_HTTP
 
     if source_sink:
-        source_sink(dict(source_evidence(actor, compiler), gui_only=False, extract_info=False))
+        source_sink(dict(source_evidence(actor, compiler), gui_only=False, extract_info=False,
+                         teacher_actor_guidance_sha256=sha256(actor_guidance().encode()).hexdigest()))
     allowed = actor._ALLOWED_ACTIONS - {"extract_info"}
     with (patch.object(StructAgent, "_activate_app_for_domain", lambda self, env, domain: None),
           patch.object(actor, "_ALLOWED_ACTIONS", allowed),
+          teacher_actor_prompt(actor),
           gui_keyboard_overlay(actor, compiler, receipt_sink=keyboard_sink, get_call_id=LAST_TEACHER_HTTP.get)):
         original = StructAgent._pa_parse_actor_response
 

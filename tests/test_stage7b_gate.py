@@ -33,15 +33,62 @@ def test_meter_across_retries():
             budgets([[1]], logical, physical, dispatched)
 
 
+def pilot():
+    return dict(binding_rate=1, action_compilation_rate=.75, D1=dict(count=4),
+                totals=dict(raw_proposed=10, raw_compiled=1, proposed=8, proposed_compiled=6,
+                            landed=6, bound=6),
+                teacher_burst_truncated_decisions=1, untruncated_action_compilation_rate=.1,
+                zero_score_gui_visual_only_written=0, template_and_causal_audit_passed=True,
+                replayed_samples=4, validated_templates=4,
+                verified_token_ranges=dict(min_image_tokens=2040, max_image_tokens=2040,
+                                           min_total_tokens=4050, max_total_tokens=8192),
+                supervision_audit=dict(accepted_samples=4, image_truncations=0, prompt_mask_anomalies=0,
+                                       private_fields_in_accepted_rows=0, heldout_tasks=0),
+                passed=True)
+
+
 def test_live_thresholds():
-    data = dict(binding_rate=1, action_compilation_rate=.75, D1=dict(count=2),
-                zero_score_visual_only_written=0, passed=True)
+    data = pilot()
     scores = [1, 0, 0, None]
-    assert live_gate(data, scores, 1800, 220)["passed"]
-    for update in (dict(binding_rate=.999), dict(action_compilation_rate=.749), dict(D1=dict(count=1)),
-                   dict(zero_score_visual_only_written=1), dict(passed=False)):
+    result = live_gate(data, scores, 1800, 220)
+    assert result["passed"] and result["overall_gate_passed"]
+    assert result["teacher_burst_truncated_decisions"] == 1
+    assert result["untruncated_action_compilation_rate"] == .1
+    for update in (dict(binding_rate=.999), dict(D1=dict(count=3)),
+                   dict(zero_score_gui_visual_only_written=1), dict(passed=False)):
         assert not live_gate(dict(data, **update), scores, 1, 10)["passed"]
     for timing in (1801, None, float("nan")):
         assert not live_gate(data, scores, timing, 0)["passed"]
     assert not live_gate(data, scores, 50, 221)["passed"]
     assert not live_gate(data, [0, 0, None, None], 50, 0)["passed"]
+
+
+def test_compilation_failure_does_not_change_replay():
+    data = pilot()
+    data["totals"].update(proposed_compiled=5, landed=5, bound=5)
+    data.update(action_compilation_rate=5/8, passed=False)
+    result = live_gate(data, [1, 1, 0, 0], 1300, 68)
+    assert result["template_and_causal_audit_passed"]
+    assert not result["raw_action_compilation_passed"] and not result["overall_gate_passed"]
+
+
+@pytest.mark.parametrize("section,key,value", [
+    ("supervision_audit", "prompt_mask_anomalies", 1), ("supervision_audit", "heldout_tasks", 1),
+    ("verified_token_ranges", "max_image_tokens", 2041), ("verified_token_ranges", "min_image_tokens", 2039),
+    ("verified_token_ranges", "max_total_tokens", 8193), (None, "validated_templates", 3),
+    (None, "replayed_samples", 3), (None, "template_and_causal_audit_passed", False)])
+def test_replay_failure_does_not_change_compilation(section, key, value):
+    data = pilot()
+    (data[section] if section else data)[key] = value
+    result = live_gate(data, [0]*4, 1200, 42)
+    assert not result["template_and_causal_audit_passed"] and result["raw_action_compilation_passed"]
+    assert not result["overall_gate_passed"]
+
+
+def test_three_clean_samples_are_not_enough():
+    data = pilot()
+    data["D1"]["count"] = data["supervision_audit"]["accepted_samples"] = 3
+    data.update(validated_templates=3, replayed_samples=3, passed=False)
+    result = live_gate(data, [0]*4, 1200, 42)
+    assert result["template_and_causal_audit_passed"] and result["raw_action_compilation_passed"]
+    assert not result["overall_gate_passed"]

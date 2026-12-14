@@ -1,4 +1,4 @@
-"""Offline 7B teacher-only replay, hard visual-noise veto, and Protocol V2 aggregation."""
+"""Offline 7B-v2 teacher replay, tool receipts, GUI noise filtering and anchor aggregation."""
 from __future__ import annotations
 
 import argparse
@@ -59,13 +59,11 @@ def key(row):
 
 
 def tier(score, decision, source, outcome, *, recovery_wait=False):
-    """The visual-only veto takes precedence even over a successful tool receipt."""
+    """Tier 2(a) admits confirmed tools. The visual-only veto applies exclusively to GUI."""
     require(score is None or type(score) in (float, int) and 0 <= score <= 1, "Invalid score")
     require(source in ("none", "visual", "a11y", "a11y+visual"), "Unknown progress source")
     if score is None:
         return None, "unscored_excluded"
-    if score < 1 and source == "visual":
-        return None, VISUAL
     if recovery_wait:
         return None, "recovery_wait_excluded"
     if decision == FINISH:
@@ -76,6 +74,8 @@ def tier(score, decision, source, outcome, *, recovery_wait=False):
         return 1, None
     if decision["actions"][0]["op"] in TOOLS:
         return (2, None) if outcome == "returned" else (None, "tool_success_not_confirmed")
+    if source == "visual":
+        return None, VISUAL
     if "a11y" in source.split("+"):
         return 2, None
     return None, "no_strict_a11y_progress"
@@ -83,7 +83,7 @@ def tier(score, decision, source, outcome, *, recovery_wait=False):
 
 def gate(batch0, landed, bound, compiled, count, visual_leaks):
     require(0 <= bound <= landed and 0 <= compiled <= landed, "Invalid action coverage counts")
-    if visual_leaks or count < (2 if batch0 else 40):
+    if visual_leaks or count < (4 if batch0 else 40):
         return False
     return not batch0 or (landed > 0 and landed == bound and 4 * compiled >= 3 * landed)
 
@@ -100,8 +100,25 @@ def distribution(rows, domains):
                 landed_atoms={k: tools[k] for k in ("gui", *TOOLS)}, domains=dict(counts))
 
 
-def registered_attempts(root, train, batch0):
-    plans = read(root / "run_config.json")["batches"]
+def pipeline_revision(root):
+    """Bind this writer, the training plan and the green dual-environment receipt."""
+    release = root / "release"
+    require(Path(__file__).resolve() == release / "scripts/stage7b_export.py", "Wrong writer checkout")
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(release), *args], text=True).strip()
+    head = git("rev-parse", "HEAD")
+    regression = read(root / "regression_7b.json")
+    require(regression["passed"] is True and regression["run_commit"] == head
+            and regression["source_tree"] == git("rev-parse", "HEAD^{tree}")
+            and not git("status", "--porcelain"), "Published release and regression differ")
+    return head
+
+
+def registered_attempts(root, train, batch0, pipeline_commit):
+    config = read(root / "run_config.json")
+    require(config["pipeline_commit"] == pipeline_commit and config["run_commit"] == RUNTIME,
+            "Collection release mismatch")
+    plans = config["batches"]
     require([len(p) for p in plans] == [4] + [10] * 5 and set(sum(plans, [])) == set(train),
             "Unregistered DAgger task split")
     folder = root / "attempts"
@@ -123,14 +140,18 @@ def registered_attempts(root, train, batch0):
                 a = read(path)
                 seen[tid + "/" + p.name] = sha(path)
                 require(a["task_id"] == tid and a["domain"] == train[tid]["domain"]
-                        and a["run_commit"] == RUNTIME and a["attempt_id"] == p.name, "Attempt identity changed")
+                        and a["run_commit"] == RUNTIME and a["pipeline_commit"] == pipeline_commit
+                        and a["attempt_id"] == p.name, "Attempt identity changed")
                 score = a["native_score"]
                 result = p / "result.txt"
                 if score is None:
                     require(a["status"] == "unscored" and not result.exists(), "Ambiguous unscored attempt")
                 else:
+                    native = p / ("rollout_" + p.name) / "result.json"
                     require(type(score) in (float, int) and 0 <= score <= 1 and a["status"] == "scored"
-                            and float(result.read_text().strip()) == score, "Native result mismatch")
+                            and float(result.read_text().strip()) == score and native.resolve() == native
+                            and sha(native) == a["native_result_sha256"] and read(native)["native_score"] == score,
+                            "Native result mismatch")
                 entries.append((p, a))
             entries.sort(key=lambda e: e[1]["attempt_number"])
             require([e[1]["attempt_number"] for e in entries] in ([1], [1, 2])
@@ -250,9 +271,13 @@ class Aggregation:
     def reject(self, tid, aid, event, reason, source="D1", **details):
         self.rejected.append(dict(task_id=tid, attempt_id=aid, event=event, reason=reason, source=source, **details))
 
-    def accept(self, row, candidate, category, progress, score, matched_wire):
+    def accept(self, row, candidate, category, progress, score, matched_wire, outcome=None):
         from stateguard.dagger.data import cluster_key
 
+        decision = candidate.decision
+        op = "FINISH" if decision == FINISH else decision["actions"][0]["op"]
+        require(tier(score, decision, progress, outcome) == (category, None), "Ineligible supervision")
+        kind = "1" if category == 1 else ("2a" if op in TOOLS else "2b")
         k = key(row)
         if k in self.seen:
             return "duplicate_task_image_action"
@@ -264,10 +289,43 @@ class Aggregation:
         self.d1.append(row)
         self.tiers[category].append(row)
         self.retained.append(dict(task_id=row["task_id"], attempt_id=row["attempt_id"], event=row["event"],
-                                  tier=category, progress_source=progress, native_score=score,
+                                  tier=category, tier_name=kind, op=op, tool_outcome=outcome,
+                                  progress_source=progress, native_score=score,
                                   matched_student_wire=matched_wire, canonical_action_sha256=k[2],
                                   pre_image_sha256=k[1], labels_sha256=row["labels_sha256"]))
         return None
+
+
+def count_proposal(output, compilation):
+    """Keep the numerator and denominator of both proposal counts, including refusals."""
+    n, passed = compilation["proposed"], compilation["compiled"]
+    original, raw_passed = compilation["raw_proposed"], compilation["raw_compiled"]
+    cut = compilation["teacher_burst_truncated_decisions"]
+    require(all(type(v) is int for v in (n, passed, original, raw_passed, cut))
+            and 0 <= passed <= n and 0 <= raw_passed <= original
+            and ((cut == 0 and (n, passed) == (original, raw_passed))
+                 or (cut == 1 and original > 5 and raw_passed == 0 and n == passed == 5)),
+            "Invalid teacher compiler receipt")
+    output["proposed"] += n
+    output["proposed_compiled"] += passed
+    output["raw_proposed"] += original
+    output["raw_compiled"] += raw_passed
+    output["teacher_burst_truncated_decisions"] += cut
+    if n != passed:
+        output["compile_failures"][compilation.get("reason") or "unclassified"] += n - passed
+
+
+def confirmed_outcome(base, op, receipt):
+    """Verify the backend success marker with the same frozen parser used at dispatch."""
+    meta = receipt.get("probe_tool") or {}
+    if op not in TOOLS:
+        require(not meta, "Unexpected tool receipt on GUI action")
+        return None
+    require(meta.get("kind") == op and meta.get("dispatched") is True
+            and meta.get("outcome") == receipt.get("status") == "returned"
+            and base.result_info(op, receipt.get("tool_receipt"))[0] == "returned",
+            "Tool receipt differs from successful backend execution")
+    return "returned"
 
 
 def replay_episode(root, task, folder, info, export, renderer, aggregate):
@@ -279,7 +337,10 @@ def replay_episode(root, task, folder, info, export, renderer, aggregate):
 
     tid, aid, score = task["id"], info["attempt_id"], info["native_score"]
     output = dict(native_score=score, landed=0, bound=0, compiled=0, terminal=0, retained=0,
-                  proposed=0, proposed_compiled=0, compile_failures=Counter())
+                  proposed=0, proposed_compiled=0, raw_proposed=0, raw_compiled=0,
+                  teacher_burst_truncated_decisions=0, compile_failures=Counter(),
+                  teacher_execution_failures=0, missing_bound_capture=0,
+                  tier1=0, tier2a=0, tier2b=0)
     ep = folder / ("rollout_" + aid) / "episode"
     if info.get("episode_dir"):
         require(ep == root / info["episode_dir"], "Unexpected rollout location")
@@ -312,8 +373,9 @@ def replay_episode(root, task, folder, info, export, renderer, aggregate):
         row = rows.get(event)
         covered.add(event)
         if not row or event not in prep:
-            reject(event, VISUAL if score is not None and score < 1 and progress == "visual"
-                   else "missing_bound_capture", binding_missing=True)
+            output["missing_bound_capture"] += 1
+            excluded = tier(score, expected, progress, outcome)[1]
+            reject(event, VISUAL if excluded == VISUAL else "missing_bound_capture", binding_missing=True)
             return
         snap = verify_capture(row, prep[event], event, decision_record, expected, before, history, task,
                               ep.parent.name, last_clock, base, export)
@@ -343,11 +405,12 @@ def replay_episode(root, task, folder, info, export, renderer, aggregate):
             reject(event, "over_8192_excluded", tier=category)
             return
         export.check_supervision(candidate, rendered)
-        reason = aggregate.accept(rendered, candidate, category, progress, score, check_wire)
+        reason = aggregate.accept(rendered, candidate, category, progress, score, check_wire, outcome)
         if reason:
             reject(event, reason, tier=category)
         else:
             output["retained"] += 1
+            output["tier" + aggregate.retained[-1]["tier_name"]] += 1
 
     for step, rec in enumerate(records):
         call, did = step + 1, rec["decision_id"]
@@ -364,14 +427,14 @@ def replay_episode(root, task, folder, info, export, renderer, aggregate):
         label = rec["teacher_target"] or {}
         compilation = label.get("query_cost", {}).get("action_compilation")
         if compilation:
-            n, passed = compilation["proposed"], compilation["compiled"]
-            require(type(n) == type(passed) == int and 0 <= passed <= n, "Invalid teacher compiler receipt")
-            output["proposed"] += n
-            output["proposed_compiled"] += passed
-            if n != passed:
-                output["compile_failures"][compilation.get("reason") or "unclassified"] += n - passed
+            count_proposal(output, compilation)
         target = label.get("action") or {}
         if target:
+            if target["mode"] == "ACT":
+                require(compilation and 0 < len(target["actions"]) == compilation["compiled"] <= 5
+                        and (not compilation["teacher_burst_truncated_decisions"]
+                             or all(a["op"] not in TOOLS for a in target["actions"])),
+                        "Teacher target differs from its bounded compilation")
             require(rec["teacher_query"]["queried"] and label["snapshot_id"] == snap.id
                     and label["alignment"] == "supported_by_student_input"
                     and label["status"] == "expert_labeled" and not label["uses_additional_observation"]
@@ -413,9 +476,10 @@ def replay_episode(root, task, folder, info, export, renderer, aggregate):
                             and evidence["progress_observed"] == tr["progress_observed"],
                             "Replayed AT-SPI/pixel evidence differs")
                     require(event not in rows or rows[event]["operation_index"] == j, "Wrong burst index")
-                    outcome = (receipt.get("probe_tool") or {}).get("outcome")
+                    outcome = confirmed_outcome(base, op["op"], receipt)
                     record_sample(event, action, before, rec, tr["progress_source"], outcome)
             elif teacher:
+                output["teacher_execution_failures"] += 1
                 covered.add(event)
                 reject(event, "teacher_execution_not_confirmed")
             if after:
@@ -431,7 +495,8 @@ def replay_episode(root, task, folder, info, export, renderer, aggregate):
             replayed = feedback.record(call, snap, diagnostic)
             require(replayed["rejected_streak"] == evidence["rejected_streak"]
                     and replayed["reason_code"] == evidence["reason_code"], "Rejection history mismatch")
-    require(set(rows) <= covered, "Unmatched executed teacher capture")
+    require(set(rows) <= covered and set(prep) <= covered and set(dispatch) == covered - {"FINISH"},
+            "Unmatched teacher dispatch or execution")
     return output
 
 
@@ -458,37 +523,56 @@ def summarize(aggregate, anchors, tasks, batch0, domains):
     a = aggregate
     details = [r for attempts in tasks.values() for r in attempts]
     totals = {k: sum(d[k] for d in details) for k in
-              ("landed", "bound", "compiled", "proposed", "proposed_compiled", "terminal", "retained")}
+              ("landed", "bound", "compiled", "proposed", "proposed_compiled", "terminal", "retained",
+               "raw_proposed", "raw_compiled", "teacher_burst_truncated_decisions",
+               "teacher_execution_failures", "missing_bound_capture", "tier1", "tier2a", "tier2b")}
     n, bound, compiled = totals["landed"], totals["bound"], totals["compiled"]
-    proposed, original = totals["proposed"], totals["proposed_compiled"]
+    proposed, compiled_proposals = totals["proposed"], totals["proposed_compiled"]
+    raw_n, raw_compiled = totals["raw_proposed"], totals["raw_compiled"]
     merged = a.d0 + a.d1
-    leaks = sum(x["native_score"] < 1 and x["progress_source"] == "visual" for x in a.retained)
+    leaks = sum(x["native_score"] < 1 and x["progress_source"] == "visual" and x["op"] not in TOOLS
+                for x in a.retained)
+    tiers = {k: [row for row, proof in zip(a.d1, a.retained) if proof["tier_name"] == k]
+             for k in ("1", "2a", "2b")}
     require(len(a.d1) == totals["retained"] == len(a.retained)
+            and len(a.d1) == sum(map(len, tiers.values()))
+            and all(len(group) == totals["tier" + k] for k, group in tiers.items())
             and len(merged) == len({key(x) for x in merged}), "Unaccounted or duplicated exported row")
-    passed = gate(batch0, n, bound, compiled, len(a.d1), leaks)
-    if batch0:
-        passed = passed and proposed > 0 and 4 * original >= 3 * proposed
     checked = a.d1 if batch0 else merged
+    # All checked rows reached this point via public causal replay, template equality,
+    # frozen protocol validation and check_supervision. Empty probes have no evidence.
+    template_ok = bool(checked) and all(row["image_tokens"] == 2040 and 0 < row["total_tokens"] <= 8192
+                                        for row in checked)
+    proposal_ok = proposed > 0 and 4 * compiled_proposals >= 3 * proposed
+    passed = (gate(batch0, n, bound, compiled, len(a.d1), leaks) and template_ok
+              and (not batch0 or proposal_ok))
     report = distribution(checked, domains)
     tokens = {prefix + "_" + field: fn((r[field] for r in checked), default=None)
               for prefix, fn in (("min", min), ("max", max)) for field in ("image_tokens", "total_tokens")}
     rejections = Counter(r["reason"] for r in a.rejected)
-    return dict(stage="7B", run_commit=RUNTIME, batch0=batch0, passed=passed,
+    return dict(stage="7B-v2", run_commit=RUNTIME, batch0=batch0, passed=passed,
+                template_and_causal_audit_passed=template_ok, raw_action_compilation_passed=proposal_ok,
                 status="passed" if passed else "stopped", tasks=tasks, totals=totals,
                 binding_rate=bound/n if n else None,
                 landed_compilation_rate=compiled/n if n else None,
-                action_compilation_rate=original/proposed if proposed else None,
+                action_compilation_rate=compiled_proposals/proposed if proposed else None,
+                untruncated_action_compilation_rate=raw_compiled/raw_n if raw_n else None,
+                teacher_burst_truncated_decisions=totals["teacher_burst_truncated_decisions"],
                 D0_in=distribution(anchors, domains), D0=distribution(a.d0, domains),
                 D1=dict(**distribution(a.d1, domains),
-                        tier1=distribution(a.tiers[1], domains), tier2=distribution(a.tiers[2], domains)),
+                        tier1=distribution(tiers["1"], domains), tier2=distribution(a.tiers[2], domains),
+                        tier2a=distribution(tiers["2a"], domains), tier2b=distribution(tiers["2b"], domains)),
                 merged_count=len(merged), anchor_sha256=ANCHORS, max_per_cluster=2,
                 verified_token_ranges=tokens, verified_student_requests=sum(x["matched_student_wire"] for x in a.retained),
-                zero_score_visual_only_written=leaks, zero_score_visual_only_excluded=rejections[VISUAL],
+                zero_score_gui_visual_only_written=leaks, zero_score_visual_only_written=leaks,
+                zero_score_visual_only_excluded=rejections[VISUAL],
+                tier2a_visual_only_retained=sum(x["tier_name"] == "2a" and x["progress_source"] == "visual"
+                                               for x in a.retained),
                 over_8192_exclusions=rejections["over_8192_excluded"], rejections=dict(rejections),
                 replayed_samples=len(checked), validated_templates=len(checked),
                 full_anchor_replays=0 if batch0 else len(anchors),
                 supervision_audit=dict(accepted_samples=len(checked), image_truncations=0, prompt_mask_anomalies=0,
-                                       private_fields_in_accepted_rows=0, heldout_tasks=0),
+                                       private_fields_in_accepted_rows=0, heldout_tasks=0, gimp=0),
                 training_samples_written=0, train_sha256=None, model_http_calls=0, **report)
 
 
@@ -530,9 +614,10 @@ def main(argv=None):
     sys.addaudithook(offline)
     import stage7av5_export as v5
 
-    root = Path(os.environ["R7B_ROOT"])
-    require(root == v5.PAPER / "stage7b_protocol_v2_dagger" and root.resolve() == root,
-            "Unexpected 7B output directory")
+    root = Path(os.environ["R7BV2_ROOT"])
+    require(root == v5.PAPER / "stage7b_v2_protocol_v2_dagger" and root.resolve() == root,
+            "Unexpected 7B-v2 output directory")
+    pipeline_commit = pipeline_revision(root)
     runtime = root / "code"
     head = subprocess.check_output(["git", "-C", str(runtime), "rev-parse", "HEAD"], text=True).strip()
     require(head == RUNTIME and not subprocess.check_output(["git", "-C", str(runtime), "status", "--porcelain"]),
@@ -554,7 +639,7 @@ def main(argv=None):
         from scripts.stage7av2_action_audit import load_base
 
         train = export.old.manifest("train")
-        require(not train.keys() & export.old.manifest("test").keys()
+        require(not train.keys() & export.old.manifest("test").keys() and "gimp" not in export.DOMAIN_SET
                 and {x["domain"] for x in train.values()} == set(export.DOMAIN_SET)
                 and all(row["task_id"] in train for row in anchors), "Invalid training split")
         renderer = export.Renderer(load_base(), protocol=protocol)
@@ -562,10 +647,12 @@ def main(argv=None):
             replay_anchors(v5, export, train, renderer, anchors)
         collection = root / "collection_54"
         tasks = {}
-        for task, folder, info in registered_attempts(collection, train, args.batch0):
+        for task, folder, info in registered_attempts(collection, train, args.batch0, pipeline_commit):
             result = replay_episode(collection, task, folder, info, export, renderer, aggregate)
             tasks.setdefault(task["id"], []).append(result)
         report = summarize(aggregate, anchors, tasks, args.batch0, export.DOMAIN_SET)
+        require(pipeline_revision(root) == pipeline_commit, "Release changed during export")
+        report["pipeline_commit"] = pipeline_commit
         destination = root / ("batch0_export" if args.batch0 else "dataset_dagger_s1_v2")
         save(destination, aggregate, report)
         print(json.dumps(report, allow_nan=False))
