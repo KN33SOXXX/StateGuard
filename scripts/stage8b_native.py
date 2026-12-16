@@ -1,4 +1,4 @@
-"""8B track A. Resume only the new 35 training tasks after track B and GPU release."""
+"""Track A after GPU release. In 8B-v2 only the five new Multi-Apps tasks are eligible."""
 import argparse
 from collections import Counter
 from contextlib import ExitStack
@@ -20,11 +20,17 @@ WORKER = Path(__file__).resolve()
 CODE = WORKER.parents[1]
 STAGE = CODE.parent
 PAPER = STAGE.parent
-RUN = STAGE / "native_mas_train_35"
-EXT = STAGE / "manifests/train_ext_35.json"
+V2 = STAGE.name == "stage8b_v2_stagnation_oec"
+LABEL = "8B-v2" if V2 else "8B"
+ROOT_ENV = "R8BV2_ROOT" if V2 else "R8B_ROOT"
+RUN = STAGE / ("native_mas_train_5" if V2 else "native_mas_train_35")
+EXT = STAGE / ("manifests/native_5.json" if V2 else "manifests/train_ext_35.json")
+ASSET_ROOT = (PAPER / "stage8b_stagnation_oec" if V2 else STAGE) / "static_files"
 OEC = STAGE / "collection_oec"
 GUI = Path(sys.executable)
-CAP = 2600
+CAP = 2600  # Original 8B receipts.
+V2_CAP = 1800
+RUN_CAP = V2_CAP if V2 else CAP
 PROTOCOL = "c4449436c9dc99a17110d72769f4215bef75bf59"
 
 
@@ -112,10 +118,23 @@ def attempt_index(root, registered, head):
     return per
 
 
+def shared_debit(config, reservations):
+    """Interpret the budget of a receipt by its stage, independent of checkout location."""
+    cap = V2_CAP if config.get("stage") == "8B-v2" else CAP
+    remaining = config["teacher_http_limit"]
+    require(0 <= reservations <= remaining <= cap and
+            config.get("combined_teacher_http_limit", cap) == cap and
+            config.get("oec_teacher_reserved", cap-remaining) == cap-remaining, "Invalid shared allowance")
+    return cap - remaining + reservations
+
+
 def account(root):
     from native_http_meter import summarize_native_http
     entries=lines(root/"teacher_reservations.jsonl")
-    maximum = read(root/"run_config.json")["teacher_http_limit"]
+    config = read(root/"run_config.json")
+    if root == RUN:
+        require(config["stage"] == LABEL, "Unexpected native queue stage")
+    maximum = config["teacher_http_limit"]
     require(len(entries)<=maximum and [r["ticket"] for r in entries]==list(range(1,len(entries)+1)),
             "Invalid cumulative teacher allowance")
     by_call={r["call_id"]:r for r in entries}
@@ -143,7 +162,7 @@ def account(root):
             charged.add(call)
     counts=summarize_native_http(http_paths)
     require(counts["8112"]["http_calls"]==len(charged),"Teacher usage accounting differs")
-    return dict(endpoints=counts,teacher_limit=maximum,combined_teacher_reserved=CAP-maximum+len(entries),
+    return dict(endpoints=counts,teacher_limit=maximum,combined_teacher_reserved=shared_debit(config, len(entries)),
                 teacher_reserved=len(entries),teacher_dispatched=len(charged),
                 reservations_without_dispatch=len(entries)-len(charged))
 
@@ -231,7 +250,7 @@ def start_or_recover_wave(plan, path, cfg, registered, client, queue_lock):
                                                  pass_fds=(queue_lock.fileno(),)))
             end=time.monotonic()+1200+120+160
             while any(p.poll() is None for p in children):
-                if any(p.poll() not in (0,None) for p in children):
+                if not V2 and any(p.poll() not in (0,None) for p in children):
                     raise RuntimeError("Native worker stopped; inspect its boundary receipt")
                 if time.monotonic()>=end:
                     watchdog=True
@@ -264,7 +283,7 @@ def track_b_debit(summary, ledger, expected_ids, head):
     require(summary["passed"] is True and summary["completed"] == len(expected_ids) == 25
             and summary["pipeline_commit"] == head and set(summary["per_task"]) == set(expected_ids)
             and all(summary["per_task"].values()), "OEC collection incomplete")
-    require(type(calls) is int and 0 < calls < CAP and
+    require(type(calls) is int and 0 < calls < RUN_CAP and
             calls == summary["teacher_http_calls"] == summary["teacher_http_reserved"] == len(ledger)
             and len({r["call_id"] for r in ledger}) == calls
             and all(r["port"] == 8112 and r["task_id"] in expected_ids for r in ledger),
@@ -290,7 +309,7 @@ def plan(head):
     binding = read(draft)["binding"]
     for name, sha in binding["frozen_sha256"].items():
         require(digest(FROZEN/(name+".json")) == sha, "Frozen split differs: "+name)
-    ext = read(EXT)
+    ext = read(STAGE/"manifests/train_ext_35.json")
     train = {r["id"]:r for r in ext["tasks"]}
     ids = list(train)
     require(ids == ext["task_ids"] == read(draft)["task_ids"][:35] and ext["task_count"] == len(ids) == 35
@@ -306,19 +325,25 @@ def plan(head):
             and preflight["setup_keyword_bindings_checked"] and not preflight["network_attempts_during_import_and_binding"]
             and preflight["single_episode_cache_contract"]["tasks"] == 35, "Missing static input preflight")
     gate = STAGE/"oec_gate/audit.json"
+    if V2:
+        from scripts.stage8b_v2_plan import verify
+        ext = verify(STAGE)["native_5"]
+        train = {t:train[t] for t in ext["task_ids"]}
+        require(list(train.values()) == ext["tasks"] and len(train) == 5 and
+                all(t["domain"] == "multi_apps" for t in train.values()), "Wrong track A subset")
     gate_record = read(gate)
     require(gate_record["passed"] is True and gate_record["run_commit"] == head and
             gate_record["checkpoint_sha256"] == digest(OEC/"checkpoints/batch_00.json"), "OEC four-task gate failed")
     ledger = OEC/"teacher_http_ledger.jsonl"
     b_ids = read(STAGE/"manifests/oec_25.json")["task_ids"]
     debit = track_b_debit(read(OEC/"summary.json"), lines(ledger), b_ids, head)
-    cfg = dict(stage="8B", track="A", run_commit=head, pipeline_commit=head, frozen_protocol_commit=PROTOCOL,
+    cfg = dict(stage=LABEL, track="A", run_commit=head, pipeline_commit=head, frozen_protocol_commit=PROTOCOL,
                gui_only=False, capture_bound_observations=True, perceiver_enabled=True, concurrency=2,
                batches=ext["batches"], train_manifest_sha256=digest(EXT), threads=16, max_attempts_per_task=2,
                limits=dict(decisions=25, environment_attempts=30, seconds=1200),
                oec_gate_sha256=digest(gate), oec_summary_sha256=digest(OEC/"summary.json"),
-               oec_ledger_sha256=digest(ledger), oec_teacher_reserved=debit, teacher_http_limit=CAP-debit,
-               combined_teacher_http_limit=CAP, worker_sha256=digest(WORKER))
+               oec_ledger_sha256=digest(ledger), oec_teacher_reserved=debit, teacher_http_limit=RUN_CAP-debit,
+               combined_teacher_http_limit=RUN_CAP, worker_sha256=digest(WORKER))
     return train, cfg
 
 
@@ -350,7 +375,7 @@ def native_worker():
         return train if split == "train" else original_manifest(split)
 
     def gated(root, run, revision, batch):
-        require(root == STAGE and run == RUN and revision == head and 0 <= batch < 4,
+        require(root == STAGE and run == RUN and revision == head and 0 <= batch < len(cfg["batches"]),
                 "Unknown training registration")
         require(digest(OEC/"teacher_http_ledger.jsonl") == cfg["oec_ledger_sha256"],
                 "OEC accounting changed after its release")
@@ -370,14 +395,18 @@ def native_worker():
         def stage(manifest, task_id, legacy, cache):
             require(manifest == EXT and task_id in train and legacy == PAPER/"stage1_resources/files",
                     "Unregistered training asset lookup")
-            return original_stage(manifest, task_id, STAGE/"static_files", cache)
+            return original_stage(manifest, task_id, ASSET_ROOT, cache)
 
-        with patch.object(assets, "stage_task", stage):
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(assets, "stage_task", stage))
+            if V2:
+                from scripts.stage8b_v2_isolation import native_frames
+                stack.enter_context(native_frames(capture, args[2], time.monotonic()+1200))
             return original_episode(*args)
 
     with patch.object(compiler, "protocol", protocol), patch.object(capture, "manifest", roster), \
          patch.object(worker.original, "episode", episode), patch.multiple(
-             worker, ROOT=STAGE, RUN=RUN, ROOT_ENV="R8B_ROOT", STAGE_NAME="8B", TRAIN=EXT, manifest=roster,
+             worker, ROOT=STAGE, RUN=RUN, ROOT_ENV=ROOT_ENV, STAGE_NAME=LABEL, TRAIN=EXT, manifest=roster,
              batches=lambda _:cfg["batches"], check_gates=gated, reserve=reserve, install_capture=bound,
              DIGESTS=dict(worker.DIGESTS, train=cfg["train_manifest_sha256"])), \
          patch.object(sys, "argv", [sys.argv[0], *sys.argv[2:]]):
@@ -416,7 +445,7 @@ def run(head):
                     number, tids = planned(ids, historic)
                     if not tids:
                         break
-                    require(account(RUN)["combined_teacher_reserved"] < CAP, "Shared teacher allowance exhausted")
+                    require(account(RUN)["combined_teacher_reserved"] < RUN_CAP, "Shared teacher allowance exhausted")
                     p = waves/f"batch_{group:02d}_wave_{len(paths)+1:02d}.plan.json"
                     wave = registered_wave(group, number, tids, head)
                     frozen(p, wave)
@@ -443,7 +472,7 @@ def run(head):
                               history=[dict(number=a["attempt_number"], native_score=a["native_score"],
                                             status=a["status"], attempt_id=a["attempt_id"]) for a in per[tid]])
                      for tid in train}
-            report = dict(stage="8B", track="A", run_commit=head, pipeline_commit=head, frozen_protocol_commit=PROTOCOL,
+            report = dict(stage=LABEL, track="A", run_commit=head, pipeline_commit=head, frozen_protocol_commit=PROTOCOL,
                           status="complete", export_permitted=True, tasks=tasks, outcomes=outcomes(per, list(train)),
                           usage=account(RUN), config_sha256=digest(RUN/"run_config.json"),
                           checkpoints_sha256={p.name:digest(p) for p in sorted((RUN/"checkpoints").glob("batch_*.json"))})
@@ -457,7 +486,8 @@ def main():
     sys.path[:0] = [str(CODE), str(CODE/"scripts"), str(PAPER/"m2_tools")]
     import stage4_runtime as runtime
     runtime.isolate(runtime.GUI, "")
-    require(Path(os.environ["R8B_ROOT"]) == STAGE == runtime.PAPER/"stage8b_stagnation_oec"
+    name = "stage8b_v2_stagnation_oec" if V2 else "stage8b_stagnation_oec"
+    require(Path(os.environ[ROOT_ENV]) == STAGE == runtime.PAPER/name
             and CODE == STAGE/"code", "Unknown training data root")
     os.umask(0o027)
     if sys.argv[1:2] == ["worker"]:

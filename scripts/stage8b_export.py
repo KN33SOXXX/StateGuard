@@ -1,4 +1,4 @@
-"""Stage 8B. CPU-only gate replay and full-credit, causal OEC export."""
+"""Stage 8B and 8B-v2. CPU-only gate replay and full-credit, causal OEC export."""
 from __future__ import annotations
 
 import argparse
@@ -32,6 +32,8 @@ require, read, lines = b.require, b.read, b.lines
 OFFICE = ("libreoffice_calc", "libreoffice_impress", "libreoffice_writer")
 NEW = ("native", "oec")
 ALERT = "\nExisting recovery feedback:\n"
+OEC_25_SHA = "99d68f42d8ff21ddbb7391f48868e7ffc4574e53c9834ffc110e9d2a868e3cbe"
+TRAIN_89_SHA = "05724970eb75c7ebf806bc4260705aa0871ec3ab354d38f1b4bcb7d9be54e1ab"
 INTENTS = {
     "click": "Select the indicated control.", "doubleClick": "Open the indicated item.",
     "rightClick": "Reveal the context menu.", "moveTo": "Position the pointer at the target.",
@@ -120,7 +122,8 @@ def clean_wire(row, expected_alert, traps):
     raw = text.split(ALERT)[1].partition("\n")[0]
     require(json.loads(raw) == expected_alert, "Wrong recovery alert on public wire")
     payload = json.dumps([row["messages"], row["target"]], ensure_ascii=False).casefold()
-    require(not re.search(r"failure[ _-]*traps?|\bsgcd\b|teacher_target|outcome_for_audit_only|native_score", payload)
+    require(not re.search(r"failure[ _-]*traps?|\bsgcd\b|teacher_target|outcome_for_audit_only|native_score"
+                          r"|oec_cli_rule|oec_rejection", payload)
             and all(s.casefold() not in payload for s in traps), "Privileged content on student wire")
 
 
@@ -142,7 +145,7 @@ def distribution(items, domains):
                 unique_thoughts=len({json.loads(x["row"]["target"])["thought"] for x in items}))
 
 
-def quota(items):
+def quota(items, *, v2=False):
     """Prefer diverse operations and terminal labels. Stable three-key tie breaks."""
     keep = set()
     for domain in OFFICE:
@@ -152,7 +155,8 @@ def quota(items):
         def priority(i):
             x = items[i]
             op = op_key(x)
-            return (not x["alert"], op != "FINISH", kinds[op], x["source"] != "oec",
+            multi = v2 and len(json.loads(x["row"]["target"])["actions"]) > 1
+            return (not x["alert"], op != "FINISH", not multi, kinds[op], x["source"] != "oec",
                     tasks[x["row"]["task_id"]], ab.identity(x["row"]))
 
         for _ in range(min(len(pool), 30)):
@@ -198,12 +202,13 @@ def idle_move(choice, unchanged):
         op["op"] in {"scroll", "moveTo"} for op in choice["actions"])
 
 
-def handoff(call, handed, alert, actor):
+def handoff(call, handed, alert, actor, *, v2=False):
     """Only a model signal starts recovery. Prefix rule alerts remain valid student context."""
     model = (alert or {}).get("trigger_source") in ("model", "model+rule")
     trigger = actor["trigger"]
-    expected = None if handed else "modernbert" if model else "explore" if call == 6 else None
-    require(trigger == expected and actor["alert"] == alert and (handed or call <= 6)
+    fallback = 8 if v2 else 6
+    expected = None if handed else "modernbert" if model else "explore" if call == fallback else None
+    require(trigger == expected and actor["alert"] == alert and (handed or call <= fallback)
             and (not (handed or trigger) or bool(alert) == (trigger == "modernbert"))
             and actor["shadow_only"] is bool(trigger), "Illegal handoff")
     require(actor["controller"] == ("teacher" if handed or trigger else "student"), "Controller changed")
@@ -222,10 +227,40 @@ def gate_check(counts, usage):
                 http=usage["http_8110"] == 0 and 0 < usage["teacher"]["http"] <= 220)
 
 
-def quality(items):
+def length_summary(counts):
+    """Count template-eligible, compiled frames before the native score filter.
+
+    A committed terminal frame is a supervised sample, not a GUI action. Keep
+    both denominators explicit; a proposal that never landed counts in neither.
+    """
+    total = counts["compiled"] + counts["terminal"]
+    usable = counts["templates"]
+    return dict(compiled_landed=total, exportable=usable, over_8192=counts["over_8192"],
+                exportable_ratio=usable / total if total else None)
+
+
+def v2_gate_check(counts, usage, entries):
+    checks = gate_check(counts, usage)
+    lengths = length_summary(counts)
+    usable, total = lengths["exportable"], lengths["compiled_landed"]
+    unscored = [rows for rows in entries.values() if rows[-1]["native_score"] is None]
+    # A first-step rejection has no teacher action to bind. A long alert
+    # frame is verified on its own capture even when omitted from training.
+    checks.update(
+        alert_binding=counts["alert_landed"] == counts["alert_bound"] + counts["alert_over_8192"],
+        causal=usable + lengths["over_8192"] == total,
+        length=total > 0 and 5 * usable >= 3 * total,
+        minimum_samples=usable >= 3,
+        unscored=len(entries) == 4 and len(unscored) <= 1 and all(
+            len(rows) == 2 and rows[-1]["at_spi_500_exhausted"] for rows in unscored))
+    return checks
+
+
+def quality(items, *, v2=False):
     added = sum(x["source"] in NEW for x in items)
     non_office = sum(x["row"]["domain"] not in OFFICE for x in items)
-    return dict(new_clean=added, non_office=non_office, passed=added >= 60 and non_office > 70)
+    passed = (added >= 25 and non_office >= 50) if v2 else (added >= 60 and non_office > 70)
+    return dict(new_clean=added, non_office=non_office, passed=passed)
 
 
 def pair_reason(choice, rejected, current, previous):
@@ -282,9 +317,23 @@ def inventory(folder, row, rec, previous, tok, pairs, source):
         if digest not in pairs["seen"]:
             pairs["seen"].add(digest)
             pairs[source]["eligible"] += 1
+        return digest
 
 
-def task_plan(root, export):
+def v2_plan(plan, tasks, sizes):
+    batches = plan["batches"]
+    ids = sum(batches, [])
+    require(list(map(len, batches)) == sizes and len(ids) == len(tasks) and set(ids) == tasks.keys()
+            and ids == plan["task_ids"] and plan["tasks"] == [tasks[k] for k in ids],
+            "Wrong 8B-v2 subset, order or batch size")
+    if sizes == [4, 10, 11]:
+        domains = {tasks[k]["domain"] for k in batches[0]}
+        require(domains in ({"os", "vs_code", "multi_apps", "vlc"},
+                            {"os", "vs_code", "multi_apps", "thunderbird"}), "OEC gate lacks domain diversity")
+    return batches
+
+
+def task_plan(root, export, *, v2=False):
     frozen = export.old.manifest("train")
     heldout = set(export.old.manifest("test"))
     for key in ("cal_manifest", "detector_train_exclude"):
@@ -301,6 +350,13 @@ def task_plan(root, export):
     require(len(batches[0]) == 4 and set(batches[0]) <= ext.keys() and len(oec) <= 25
             and sum(batches, []) == list(oec)
             and all(train[k] == t and t["domain"] not in OFFICE for k, t in oec.items()), "OEC registration")
+    if v2:
+        manifests = root / "manifests"
+        require(b.sha(manifests / "oec_25.json") == OEC_25_SHA and
+                b.sha(manifests / "train_89.json") == TRAIN_89_SHA, "Changed 8B training pool")
+        batches = v2_plan(read(manifests / "oec_plan.json"), oec, [4, 10, 11])
+        ext = {k: t for k, t in ext.items() if t["domain"] == "multi_apps"}
+        v2_plan(read(manifests / "native_5.json"), ext, [5])
     return frozen, ext, oec, batches
 
 
@@ -339,12 +395,42 @@ def attempts(root, tasks, batches, head, native=False):
         require(checkpoint["attempt_sha256"] == seen, "Changed attempt receipts")
 
 
+def interrupted_tail(decisions, started, labels, control, transitions, score):
+    """Inspect one interrupted decision in memory only. Never invent actions.
+
+    AT-SPI can fail in prepare(), after a label or even after some earlier
+    burst atoms have landed. Account for the proposal and every saved atom
+    from these attempts too, without making them eligible for supervision.
+    """
+    ids = [r["decision_id"] for r in decisions]
+    n = len(ids)
+    committed = [t for r in decisions for t in r["execution"]]
+    require(all(list(stream)[:n] == ids and len(stream) <= n + 1 for stream in (started, labels, control))
+            and transitions[:len(committed)] == committed, "Broken decision or transition prefix")
+    if len(started) == n:
+        require(len(labels) == len(control) == n and transitions == committed, "Unowned OEC tail")
+        return None
+    did = list(started)[n]
+    require(score is None and (len(labels) == n or did in labels)
+            and (len(control) == n or did in control), "Unexpected interrupted decision")
+    tail = transitions[len(committed):]
+    if did not in control:
+        require(did not in labels and not tail, "Action without OEC route")
+        return None
+    actor = control[did]
+    require(not tail or (did in labels and len(tail) <= 5), "Unlabeled partial execution")
+    return dict(started[did], teacher_target=labels.get(did, {}).get("teacher_target"),
+                teacher_query=labels.get(did, {}).get("teacher_query"), execution=tail,
+                oec_suffix=actor["controller"] == "teacher", post_action_signal=[])
+
+
 class Replay:
-    def __init__(self, export, renderer, traps, gate):
+    def __init__(self, export, renderer, traps, gate, *, v2=False):
         self.export = export
         self.renderer = renderer
         self.traps = traps
         self.gate = gate
+        self.v2 = v2
         self.pool, self.dropped = [], []
         self.pairs = {"seen": set(), "D1": Counter(), "oec": Counter()}
         self.historical = {}
@@ -392,23 +478,32 @@ class Replay:
                 "Masked OEC decision cannot supply a label")
         return dict(decision_idx=step, model_switch_idx=switch, controller=actor["controller"])
 
-    def add(self, row, choice, source, alert, unchanged, mask=None):
+    def add(self, row, choice, source, alert, unchanged, mask=None, pair=None):
         if source not in NEW:
             old = self.historical.pop(self.identity(row))
             require(ab.identity(old) == ab.identity(row)
                     and all(old[k] == row[k] for k in old if k not in
                             ("labels_sha256", "target", "target_tokens", "total_tokens")), "Historical drift")
-        self.pool.append(dict(row=row, source=source, alert=bool(alert), idle=idle_move(choice, unchanged),
-                              **(mask or {})))
+        item = dict(row=row, source=source, alert=bool(alert), idle=idle_move(choice, unchanged), **(mask or {}))
+        if self.v2:
+            if source == "oec" and alert:
+                require(alert["trigger_source"] in ("model", "model+rule") and
+                        item["decision_idx"] == item["model_switch_idx"], "Non-switch OEC alert")
+            item["loss_weight"] = 2 if source == "oec" and alert and choice["mode"] == "ACT" else 1
+            item["pair"] = pair
+        self.pool.append(item)
 
-    def render(self, candidate, controls, alert, feedback=None, prompt=None):
+    def render(self, candidate, controls, alert, feedback=None, prompt=None, *, source=None, score=1):
         counts = self.__dict__.setdefault("reason_evidence", Counter())
         candidate.description = short_reason(candidate.decision, controls, alert, counts)
         row = (self.renderer(candidate) if feedback is None else
                b.render_public(self.renderer, candidate, deepcopy(feedback), prompt))
         if row is None:
-            self.dropped.append(dict(source="length", task_id=candidate.task["id"], event=candidate.event,
-                                     attempt_id=candidate.attempt, reason="over_8192"))
+            dropped = dict(source="length", task_id=candidate.task["id"], event=candidate.event,
+                           attempt_id=candidate.attempt, reason="over_8192")
+            if self.v2:
+                dropped.update(source=source, domain=candidate.task["domain"], native_score=score, alert=bool(alert))
+            self.dropped.append(dropped)
             return None
         self.export.check_supervision(candidate, row)
         clean_wire(row, alert, self.traps)
@@ -429,7 +524,7 @@ class Replay:
             unchanged = (follow is not None and now["control_rows"] == follow["control_rows"]
                          and now["snapshot"]["observation"]["controls"] ==
                          follow["snapshot"]["observation"]["controls"])
-            row = self.render(candidate, now["control_rows"], None)
+            row = self.render(candidate, now["control_rows"], None, source=source)
             if row is not None:
                 self.add(row, candidate.decision, source, False, unchanged)
 
@@ -452,10 +547,20 @@ class Replay:
         labels, started = load("labels"), load("decisions_started")
         decisions = lines(ep / "decisions.jsonl")
         control = b.unique(lines(folder / "oec.jsonl"), "decision_id")
-        mask = self.switch_mask(decisions, control) if oec else None
+        transitions = lines(ep / "transitions.jsonl")
+        partial = interrupted_tail(decisions, started, labels, control, transitions, score) if oec and self.v2 else None
+        if partial is not None:
+            mask = self.switch_mask(decisions, dict(list(control.items())[:-1]))
+            suffix = partial["oec_suffix"]
+            if suffix and mask["model_switch_idx"] is None:
+                mask["model_switch_idx"] = len(decisions)
+            mask["suffix_decisions" if suffix else "masked_prefix_decisions"] += 1
+            decisions.append(partial)
+        else:
+            mask = self.switch_mask(decisions, control) if oec else None
         prompts, policies, feedbacks = [b.unique(lines(folder / (p + ".jsonl")), "policy_call")
                                         for p in ("wire_public", "probe_policy", "stage7av3_feedback")]
-        require(lines(ep / "transitions.jsonl") == [t for r in decisions for t in r["execution"]]
+        require(transitions == [t for r in decisions for t in r["execution"]]
                 and (score is None or read(ep / "episode.json")["native_score"] == score), "Broken episode")
         read_frame = frame_reader(ep.parent / "desktop/observations")
         feedback, tracker = EscalatingHistory(), EpisodeProgress(v2=True)
@@ -473,6 +578,13 @@ class Replay:
             for key, count in mask.items():
                 out[key] = count
             out.update(mask_checked_frames=0, student_prefix_labels=0, switch_frames=0)
+            if self.v2:
+                info = read(folder / "attempt.json")
+                unavailable = info.get("native_status") == "at_spi_unavailable"
+                exhausted = unavailable and (info.get("at_spi_failure") or {}).get("reason") == "http_500_exhausted"
+                out.update(over_8192=0, alert_over_8192=0, alert_landed=0,
+                           interrupted_decisions=int(partial is not None),
+                           at_spi_unavailable=int(unavailable), at_spi_500_exhausted=int(exhausted))
 
         def capture(event, choice, index, after=None, transition=None):
             nonlocal clock
@@ -507,14 +619,19 @@ class Replay:
             if oec:
                 require(alert == (data["progress_alert"] if trigger == "modernbert" and index == 0 else None),
                         "Lost or stale recovery context")
+                if self.v2:
+                    out["alert_landed"] += int(bool(alert))
             same_frame = index == 0 and (not oec or trigger is not None)
             expected = prompts[call]["prompt_sha256"] if same_frame else None
             require(not same_frame or re.fullmatch(r"[0-9a-f]{64}", expected), "Missing student wire")
             if not oec and (task["id"], aid, event) not in self.historical:
                 return
             candidate = self.export.Candidate(task, snap, choice, "", event, aid, cap["decision"])
-            row = self.render(candidate, cap["control_rows"], alert, feedback, expected)
+            row = self.render(candidate, cap["control_rows"], alert, feedback, expected, source=source, score=score)
             if row is None:
+                if self.v2 and oec:
+                    out["over_8192"] += 1
+                    out["alert_over_8192"] += int(bool(alert))
                 return
             out["templates"] += 1
             out["alert_bound"] += int(bool(alert))
@@ -525,11 +642,12 @@ class Replay:
                 return
             if self.gate:
                 return
+            pair = None
             if same_frame:
-                inventory(folder, row, rec, prior, self.renderer.templates.tok, self.pairs, source)
+                pair = inventory(folder, row, rec, prior, self.renderer.templates.tok, self.pairs, source)
             unchanged = (after is not None and before.controls == after.controls and
                          cap["control_rows"] == base.visible_boxes(asdict(after))[2])
-            self.add(row, choice, source, alert, unchanged, provenance)
+            self.add(row, choice, source, alert, unchanged, provenance, pair)
             out["retained"] += 1
 
         for step, rec in enumerate(decisions):
@@ -538,21 +656,24 @@ class Replay:
             snapshot = Snapshot(canonical(data))
             require(did == ep.parent.name + ":" + str(step)
                     and started[did]["snapshot_id"] == rec["snapshot_id"] == snapshot.id
-                    and started[did]["student_input"] == data and labels[did]["teacher_target"] == rec["teacher_target"]
-                    and labels[did]["teacher_query"] == rec["teacher_query"], "Changed label")
+                    and started[did]["student_input"] == data
+                    and ((rec is partial and did not in labels and not rec["execution"])
+                         or (labels[did]["teacher_target"] == rec["teacher_target"]
+                             and labels[did]["teacher_query"] == rec["teacher_query"])), "Changed label")
             b.valid_history(data, task, ep.parent.name, history)
             trigger = None
             if oec:
                 actor = control[did]
                 require(actor["snapshot_id"] == snapshot.id, "OEC handoff snapshot")
-                trigger = handoff(call, handed, data["progress_alert"], actor)
+                trigger = handoff(call, handed, data["progress_alert"], actor, v2=self.v2)
                 if trigger:
                     handed = True
                     out["alert_handoff" if trigger == "modernbert" else "explore_handoff"] += 1
-                proposal = rec["student_proposal"]
-                require((not handed or (proposal.get("shadow_only") is True if trigger else
-                         call not in prompts and proposal.get("shadow_skipped") is True)),
-                        "Student resumed after handoff")
+                if rec is not partial:
+                    proposal = rec["student_proposal"]
+                    require((not handed or (proposal.get("shadow_only") is True if trigger else
+                             call not in prompts and proposal.get("shadow_skipped") is True)),
+                            "Student resumed after handoff")
             obs = data["observation"]
             before = read_frame(obs["sequence"], obs["image_sha256"])
             require(asdict(before) == obs, "Foreign pre-action frame")
@@ -593,7 +714,12 @@ class Replay:
                 after = read_frame(tr["observation_sequence"], tr["after_ref"])
                 require(after is None or after.sequence > before.sequence, "Stale post-action frame")
                 receipt = tr["receipt"]
-                if receipt.get("executed") is True:
+                if rec is partial and receipt.get("executed") is True:
+                    # No decision-level progress signal was committed. Audit the
+                    # real capture, dispatch and receipt only. Score is missing.
+                    if teacher:
+                        capture(event, action, index, after, tr)
+                elif receipt.get("executed") is True:
                     signal = signals.get(event)
                     require((signal and signal["scope"] == data["scope"]) or after is None or receipt.get("terminal"),
                             "Missing progress certificate")
@@ -616,7 +742,7 @@ class Replay:
                                   and status.get("status") == "no_effect_supported"
                                   and not status.get("reasonable_wait") and not status.get("recovery_in_progress")))
                 before = after
-            if call in policies and not (oec and handed):
+            if call in policies and not (oec and handed) and rec is not partial:
                 p, proof = policies[call], feedbacks[call]
                 require(p["snapshot_id"] == proof["snapshot_id"] == snapshot.id, "Unbound policy response")
                 replay = feedback.record(call, snapshot, dict(p, action_sha256=proof["action_sha256"]))
@@ -652,7 +778,7 @@ class Replay:
         before = self.pool
         excluded = exclusions(before)
         filtered = [x for i, x in enumerate(before) if i not in excluded]
-        selected = quota(filtered)
+        selected = quota(filtered, v2=self.v2)
         for i, x in enumerate(filtered):
             if i not in selected:
                 self.dropped.append(dict(index_row(x), reason="office_quota"))
@@ -667,9 +793,15 @@ class Replay:
         pairs.update(eligible=len(self.pairs["seen"]), files_written=0,
                      rule="Full-score ACT vs distinct real same-prompt ACT with student stall evidence, pre-quota")
         supervision = selected_mask(chosen)
+        if self.v2:
+            for stage, rows in (("filtered", filtered), ("combined", chosen)):
+                pairs[stage + "_eligible"] = len({x["pair"] for x in rows if x["pair"]})
+            report["loss_weights"] = dict(double=sum(x["loss_weight"] == 2 for x in chosen),
+                                          total=sum(x["loss_weight"] for x in chosen))
+        stop = quality(chosen, v2=self.v2)
         report.update(before=distribution(before, domains), filtered=distribution(filtered, domains),
-                      combined=distribution(chosen, domains), before_quota_stop_loss=quality(filtered),
-                      stop_loss=quality(chosen), passed=quality(chosen)["passed"],
+                      combined=distribution(chosen, domains), before_quota_stop_loss=quality(filtered, v2=self.v2),
+                      stop_loss=stop, passed=stop["passed"],
                       template_and_causal_audit_passed=True, validated_templates=len(chosen),
                       replayed_samples=len(chosen), image_tokens=2040, max_tokens=max(x["row"]["total_tokens"] for x in chosen),
                       supervision_audit=dict(heldout_tasks=0, gimp=0, privileged_leaks=0, mask_errors=0,
@@ -696,7 +828,7 @@ def index_row(x):
                 event=row["event"], op=op_key(x), native_score=1, alert=x["alert"], tier=1,
                 image_sha256=row["image_sha256"], labels_sha256=row["labels_sha256"],
                 canonical_action_sha256=ab.identity(row)[2],
-                **{k: x[k] for k in ("decision_idx", "model_switch_idx", "controller") if k in x})
+                **{k: x[k] for k in ("decision_idx", "model_switch_idx", "controller", "loss_weight") if k in x})
 
 
 def save(destination, report, items, rejected):
@@ -732,16 +864,30 @@ def summarize_oec(entries):
                 action_compilation_rate=totals["proposed_compiled"]/p if p else None)
 
 
-def run(root, gate, head, v5, export, protocol):
+def domain_exclusions(dropped, domains):
+    """Separate all gate/rollout length drops from potential Tier-1 losses."""
+    out = {domain: Counter(over_8192=0, full_score_over_8192=0) for domain in domains}
+    for row in dropped:
+        entry = out[row["domain"]]
+        entry[row["reason"]] += 1
+        if row["reason"] == "over_8192" and row["native_score"] == 1:
+            entry["full_score_over_8192"] += 1
+    return out
+
+
+def run(root, gate, head, v5, export, protocol, *, v2=False):
     from scripts.stage7av2_action_audit import load_base
 
-    frozen, ext, oec, batches = task_plan(root, export)
+    frozen, ext, oec, batches = task_plan(root, export, v2=v2)
     hints = read(root / "sgcd_v2.json")
     require(hints.keys() <= oec.keys() and all(len(v) <= 3 and isinstance(v, list) for v in hints.values()),
             "Unregistered privileged hints")
+    if v2:
+        require(hints.keys() == oec.keys() and {k for k, v in hints.items() if v} == oec.keys() & frozen.keys(),
+                "Incorrect SGCD task membership")
     audit = Replay(export, export.Renderer(load_base(), protocol=protocol),
-                   set(s for group in hints.values() for s in group), gate)
-    report = dict(stage="8B", gate=gate, run_commit=head, pipeline_commit=head,
+                   set(s for group in hints.values() for s in group), gate, v2=v2)
+    report = dict(stage="8B-v2" if v2 else "8B", gate=gate, run_commit=head, pipeline_commit=head,
                   frozen_protocol_commit=b.RUNTIME, model_http_calls=0)
     collection = root / "collection_oec"
     entries = defaultdict(list)
@@ -752,10 +898,10 @@ def run(root, gate, head, v5, export, protocol):
                 "Unverified OEC gate")
         audit.prior(frozen, v5, Path(os.environ["R7BV2_ROOT"]))
         print("Historical full-score replay verified", flush=True)
-        native = root / "native_mas_train_35"
+        native = root / ("native_mas_train_5" if v2 else "native_mas_train_35")
         outcomes = defaultdict(list)
-        groups = read(root / "manifests/train_ext_35.json")["batches"]
-        require(sum(groups, []) == list(ext), "Native enrollment")
+        groups = read(root / ("manifests/native_5.json" if v2 else "manifests/train_ext_35.json"))["batches"]
+        require(set(sum(groups, [])) == ext.keys() if v2 else sum(groups, []) == list(ext), "Native enrollment")
         for task, folder, result, score in attempts(native, ext, groups, head, native=True):
             item = audit.native(folder, result, task, "native") if score == 1 else dict(native_score=score)
             outcomes[task["id"]].append(item)
@@ -767,18 +913,28 @@ def run(root, gate, head, v5, export, protocol):
         print("OEC attempts checked", sum(len(v) for v in entries.values()), flush=True)
     oec_audit = report["oec"] = summarize_oec(entries)
     totals = oec_audit["totals"]
+    if v2:
+        oec_audit.update(length=length_summary(totals),
+                         unscored_tasks=[tid for tid, rows in entries.items() if rows[-1]["native_score"] is None],
+                         unscored_attempts=sum(row["native_score"] is None for rows in entries.values() for row in rows))
     report["checkpoint_sha256"] = b.sha(collection / "checkpoints/batch_00.json")
     if gate:
         usage = read(collection / "checkpoints/batch_00.json")["usage"]
-        checks = gate_check(totals, usage)
+        checks = v2_gate_check(totals, usage, entries) if v2 else gate_check(totals, usage)
         checks["prefix_mask"] = (totals["student_prefix_labels"] == 0 and
                                  totals["mask_checked_frames"] == totals["landed"] + totals["terminal"])
         report.update(usage=usage, checks=checks, passed=all(checks.values()),
                       template_and_causal_audit_passed=checks["causal"], validated_templates=totals["templates"])
+        if v2:
+            report.update(image_tokens=2040 if totals["templates"] else None,
+                          supervision_audit=dict(privileged_leaks=0, student_prefix_labels=totals["student_prefix_labels"],
+                                                 mask_errors=int(not checks["prefix_mask"])))
         items = []
     else:
         require(not totals["missing_bound_capture"] and totals["landed"] == totals["bound"], "OEC binding gap")
         items = audit.finalize(report, export.DOMAIN_SET)
+    if v2:
+        report["exclusions_by_domain"] = domain_exclusions(audit.dropped, export.DOMAIN_SET)
     report["pre_filter_reason_evidence"] = dict(getattr(audit, "reason_evidence", {}))
     save(root / ("oec_gate" if gate else "dataset_sft_oec"), report, items, audit.dropped)
     print(json.dumps({k: v for k, v in report.items() if k in ("passed", "checks", "stop_loss", "train_sha256")}))
@@ -795,9 +951,11 @@ def main(argv=None):
     sys.addaudithook(b.offline)
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", GIT_OPTIONAL_LOCKS="0")
     v5 = local_script("stage7av5_export")
-    root = Path(os.environ["R8B_ROOT"])
+    v2 = bool(os.environ.get("R8BV2_ROOT"))
+    root = Path(os.environ["R8BV2_ROOT" if v2 else "R8B_ROOT"])
     code = root / "code"
-    require(root.resolve() == root == v5.PAPER / "stage8b_stagnation_oec"
+    stage = "stage8b_v2_stagnation_oec" if v2 else "stage8b_stagnation_oec"
+    require(root.resolve() == root == v5.PAPER / stage
             and Path(os.environ["SG_CODE_ROOT"]) == code and
             b.sha(Path(__file__)) == b.sha(code / "scripts/stage8b_export.py"), "Unregistered writer")
     head = subprocess.check_output(["git", "-C", str(code), "rev-parse", "HEAD"], text=True).strip()
@@ -809,7 +967,7 @@ def main(argv=None):
         require(all(b.sha(folder / path) == h for path, h in entry["sources"].items()), "Dependency drift")
     enroll = local_script("stage8b_enrollment")
     with v5.export_binding() as (export, protocol), enroll.training_tasks(root):
-        return run(root, args.gate, head, v5, export, protocol)
+        return run(root, args.gate, head, v5, export, protocol, v2=v2)
 
 
 if __name__ == "__main__":
