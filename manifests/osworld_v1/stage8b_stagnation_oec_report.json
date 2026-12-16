@@ -1,0 +1,2836 @@
+{
+  "stage": "8B",
+  "base_commit": "b3cde31369dc2cb49b96ee16e224b1f4210a053e",
+  "run_commit": "b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015",
+  "source_tree": "ba605161187bd66b3fa888ac998d82c3dc131067",
+  "frozen_student": "c4449436c9dc99a17110d72769f4215bef75bf59",
+  "tests": {
+    "3.10.22": 1177,
+    "3.11.15": 1177
+  },
+  "new_tests": 79,
+  "ab1_sha256": "d1b00973c68b5237dc6f4826937f317daa3b6b0e48d285332559feffd4c7a963",
+  "selection": {
+    "seed": "stage8a_draft_20261216",
+    "reserve_without_known_history": 100,
+    "reserve_static_pass": 1,
+    "rejected_reasons": {
+      "multi-app objective lacks reviewed offline workflow": 28,
+      "network flag or FAIL-only scorer": 56,
+      "objective needs a service or separate review": 3,
+      "scorer initializes a model or runs dynamically loaded task code on host": 3,
+      "setup calls an outside service": 3,
+      "setup capability not reviewed": 4,
+      "unsupported asset URL or destination": 2
+    },
+    "extension_domains": {
+      "libreoffice_calc": 14,
+      "libreoffice_impress": 16,
+      "multi_apps": 5
+    },
+    "oec_domains": {
+      "multi_apps": 17,
+      "os": 4,
+      "thunderbird": 1,
+      "vlc": 1,
+      "vs_code": 2
+    },
+    "prior_zero_in_either": 21,
+    "ext_overlaps": {
+      "cal_manifest": 0,
+      "detector_train_exclude": 0,
+      "gimp": 0,
+      "history": 0,
+      "test_manifest": 0,
+      "train_manifest": 0
+    },
+    "gate_secondary_office": 4,
+    "manifest_sha256": {
+      "train_ext_35": "9c296bdafe77b381a11b7bee808684e50e3623ff5bb9c155c4395a0b36a203d5",
+      "train_89": "05724970eb75c7ebf806bc4260705aa0871ec3ab354d38f1b4bcb7d9be54e1ab",
+      "oec_25": "99d68f42d8ff21ddbb7391f48868e7ffc4574e53c9834ffc110e9d2a868e3cbe"
+    },
+    "asset_count": 141,
+    "gate_ids": [
+      "f7dfbef3-7697-431c-883a-db8583a4e4f9",
+      "aceb0368-56b8-4073-b70e-3dc9aee184e0",
+      "d9b7c649-c975-4f53-88f5-940b29c47247",
+      "5bc63fb9-276a-4439-a7c1-9dc76401737f"
+    ]
+  },
+  "history_replay": {
+    "verified_source_rows": 168,
+    "new_task_domain_bindings": 35,
+    "reason_evidence": {
+      "point_role": 22,
+      "point_neutral": 36
+    },
+    "counts": {
+      "count": 168,
+      "office": 136,
+      "non_office": 32,
+      "office_ratio": 0.8095238095238095,
+      "domains": {
+        "chrome": 16,
+        "libreoffice_calc": 38,
+        "libreoffice_impress": 68,
+        "libreoffice_writer": 30,
+        "multi_apps": 0,
+        "os": 10,
+        "thunderbird": 6,
+        "vlc": 0,
+        "vs_code": 0
+      },
+      "by_first_op": {
+        "chrome": {
+          "click": 9,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 1,
+          "hotkey": 1,
+          "write": 1,
+          "scroll": 0,
+          "wait": 2,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 0,
+          "edit_json": 0,
+          "FINISH": 2
+        },
+        "libreoffice_calc": {
+          "click": 4,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 2,
+          "cli_run": 0,
+          "office_tool": 25,
+          "edit_json": 0,
+          "FINISH": 7
+        },
+        "libreoffice_impress": {
+          "click": 23,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 2,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 40,
+          "edit_json": 0,
+          "FINISH": 3
+        },
+        "libreoffice_writer": {
+          "click": 9,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 1,
+          "hotkey": 0,
+          "write": 0,
+          "scroll": 10,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 7,
+          "edit_json": 0,
+          "FINISH": 3
+        },
+        "multi_apps": {
+          "click": 0,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 0,
+          "edit_json": 0,
+          "FINISH": 0
+        },
+        "os": {
+          "click": 7,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 1,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 2,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 0,
+          "edit_json": 0,
+          "FINISH": 0
+        },
+        "thunderbird": {
+          "click": 5,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 0,
+          "edit_json": 0,
+          "FINISH": 1
+        },
+        "vlc": {
+          "click": 0,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 0,
+          "edit_json": 0,
+          "FINISH": 0
+        },
+        "vs_code": {
+          "click": 0,
+          "doubleClick": 0,
+          "rightClick": 0,
+          "moveTo": 0,
+          "dragTo": 0,
+          "press": 0,
+          "hotkey": 0,
+          "write": 0,
+          "scroll": 0,
+          "wait": 0,
+          "open_app": 0,
+          "cli_run": 0,
+          "office_tool": 0,
+          "edit_json": 0,
+          "FINISH": 0
+        }
+      },
+      "actions": {
+        "office_tool": 72,
+        "FINISH": 16,
+        "click": 57,
+        "hotkey": 5,
+        "moveTo": 1,
+        "open_app": 2,
+        "scroll": 10,
+        "wait": 2,
+        "write": 1,
+        "press": 2
+      },
+      "sources": {
+        "D0": 119,
+        "D1": 49
+      },
+      "alerts": 0,
+      "unique_thoughts": 27
+    },
+    "legacy_dpo": {
+      "D1": {
+        "no_student_stall_evidence": 23,
+        "non_act": 12,
+        "unavailable_proposal": 4,
+        "proposed_repeat": 3,
+        "eligible": 5,
+        "same_first_action": 1,
+        "prior_repeat": 2
+      },
+      "oec": {}
+    },
+    "model_http_calls": 0,
+    "exporter_sha256": "0324f2bcc4094662fb1750a0c36fcff5d8ac0bcabe2676ad3c75405bd4b0bbf7",
+    "passed": true
+  },
+  "references": {
+    "oec": "https://github.com/niklaslauffer/on-policy-expert-corrections/tree/422dc7d125ee683d641f7aba2aff70190286ce86",
+    "opencua": "https://github.com/xlang-ai/OpenCUA/tree/dfc91ba89f700d10f26ec50362d308571482ab8b",
+    "sgcd_paper_only": "https://arxiv.org/abs/2606.18890"
+  },
+  "lineage": {
+    "original": {
+      "S0-v2": {
+        "tasks": 10,
+        "true_full": 4,
+        "partial": 0,
+        "zero": 6,
+        "unscored": 0,
+        "schema_valid_rate": 0.8560606060606061,
+        "adjacent_repeat_rate": 0.3111111111111111,
+        "visible_progress_rate": 0.05555555555555555,
+        "office_landed": 4,
+        "cli_landed": 8,
+        "act_unique": 61,
+        "finish_unique": 7,
+        "finish_zero": 3,
+        "finish_total": 7
+      },
+      "Offline SFT-v2": {
+        "tasks": 10,
+        "true_full": 4,
+        "partial": 0,
+        "zero": 5,
+        "unscored": 1,
+        "schema_valid_rate": 0.8098591549295775,
+        "adjacent_repeat_rate": 0.4,
+        "visible_progress_rate": 0.031578947368421054,
+        "office_landed": 19,
+        "cli_landed": 24,
+        "act_unique": 68,
+        "finish_unique": 6,
+        "finish_zero": 2,
+        "finish_total": 6
+      },
+      "Ab1": {
+        "tasks": 10,
+        "true_full": 4,
+        "partial": 0,
+        "zero": 6,
+        "unscored": 0,
+        "schema_valid_rate": 0.8356164383561644,
+        "adjacent_repeat_rate": 0.4803921568627451,
+        "visible_progress_rate": 0.0392156862745098,
+        "office_landed": 16,
+        "cli_landed": 18,
+        "act_unique": 78,
+        "finish_unique": 7,
+        "finish_zero": 3,
+        "finish_total": 7
+      },
+      "Ab1 + ModernBERT": {
+        "tasks": 10,
+        "true_full": 3,
+        "unscored": 0,
+        "partial": 0,
+        "zero": 7,
+        "office_landed": 8,
+        "cli_landed": 31,
+        "act_unique": 55,
+        "finish_unique": 7,
+        "finish_zero": 4,
+        "finish_total": 7,
+        "schema_valid_rate": 0.7368421052631579,
+        "adjacent_repeat_rate": 0.5194805194805194,
+        "visible_progress_rate": 0.03896103896103896
+      },
+      "OEC-v1 C-v2": null,
+      "OEC-v1 D-v2": null,
+      "Full MAS": {
+        "tasks": 10,
+        "true_full": 5,
+        "partial": 0,
+        "zero": 4,
+        "unscored": 1,
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "office_landed": null,
+        "cli_landed": null,
+        "act_unique": null,
+        "finish_unique": null,
+        "finish_zero": null,
+        "finish_total": null,
+        "returned_commands": {
+          "gui_atomic": 80,
+          "gui_sequence": 9,
+          "native_wait": 5,
+          "cli_run": 21,
+          "open_app": 0,
+          "libreoffice_wrapper": 7,
+          "unknown": 0
+        },
+        "native_exact_repeat_rate": 0.15827338129496402
+      }
+    },
+    "added": {
+      "S0-v2": {
+        "tasks": 10,
+        "true_full": 2,
+        "partial": 0,
+        "zero": 8,
+        "unscored": 0,
+        "schema_valid_rate": 0.8284313725490197,
+        "adjacent_repeat_rate": 0.49707602339181284,
+        "visible_progress_rate": 0.07017543859649122,
+        "office_landed": 0,
+        "cli_landed": 2,
+        "act_unique": 98,
+        "finish_unique": 3,
+        "finish_zero": 1,
+        "finish_total": 3
+      },
+      "Offline SFT-v2": {
+        "tasks": 10,
+        "true_full": 2,
+        "partial": 0,
+        "zero": 7,
+        "unscored": 1,
+        "schema_valid_rate": 0.8275862068965517,
+        "adjacent_repeat_rate": 0.48226950354609927,
+        "visible_progress_rate": 0.22695035460992907,
+        "office_landed": 1,
+        "cli_landed": 0,
+        "act_unique": 69,
+        "finish_unique": 4,
+        "finish_zero": 1,
+        "finish_total": 4
+      },
+      "Ab1": {
+        "tasks": 10,
+        "true_full": 2,
+        "partial": 0,
+        "zero": 7,
+        "unscored": 1,
+        "schema_valid_rate": 0.8603351955307262,
+        "adjacent_repeat_rate": 0.5592105263157895,
+        "visible_progress_rate": 0.2236842105263158,
+        "office_landed": 1,
+        "cli_landed": 0,
+        "act_unique": 70,
+        "finish_unique": 4,
+        "finish_zero": 1,
+        "finish_total": 4
+      },
+      "Ab1 + ModernBERT": {
+        "tasks": 10,
+        "true_full": 2,
+        "unscored": 1,
+        "partial": 0,
+        "zero": 7,
+        "office_landed": 1,
+        "cli_landed": 0,
+        "act_unique": 83,
+        "finish_unique": 5,
+        "finish_zero": 2,
+        "finish_total": 5,
+        "schema_valid_rate": 0.8606060606060606,
+        "adjacent_repeat_rate": 0.4642857142857143,
+        "visible_progress_rate": 0.1
+      },
+      "OEC-v1 C-v2": null,
+      "OEC-v1 D-v2": null,
+      "Full MAS": {
+        "tasks": 10,
+        "true_full": 10,
+        "partial": 0,
+        "zero": 0,
+        "unscored": 0,
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "office_landed": null,
+        "cli_landed": null,
+        "act_unique": null,
+        "finish_unique": null,
+        "finish_zero": null,
+        "finish_total": null,
+        "returned_commands": {
+          "gui_atomic": 66,
+          "gui_sequence": 11,
+          "native_wait": 8,
+          "cli_run": 0,
+          "open_app": 0,
+          "libreoffice_wrapper": 0,
+          "unknown": 0
+        },
+        "native_exact_repeat_rate": 0.058823529411764705
+      }
+    },
+    "all": {
+      "S0-v2": {
+        "tasks": 20,
+        "true_full": 6,
+        "partial": 0,
+        "zero": 14,
+        "unscored": 0,
+        "schema_valid_rate": 0.8392857142857143,
+        "adjacent_repeat_rate": 0.4329501915708812,
+        "visible_progress_rate": 0.06513409961685823,
+        "office_landed": 4,
+        "cli_landed": 10,
+        "act_unique": 159,
+        "finish_unique": 10,
+        "finish_zero": 4,
+        "finish_total": 10
+      },
+      "Offline SFT-v2": {
+        "tasks": 20,
+        "true_full": 6,
+        "partial": 0,
+        "zero": 12,
+        "unscored": 2,
+        "schema_valid_rate": 0.819620253164557,
+        "adjacent_repeat_rate": 0.4491525423728814,
+        "visible_progress_rate": 0.1483050847457627,
+        "office_landed": 20,
+        "cli_landed": 24,
+        "act_unique": 137,
+        "finish_unique": 10,
+        "finish_zero": 3,
+        "finish_total": 10
+      },
+      "Ab1": {
+        "tasks": 20,
+        "true_full": 6,
+        "partial": 0,
+        "zero": 13,
+        "unscored": 1,
+        "schema_valid_rate": 0.8492307692307692,
+        "adjacent_repeat_rate": 0.5275590551181102,
+        "visible_progress_rate": 0.14960629921259844,
+        "office_landed": 17,
+        "cli_landed": 18,
+        "act_unique": 148,
+        "finish_unique": 11,
+        "finish_zero": 4,
+        "finish_total": 11
+      },
+      "Ab1 + ModernBERT": {
+        "tasks": 20,
+        "true_full": 5,
+        "unscored": 1,
+        "partial": 0,
+        "zero": 14,
+        "office_landed": 9,
+        "cli_landed": 31,
+        "act_unique": 138,
+        "finish_unique": 12,
+        "finish_zero": 6,
+        "finish_total": 12,
+        "schema_valid_rate": 0.8053691275167785,
+        "adjacent_repeat_rate": 0.4838709677419355,
+        "visible_progress_rate": 0.07834101382488479
+      },
+      "OEC-v1 C-v2": null,
+      "OEC-v1 D-v2": null,
+      "Full MAS": {
+        "tasks": 20,
+        "true_full": 15,
+        "partial": 0,
+        "zero": 4,
+        "unscored": 1,
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "office_landed": null,
+        "cli_landed": null,
+        "act_unique": null,
+        "finish_unique": null,
+        "finish_zero": null,
+        "finish_total": null,
+        "returned_commands": {
+          "gui_atomic": 146,
+          "gui_sequence": 20,
+          "native_wait": 13,
+          "cli_run": 21,
+          "open_app": 0,
+          "libreoffice_wrapper": 7,
+          "unknown": 0
+        },
+        "native_exact_repeat_rate": 0.12053571428571429
+      }
+    }
+  },
+  "paired_tasks": [
+    {
+      "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "domain": "libreoffice_writer",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 21,
+            "executed_actions": 26,
+            "repeat_actions": 13,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 22,
+            "executed_actions": 22,
+            "repeat_actions": 16,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 15,
+          "cli_landed": 7,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 24,
+            "schema_valid": 19,
+            "executed_actions": 18,
+            "repeat_actions": 10,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 12,
+          "cli_landed": 2,
+          "act_unique": 11,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0,
+          "true_full": 0,
+          "office_landed": 5,
+          "cli_landed": 14,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 21,
+            "executed_actions": 21,
+            "repeat_actions": 14,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 0.0,
+          "true_full": 0
+        }
+      }
+    },
+    {
+      "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+      "domain": "multi_apps",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 4,
+            "executed_actions": 3,
+            "repeat_actions": 1,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 4,
+            "executed_actions": 4,
+            "repeat_actions": 1,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 4,
+            "executed_actions": 4,
+            "repeat_actions": 1,
+            "observed_progress_actions": 1
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 0.0,
+          "true_full": 0
+        }
+      }
+    },
+    {
+      "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+      "domain": "os",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "domain": "os",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 1,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 8,
+            "schema_valid": 6,
+            "executed_actions": 5,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 2,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 1,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 3,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 10,
+          "act_unique": 9,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 1,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 10,
+          "act_unique": 8,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 9,
+          "act_unique": 15,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 18,
+            "schema_valid": 18,
+            "executed_actions": 17,
+            "repeat_actions": 6,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+      "domain": "libreoffice_calc",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 18,
+            "schema_valid": 18,
+            "executed_actions": 16,
+            "repeat_actions": 6,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 11,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 6,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 20,
+            "schema_valid": 20,
+            "executed_actions": 18,
+            "repeat_actions": 12,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 10,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "act_unique": 8,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 14,
+            "schema_valid": 13,
+            "executed_actions": 11,
+            "repeat_actions": 7,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+      "domain": "vlc",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 12,
+            "schema_valid": 11,
+            "executed_actions": 9,
+            "repeat_actions": 6,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 8,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": null,
+          "true_full": null,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 10,
+            "executed_actions": 9,
+            "repeat_actions": 3,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 6,
+            "schema_valid": 4,
+            "executed_actions": 3,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 14,
+            "schema_valid": 12,
+            "executed_actions": 11,
+            "repeat_actions": 7,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "domain": "gimp",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 6,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 16,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 18,
+            "executed_actions": 20,
+            "repeat_actions": 9,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 12,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 0,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 0,
+            "executed_actions": 0,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "domain": "multi_apps",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 5,
+            "repeat_actions": 3,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 4,
+          "act_unique": 12,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 20,
+            "executed_actions": 6,
+            "repeat_actions": 3,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 5,
+          "act_unique": 10,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 7,
+            "repeat_actions": 4,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 5,
+          "act_unique": 16,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 6,
+          "act_unique": 14,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 22,
+            "executed_actions": 8,
+            "repeat_actions": 5,
+            "observed_progress_actions": 1
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": null,
+          "true_full": null
+        }
+      }
+    },
+    {
+      "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "domain": "libreoffice_impress",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 1,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 1,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 1,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 1,
+          "true_full": 1,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 0.0,
+          "true_full": 0
+        }
+      }
+    },
+    {
+      "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+      "domain": "vs_code",
+      "scope": "original",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 10,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 9,
+            "executed_actions": 9,
+            "repeat_actions": 2,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 18,
+            "executed_actions": 19,
+            "repeat_actions": 9,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 15,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 0.0,
+          "true_full": 0
+        }
+      }
+    },
+    {
+      "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "domain": "chrome",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 2,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 17,
+            "observed_progress_actions": 24,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 23,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 24,
+            "repeat_actions": 7,
+            "observed_progress_actions": 3
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "domain": "chrome",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 16,
+            "schema_valid": 15,
+            "executed_actions": 14,
+            "repeat_actions": 7,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 9,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 2,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 2,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 19,
+            "observed_progress_actions": 22,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 6,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 7,
+            "schema_valid": 7,
+            "executed_actions": 6,
+            "repeat_actions": 0,
+            "observed_progress_actions": 2
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "domain": "chrome",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 9,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 4,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 10,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 4,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 23,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 15,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 4
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "domain": "gimp",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 19,
+            "executed_actions": 21,
+            "repeat_actions": 12,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 5,
+            "executed_actions": 6,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 5,
+            "executed_actions": 6,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 16,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 27,
+            "repeat_actions": 15,
+            "observed_progress_actions": 2
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+      "domain": "gimp",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 27,
+            "repeat_actions": 15,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 23,
+            "repeat_actions": 20,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 6,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 9,
+            "executed_actions": 9,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 22,
+            "executed_actions": 23,
+            "repeat_actions": 19,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+      "domain": "gimp",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 6,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 4,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 1,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 11,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 18,
+            "executed_actions": 18,
+            "repeat_actions": 10,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "domain": "libreoffice_impress",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 18,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": null,
+          "true_full": null,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 1,
+          "cli_landed": 0,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": null,
+          "true_full": null,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 1,
+          "cli_landed": 0,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": null,
+          "true_full": null,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+      "domain": "os",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 2,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Offline SFT-v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 7,
+            "schema_valid": 6,
+            "executed_actions": 5,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "dd84e895-72fd-4023-a336-97689ded257c",
+      "domain": "thunderbird",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 21,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 24,
+            "repeat_actions": 17,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 10,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 21,
+            "executed_actions": 21,
+            "repeat_actions": 12,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 14,
+            "observed_progress_actions": 0
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    },
+    {
+      "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+      "domain": "vs_code",
+      "scope": "added",
+      "methods": {
+        "S0-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 12,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 12,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Offline SFT-v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 14,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "finish_zero": 0,
+          "finish_total": 0
+        },
+        "Ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 3,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 10,
+          "finish_unique": 1,
+          "finish_zero": 0,
+          "finish_total": 1
+        },
+        "Ab1 + ModernBERT": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "finish_zero": 1,
+          "finish_total": 1,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 5,
+            "executed_actions": 4,
+            "repeat_actions": 0,
+            "observed_progress_actions": 2
+          }
+        },
+        "OEC-v1 C-v2": null,
+        "OEC-v1 D-v2": null,
+        "Full MAS": {
+          "native": 1.0,
+          "true_full": 1
+        }
+      }
+    }
+  ],
+  "history_ab1_active_k3": {
+    "recovered": 0,
+    "delivered": 24
+  },
+  "protocol": {
+    "sampling": {
+      "enable_thinking": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 0,
+      "max_tokens": 1024
+    },
+    "limits": {
+      "decisions": 25,
+      "environment_attempts": 30,
+      "seconds": 1200,
+      "teacher_queries": 0,
+      "takeover_events": 0,
+      "takeover_actions": 0,
+      "reobservations": 1,
+      "max_actions_per_burst": 5
+    },
+    "calibration_sha256": "9b0288e7a37e768572835b4782ab98d2ae21482105380da7beda3262d419a4af",
+    "threshold": 0.65,
+    "version": "post-action-policy-v3-active"
+  },
+  "status": "stopped_in_pilot",
+  "completed_kst": "2026-12-16 17:33:41",
+  "pilot": {
+    "passed": false,
+    "planned": 4,
+    "attempted": 2,
+    "scored": 0,
+    "completed_full_gate": false,
+    "compiler_from_all_label_receipts": {
+      "compiled": 7,
+      "proposed": 10,
+      "threshold": 0.75
+    },
+    "completed_decisions_only": {
+      "scope": "complete_decisions_only_excludes_ninth",
+      "gate_passed": false,
+      "export_rows": 0,
+      "evidence": {
+        "totals": {
+          "landed": 3,
+          "bound": 3,
+          "compiled": 3,
+          "terminal": 0,
+          "templates": 0,
+          "proposed": 6,
+          "proposed_compiled": 3,
+          "raw_proposed": 6,
+          "raw_compiled": 3,
+          "teacher_burst_truncated_decisions": 0,
+          "missing_bound_capture": 0,
+          "teacher_execution_failures": 0,
+          "student_prefix": 9,
+          "alert_handoff": 0,
+          "alert_bound": 0,
+          "explore_handoff": 2,
+          "nonfull_excluded": 0,
+          "alert_leaks": 0,
+          "privilege_leaks": 0,
+          "retained": 0,
+          "masked_prefix_decisions": 10,
+          "suffix_decisions": 6,
+          "shadow_queries": 2,
+          "mask_checked_frames": 3,
+          "student_prefix_labels": 0,
+          "switch_frames": 1
+        },
+        "per_task": {
+          "f7dfbef3-7697-431c-883a-db8583a4e4f9": [
+            {
+              "landed": 0,
+              "bound": 0,
+              "compiled": 0,
+              "terminal": 0,
+              "templates": 0,
+              "proposed": 3,
+              "proposed_compiled": 0,
+              "raw_proposed": 3,
+              "raw_compiled": 0,
+              "teacher_burst_truncated_decisions": 0,
+              "missing_bound_capture": 0,
+              "teacher_execution_failures": 0,
+              "student_prefix": 3,
+              "alert_handoff": 0,
+              "alert_bound": 0,
+              "explore_handoff": 1,
+              "nonfull_excluded": 0,
+              "alert_leaks": 0,
+              "privilege_leaks": 0,
+              "retained": 0,
+              "compile_failures": {
+                "local_file_command": 3
+              },
+              "model_switch_idx": 5,
+              "masked_prefix_decisions": 5,
+              "suffix_decisions": 3,
+              "shadow_queries": 1,
+              "mask_checked_frames": 0,
+              "student_prefix_labels": 0,
+              "switch_frames": 0,
+              "native_score": null
+            }
+          ],
+          "aceb0368-56b8-4073-b70e-3dc9aee184e0": [
+            {
+              "landed": 3,
+              "bound": 3,
+              "compiled": 3,
+              "terminal": 0,
+              "templates": 0,
+              "proposed": 3,
+              "proposed_compiled": 3,
+              "raw_proposed": 3,
+              "raw_compiled": 3,
+              "teacher_burst_truncated_decisions": 0,
+              "missing_bound_capture": 0,
+              "teacher_execution_failures": 0,
+              "student_prefix": 6,
+              "alert_handoff": 0,
+              "alert_bound": 0,
+              "explore_handoff": 1,
+              "nonfull_excluded": 0,
+              "alert_leaks": 0,
+              "privilege_leaks": 0,
+              "retained": 0,
+              "compile_failures": {},
+              "model_switch_idx": 5,
+              "masked_prefix_decisions": 5,
+              "suffix_decisions": 3,
+              "shadow_queries": 1,
+              "mask_checked_frames": 3,
+              "student_prefix_labels": 0,
+              "switch_frames": 1,
+              "native_score": null
+            }
+          ]
+        },
+        "compile_failures": {
+          "local_file_command": 3
+        },
+        "bound_rate": 1.0,
+        "landed_compilation_rate": 1.0,
+        "action_compilation_rate": 0.5
+      },
+      "reason_evidence": {}
+    },
+    "token_lengths": {
+      "lengths": [
+        {
+          "total": 8334,
+          "prompt": 8285,
+          "image": 2040,
+          "excluded": true
+        },
+        {
+          "total": 8447,
+          "prompt": 8398,
+          "image": 2040,
+          "excluded": true
+        },
+        {
+          "total": 8602,
+          "prompt": 8553,
+          "image": 2040,
+          "excluded": true
+        }
+      ],
+      "excluded": {
+        "over_8192": 3
+      },
+      "stage": "8B",
+      "scored": 0,
+      "reader_http": 0,
+      "train_export": 0
+    },
+    "per_task": {
+      "f7dfbef3-7697-431c-883a-db8583a4e4f9": {
+        "state": "failed",
+        "geometry": [
+          {
+            "sequence": 1,
+            "status": "unavailable",
+            "boxes": 0
+          },
+          {
+            "sequence": 2,
+            "status": "unavailable",
+            "boxes": 0
+          },
+          {
+            "sequence": 3,
+            "status": "unavailable",
+            "boxes": 0
+          },
+          {
+            "sequence": 4,
+            "status": "unavailable",
+            "boxes": 0
+          },
+          {
+            "sequence": 5,
+            "status": "unavailable",
+            "boxes": 0
+          },
+          {
+            "sequence": 6,
+            "status": "unavailable",
+            "boxes": 0
+          },
+          {
+            "sequence": 7,
+            "status": "unavailable",
+            "boxes": 0
+          }
+        ],
+        "a11y_500": 21,
+        "scalar_serialization_errors": 0,
+        "decisions_started": 9,
+        "finished": 8,
+        "label_records": 9,
+        "switch": {
+          "model_switch_idx": 5,
+          "masked_prefix_decisions": 5,
+          "suffix_decisions": 3,
+          "shadow_queries": 1
+        },
+        "last_sequence": 7,
+        "captured": 0,
+        "teacher": {
+          "dispatch": 17,
+          "terminal": 17,
+          "http_200": 17,
+          "known_prompt_tokens": 114989,
+          "known_completion_tokens": 3749,
+          "missing_usage": 0
+        },
+        "student": {
+          "dispatch": 6,
+          "terminal": 6,
+          "http_200": 6,
+          "known_prompt_tokens": 31778,
+          "known_completion_tokens": 262,
+          "missing_usage": 0
+        },
+        "http_8110": 0,
+        "vm_lifecycle": [
+          "create_requested",
+          "created",
+          "start",
+          "removed"
+        ],
+        "compiler": [
+          {
+            "step": 6,
+            "proposed": 1,
+            "compiled": 0,
+            "reason": "local_file_command",
+            "operations": []
+          },
+          {
+            "step": 7,
+            "proposed": 1,
+            "compiled": 0,
+            "reason": "local_file_command",
+            "operations": []
+          },
+          {
+            "step": 8,
+            "proposed": 1,
+            "compiled": 0,
+            "reason": "local_file_command",
+            "operations": []
+          },
+          {
+            "step": 9,
+            "proposed": 4,
+            "compiled": 4,
+            "reason": null,
+            "operations": [
+              "click",
+              "write",
+              "wait",
+              "press"
+            ]
+          }
+        ],
+        "stop": "geometry_unavailable",
+        "steady_windows": 0,
+        "steady_ms": null,
+        "trigger": "explore",
+        "score": null
+      },
+      "aceb0368-56b8-4073-b70e-3dc9aee184e0": {
+        "state": "interrupted",
+        "geometry": [
+          {
+            "sequence": 1,
+            "status": "observed",
+            "boxes": 21
+          },
+          {
+            "sequence": 2,
+            "status": "observed",
+            "boxes": 719
+          },
+          {
+            "sequence": 3,
+            "status": "observed",
+            "boxes": 738
+          },
+          {
+            "sequence": 4,
+            "status": "observed",
+            "boxes": 738
+          },
+          {
+            "sequence": 5,
+            "status": "observed",
+            "boxes": 738
+          },
+          {
+            "sequence": 6,
+            "status": "observed",
+            "boxes": 738
+          },
+          {
+            "sequence": 7,
+            "status": "observed",
+            "boxes": 738
+          },
+          {
+            "sequence": 8,
+            "status": "observed",
+            "boxes": 742
+          },
+          {
+            "sequence": 9,
+            "status": "observed",
+            "boxes": 737
+          },
+          {
+            "sequence": 10,
+            "status": "observed",
+            "boxes": 741
+          }
+        ],
+        "a11y_500": 1,
+        "scalar_serialization_errors": 0,
+        "decisions_started": 9,
+        "finished": 8,
+        "label_records": 8,
+        "switch": {
+          "model_switch_idx": 5,
+          "masked_prefix_decisions": 5,
+          "suffix_decisions": 3,
+          "shadow_queries": 1
+        },
+        "last_sequence": 10,
+        "captured": 3,
+        "teacher": {
+          "dispatch": 14,
+          "terminal": 14,
+          "http_200": 14,
+          "known_prompt_tokens": 109912,
+          "known_completion_tokens": 4301,
+          "missing_usage": 0
+        },
+        "student": {
+          "dispatch": 6,
+          "terminal": 6,
+          "http_200": 6,
+          "known_prompt_tokens": 45130,
+          "known_completion_tokens": 270,
+          "missing_usage": 0
+        },
+        "http_8110": 0,
+        "vm_lifecycle": [
+          "create_requested",
+          "created",
+          "start",
+          "removed"
+        ],
+        "compiler": [
+          {
+            "step": 6,
+            "proposed": 1,
+            "compiled": 1,
+            "reason": null,
+            "operations": [
+              "scroll"
+            ]
+          },
+          {
+            "step": 7,
+            "proposed": 1,
+            "compiled": 1,
+            "reason": null,
+            "operations": [
+              "scroll"
+            ]
+          },
+          {
+            "step": 8,
+            "proposed": 1,
+            "compiled": 1,
+            "reason": null,
+            "operations": [
+              "scroll"
+            ]
+          }
+        ],
+        "stop": "peer_interrupted",
+        "steady_windows": 8,
+        "steady_ms": 1005.065,
+        "trigger": "explore",
+        "score": null
+      },
+      "d9b7c649-c975-4f53-88f5-940b29c47247": {
+        "state": "not_started"
+      },
+      "5bc63fb9-276a-4439-a7c1-9dc76401737f": {
+        "state": "not_started"
+      }
+    },
+    "real_alert_handoff_tested": false,
+    "sgcd_live_injection_tested": false,
+    "native_score_transport_exercised": false
+  },
+  "usage": {
+    "http_8110": 0,
+    "http_8112": 31,
+    "http_8114_inference": 12,
+    "http_8114_registry_200": 1,
+    "token_meters": {
+      "teacher": {
+        "dispatch": 31,
+        "terminal": 31,
+        "http_200": 31,
+        "known_prompt_tokens": 224901,
+        "known_completion_tokens": 8050,
+        "missing_usage": 0
+      },
+      "student": {
+        "dispatch": 12,
+        "terminal": 12,
+        "http_200": 12,
+        "known_prompt_tokens": 76908,
+        "known_completion_tokens": 532,
+        "missing_usage": 0
+      }
+    },
+    "next_stage_teacher_http": 0,
+    "teacher_pilot_limit": 220,
+    "combined_teacher_limit": 2600
+  },
+  "collection": {
+    "native_started": false,
+    "oec_started": 2,
+    "oec_scored": 0,
+    "canonical_training_rows": 0,
+    "full_export": false,
+    "rebalance": null,
+    "combined_step_dpo": null,
+    "dpo_trained": false
+  },
+  "training": null,
+  "canaries": null,
+  "core80_started": false,
+  "release": {
+    "gpu4_peak_mib": 37566,
+    "monitor": {
+      "samples": 209,
+      "minimum_ram_bytes": 38541967360,
+      "minimum_root_free_bytes": 7991906304,
+      "gpu_peak_mib": {
+        "3": 0,
+        "4": 37566,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "error": null
+    },
+    "final_resources": {
+      "unix": 1797410020.0210123,
+      "root_free_bytes": 7991906304,
+      "ram_available_bytes": 52436008960,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "port_8114_free": true,
+    "inventory": {
+      "running": 37,
+      "total": 40,
+      "exact_ids": true,
+      "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146"
+    },
+    "owned_removed": 2,
+    "resident_passive": {
+      "8110": {
+        "listener_identity_matches": true,
+        "regular_log_verified": true,
+        "seen_http_200_in_tail": true
+      },
+      "8112": {
+        "listener_identity_matches": true,
+        "regular_log_verified": true,
+        "seen_http_200_in_tail": true
+      }
+    },
+    "teacher_reservations_matched": true
+  },
+  "integration_code": {
+    "交接边界审计": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/scripts/stage8b_export.py#L356-L394",
+    "控件角色定位": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/scripts/stage8b_export.py#L56-L116",
+    "教师端失败提示": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/scripts/stage8b_online.py#L58-L122",
+    "训练清单登记": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/scripts/stage8b_enrollment.py",
+    "评分回传修补": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/integrations/structagent/dagger_worker.py#L32-L50",
+    "掩码回归": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/tests/test_stage8b_oec_mask.py",
+    "角色与提示回归": "https://github.com/KN33SOXXX/StateGuard/blob/b34bbb4301f653d48ef1b8a2480a4c0f6d3fe015/tests/test_stage8b_grounding.py"
+  }
+}
