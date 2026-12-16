@@ -56,10 +56,11 @@ def enrollment(plan, universe, extension, heldout):
 
 
 def failure_traps(attempts):
-    """Only operation classes, public pointer positions and observed counts.
+    """Teacher-only SGCD failure hints (Fan et al., 2606.18890 §4, Appendix D).
 
-    Do not copy an instruction, command, filename, teacher text or score into
-    a trap. Keep 'repeated' separate from a last move with unknown effect.
+    Require exact *within-attempt* repeats before aggregating by operation.
+    Historical coordinates are stale after a new prefix. A final operation
+    alone does not establish the reason that an earlier trajectory failed.
     """
     repeated, last, failed = Counter(), Counter(), False
     for score, actions in attempts:
@@ -70,20 +71,22 @@ def failure_traps(attempts):
         for atom in actions:
             op = atom.get("op")
             if op not in OPS:
+                previous = None
                 continue
-            x, y = atom.get("x"), atom.get("y")
-            pointer = (type(x) in (float, int) and type(y) in (float, int)
-                       and 0 <= x < 1920 and 0 <= y < 1080)
-            desc = f"{op} near ({int(x)}, {int(y)})" if pointer else op
             if atom == previous:
-                repeated[desc] += 1
-            previous, tail = atom, desc
+                repeated[op] += 1
+            previous, tail = atom, op
         if tail:
             last[tail] += 1
-    hints = [f"Repeated {op} ({n} extra). Check the effect before trying again."
-             for op, n in repeated.most_common(3)]
-    hints += [f"An unsuccessful path ended with {op}. Verify the target before stopping."
-              for op in last if op not in repeated]
+    hints = []
+    for op, n in repeated.most_common(3):
+        advice = ("Locate the target in the current view before retrying." if op in
+                  {"click", "doubleClick", "rightClick", "moveTo", "dragTo"}
+                  else "Check for a visible effect before repeating the operation.")
+        hints.append(f"An earlier path repeated {op} ({n} extra). {advice}")
+    tail = next((op for op, _ in last.most_common() if op not in repeated), None)
+    if tail:
+        hints.append(f"A prior attempt ended after {tail}. Verify the requested result before stopping.")
     if failed and not hints:
         hints.append("A prior attempt ended without a confirmed action. Verify visible changes before stopping.")
     return hints[:3]

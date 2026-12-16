@@ -43,20 +43,69 @@ INTENTS = {
 }
 
 
-def short_reason(choice, controls):
-    """One visible role and a single immediate intent. No actor text, future plans or arguments."""
+POINT_OPS = frozenset({"click", "doubleClick", "rightClick", "moveTo", "dragTo"})
+ROLES = {"push button": "button", "button": "button", "toggle button": "toggle button",
+         "radio button": "radio button", "check box": "check box", "page tab": "tab",
+         "menu item": "menu item", "menu": "menu", "list item": "list item", "link": "link",
+         "entry": "text field", "text": "text field", "table cell": "table cell",
+         "combo box": "combo box", "tree item": "tree item", "scroll bar": "scroll bar",
+         "tool bar": "toolbar", "table": "table", "slider": "slider"}
+
+
+def target_role(op, controls):
+    """Ground the current point on the pre-action frame. Never read a control's name.
+
+    Adapted at the method level from xlang-ai/OpenCUA dfc91ba8, data/cot-generate/utils.py
+    and evaluation/agentnetbench/eval.py. This environment uses absolute xyxy rectangles.
+    """
+    x, y = op.get("x"), op.get("y")
+    if (op["op"] not in POINT_OPS or type(x) not in (int, float) or type(y) not in (int, float)
+            or not (0 <= x < 1920 and 0 <= y < 1080)):
+        return None
+    hits = []
+    for row in controls:
+        if not isinstance(row, (list, tuple)) or len(row) != 4:
+            continue
+        box = row[2]
+        if (not isinstance(box, (list, tuple)) or len(box) != 4
+                or any(type(v) not in (int, float) for v in box)):
+            continue
+        left, top, right, bottom = box
+        if 0 <= left <= x < right <= 1920 and 0 <= top <= y < bottom <= 1080:
+            role = ROLES.get(" ".join(re.split(r"[ _-]+", str(row[0]).lower().strip())))
+            if role:
+                hits.append(((right-left)*(bottom-top), role))
+    if hits:
+        area = min(a for a, _ in hits)
+        roles = {r for a, r in hits if a == area}
+        if len(roles) == 1:
+            return roles.pop()
+    return None
+
+
+def short_reason(choice, controls, alert=None, counts=None):
+    """One public, local observation and the first immediate intent only."""
     if choice == b.FINISH:
         return "The requested work appears complete."
     ops = choice["actions"]
     require(choice["mode"] == "ACT" and 1 <= len(ops) <= 5, "Unexpected label")
     op = ops[0]
-    roles = [r[0] for r in controls]
-    for role in ("dialog", "menu", "table", "document", "button", "window"):
-        if any(role in str(s).lower().replace("-", " ").split() for s in roles):
-            prefix = "A " + role + " is visible. "
-            break
+    if op["op"] in POINT_OPS:
+        role = target_role(op, controls)
+        prefix = ("The target is on a " + role + ". ") if role else "The desktop is visible. "
+        if counts is not None:
+            counts["point_role" if role else "point_neutral"] += 1
     else:
+        roles = [r[0] for r in controls if r]
         prefix = "The desktop is visible. "
+        for role in ("dialog", "menu", "table", "document", "button", "window"):
+            if any(role in str(s).lower().replace("-", " ").split() for s in roles):
+                prefix = "A " + role + " is visible. "
+                break
+    if alert and alert.get("trigger_source") in ("model", "model+rule"):
+        prefix = "Progress is uncertain. " + prefix
+        if counts is not None:
+            counts["alert_context"] += 1
     intent = INTENTS[op["op"]]
     if op["op"] == "office_tool":
         intent = ab.OFFICE.get(op["name"], intent)
@@ -304,16 +353,57 @@ class Replay:
     def identity(row):
         return row["task_id"], row["attempt_id"], row["event"]
 
-    def add(self, row, choice, source, alert, unchanged):
+    @staticmethod
+    def switch_mask(decisions, control):
+        """Independently reconstruct the zero-based switch from the pre-query log.
+
+        OEC's assistant-turn mask (Lauffer et al., arXiv:2512.14895, traj_mgr/utils.py)
+        is applied to decision indices. A shadow query and a burst of GUI atoms
+        still occupy one turn. No handoff means every decision stays masked.
+        """
+        ids = [r["decision_id"] for r in decisions]
+        require(ids == list(control), "Incomplete or reordered OEC controller log")
+        switch = next((i for i, did in enumerate(ids) if control[did]["controller"] == "teacher"), None)
+        for i, rec in enumerate(decisions):
+            actor = control[ids[i]]
+            suffix = switch is not None and i >= switch
+            first = i == switch
+            proposal = rec["student_proposal"]
+            require(actor["controller"] == ("teacher" if suffix else "student")
+                    and rec["oec_suffix"] is suffix and rec["oec_trigger"] == actor["trigger"]
+                    and bool(actor["trigger"]) == first and actor["shadow_only"] is first
+                    and proposal.get("shadow_only", False) is first
+                    and proposal.get("shadow_skipped", False) is (suffix and not first),
+                    "OEC switch differs from the decision or shadow log")
+            expected = "teacher_takeover" if suffix else "student"
+            require(all(t["executed_by"] == expected for t in rec["execution"])
+                    and (suffix or (not rec["teacher_query"]["queried"] and not rec["teacher_target"]
+                                    and rec["takeover_reason"] is None)), "OEC execution crosses the switch")
+        return dict(model_switch_idx=switch,
+                    masked_prefix_decisions=len(ids) if switch is None else switch,
+                    suffix_decisions=0 if switch is None else len(ids)-switch,
+                    shadow_queries=sum(r["student_proposal"].get("shadow_only", False) for r in decisions))
+
+    @staticmethod
+    def label_mask(step, cap, actor, switch):
+        require(type(cap["decision"]) is int and cap["decision"] == step
+                and cap["decision_id"] == actor["decision_id"]
+                and actor["controller"] == "teacher" and type(switch) is int and 0 <= switch <= step,
+                "Masked OEC decision cannot supply a label")
+        return dict(decision_idx=step, model_switch_idx=switch, controller=actor["controller"])
+
+    def add(self, row, choice, source, alert, unchanged, mask=None):
         if source not in NEW:
             old = self.historical.pop(self.identity(row))
             require(ab.identity(old) == ab.identity(row)
                     and all(old[k] == row[k] for k in old if k not in
                             ("labels_sha256", "target", "target_tokens", "total_tokens")), "Historical drift")
-        self.pool.append(dict(row=row, source=source, alert=bool(alert), idle=idle_move(choice, unchanged)))
+        self.pool.append(dict(row=row, source=source, alert=bool(alert), idle=idle_move(choice, unchanged),
+                              **(mask or {})))
 
     def render(self, candidate, controls, alert, feedback=None, prompt=None):
-        candidate.description = short_reason(candidate.decision, controls)
+        counts = self.__dict__.setdefault("reason_evidence", Counter())
+        candidate.description = short_reason(candidate.decision, controls, alert, counts)
         row = (self.renderer(candidate) if feedback is None else
                b.render_public(self.renderer, candidate, deepcopy(feedback), prompt))
         if row is None:
@@ -362,6 +452,7 @@ class Replay:
         labels, started = load("labels"), load("decisions_started")
         decisions = lines(ep / "decisions.jsonl")
         control = b.unique(lines(folder / "oec.jsonl"), "decision_id")
+        mask = self.switch_mask(decisions, control) if oec else None
         prompts, policies, feedbacks = [b.unique(lines(folder / (p + ".jsonl")), "policy_call")
                                         for p in ("wire_public", "probe_policy", "stage7av3_feedback")]
         require(lines(ep / "transitions.jsonl") == [t for r in decisions for t in r["execution"]]
@@ -378,6 +469,10 @@ class Replay:
             "nonfull_excluded", "alert_leaks", "privilege_leaks", "retained")})
         fails = Counter()
         out["compile_failures"] = fails
+        if oec:
+            for key, count in mask.items():
+                out[key] = count
+            out.update(mask_checked_frames=0, student_prefix_labels=0, switch_frames=0)
 
         def capture(event, choice, index, after=None, transition=None):
             nonlocal clock
@@ -389,6 +484,12 @@ class Replay:
                 return
             cap = captures[event]
             require(cap["operation_index"] == index, "Wrong burst position")
+            provenance = None
+            if oec:
+                switch = mask["model_switch_idx"]
+                provenance = self.label_mask(step, cap, actor, switch)
+                out["mask_checked_frames"] += 1
+                out["switch_frames"] += int(step == switch)
             snap = b.verify_capture(cap, journal[event], event, rec, choice, before, history,
                                     task, ep.parent.name, clock, base, self.export)
             clock = cap["returned_ns"]
@@ -417,6 +518,8 @@ class Replay:
                 return
             out["templates"] += 1
             out["alert_bound"] += int(bool(alert))
+            if oec:
+                out["student_prefix_labels"] += int(not rec["oec_suffix"] or cap["decision"] < switch)
             if score != 1:
                 out["nonfull_excluded"] += 1
                 return
@@ -426,7 +529,7 @@ class Replay:
                 inventory(folder, row, rec, prior, self.renderer.templates.tok, self.pairs, source)
             unchanged = (after is not None and before.controls == after.controls and
                          cap["control_rows"] == base.visible_boxes(asdict(after))[2])
-            self.add(row, choice, source, alert, unchanged)
+            self.add(row, choice, source, alert, unchanged, provenance)
             out["retained"] += 1
 
         for step, rec in enumerate(decisions):
@@ -521,6 +624,10 @@ class Replay:
                         and replay["reason_code"] == proof["reason_code"], "Changed rejection history")
         require(set(captures) <= covered and set(journal) <= covered
                 and set(dispatch) == covered - {"FINISH"}, "Unmatched teacher execution")
+        if oec:
+            require(out["student_prefix_labels"] == 0 and
+                    out["mask_checked_frames"] + out["missing_bound_capture"] == out["landed"] + out["terminal"],
+                    "Incomplete OEC prefix audit")
         return dict(out, native_score=score)
 
     def prior(self, frozen, v5, prior):
@@ -559,17 +666,28 @@ class Replay:
         pairs = {k: self.pairs[k] for k in ("D1", "oec")}
         pairs.update(eligible=len(self.pairs["seen"]), files_written=0,
                      rule="Full-score ACT vs distinct real same-prompt ACT with student stall evidence, pre-quota")
+        supervision = selected_mask(chosen)
         report.update(before=distribution(before, domains), filtered=distribution(filtered, domains),
                       combined=distribution(chosen, domains), before_quota_stop_loss=quality(filtered),
                       stop_loss=quality(chosen), passed=quality(chosen)["passed"],
                       template_and_causal_audit_passed=True, validated_templates=len(chosen),
                       replayed_samples=len(chosen), image_tokens=2040, max_tokens=max(x["row"]["total_tokens"] for x in chosen),
                       supervision_audit=dict(heldout_tasks=0, gimp=0, privileged_leaks=0, mask_errors=0,
-                                             student_prefix_labels=0, accepted_samples=len(chosen)),
+                                             **supervision, accepted_samples=len(chosen)),
                       dpo=pairs, new_by_source=Counter(x["source"] for x in new),
                       exclusions=Counter(x["reason"] for x in self.dropped),
                       oec_exclusions=Counter(x["reason"] for x in self.dropped if x["source"] == "oec"))
         return chosen
+
+
+def selected_mask(items):
+    suffix = [x for x in items if x["source"] == "oec"]
+    bad = sum(x.get("controller") != "teacher" or type(x.get("decision_idx")) is not int
+              or type(x.get("model_switch_idx")) is not int
+              or not 0 <= x["model_switch_idx"] <= x["decision_idx"] for x in suffix)
+    require(not bad, "Student prefix or missing OEC provenance in selection")
+    return dict(student_prefix_labels=bad, oec_checked_labels=len(suffix),
+                oec_switch_labels=sum(x["decision_idx"] == x["model_switch_idx"] for x in suffix))
 
 
 def index_row(x):
@@ -577,7 +695,8 @@ def index_row(x):
     return dict(source=x["source"], task_id=row["task_id"], domain=row["domain"], attempt_id=row["attempt_id"],
                 event=row["event"], op=op_key(x), native_score=1, alert=x["alert"], tier=1,
                 image_sha256=row["image_sha256"], labels_sha256=row["labels_sha256"],
-                canonical_action_sha256=ab.identity(row)[2])
+                canonical_action_sha256=ab.identity(row)[2],
+                **{k: x[k] for k in ("decision_idx", "model_switch_idx", "controller") if k in x})
 
 
 def save(destination, report, items, rejected):
@@ -604,7 +723,8 @@ def summarize_oec(entries):
     totals, reasons = Counter(), Counter()
     for values in entries.values():
         for row in values:
-            totals.update({k: v for k, v in row.items() if k not in ("native_score", "compile_failures")})
+            totals.update({k: v for k, v in row.items()
+                           if k not in ("native_score", "compile_failures", "model_switch_idx")})
             reasons.update(row["compile_failures"])
     n, p = totals["landed"], totals["proposed"]
     return dict(totals=totals, per_task=entries, compile_failures=reasons,
@@ -616,7 +736,7 @@ def run(root, gate, head, v5, export, protocol):
     from scripts.stage7av2_action_audit import load_base
 
     frozen, ext, oec, batches = task_plan(root, export)
-    hints = read(root / "sgcd.json")
+    hints = read(root / "sgcd_v2.json")
     require(hints.keys() <= oec.keys() and all(len(v) <= 3 and isinstance(v, list) for v in hints.values()),
             "Unregistered privileged hints")
     audit = Replay(export, export.Renderer(load_base(), protocol=protocol),
@@ -651,12 +771,15 @@ def run(root, gate, head, v5, export, protocol):
     if gate:
         usage = read(collection / "checkpoints/batch_00.json")["usage"]
         checks = gate_check(totals, usage)
+        checks["prefix_mask"] = (totals["student_prefix_labels"] == 0 and
+                                 totals["mask_checked_frames"] == totals["landed"] + totals["terminal"])
         report.update(usage=usage, checks=checks, passed=all(checks.values()),
                       template_and_causal_audit_passed=checks["causal"], validated_templates=totals["templates"])
         items = []
     else:
         require(not totals["missing_bound_capture"] and totals["landed"] == totals["bound"], "OEC binding gap")
         items = audit.finalize(report, export.DOMAIN_SET)
+    report["pre_filter_reason_evidence"] = dict(getattr(audit, "reason_evidence", {}))
     save(root / ("oec_gate" if gate else "dataset_sft_oec"), report, items, audit.dropped)
     print(json.dumps({k: v for k, v in report.items() if k in ("passed", "checks", "stop_loss", "train_sha256")}))
     return 0 if report["passed"] else 2
@@ -684,7 +807,8 @@ def main(argv=None):
     for name, entry in read(deps).items():
         folder = v5.DEPS / "backoff" if name == "backoff" else v5.DEPS
         require(all(b.sha(folder / path) == h for path, h in entry["sources"].items()), "Dependency drift")
-    with v5.export_binding() as (export, protocol):
+    enroll = local_script("stage8b_enrollment")
+    with v5.export_binding() as (export, protocol), enroll.training_tasks(root):
         return run(root, args.gate, head, v5, export, protocol)
 
 
