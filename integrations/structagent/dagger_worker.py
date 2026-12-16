@@ -28,6 +28,24 @@ with contextlib.redirect_stdout(sys.stderr):
     from integrations.structagent.dagger import DesktopAdapter, FusionTeacherBackend
 
 
+def score_payload(value):
+    """Normalize NumPy scalars at the IPC boundary after native evaluation."""
+    if isinstance(value, dict):
+        return {key: score_payload(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [score_payload(item) for item in value]
+    # An evaluated NumPy scalar implies the evaluator already imported NumPy.
+    np = sys.modules.get('numpy')
+    if np is not None:
+        if isinstance(value, np.bool_):
+            return bool(value)
+        if isinstance(value, np.integer):
+            return int(value)
+        if isinstance(value, np.floating):
+            return float(value)
+    return value
+
+
 def main():
     def terminate(signum, frame):
         raise SystemExit('Worker terminated; closing only its owned environment')
@@ -94,7 +112,9 @@ def main():
                     elif method == 'execute':
                         value = desktop.execute(args['operation'])
                     elif method == 'finish':
-                        value = desktop.finish()
+                        value = score_payload(desktop.finish())
+                        # Keep non-finite or unsupported scores on the error path.
+                        canonical(value)
                     elif method == 'close':
                         if desktop:
                             desktop.close()
