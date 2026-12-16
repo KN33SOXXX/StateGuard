@@ -1,0 +1,5920 @@
+{
+  "stage": "7B-Ablation",
+  "status": "completed_gate_stop",
+  "run_commit": "4a6dbf2903e8ddc25ea1d6f8d58883b3e20dc5d9",
+  "frozen_student": "c4449436c9dc99a17110d72769f4215bef75bf59",
+  "base": "afa122d1276d55be422224b1db4ca1817a93d673",
+  "source_tree": "6c4e62a7595f36deb0fd7b6d2fcdc9ed5e785d17",
+  "tests": {
+    "3.10.22": {
+      "passed": 1098,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "3.11.15": {
+      "passed": 1098,
+      "skipped": 0,
+      "exit_code": 0
+    }
+  },
+  "date_kst": "2026-12-15T23:36:37+09:00",
+  "prior_report_sha256": {
+    "7a_v5": "425cb69cace4578427fc58b0a20bde6914323df5eee2c1f4ac58615ace4fbbf2",
+    "7b_v2": "684345fe742c19b04983dcad2cbfb77d753aa118050f0b75978cdfdf18b10a94",
+    "7b_v2_diag": "1b2450dac98b3feb13f7a48ae93841c471876071ca1d9af2a37464dc52d16eb7"
+  },
+  "protocol": {
+    "sampling": {
+      "enable_thinking": false,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 0,
+      "max_tokens": 1024
+    },
+    "limits": {
+      "decisions": 25,
+      "environment_attempts": 30,
+      "seconds": 1200,
+      "teacher_queries": 0,
+      "takeover_events": 0,
+      "takeover_actions": 0,
+      "reobservations": 1,
+      "max_actions_per_burst": 5
+    },
+    "detector_mode": "off",
+    "teacher_enabled": false,
+    "teacher_takeover": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "policy": "json_object",
+    "task_ids": [
+      "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "510f64c8-9bcc-4be1-8d30-638705850618",
+      "4127319a-8b79-4410-b58a-7a151e15f3d7",
+      "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "37608790-6147-45d0-9f20-1137bb35703d",
+      "59f21cfb-0120-4326-b255-a5b827b38967",
+      "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "930fdb3b-11a8-46fe-9bac-577332e2640e",
+      "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "e2dd0213-26db-4349-abe5-d5667bfd725c",
+      "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+      "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "e0df059f-28a6-4169-924f-b9623e7184cc",
+      "dd84e895-72fd-4023-a336-97689ded257c",
+      "9d425400-e9b2-4424-9a4b-d4c7abac4140"
+    ]
+  },
+  "selection_manifest_sha256": "56ec1a7fc049ec3da86fadb70da079fc8669801ba7e5479b8522bb724a5fd66a",
+  "data_pair": {
+    "mode": "A",
+    "inputs_equal": 168,
+    "actions_equal": 168,
+    "anchors_unchanged": 119,
+    "tier1": 49,
+    "excluded_tier2": 44,
+    "changed": 49,
+    "thought_unique": [
+      8,
+      32
+    ],
+    "model_http": 0,
+    "passed": true
+  },
+  "reason_audit": {
+    "mode": "A",
+    "source_counts": {
+      "actor_projection": 41,
+      "burst_projection": 4,
+      "verified_terminal": 4
+    },
+    "original": {
+      "count": 49,
+      "modes": {
+        "ACT": 45,
+        "FINISH": 4
+      },
+      "domains": {
+        "chrome": 9,
+        "libreoffice_calc": 13,
+        "libreoffice_impress": 15,
+        "libreoffice_writer": 11,
+        "multi_apps": 0,
+        "os": 1,
+        "thunderbird": 0,
+        "vlc": 0,
+        "vs_code": 0
+      },
+      "unique_thoughts": 8
+    },
+    "rewritten": {
+      "count": 49,
+      "modes": {
+        "ACT": 45,
+        "FINISH": 4
+      },
+      "domains": {
+        "chrome": 9,
+        "libreoffice_calc": 13,
+        "libreoffice_impress": 15,
+        "libreoffice_writer": 11,
+        "multi_apps": 0,
+        "os": 1,
+        "thunderbird": 0,
+        "vlc": 0,
+        "vs_code": 0
+      },
+      "unique_thoughts": 32
+    },
+    "arms": {
+      "ab1": {
+        "count": 168,
+        "modes": {
+          "ACT": 152,
+          "FINISH": 16
+        },
+        "domains": {
+          "chrome": 16,
+          "libreoffice_calc": 38,
+          "libreoffice_impress": 68,
+          "libreoffice_writer": 30,
+          "multi_apps": 0,
+          "os": 10,
+          "thunderbird": 6,
+          "vlc": 0,
+          "vs_code": 0
+        },
+        "unique_thoughts": 17,
+        "train_sha256": "75c319e59ce655bb4683c1991e642234a79cc9830346f32121edcb6372dc7951",
+        "max_length": 8046
+      },
+      "ab2": {
+        "count": 168,
+        "modes": {
+          "ACT": 152,
+          "FINISH": 16
+        },
+        "domains": {
+          "chrome": 16,
+          "libreoffice_calc": 38,
+          "libreoffice_impress": 68,
+          "libreoffice_writer": 30,
+          "multi_apps": 0,
+          "os": 10,
+          "thunderbird": 6,
+          "vlc": 0,
+          "vs_code": 0
+        },
+        "unique_thoughts": 42,
+        "train_sha256": "a644cb34fcc9aa9b49a91aa813a71f4f0eff8d29a7f6e5fc730f408cc0c56a5c",
+        "max_length": 8046
+      }
+    },
+    "mode_reason": "Archived actor intent or verified terminal evidence for every target",
+    "all_targets_bound": true,
+    "private_free_text_copied": false,
+    "max_words": 12
+  },
+  "inputs": {
+    "ab1": {
+      "passed_rows": 168,
+      "D0": 119,
+      "D1": 49,
+      "tier2": 0,
+      "mask_thought_count": 0,
+      "minimum_image_tokens": 2040,
+      "maximum_image_tokens": 2040,
+      "maximum_length": 8046,
+      "prompt_mask_anomalies": 0,
+      "image_truncations": 0,
+      "heldout_examples": 0,
+      "manifest_sha256": "13eb6f2d3167fce2fee2aef8ceaed0f7447288df041ed277c5acf41090b9f841",
+      "examples_sha256": "75c319e59ce655bb4683c1991e642234a79cc9830346f32121edcb6372dc7951",
+      "export_audit_sha256": "97be7799d6b2abbca8e808ccf198ab87fa2ab464c3d944ce4b5db7cac316d04f"
+    },
+    "ab2": {
+      "passed_rows": 168,
+      "D0": 119,
+      "D1": 49,
+      "tier2": 0,
+      "mask_thought_count": 0,
+      "minimum_image_tokens": 2040,
+      "maximum_image_tokens": 2040,
+      "maximum_length": 8046,
+      "prompt_mask_anomalies": 0,
+      "image_truncations": 0,
+      "heldout_examples": 0,
+      "manifest_sha256": "13eb6f2d3167fce2fee2aef8ceaed0f7447288df041ed277c5acf41090b9f841",
+      "examples_sha256": "a644cb34fcc9aa9b49a91aa813a71f4f0eff8d29a7f6e5fc730f408cc0c56a5c",
+      "export_audit_sha256": "8fb7916fef3d44b427bf2789ad95eaf0222b99d8b21875a135b0f84d02f2c4fd"
+    }
+  },
+  "shared_order_prefix": 176,
+  "training": {
+    "canary": {
+      "examples": 120,
+      "examples_consumed": 176,
+      "updates": 22,
+      "loss_start": 1.1597672700881958,
+      "loss_end": 0.9256875514984131,
+      "clipped_steps": 22,
+      "torch_gpu_peak_allocated_mib": 44076.91,
+      "cumulative_lr": 0.00016500000000000005,
+      "adapter_sha256": "92e4220c2860029c70caf2e1cb168390137062a20f0ad070421e095522caa4b7",
+      "learning_rate": 1.5e-05,
+      "seed": 0,
+      "warmup_steps": 4,
+      "lora_dropout": 0.0,
+      "weight_decay": 0.0
+    },
+    "c_v2": {
+      "examples": 212,
+      "examples_consumed": 316,
+      "updates": 40,
+      "loss_start": 1.1054826974868774,
+      "loss_end": 0.6233535408973694,
+      "clipped_steps": 40,
+      "torch_gpu_peak_allocated_mib": 44494.44,
+      "cumulative_lr": 0.0002999999999999999,
+      "adapter_sha256": "2fa46844068acab6c813b5701ea8c55bf2de8f416236e6556e25c49b7c2fdb09",
+      "learning_rate": 1.5e-05,
+      "seed": 0,
+      "warmup_steps": 6,
+      "lora_dropout": 0.0,
+      "weight_decay": 0.0
+    },
+    "ab1": {
+      "examples": 168,
+      "examples_consumed": 176,
+      "updates": 22,
+      "loss_start": 1.1382533311843872,
+      "loss_end": 0.889769971370697,
+      "clipped_steps": 22,
+      "torch_gpu_peak_allocated_mib": 44076.81,
+      "cumulative_lr": 0.000165,
+      "learning_rates": [
+        0.0,
+        3.75e-06,
+        7.5e-06,
+        1.125e-05,
+        1.5e-05,
+        1.488605814759156e-05,
+        1.4547694655894313e-05,
+        1.3995190528383292e-05,
+        1.3245333323392335e-05,
+        1.2320907072649045e-05,
+        1.125e-05,
+        1.0065151074942516e-05,
+        8.80236133250198e-06,
+        7.5e-06,
+        6.197638667498023e-06,
+        4.934848925057485e-06,
+        3.750000000000002e-06,
+        2.6790929273509547e-06,
+        1.7546666766076658e-06,
+        1.0048094716167097e-06,
+        4.5230534410568764e-07,
+        1.1394185240843985e-07
+      ],
+      "learning_rate": 1.5e-05,
+      "seed": 0,
+      "warmup_steps": 4,
+      "lora_dropout": 0.0,
+      "weight_decay": 0.0,
+      "adapter_sha256": "d1b00973c68b5237dc6f4826937f317daa3b6b0e48d285332559feffd4c7a963",
+      "shuffle": true,
+      "sample_visits": {
+        "source_counts": {
+          "D0": 124,
+          "D1": 52
+        },
+        "full_epoch_rows": 168,
+        "second_epoch_rows": 8
+      },
+      "verified_labels": 176,
+      "metrics_sha256": "00022c3f43b18689485de39330a3a08e992cc4d20367457dfa10202c5e0be3ef",
+      "first_five_loss": 1.3529645442962646,
+      "last_five_loss": 0.9743888974189758
+    },
+    "ab2": {
+      "examples": 168,
+      "examples_consumed": 224,
+      "updates": 28,
+      "loss_start": 1.1255555152893066,
+      "loss_end": 1.3961490392684937,
+      "clipped_steps": 28,
+      "torch_gpu_peak_allocated_mib": 44076.81,
+      "cumulative_lr": 0.00014000000000000001,
+      "learning_rates": [
+        0.0,
+        2.0000000000000003e-06,
+        4.000000000000001e-06,
+        6e-06,
+        8.000000000000001e-06,
+        1e-05,
+        9.953429730181653e-06,
+        9.814586436738998e-06,
+        9.586056507527266e-06,
+        9.272097022732444e-06,
+        8.8785564535221e-06,
+        8.412765716093273e-06,
+        7.883401610574338e-06,
+        7.300325188655762e-06,
+        6.674398060854931e-06,
+        6.0172800652631706e-06,
+        5.341212066823356e-06,
+        4.6587879331766465e-06,
+        3.982719934736832e-06,
+        3.3256019391450696e-06,
+        2.6996748113442397e-06,
+        2.1165983894256647e-06,
+        1.5872342839067305e-06,
+        1.1214435464779006e-06,
+        7.279029772675572e-07,
+        4.139434924727359e-07,
+        1.8541356326100436e-07,
+        4.657026981834623e-08
+      ],
+      "learning_rate": 1e-05,
+      "seed": 0,
+      "warmup_steps": 5,
+      "lora_dropout": 0.05,
+      "weight_decay": 0.01,
+      "adapter_sha256": "339bf5bd47289dea670b80de3f39f3a34caf1a7cb0963024f84913ca52a42b31",
+      "shuffle": true,
+      "sample_visits": {
+        "source_counts": {
+          "D0": 159,
+          "D1": 65
+        },
+        "full_epoch_rows": 168,
+        "second_epoch_rows": 56
+      },
+      "verified_labels": 224,
+      "metrics_sha256": "a31e1270cad6831fa9771f732be495e65a9b80536efbe3368a73e7ed24aa3cb1",
+      "first_five_loss": 1.321182918548584,
+      "last_five_loss": 1.1032271265983582
+    }
+  },
+  "table": {
+    "original": {
+      "baseline": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 4,
+          "writer_removed": 0,
+          "true_full": 4,
+          "zero": 6,
+          "partial": 0,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 74,
+            "cli_run": 8,
+            "open_app": 3,
+            "office_tool": 4,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 10971,
+            "denominator": 132,
+            "rate": 83.11363636363636,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2330.2468225955963,
+            "denominator": 10,
+            "rate": 233.02468225955963,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 17.65338501966361,
+          "student_seconds_per_step": 4.16574774953452,
+          "attempts": 10
+        },
+        "schema_valid_rate": {
+          "numerator": 113,
+          "denominator": 132,
+          "rate": 0.8560606060606061,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 28,
+          "denominator": 90,
+          "rate": 0.3111111111111111,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 5,
+          "denominator": 90,
+          "rate": 0.05555555555555555,
+          "complete": true
+        },
+        "finish_emitted": 7,
+        "decision": {
+          "office_proposed": 14,
+          "office_proposed_decisions": 13,
+          "office_landed": 4,
+          "cli_landed": 8,
+          "finish_total": 7,
+          "finish_zero": 3,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 132,
+          "valid_rows": 113,
+          "act_texts": 94,
+          "finish_texts": 7,
+          "act_unique": 61,
+          "finish_unique": 7
+        }
+      },
+      "canary": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 4,
+          "writer_removed": 0,
+          "true_full": 4,
+          "zero": 5,
+          "partial": 0,
+          "unscored": 1,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 1
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 48,
+            "cli_run": 24,
+            "open_app": 3,
+            "office_tool": 19,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 6836,
+            "denominator": 142,
+            "rate": 48.140845070422536,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2887.9562125205994,
+            "denominator": 10,
+            "rate": 288.79562125205996,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 18.689883102833384,
+          "student_seconds_per_step": 3.3257720372311668,
+          "attempts": 11
+        },
+        "schema_valid_rate": {
+          "numerator": 115,
+          "denominator": 142,
+          "rate": 0.8098591549295775,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 38,
+          "denominator": 95,
+          "rate": 0.4,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 3,
+          "denominator": 95,
+          "rate": 0.031578947368421054,
+          "complete": true
+        },
+        "finish_emitted": 6,
+        "decision": {
+          "office_proposed": 21,
+          "office_proposed_decisions": 21,
+          "office_landed": 19,
+          "cli_landed": 24,
+          "finish_total": 6,
+          "finish_zero": 2,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 142,
+          "valid_rows": 115,
+          "act_texts": 109,
+          "finish_texts": 6,
+          "act_unique": 68,
+          "finish_unique": 6
+        }
+      },
+      "c_v2": {
+        "outcomes": {
+          "tasks": 10,
+          "partial": 0,
+          "zero": 10,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0,
+          "raw_full": 0,
+          "writer_removed": 0,
+          "true_full": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 11,
+            "cli_run": 28,
+            "open_app": 25,
+            "office_tool": 0,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 3978,
+            "denominator": 100,
+            "rate": 39.78,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 1937.450187921524,
+            "denominator": 10,
+            "rate": 193.7450187921524,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 19.37450187921524,
+          "student_seconds_per_step": 2.7435519332438707,
+          "attempts": 10
+        },
+        "schema_valid_rate": {
+          "numerator": 94,
+          "denominator": 100,
+          "rate": 0.94,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 50,
+          "denominator": 64,
+          "rate": 0.78125,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 2,
+          "denominator": 64,
+          "rate": 0.03125,
+          "complete": true
+        },
+        "finish_emitted": 7,
+        "decision": {
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 0,
+          "cli_landed": 28,
+          "finish_total": 7,
+          "finish_zero": 7,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 100,
+          "valid_rows": 94,
+          "act_texts": 63,
+          "finish_texts": 7,
+          "act_unique": 18,
+          "finish_unique": 2
+        }
+      },
+      "full_mas": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 5,
+          "writer_removed": 0,
+          "true_full": 5,
+          "partial": 0,
+          "zero": 4,
+          "unscored": 1
+        },
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "native_exact_repeat_rate": {
+          "numerator": 22,
+          "denominator": 139,
+          "rate": 0.15827338129496402,
+          "complete": true
+        },
+        "tools": {
+          "level": "canonical_native_returned_commands",
+          "classified_tasks": 10,
+          "complete": true,
+          "landed": {
+            "gui_atomic": 80,
+            "gui_sequence": 9,
+            "native_wait": 5,
+            "cli_run": 21,
+            "open_app": 0,
+            "libreoffice_wrapper": 7,
+            "unknown": 0
+          }
+        },
+        "cost": {
+          "mean_completion_per_step": null,
+          "mean_tokens_per_task": {
+            "numerator": 5250613,
+            "denominator": 10,
+            "rate": null,
+            "complete": false
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 13948.271708726883,
+            "denominator": 10,
+            "rate": 1394.8271708726884,
+            "complete": true
+          },
+          "observed_http_calls": 607,
+          "observed_prompt_tokens": 5069813,
+          "observed_completion_tokens": 180800
+        },
+        "length_rate": null,
+        "finish_emitted": null
+      },
+      "ab1": {
+        "outcomes": {
+          "tasks": 10,
+          "partial": 0,
+          "zero": 6,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0,
+          "raw_full": 4,
+          "writer_removed": 0,
+          "true_full": 4
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 61,
+            "cli_run": 18,
+            "open_app": 7,
+            "office_tool": 16,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 12179,
+            "denominator": 146,
+            "rate": 83.41780821917808,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2877.2763180732727,
+            "denominator": 10,
+            "rate": 287.72763180732727,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 18.977542935985408,
+          "student_seconds_per_step": 4.494076765257201,
+          "attempts": 11
+        },
+        "schema_valid_rate": {
+          "numerator": 122,
+          "denominator": 146,
+          "rate": 0.8356164383561644,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 49,
+          "denominator": 102,
+          "rate": 0.4803921568627451,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 4,
+          "denominator": 102,
+          "rate": 0.0392156862745098,
+          "complete": true
+        },
+        "finish_emitted": 7,
+        "decision": {
+          "office_proposed": 19,
+          "office_proposed_decisions": 19,
+          "office_landed": 16,
+          "cli_landed": 18,
+          "finish_total": 7,
+          "finish_zero": 3,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 146,
+          "valid_rows": 122,
+          "act_texts": 115,
+          "finish_texts": 7,
+          "act_unique": 78,
+          "finish_unique": 7
+        }
+      },
+      "ab2": {
+        "outcomes": {
+          "tasks": 10,
+          "partial": 0,
+          "zero": 9,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0,
+          "raw_full": 1,
+          "writer_removed": 0,
+          "true_full": 1
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 26,
+            "cli_run": 19,
+            "open_app": 7,
+            "office_tool": 5,
+            "edit_json": 1
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 12808,
+            "denominator": 144,
+            "rate": 88.94444444444444,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2458.5181159973145,
+            "denominator": 10,
+            "rate": 245.85181159973143,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 17.07304247220357,
+          "student_seconds_per_step": 4.512980809836234,
+          "attempts": 10
+        },
+        "schema_valid_rate": {
+          "numerator": 83,
+          "denominator": 144,
+          "rate": 0.5763888888888888,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 26,
+          "denominator": 58,
+          "rate": 0.4482758620689655,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 4,
+          "denominator": 58,
+          "rate": 0.06896551724137931,
+          "complete": true
+        },
+        "finish_emitted": 6,
+        "decision": {
+          "office_proposed": 46,
+          "office_proposed_decisions": 27,
+          "office_landed": 5,
+          "cli_landed": 19,
+          "finish_total": 6,
+          "finish_zero": 5,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 144,
+          "valid_rows": 83,
+          "act_texts": 70,
+          "finish_texts": 6,
+          "act_unique": 44,
+          "finish_unique": 6
+        }
+      }
+    },
+    "added": {
+      "baseline": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "zero": 8,
+          "partial": 0,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 167,
+            "cli_run": 2,
+            "open_app": 2,
+            "office_tool": 0,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 39706,
+            "denominator": 204,
+            "rate": 194.63725490196077,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 3441.338565826416,
+            "denominator": 10,
+            "rate": 344.1338565826416,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 16.146316758557862,
+          "student_seconds_per_step": 7.755535995815972,
+          "attempts": 11
+        },
+        "schema_valid_rate": {
+          "numerator": 169,
+          "denominator": 204,
+          "rate": 0.8284313725490197,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 85,
+          "denominator": 171,
+          "rate": 0.49707602339181284,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 12,
+          "denominator": 171,
+          "rate": 0.07017543859649122,
+          "complete": true
+        },
+        "finish_emitted": 3,
+        "decision": {
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 2,
+          "finish_total": 3,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 204,
+          "valid_rows": 169,
+          "act_texts": 166,
+          "finish_texts": 3,
+          "act_unique": 98,
+          "finish_unique": 3
+        }
+      },
+      "canary": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2,
+          "zero": 7,
+          "partial": 0,
+          "unscored": 1,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 1
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 135,
+            "cli_run": 0,
+            "open_app": 5,
+            "office_tool": 1,
+            "edit_json": 0,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 25240,
+            "denominator": 174,
+            "rate": 145.05747126436782,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2906.6839230060577,
+            "denominator": 10,
+            "rate": 290.6683923006058,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 15.865830958574668,
+          "student_seconds_per_step": 6.751362856777235,
+          "attempts": 11
+        },
+        "schema_valid_rate": {
+          "numerator": 144,
+          "denominator": 174,
+          "rate": 0.8275862068965517,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 68,
+          "denominator": 141,
+          "rate": 0.48226950354609927,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 32,
+          "denominator": 141,
+          "rate": 0.22695035460992907,
+          "complete": true
+        },
+        "finish_emitted": 4,
+        "decision": {
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "finish_total": 4,
+          "finish_zero": 1,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 174,
+          "valid_rows": 144,
+          "act_texts": 139,
+          "finish_texts": 4,
+          "act_unique": 69,
+          "finish_unique": 4
+        }
+      },
+      "c_v2": {
+        "outcomes": {
+          "tasks": 10,
+          "partial": 0,
+          "zero": 9,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0,
+          "raw_full": 1,
+          "writer_removed": 0,
+          "true_full": 1
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 51,
+            "cli_run": 12,
+            "open_app": 6,
+            "office_tool": 0,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 2592,
+            "denominator": 83,
+            "rate": 31.228915662650603,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 1493.767153263092,
+            "denominator": 10,
+            "rate": 149.3767153263092,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 17.997194617627613,
+          "student_seconds_per_step": 2.4085000308163194,
+          "attempts": 10
+        },
+        "schema_valid_rate": {
+          "numerator": 80,
+          "denominator": 83,
+          "rate": 0.963855421686747,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 45,
+          "denominator": 69,
+          "rate": 0.6521739130434783,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 5,
+          "denominator": 69,
+          "rate": 0.07246376811594203,
+          "complete": true
+        },
+        "finish_emitted": 9,
+        "decision": {
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 12,
+          "finish_total": 9,
+          "finish_zero": 8,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 83,
+          "valid_rows": 80,
+          "act_texts": 69,
+          "finish_texts": 9,
+          "act_unique": 23,
+          "finish_unique": 1
+        }
+      },
+      "full_mas": {
+        "outcomes": {
+          "tasks": 10,
+          "raw_full": 10,
+          "writer_removed": 0,
+          "true_full": 10,
+          "partial": 0,
+          "zero": 0,
+          "unscored": 0
+        },
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "native_exact_repeat_rate": {
+          "numerator": 5,
+          "denominator": 85,
+          "rate": 0.058823529411764705,
+          "complete": true
+        },
+        "tools": {
+          "level": "canonical_native_returned_commands",
+          "classified_tasks": 10,
+          "complete": true,
+          "landed": {
+            "gui_atomic": 66,
+            "gui_sequence": 11,
+            "native_wait": 8,
+            "cli_run": 0,
+            "open_app": 0,
+            "libreoffice_wrapper": 0,
+            "unknown": 0
+          }
+        },
+        "cost": {
+          "mean_completion_per_step": null,
+          "mean_tokens_per_task": {
+            "numerator": 2575723,
+            "denominator": 10,
+            "rate": null,
+            "complete": false
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 7780.54802441597,
+            "denominator": 10,
+            "rate": 778.054802441597,
+            "complete": true
+          },
+          "observed_http_calls": 351,
+          "observed_prompt_tokens": 2490207,
+          "observed_completion_tokens": 85516
+        },
+        "length_rate": null,
+        "finish_emitted": null
+      },
+      "ab1": {
+        "outcomes": {
+          "tasks": 10,
+          "partial": 0,
+          "zero": 7,
+          "unscored": 1,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 1,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 145,
+            "cli_run": 0,
+            "open_app": 6,
+            "office_tool": 1,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 8535,
+            "denominator": 179,
+            "rate": 47.68156424581006,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2481.7734434604645,
+            "denominator": 10,
+            "rate": 248.17734434604645,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 12.27681421034829,
+          "student_seconds_per_step": 3.3666669050928766,
+          "attempts": 12
+        },
+        "schema_valid_rate": {
+          "numerator": 154,
+          "denominator": 179,
+          "rate": 0.8603351955307262,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 85,
+          "denominator": 152,
+          "rate": 0.5592105263157895,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 34,
+          "denominator": 152,
+          "rate": 0.2236842105263158,
+          "complete": true
+        },
+        "finish_emitted": 4,
+        "decision": {
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "finish_total": 4,
+          "finish_zero": 1,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 179,
+          "valid_rows": 154,
+          "act_texts": 149,
+          "finish_texts": 4,
+          "act_unique": 70,
+          "finish_unique": 4
+        }
+      },
+      "ab2": {
+        "outcomes": {
+          "tasks": 10,
+          "partial": 0,
+          "zero": 8,
+          "unscored": 1,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 1,
+          "raw_full": 1,
+          "writer_removed": 0,
+          "true_full": 1
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 165,
+            "cli_run": 3,
+            "open_app": 3,
+            "office_tool": 1,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 9442,
+            "denominator": 178,
+            "rate": 53.04494382022472,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 2655.1337645053864,
+            "denominator": 10,
+            "rate": 265.51337645053866,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 13.375738252414747,
+          "student_seconds_per_step": 3.52035362454487,
+          "attempts": 12
+        },
+        "schema_valid_rate": {
+          "numerator": 161,
+          "denominator": 178,
+          "rate": 0.9044943820224719,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 49,
+          "denominator": 172,
+          "rate": 0.28488372093023256,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 13,
+          "denominator": 172,
+          "rate": 0.0755813953488372,
+          "complete": true
+        },
+        "finish_emitted": 4,
+        "decision": {
+          "office_proposed": 3,
+          "office_proposed_decisions": 3,
+          "office_landed": 1,
+          "cli_landed": 3,
+          "finish_total": 4,
+          "finish_zero": 2,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 178,
+          "valid_rows": 161,
+          "act_texts": 156,
+          "finish_texts": 4,
+          "act_unique": 80,
+          "finish_unique": 4
+        }
+      }
+    },
+    "all": {
+      "baseline": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 6,
+          "writer_removed": 0,
+          "true_full": 6,
+          "zero": 14,
+          "partial": 0,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 241,
+            "cli_run": 10,
+            "open_app": 5,
+            "office_tool": 4,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 50677,
+            "denominator": 336,
+            "rate": 150.82440476190476,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5771.585388422012,
+            "denominator": 20,
+            "rate": 288.5792694211006,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 16.738379289706547,
+          "student_seconds_per_step": 6.345262041919687,
+          "attempts": 21
+        },
+        "schema_valid_rate": {
+          "numerator": 282,
+          "denominator": 336,
+          "rate": 0.8392857142857143,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 113,
+          "denominator": 261,
+          "rate": 0.4329501915708812,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 17,
+          "denominator": 261,
+          "rate": 0.06513409961685823,
+          "complete": true
+        },
+        "finish_emitted": 10,
+        "decision": {
+          "office_proposed": 14,
+          "office_proposed_decisions": 13,
+          "office_landed": 4,
+          "cli_landed": 10,
+          "finish_total": 10,
+          "finish_zero": 4,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 336,
+          "valid_rows": 282,
+          "act_texts": 260,
+          "finish_texts": 10,
+          "act_unique": 159,
+          "finish_unique": 10
+        }
+      },
+      "canary": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 6,
+          "writer_removed": 0,
+          "true_full": 6,
+          "zero": 12,
+          "partial": 0,
+          "unscored": 2,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 2
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 183,
+            "cli_run": 24,
+            "open_app": 8,
+            "office_tool": 20,
+            "edit_json": 1,
+            "note_write": 0,
+            "navigate": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 32076,
+            "denominator": 316,
+            "rate": 101.50632911392405,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5794.640135526657,
+            "denominator": 20,
+            "rate": 289.73200677633287,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 17.13486704871624,
+          "student_seconds_per_step": 5.212015083436913,
+          "attempts": 22
+        },
+        "schema_valid_rate": {
+          "numerator": 259,
+          "denominator": 316,
+          "rate": 0.819620253164557,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 106,
+          "denominator": 236,
+          "rate": 0.4491525423728814,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 35,
+          "denominator": 236,
+          "rate": 0.1483050847457627,
+          "complete": true
+        },
+        "finish_emitted": 10,
+        "decision": {
+          "office_proposed": 22,
+          "office_proposed_decisions": 22,
+          "office_landed": 20,
+          "cli_landed": 24,
+          "finish_total": 10,
+          "finish_zero": 3,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 316,
+          "valid_rows": 259,
+          "act_texts": 248,
+          "finish_texts": 10,
+          "act_unique": 137,
+          "finish_unique": 10
+        }
+      },
+      "c_v2": {
+        "outcomes": {
+          "tasks": 20,
+          "partial": 0,
+          "zero": 19,
+          "unscored": 0,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 0,
+          "raw_full": 1,
+          "writer_removed": 0,
+          "true_full": 1
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 62,
+            "cli_run": 40,
+            "open_app": 31,
+            "office_tool": 0,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 6570,
+            "denominator": 183,
+            "rate": 35.90163934426229,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 3431.217341184616,
+            "denominator": 20,
+            "rate": 171.56086705923082,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 18.749821536527957,
+          "student_seconds_per_step": 2.5915885020882055,
+          "attempts": 20
+        },
+        "schema_valid_rate": {
+          "numerator": 174,
+          "denominator": 183,
+          "rate": 0.9508196721311475,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 95,
+          "denominator": 133,
+          "rate": 0.7142857142857143,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 7,
+          "denominator": 133,
+          "rate": 0.05263157894736842,
+          "complete": true
+        },
+        "finish_emitted": 16,
+        "decision": {
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 0,
+          "cli_landed": 40,
+          "finish_total": 16,
+          "finish_zero": 15,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 183,
+          "valid_rows": 174,
+          "act_texts": 132,
+          "finish_texts": 16,
+          "act_unique": 40,
+          "finish_unique": 2
+        }
+      },
+      "full_mas": {
+        "outcomes": {
+          "tasks": 20,
+          "raw_full": 15,
+          "writer_removed": 0,
+          "true_full": 15,
+          "partial": 0,
+          "zero": 4,
+          "unscored": 1
+        },
+        "schema_valid_rate": null,
+        "adjacent_repeat_rate": null,
+        "visible_progress_rate": null,
+        "native_exact_repeat_rate": {
+          "numerator": 27,
+          "denominator": 224,
+          "rate": 0.12053571428571429,
+          "complete": true
+        },
+        "tools": {
+          "level": "canonical_native_returned_commands",
+          "classified_tasks": 20,
+          "complete": true,
+          "landed": {
+            "gui_atomic": 146,
+            "gui_sequence": 20,
+            "native_wait": 13,
+            "cli_run": 21,
+            "open_app": 0,
+            "libreoffice_wrapper": 7,
+            "unknown": 0
+          }
+        },
+        "cost": {
+          "mean_completion_per_step": null,
+          "mean_tokens_per_task": {
+            "numerator": 7826336,
+            "denominator": 20,
+            "rate": null,
+            "complete": false
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 21728.819733142853,
+            "denominator": 20,
+            "rate": 1086.4409866571427,
+            "complete": true
+          },
+          "observed_http_calls": 958,
+          "observed_prompt_tokens": 7560020,
+          "observed_completion_tokens": 266316
+        },
+        "length_rate": null,
+        "finish_emitted": null
+      },
+      "ab1": {
+        "outcomes": {
+          "tasks": 20,
+          "partial": 0,
+          "zero": 13,
+          "unscored": 1,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 1,
+          "raw_full": 6,
+          "writer_removed": 0,
+          "true_full": 6
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 206,
+            "cli_run": 18,
+            "open_app": 13,
+            "office_tool": 17,
+            "edit_json": 0
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 20714,
+            "denominator": 325,
+            "rate": 63.73538461538462,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5359.049761533737,
+            "denominator": 20,
+            "rate": 267.95248807668685,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 15.286987730172964,
+          "student_seconds_per_step": 3.8731341038128506,
+          "attempts": 23
+        },
+        "schema_valid_rate": {
+          "numerator": 276,
+          "denominator": 325,
+          "rate": 0.8492307692307692,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 134,
+          "denominator": 254,
+          "rate": 0.5275590551181102,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 38,
+          "denominator": 254,
+          "rate": 0.14960629921259844,
+          "complete": true
+        },
+        "finish_emitted": 11,
+        "decision": {
+          "office_proposed": 20,
+          "office_proposed_decisions": 20,
+          "office_landed": 17,
+          "cli_landed": 18,
+          "finish_total": 11,
+          "finish_zero": 4,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 325,
+          "valid_rows": 276,
+          "act_texts": 264,
+          "finish_texts": 11,
+          "act_unique": 148,
+          "finish_unique": 11
+        }
+      },
+      "ab2": {
+        "outcomes": {
+          "tasks": 20,
+          "partial": 0,
+          "zero": 17,
+          "unscored": 1,
+          "env_unrecoverable": 0,
+          "unscored_including_unrecoverable": 1,
+          "raw_full": 2,
+          "writer_removed": 0,
+          "true_full": 2
+        },
+        "tools": {
+          "level": "student_executed_atoms",
+          "landed": {
+            "gui": 191,
+            "cli_run": 22,
+            "open_app": 10,
+            "office_tool": 6,
+            "edit_json": 1
+          },
+          "complete": true
+        },
+        "cost": {
+          "mean_completion_per_step": {
+            "numerator": 22250,
+            "denominator": 322,
+            "rate": 69.09937888198758,
+            "complete": true
+          },
+          "mean_wall_seconds_per_task": {
+            "numerator": 5113.651880502701,
+            "denominator": 20,
+            "rate": 255.68259402513505,
+            "complete": true
+          },
+          "canonical_wall_seconds_per_step": 15.029191071202296,
+          "student_seconds_per_step": 3.9642614341161635,
+          "attempts": 22
+        },
+        "schema_valid_rate": {
+          "numerator": 244,
+          "denominator": 322,
+          "rate": 0.7577639751552795,
+          "complete": true
+        },
+        "adjacent_repeat_rate": {
+          "numerator": 75,
+          "denominator": 230,
+          "rate": 0.32608695652173914,
+          "complete": true
+        },
+        "visible_progress_rate": {
+          "numerator": 17,
+          "denominator": 230,
+          "rate": 0.07391304347826087,
+          "complete": true
+        },
+        "finish_emitted": 10,
+        "decision": {
+          "office_proposed": 49,
+          "office_proposed_decisions": 30,
+          "office_landed": 6,
+          "cli_landed": 22,
+          "finish_total": 10,
+          "finish_zero": 7,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 322,
+          "valid_rows": 244,
+          "act_texts": 226,
+          "finish_texts": 10,
+          "act_unique": 124,
+          "finish_unique": 10
+        }
+      }
+    }
+  },
+  "reports": {
+    "baseline": {
+      "report_sha256": "779b6319d5bd4424e7e29d5eb7c61101f0af64c10b528f6eea4ceab05be30d62",
+      "index_sha256": "f65238ef35d679c5ea1de0a5befa8052ef76d5e85c9690fec2f3d6ee00c42519"
+    },
+    "canary": {
+      "report_sha256": "f6a4a49c1ff8df60929056ac813dc897c31150f6a8c126dbd49db3f2b6c60958",
+      "index_sha256": "eef9cf9a3b2addc76d19393d78b8b19baca8949ec8ef24e3503f0fd4f4e18a80"
+    },
+    "c_v2": {
+      "report_sha256": "7cf2f0940c8d59abdcbbad8f9c21e789af021655ba4940554d0a9a15c8fc935d",
+      "index_sha256": "454226302f58b1b1ed9a81c503299b1c4797061a712afac7370fdc89ae4e1629"
+    },
+    "ab1": {
+      "adapter_arm": "ab1",
+      "adapter_sha256": "d1b00973c68b5237dc6f4826937f317daa3b6b0e48d285332559feffd4c7a963",
+      "detector_mode": "off",
+      "threshold": null,
+      "http_8110": 0,
+      "http_8112": 0,
+      "http_8114": 333,
+      "teacher_http_calls": 0,
+      "report_sha256": "97b04a2e03cec1e26460b1188af45177bfe2471d9616c281c2d0a618e4afaeb7",
+      "index_sha256": "47904405cd2eb46b9604f0dd8468059e95bc5881f9bdb726d7d24471cd5197ea",
+      "attempts": 23
+    },
+    "ab2": {
+      "adapter_arm": "ab2",
+      "adapter_sha256": "339bf5bd47289dea670b80de3f39f3a34caf1a7cb0963024f84913ca52a42b31",
+      "detector_mode": "off",
+      "threshold": null,
+      "http_8110": 0,
+      "http_8112": 0,
+      "http_8114": 326,
+      "teacher_http_calls": 0,
+      "report_sha256": "86091232ba714d699062a705d36a5793c621924a842413df4dbe398d1e6e5e0a",
+      "index_sha256": "37bbbc6680f373c54c2f1050626216d368b29a6ab35133b358f1124e14aa5204",
+      "attempts": 22
+    }
+  },
+  "paired_tasks": [
+    {
+      "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+      "scope": "original",
+      "domain": "libreoffice_writer",
+      "methods": {
+        "baseline": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 21,
+          "act_texts": 21,
+          "finish_texts": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "wall_seconds": 427.0428423881531,
+          "tokens": 5260,
+          "unknown": 0,
+          "student_seconds": 200.11221536435187,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 21,
+            "executed_actions": 26,
+            "repeat_actions": 13,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 15,
+          "office_proposed_decisions": 15,
+          "office_landed": 15,
+          "cli_landed": 7,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 22,
+          "act_texts": 22,
+          "finish_texts": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "wall_seconds": 348.7591757774353,
+          "tokens": 1210,
+          "unknown": 0,
+          "student_seconds": 82.19131028465927,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 22,
+            "executed_actions": 22,
+            "repeat_actions": 16,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 150.83135843276978,
+          "tokens": 91,
+          "unknown": 0,
+          "student_seconds": 7.818849418312311,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 0.0,
+          "true_full": 0
+        },
+        "ab1": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 13,
+          "office_proposed_decisions": 13,
+          "office_landed": 12,
+          "cli_landed": 2,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 24,
+          "valid_rows": 19,
+          "act_texts": 18,
+          "finish_texts": 1,
+          "act_unique": 11,
+          "finish_unique": 1,
+          "wall_seconds": 441.6500606536865,
+          "tokens": 5101,
+          "unknown": 0,
+          "student_seconds": 209.75500211678445,
+          "counts": {
+            "student_decisions": 24,
+            "schema_valid": 19,
+            "executed_actions": 18,
+            "repeat_actions": 10,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 24
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 6,
+          "office_proposed_decisions": 6,
+          "office_landed": 4,
+          "cli_landed": 9,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 22,
+          "act_texts": 15,
+          "finish_texts": 0,
+          "act_unique": 7,
+          "finish_unique": 0,
+          "wall_seconds": 279.08726358413696,
+          "tokens": 1054,
+          "unknown": 0,
+          "student_seconds": 72.82920319773257,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 22,
+            "executed_actions": 15,
+            "repeat_actions": 9,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+      "scope": "original",
+      "domain": "multi_apps",
+      "methods": {
+        "baseline": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 3,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 115.7531418800354,
+          "tokens": 126,
+          "unknown": 0,
+          "student_seconds": 9.428424784913659,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 4,
+          "valid_rows": 4,
+          "act_texts": 3,
+          "finish_texts": 1,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "wall_seconds": 183.94988465309143,
+          "tokens": 153,
+          "unknown": 0,
+          "student_seconds": 19.92969550937414,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 4,
+            "executed_actions": 3,
+            "repeat_actions": 1,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 123.93646216392517,
+          "tokens": 53,
+          "unknown": 0,
+          "student_seconds": 8.319021249189973,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 0.0,
+          "true_full": 0
+        },
+        "ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 5,
+          "valid_rows": 4,
+          "act_texts": 3,
+          "finish_texts": 1,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "wall_seconds": 157.04063248634338,
+          "tokens": 233,
+          "unknown": 0,
+          "student_seconds": 19.944179439917207,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 4,
+            "executed_actions": 4,
+            "repeat_actions": 1,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 5
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 124.67766761779785,
+          "tokens": 79,
+          "unknown": 0,
+          "student_seconds": 10.367887208238244,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+      "scope": "original",
+      "domain": "os",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 87.78215551376343,
+          "tokens": 85,
+          "unknown": 0,
+          "student_seconds": 6.51085938513279,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 101.25101590156555,
+          "tokens": 70,
+          "unknown": 0,
+          "student_seconds": 5.4457031693309546,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 2,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 108.53028178215027,
+          "tokens": 93,
+          "unknown": 0,
+          "student_seconds": 8.858278321102262,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 95.93745231628418,
+          "tokens": 70,
+          "unknown": 0,
+          "student_seconds": 6.285812221467495,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 2
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 205.27197313308716,
+          "tokens": 70,
+          "unknown": 0,
+          "student_seconds": 5.046558355912566,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "scope": "original",
+      "domain": "os",
+      "methods": {
+        "baseline": {
+          "native": 1,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 2,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 8,
+          "valid_rows": 6,
+          "act_texts": 5,
+          "finish_texts": 1,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "wall_seconds": 124.61935067176819,
+          "tokens": 503,
+          "unknown": 0,
+          "student_seconds": 26.75361949764192,
+          "counts": {
+            "student_decisions": 8,
+            "schema_valid": 6,
+            "executed_actions": 5,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 1,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 10,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 11,
+          "act_texts": 10,
+          "finish_texts": 1,
+          "act_unique": 9,
+          "finish_unique": 1,
+          "wall_seconds": 156.91338992118835,
+          "tokens": 452,
+          "unknown": 0,
+          "student_seconds": 29.37871796451509,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 3,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "wall_seconds": 248.8287763595581,
+          "tokens": 766,
+          "unknown": 0,
+          "student_seconds": 59.501968681812286,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 22,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 1,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 10,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 11,
+          "act_texts": 10,
+          "finish_texts": 1,
+          "act_unique": 8,
+          "finish_unique": 1,
+          "wall_seconds": 154.28799295425415,
+          "tokens": 430,
+          "unknown": 0,
+          "student_seconds": 27.946672797203064,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 11
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 6,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 9,
+          "valid_rows": 9,
+          "act_texts": 8,
+          "finish_texts": 1,
+          "act_unique": 8,
+          "finish_unique": 1,
+          "wall_seconds": 147.26736211776733,
+          "tokens": 359,
+          "unknown": 0,
+          "student_seconds": 23.849046740680933,
+          "counts": {
+            "student_decisions": 9,
+            "schema_valid": 9,
+            "executed_actions": 8,
+            "repeat_actions": 1,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+      "scope": "original",
+      "domain": "libreoffice_calc",
+      "methods": {
+        "baseline": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 3,
+          "office_proposed_decisions": 3,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 18,
+          "valid_rows": 18,
+          "act_texts": 17,
+          "finish_texts": 1,
+          "act_unique": 11,
+          "finish_unique": 1,
+          "wall_seconds": 320.8852393627167,
+          "tokens": 938,
+          "unknown": 0,
+          "student_seconds": 61.73557815887034,
+          "counts": {
+            "student_decisions": 18,
+            "schema_valid": 18,
+            "executed_actions": 16,
+            "repeat_actions": 6,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 3,
+          "office_proposed_decisions": 3,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 11,
+          "act_texts": 10,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 216.75188398361206,
+          "tokens": 631,
+          "unknown": 0,
+          "student_seconds": 42.056763116270304,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 6,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 8,
+          "valid_rows": 8,
+          "act_texts": 7,
+          "finish_texts": 1,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "wall_seconds": 212.19131588935852,
+          "tokens": 317,
+          "unknown": 0,
+          "student_seconds": 23.611392818391323,
+          "counts": {
+            "student_decisions": 8,
+            "schema_valid": 8,
+            "executed_actions": 9,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 4,
+          "office_proposed_decisions": 4,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 20,
+          "valid_rows": 20,
+          "act_texts": 19,
+          "finish_texts": 1,
+          "act_unique": 10,
+          "finish_unique": 1,
+          "wall_seconds": 331.6174566745758,
+          "tokens": 1097,
+          "unknown": 0,
+          "student_seconds": 72.04961828514934,
+          "counts": {
+            "student_decisions": 20,
+            "schema_valid": 20,
+            "executed_actions": 18,
+            "repeat_actions": 12,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 20
+            }
+          ]
+        },
+        "ab2": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 2,
+          "office_proposed_decisions": 2,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 8,
+          "valid_rows": 8,
+          "act_texts": 7,
+          "finish_texts": 1,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "wall_seconds": 186.28294968605042,
+          "tokens": 390,
+          "unknown": 0,
+          "student_seconds": 28.18471102975309,
+          "counts": {
+            "student_decisions": 8,
+            "schema_valid": 8,
+            "executed_actions": 6,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+      "scope": "original",
+      "domain": "vlc",
+      "methods": {
+        "baseline": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 12,
+          "valid_rows": 11,
+          "act_texts": 10,
+          "finish_texts": 1,
+          "act_unique": 8,
+          "finish_unique": 1,
+          "wall_seconds": 192.7854266166687,
+          "tokens": 646,
+          "unknown": 0,
+          "student_seconds": 39.245725367218256,
+          "counts": {
+            "student_decisions": 12,
+            "schema_valid": 11,
+            "executed_actions": 9,
+            "repeat_actions": 6,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": null,
+          "true_full": null,
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 10,
+          "act_texts": 10,
+          "finish_texts": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "wall_seconds": 304.70433378219604,
+          "tokens": 1301,
+          "unknown": 0,
+          "student_seconds": 73.34001862257719,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 10,
+            "executed_actions": 9,
+            "repeat_actions": 3,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 2
+        },
+        "c_v2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 4,
+          "valid_rows": 1,
+          "act_texts": 0,
+          "finish_texts": 1,
+          "act_unique": 0,
+          "finish_unique": 1,
+          "wall_seconds": 107.27047562599182,
+          "tokens": 277,
+          "unknown": 0,
+          "student_seconds": 12.57176829688251,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 1,
+            "executed_actions": 0,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 6,
+          "valid_rows": 4,
+          "act_texts": 3,
+          "finish_texts": 1,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "wall_seconds": 125.51479625701904,
+          "tokens": 280,
+          "unknown": 0,
+          "student_seconds": 16.404322559013963,
+          "counts": {
+            "student_decisions": 6,
+            "schema_valid": 4,
+            "executed_actions": 3,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 2,
+          "native_attempts": [
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": false,
+              "http_8114": 4
+            },
+            {
+              "native_score": 0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 6
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 18,
+          "valid_rows": 13,
+          "act_texts": 12,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 195.56623435020447,
+          "tokens": 875,
+          "unknown": 0,
+          "student_seconds": 56.975679172202945,
+          "counts": {
+            "student_decisions": 18,
+            "schema_valid": 13,
+            "executed_actions": 12,
+            "repeat_actions": 7,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 18
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "scope": "original",
+      "domain": "gimp",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 6,
+          "finish_unique": 0,
+          "wall_seconds": 338.3106122016907,
+          "tokens": 1309,
+          "unknown": 0,
+          "student_seconds": 76.44188798777759,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 16,
+          "finish_unique": 0,
+          "wall_seconds": 386.65265560150146,
+          "tokens": 1176,
+          "unknown": 0,
+          "student_seconds": 81.35603293031454,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 1,
+          "act_texts": 0,
+          "finish_texts": 1,
+          "act_unique": 0,
+          "finish_unique": 1,
+          "wall_seconds": 110.72414040565491,
+          "tokens": 94,
+          "unknown": 0,
+          "student_seconds": 6.417966570705175,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 1,
+            "executed_actions": 0,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 18,
+          "act_texts": 18,
+          "finish_texts": 0,
+          "act_unique": 12,
+          "finish_unique": 0,
+          "wall_seconds": 360.1377832889557,
+          "tokens": 2118,
+          "unknown": 0,
+          "student_seconds": 113.03414379991591,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 18,
+            "executed_actions": 20,
+            "repeat_actions": 9,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 0,
+          "act_texts": 0,
+          "finish_texts": 0,
+          "act_unique": 0,
+          "finish_unique": 0,
+          "wall_seconds": 152.4716510772705,
+          "tokens": 1027,
+          "unknown": 0,
+          "student_seconds": 62.70579522289336,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 0,
+            "executed_actions": 0,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "scope": "original",
+      "domain": "multi_apps",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 7,
+          "office_proposed_decisions": 7,
+          "office_landed": 0,
+          "cli_landed": 4,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 12,
+          "finish_texts": 0,
+          "act_unique": 12,
+          "finish_unique": 0,
+          "wall_seconds": 471.54544377326965,
+          "tokens": 1330,
+          "unknown": 0,
+          "student_seconds": 84.43059983663261,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 5,
+            "repeat_actions": 3,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 5,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 20,
+          "act_texts": 20,
+          "finish_texts": 0,
+          "act_unique": 10,
+          "finish_unique": 0,
+          "wall_seconds": 645.1893789768219,
+          "tokens": 1176,
+          "unknown": 0,
+          "student_seconds": 88.658874951303,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 20,
+            "executed_actions": 6,
+            "repeat_actions": 3,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 25,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 3,
+          "finish_unique": 0,
+          "wall_seconds": 481.5303285121918,
+          "tokens": 804,
+          "unknown": 0,
+          "student_seconds": 62.09745999239385,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 24,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": null,
+          "true_full": null
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 5,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 16,
+          "finish_unique": 0,
+          "wall_seconds": 734.6292743682861,
+          "tokens": 1142,
+          "unknown": 0,
+          "student_seconds": 90.05351485684514,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 7,
+            "repeat_actions": 4,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 2,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 24,
+          "act_texts": 24,
+          "finish_texts": 0,
+          "act_unique": 16,
+          "finish_unique": 0,
+          "wall_seconds": 699.0631718635559,
+          "tokens": 1168,
+          "unknown": 0,
+          "student_seconds": 85.59623645246029,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 13,
+            "repeat_actions": 5,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "841b50aa-df53-47bd-a73a-22d3a9f73160",
+      "scope": "original",
+      "domain": "libreoffice_impress",
+      "methods": {
+        "baseline": {
+          "native": 1,
+          "true_full": 1,
+          "office_proposed": 4,
+          "office_proposed_decisions": 3,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 4,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 130.69282960891724,
+          "tokens": 242,
+          "unknown": 0,
+          "student_seconds": 15.264359787106514,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 1,
+          "true_full": 1,
+          "office_proposed": 2,
+          "office_proposed_decisions": 2,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 138.4901123046875,
+          "tokens": 143,
+          "unknown": 0,
+          "student_seconds": 11.91328232549131,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 24,
+          "act_texts": 0,
+          "finish_texts": 0,
+          "act_unique": 0,
+          "finish_unique": 0,
+          "wall_seconds": 275.89092898368835,
+          "tokens": 1434,
+          "unknown": 0,
+          "student_seconds": 80.88803531974554,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 0,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 0.0,
+          "true_full": 0
+        },
+        "ab1": {
+          "native": 1,
+          "true_full": 1,
+          "office_proposed": 2,
+          "office_proposed_decisions": 2,
+          "office_landed": 2,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 115.13182616233826,
+          "tokens": 139,
+          "unknown": 0,
+          "student_seconds": 9.607266107574105,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 3
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 38,
+          "office_proposed_decisions": 19,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 0,
+          "act_texts": 0,
+          "finish_texts": 0,
+          "act_unique": 0,
+          "finish_unique": 0,
+          "wall_seconds": 369.4805955886841,
+          "tokens": 7559,
+          "unknown": 0,
+          "student_seconds": 287.0162627790123,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 0,
+            "executed_actions": 0,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+      "scope": "original",
+      "domain": "vs_code",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 10,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 120.82978057861328,
+          "tokens": 532,
+          "unknown": 0,
+          "student_seconds": 29.955432768911123,
+          "counts": {
+            "student_decisions": 10,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 9,
+          "act_texts": 8,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 171.3015697002411,
+          "tokens": 524,
+          "unknown": 0,
+          "student_seconds": 37.989230412989855,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 9,
+            "executed_actions": 9,
+            "repeat_actions": 2,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 117.71611976623535,
+          "tokens": 49,
+          "unknown": 0,
+          "student_seconds": 4.270452655851841,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 0.0,
+          "true_full": 0
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 18,
+          "act_texts": 18,
+          "finish_texts": 0,
+          "act_unique": 15,
+          "finish_unique": 0,
+          "wall_seconds": 254.77399349212646,
+          "tokens": 1569,
+          "unknown": 0,
+          "student_seconds": 91.05467554368079,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 18,
+            "executed_actions": 19,
+            "repeat_actions": 9,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 5,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 99.34924697875977,
+          "tokens": 227,
+          "unknown": 0,
+          "student_seconds": 17.297856457531452,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "scope": "added",
+      "domain": "chrome",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 2,
+          "act_texts": 2,
+          "finish_texts": 0,
+          "act_unique": 2,
+          "finish_unique": 0,
+          "wall_seconds": 858.3398199081421,
+          "tokens": 23653,
+          "unknown": 0,
+          "student_seconds": 771.2684160210192,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 2,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "wall_seconds": 250.2473862171173,
+          "tokens": 982,
+          "unknown": 0,
+          "student_seconds": 73.49391283094883,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 17,
+            "observed_progress_actions": 24,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 97.99549341201782,
+          "tokens": 47,
+          "unknown": 0,
+          "student_seconds": 4.700013007968664,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "wall_seconds": 264.9391212463379,
+          "tokens": 998,
+          "unknown": 0,
+          "student_seconds": 87.79098407551646,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 23,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 11,
+          "finish_unique": 0,
+          "wall_seconds": 280.21151781082153,
+          "tokens": 1233,
+          "unknown": 0,
+          "student_seconds": 81.07967199198902,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 0,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "scope": "added",
+      "domain": "chrome",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 16,
+          "valid_rows": 15,
+          "act_texts": 14,
+          "finish_texts": 1,
+          "act_unique": 9,
+          "finish_unique": 1,
+          "wall_seconds": 203.59519481658936,
+          "tokens": 1619,
+          "unknown": 0,
+          "student_seconds": 74.59202530421317,
+          "counts": {
+            "student_decisions": 16,
+            "schema_valid": 15,
+            "executed_actions": 14,
+            "repeat_actions": 7,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 2,
+          "act_texts": 2,
+          "finish_texts": 0,
+          "act_unique": 2,
+          "finish_unique": 0,
+          "wall_seconds": 703.4799315929413,
+          "tokens": 16888,
+          "unknown": 0,
+          "student_seconds": 613.4774895291775,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 2,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 2,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 6,
+          "valid_rows": 6,
+          "act_texts": 5,
+          "finish_texts": 1,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "wall_seconds": 124.58124685287476,
+          "tokens": 175,
+          "unknown": 0,
+          "student_seconds": 13.707380877807736,
+          "counts": {
+            "student_decisions": 6,
+            "schema_valid": 6,
+            "executed_actions": 5,
+            "repeat_actions": 1,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "wall_seconds": 257.31249237060547,
+          "tokens": 869,
+          "unknown": 0,
+          "student_seconds": 87.00385456345975,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 19,
+            "observed_progress_actions": 22,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 12,
+          "valid_rows": 10,
+          "act_texts": 9,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 164.79234266281128,
+          "tokens": 512,
+          "unknown": 0,
+          "student_seconds": 40.896736493334174,
+          "counts": {
+            "student_decisions": 12,
+            "schema_valid": 10,
+            "executed_actions": 9,
+            "repeat_actions": 3,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "scope": "added",
+      "domain": "chrome",
+      "methods": {
+        "baseline": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 9,
+          "valid_rows": 8,
+          "act_texts": 7,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 124.70692563056946,
+          "tokens": 458,
+          "unknown": 0,
+          "student_seconds": 28.65480856783688,
+          "counts": {
+            "student_decisions": 9,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 4,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 10,
+          "valid_rows": 8,
+          "act_texts": 7,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 185.5518035888672,
+          "tokens": 1484,
+          "unknown": 0,
+          "student_seconds": 67.25061927363276,
+          "counts": {
+            "student_decisions": 10,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 4,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 5,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 17,
+          "valid_rows": 17,
+          "act_texts": 16,
+          "finish_texts": 1,
+          "act_unique": 3,
+          "finish_unique": 1,
+          "wall_seconds": 194.87328720092773,
+          "tokens": 568,
+          "unknown": 0,
+          "student_seconds": 39.612546388059855,
+          "counts": {
+            "student_decisions": 17,
+            "schema_valid": 17,
+            "executed_actions": 16,
+            "repeat_actions": 13,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "wall_seconds": 257.5816261768341,
+          "tokens": 1024,
+          "unknown": 0,
+          "student_seconds": 65.3896204419434,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 23,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 7,
+          "finish_unique": 0,
+          "wall_seconds": 247.4320673942566,
+          "tokens": 1053,
+          "unknown": 0,
+          "student_seconds": 68.12480467185378,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 23,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "scope": "added",
+      "domain": "gimp",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 19,
+          "act_texts": 19,
+          "finish_texts": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "wall_seconds": 478.96819496154785,
+          "tokens": 7081,
+          "unknown": 0,
+          "student_seconds": 258.41977299563587,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 19,
+            "executed_actions": 21,
+            "repeat_actions": 12,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 5,
+          "valid_rows": 5,
+          "act_texts": 4,
+          "finish_texts": 1,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "wall_seconds": 155.11740446090698,
+          "tokens": 232,
+          "unknown": 0,
+          "student_seconds": 13.949948327615857,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 5,
+            "executed_actions": 6,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 3,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 138.1132848262787,
+          "tokens": 76,
+          "unknown": 0,
+          "student_seconds": 7.778335897251964,
+          "counts": {
+            "student_decisions": 3,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 1,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 5,
+          "valid_rows": 5,
+          "act_texts": 4,
+          "finish_texts": 1,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "wall_seconds": 151.71417689323425,
+          "tokens": 219,
+          "unknown": 0,
+          "student_seconds": 17.251857044175267,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 5,
+            "executed_actions": 6,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 5
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 2,
+          "office_proposed_decisions": 2,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 12,
+          "valid_rows": 10,
+          "act_texts": 9,
+          "finish_texts": 1,
+          "act_unique": 6,
+          "finish_unique": 1,
+          "wall_seconds": 203.90009307861328,
+          "tokens": 565,
+          "unknown": 0,
+          "student_seconds": 39.2479750700295,
+          "counts": {
+            "student_decisions": 12,
+            "schema_valid": 10,
+            "executed_actions": 10,
+            "repeat_actions": 4,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+      "scope": "added",
+      "domain": "gimp",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 24,
+          "act_texts": 24,
+          "finish_texts": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "wall_seconds": 380.4310426712036,
+          "tokens": 1541,
+          "unknown": 0,
+          "student_seconds": 89.7975446023047,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 27,
+            "repeat_actions": 15,
+            "observed_progress_actions": 2,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 24,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 6,
+          "finish_unique": 0,
+          "wall_seconds": 306.955349445343,
+          "tokens": 910,
+          "unknown": 0,
+          "student_seconds": 72.43615503050387,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 23,
+            "repeat_actions": 20,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 1,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 4,
+          "valid_rows": 3,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 132.97776293754578,
+          "tokens": 101,
+          "unknown": 0,
+          "student_seconds": 8.09000301361084,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 3,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 9,
+          "act_texts": 8,
+          "finish_texts": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "wall_seconds": 262.58317613601685,
+          "tokens": 2081,
+          "unknown": 0,
+          "student_seconds": 110.59782108850777,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 9,
+            "executed_actions": 9,
+            "repeat_actions": 4,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 20,
+          "valid_rows": 18,
+          "act_texts": 17,
+          "finish_texts": 0,
+          "act_unique": 7,
+          "finish_unique": 0,
+          "wall_seconds": 394.2237710952759,
+          "tokens": 1948,
+          "unknown": 0,
+          "student_seconds": 101.62266927026212,
+          "counts": {
+            "student_decisions": 20,
+            "schema_valid": 18,
+            "executed_actions": 30,
+            "repeat_actions": 1,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+      "scope": "added",
+      "domain": "gimp",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 6,
+          "finish_unique": 0,
+          "wall_seconds": 315.5027449131012,
+          "tokens": 1282,
+          "unknown": 0,
+          "student_seconds": 78.36512063629925,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 4,
+          "finish_unique": 0,
+          "wall_seconds": 368.9166519641876,
+          "tokens": 2131,
+          "unknown": 0,
+          "student_seconds": 114.00922898203135,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 9,
+          "act_texts": 8,
+          "finish_texts": 1,
+          "act_unique": 6,
+          "finish_unique": 1,
+          "wall_seconds": 190.8682680130005,
+          "tokens": 364,
+          "unknown": 0,
+          "student_seconds": 27.00770859234035,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 9,
+            "executed_actions": 8,
+            "repeat_actions": 2,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "wall_seconds": 335.20339155197144,
+          "tokens": 1144,
+          "unknown": 0,
+          "student_seconds": 80.81683826260269,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 1,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 23,
+          "act_texts": 23,
+          "finish_texts": 0,
+          "act_unique": 4,
+          "finish_unique": 0,
+          "wall_seconds": 324.3965904712677,
+          "tokens": 1186,
+          "unknown": 0,
+          "student_seconds": 81.01616941392422,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 23,
+            "executed_actions": 23,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "scope": "added",
+      "domain": "libreoffice_impress",
+      "methods": {
+        "baseline": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 13,
+          "finish_unique": 0,
+          "wall_seconds": 299.31607842445374,
+          "tokens": 1258,
+          "unknown": 0,
+          "student_seconds": 75.78558225743473,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 18,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 2
+        },
+        "canary": {
+          "native": null,
+          "true_full": null,
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 139.08125376701355,
+          "tokens": 82,
+          "unknown": 0,
+          "student_seconds": 6.015215158462524,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 2
+        },
+        "c_v2": {
+          "native": 0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 5,
+          "finish_unique": 0,
+          "wall_seconds": 276.4640305042267,
+          "tokens": 808,
+          "unknown": 0,
+          "student_seconds": 66.05366298370063,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 24,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": null,
+          "true_full": null,
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 119.7817018032074,
+          "tokens": 81,
+          "unknown": 0,
+          "student_seconds": 5.987890860065818,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 3,
+          "native_attempts": [
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": false,
+              "http_8114": 2
+            },
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": false,
+              "http_8114": 2
+            },
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": true,
+              "http_8114": 2
+            }
+          ]
+        },
+        "ab2": {
+          "native": null,
+          "true_full": null,
+          "office_proposed": 1,
+          "office_proposed_decisions": 1,
+          "office_landed": 1,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 1,
+          "accepted_without_text": 0,
+          "policy_rows": 2,
+          "valid_rows": 2,
+          "act_texts": 1,
+          "finish_texts": 1,
+          "act_unique": 1,
+          "finish_unique": 1,
+          "wall_seconds": 115.47085475921631,
+          "tokens": 84,
+          "unknown": 0,
+          "student_seconds": 6.121136760339141,
+          "counts": {
+            "student_decisions": 2,
+            "schema_valid": 2,
+            "executed_actions": 1,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 3,
+          "native_attempts": [
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": false,
+              "http_8114": 2
+            },
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": false,
+              "http_8114": 2
+            },
+            {
+              "native_score": null,
+              "native_status": "native_environment_failure",
+              "canonical": true,
+              "http_8114": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+      "scope": "added",
+      "domain": "os",
+      "methods": {
+        "baseline": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 2,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 4,
+          "valid_rows": 3,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 104.44965553283691,
+          "tokens": 224,
+          "unknown": 0,
+          "student_seconds": 12.851970985531807,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 3,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 7,
+          "valid_rows": 6,
+          "act_texts": 5,
+          "finish_texts": 1,
+          "act_unique": 5,
+          "finish_unique": 1,
+          "wall_seconds": 128.72020316123962,
+          "tokens": 314,
+          "unknown": 0,
+          "student_seconds": 22.473721189424396,
+          "counts": {
+            "student_decisions": 7,
+            "schema_valid": 6,
+            "executed_actions": 5,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 4,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 5,
+          "valid_rows": 5,
+          "act_texts": 4,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 110.38289499282837,
+          "tokens": 140,
+          "unknown": 0,
+          "student_seconds": 10.350815242156386,
+          "counts": {
+            "student_decisions": 5,
+            "schema_valid": 5,
+            "executed_actions": 4,
+            "repeat_actions": 2,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 8,
+          "act_texts": 7,
+          "finish_texts": 1,
+          "act_unique": 7,
+          "finish_unique": 1,
+          "wall_seconds": 139.01045513153076,
+          "tokens": 466,
+          "unknown": 0,
+          "student_seconds": 31.419276297092438,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 8,
+            "executed_actions": 7,
+            "repeat_actions": 0,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 11
+            }
+          ]
+        },
+        "ab2": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 3,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 7,
+          "valid_rows": 7,
+          "act_texts": 6,
+          "finish_texts": 1,
+          "act_unique": 6,
+          "finish_unique": 1,
+          "wall_seconds": 123.5041732788086,
+          "tokens": 325,
+          "unknown": 0,
+          "student_seconds": 20.24029053375125,
+          "counts": {
+            "student_decisions": 7,
+            "schema_valid": 7,
+            "executed_actions": 7,
+            "repeat_actions": 1,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "dd84e895-72fd-4023-a336-97689ded257c",
+      "scope": "added",
+      "domain": "thunderbird",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "wall_seconds": 264.6069676876068,
+          "tokens": 1283,
+          "unknown": 0,
+          "student_seconds": 95.34602841176093,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 21,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 24,
+          "act_texts": 24,
+          "finish_texts": 0,
+          "act_unique": 10,
+          "finish_unique": 0,
+          "wall_seconds": 254.46969652175903,
+          "tokens": 1003,
+          "unknown": 0,
+          "student_seconds": 91.36784269660711,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 24,
+            "executed_actions": 24,
+            "repeat_actions": 17,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 6,
+          "valid_rows": 6,
+          "act_texts": 5,
+          "finish_texts": 1,
+          "act_unique": 4,
+          "finish_unique": 1,
+          "wall_seconds": 128.09716320037842,
+          "tokens": 196,
+          "unknown": 0,
+          "student_seconds": 14.009282091632485,
+          "counts": {
+            "student_decisions": 6,
+            "schema_valid": 6,
+            "executed_actions": 5,
+            "repeat_actions": 2,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 21,
+          "act_texts": 21,
+          "finish_texts": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "wall_seconds": 262.9007112979889,
+          "tokens": 1210,
+          "unknown": 0,
+          "student_seconds": 81.8651426807046,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 21,
+            "executed_actions": 21,
+            "repeat_actions": 12,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 16,
+          "act_texts": 16,
+          "finish_texts": 0,
+          "act_unique": 8,
+          "finish_unique": 0,
+          "wall_seconds": 237.64339661598206,
+          "tokens": 1127,
+          "unknown": 0,
+          "student_seconds": 88.69472460076213,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 16,
+            "executed_actions": 16,
+            "repeat_actions": 12,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "9d425400-e9b2-4424-9a4b-d4c7abac4140",
+      "scope": "added",
+      "domain": "vs_code",
+      "methods": {
+        "baseline": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 12,
+          "finish_unique": 0,
+          "wall_seconds": 263.9319941997528,
+          "tokens": 1307,
+          "unknown": 0,
+          "student_seconds": 97.04807336442173,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 12,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "canary": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 17,
+          "finish_unique": 0,
+          "wall_seconds": 268.1149060726166,
+          "tokens": 1214,
+          "unknown": 0,
+          "student_seconds": 100.26300406083465,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 25,
+            "repeat_actions": 14,
+            "observed_progress_actions": 1,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "c_v2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 1,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 4,
+          "valid_rows": 4,
+          "act_texts": 2,
+          "finish_texts": 1,
+          "act_unique": 2,
+          "finish_unique": 1,
+          "wall_seconds": 99.4137213230133,
+          "tokens": 117,
+          "unknown": 0,
+          "student_seconds": 8.595754463225603,
+          "counts": {
+            "student_decisions": 4,
+            "schema_valid": 4,
+            "executed_actions": 2,
+            "repeat_actions": 0,
+            "observed_progress_actions": 0,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1
+        },
+        "full_mas": {
+          "native": 1.0,
+          "true_full": 1
+        },
+        "ab1": {
+          "native": 1.0,
+          "true_full": 1,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 1,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 11,
+          "valid_rows": 11,
+          "act_texts": 10,
+          "finish_texts": 1,
+          "act_unique": 10,
+          "finish_unique": 1,
+          "wall_seconds": 146.5228910446167,
+          "tokens": 443,
+          "unknown": 0,
+          "student_seconds": 34.510090697556734,
+          "counts": {
+            "student_decisions": 11,
+            "schema_valid": 11,
+            "executed_actions": 10,
+            "repeat_actions": 3,
+            "observed_progress_actions": 3,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 1.0,
+              "native_status": "native_scored",
+              "canonical": true,
+              "http_8114": 11
+            }
+          ]
+        },
+        "ab2": {
+          "native": 0.0,
+          "true_full": 0,
+          "office_proposed": 0,
+          "office_proposed_decisions": 0,
+          "office_landed": 0,
+          "cli_landed": 0,
+          "finish_total": 0,
+          "finish_zero": 0,
+          "finish_unscored": 0,
+          "accepted_without_text": 0,
+          "policy_rows": 25,
+          "valid_rows": 25,
+          "act_texts": 25,
+          "finish_texts": 0,
+          "act_unique": 23,
+          "finish_unique": 0,
+          "wall_seconds": 289.3066017627716,
+          "tokens": 1409,
+          "unknown": 0,
+          "student_seconds": 99.57876636274159,
+          "counts": {
+            "student_decisions": 25,
+            "schema_valid": 25,
+            "executed_actions": 26,
+            "repeat_actions": 5,
+            "observed_progress_actions": 4,
+            "unassessed_visible_atoms": 0,
+            "missing_action_journal": 0
+          },
+          "attempts": 1,
+          "native_attempts": [
+            {
+              "native_score": 0.0,
+              "native_status": "budget_stop",
+              "canonical": true,
+              "http_8114": 25
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "selection": {
+    "winner": "ab1",
+    "corrected": {
+      "ab1": 6,
+      "ab2": 2
+    },
+    "triggered": false,
+    "minimum": 7,
+    "run_commit": "c4449436c9dc99a17110d72769f4215bef75bf59",
+    "pipeline_commit": "4a6dbf2903e8ddc25ea1d6f8d58883b3e20dc5d9",
+    "denominator": 20,
+    "tie_break": [
+      "higher_visible_progress",
+      "lower_adjacent_repeat",
+      "ab1"
+    ],
+    "visible_progress": {
+      "ab1": {
+        "numerator": 38,
+        "denominator": 254,
+        "rate": 0.14960629921259844,
+        "complete": true
+      },
+      "ab2": {
+        "numerator": 17,
+        "denominator": 230,
+        "rate": 0.07391304347826087,
+        "complete": true
+      }
+    },
+    "adjacent_repeat": {
+      "ab1": {
+        "numerator": 134,
+        "denominator": 254,
+        "rate": 0.5275590551181102,
+        "complete": true
+      },
+      "ab2": {
+        "numerator": 75,
+        "denominator": 230,
+        "rate": 0.32608695652173914,
+        "complete": true
+      }
+    },
+    "scores_sha256": {
+      "ab1": "97b04a2e03cec1e26460b1188af45177bfe2471d9616c281c2d0a618e4afaeb7",
+      "ab2": "86091232ba714d699062a705d36a5793c621924a842413df4dbe398d1e6e5e0a"
+    }
+  },
+  "release": {
+    "initial": {
+      "unix": 1797328333.117543,
+      "root_free_bytes": 7857152000,
+      "ram_available_bytes": 52411342848,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "final": {
+      "unix": 1797400940.2032933,
+      "root_free_bytes": 7994511360,
+      "ram_available_bytes": 52576583680,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "boundaries": 20,
+    "samples": 5119,
+    "services": [
+      {
+        "adapter_arm": "ab1",
+        "detector_mode": "off",
+        "ready_unix": 1797333285.6723552,
+        "stopped_unix": 1797336921.5726066,
+        "port_8114_free": true,
+        "receipt_sha256": "547e541eddf36393ad444e3f1b2c169bc9f5ca12f99984e26c724d3ff3656599"
+      },
+      {
+        "adapter_arm": "ab2",
+        "detector_mode": "off",
+        "ready_unix": 1797341988.3286257,
+        "stopped_unix": 1797345396.0796628,
+        "port_8114_free": true,
+        "receipt_sha256": "54ae77b701a962b508fb59342ca330bf5c9dc3a7c94dcdddded3ba8216f6bc07"
+      }
+    ],
+    "min_root_free_bytes": 7841980416,
+    "min_ram_available_bytes": 35171778560,
+    "inventory": {
+      "running": 37,
+      "total": 40,
+      "exact_ids": true,
+      "original_ids_sha256": "1abfe5fbc53598d74dc9d3830dd0735feae7e0479978c3f929616ec03e9d4146"
+    },
+    "passive": {
+      "unix": 1797400942.3760114,
+      "passed": true,
+      "services": {
+        "8110": {
+          "listener_identity_matches": true,
+          "regular_log_verified": true,
+          "seen_http_200_in_tail": true
+        },
+        "8112": {
+          "listener_identity_matches": true,
+          "regular_log_verified": true,
+          "seen_http_200_in_tail": true
+        }
+      },
+      "endpoint_requests_issued": 0
+    },
+    "overlap_samples": 0,
+    "port_8114_free": true,
+    "http_8110": 0,
+    "http_8112": 0,
+    "student_http_8114": 659,
+    "teacher_calls": 0,
+    "new_collection": 0,
+    "stage7c": false,
+    "step_dpo": false,
+    "at_queue_end": {
+      "unix": 1797345397.4660072,
+      "root_free_bytes": 7843614720,
+      "ram_available_bytes": 52222021632,
+      "gpu_memory_mib": {
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "final_checked_kst": "2026-12-16T15:02:20+09:00"
+  },
+  "changes": {
+    "ab1": {
+      "baseline": {
+        "common": [
+          "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "37608790-6147-45d0-9f20-1137bb35703d",
+          "510f64c8-9bcc-4be1-8d30-638705850618",
+          "841b50aa-df53-47bd-a73a-22d3a9f73160",
+          "e0df059f-28a6-4169-924f-b9623e7184cc"
+        ],
+        "gained": [
+          "9d425400-e9b2-4424-9a4b-d4c7abac4140"
+        ],
+        "lost": [
+          "af630914-714e-4a24-a7bb-f9af687d3b91"
+        ]
+      },
+      "canary": {
+        "common": [
+          "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "37608790-6147-45d0-9f20-1137bb35703d",
+          "510f64c8-9bcc-4be1-8d30-638705850618",
+          "841b50aa-df53-47bd-a73a-22d3a9f73160",
+          "e0df059f-28a6-4169-924f-b9623e7184cc"
+        ],
+        "gained": [
+          "9d425400-e9b2-4424-9a4b-d4c7abac4140"
+        ],
+        "lost": [
+          "af630914-714e-4a24-a7bb-f9af687d3b91"
+        ]
+      },
+      "c_v2": {
+        "common": [
+          "e0df059f-28a6-4169-924f-b9623e7184cc"
+        ],
+        "gained": [
+          "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "37608790-6147-45d0-9f20-1137bb35703d",
+          "510f64c8-9bcc-4be1-8d30-638705850618",
+          "841b50aa-df53-47bd-a73a-22d3a9f73160",
+          "9d425400-e9b2-4424-9a4b-d4c7abac4140"
+        ],
+        "lost": []
+      }
+    },
+    "ab2": {
+      "baseline": {
+        "common": [
+          "37608790-6147-45d0-9f20-1137bb35703d",
+          "e0df059f-28a6-4169-924f-b9623e7184cc"
+        ],
+        "gained": [],
+        "lost": [
+          "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "510f64c8-9bcc-4be1-8d30-638705850618",
+          "841b50aa-df53-47bd-a73a-22d3a9f73160",
+          "af630914-714e-4a24-a7bb-f9af687d3b91"
+        ]
+      },
+      "canary": {
+        "common": [
+          "37608790-6147-45d0-9f20-1137bb35703d",
+          "e0df059f-28a6-4169-924f-b9623e7184cc"
+        ],
+        "gained": [],
+        "lost": [
+          "23393935-50c7-4a86-aeea-2b78fd089c5c",
+          "510f64c8-9bcc-4be1-8d30-638705850618",
+          "841b50aa-df53-47bd-a73a-22d3a9f73160",
+          "af630914-714e-4a24-a7bb-f9af687d3b91"
+        ]
+      },
+      "c_v2": {
+        "common": [
+          "e0df059f-28a6-4169-924f-b9623e7184cc"
+        ],
+        "gained": [
+          "37608790-6147-45d0-9f20-1137bb35703d"
+        ],
+        "lost": []
+      }
+    }
+  },
+  "office_audit": {
+    "ab1": {
+      "totals": {
+        "proposals": 20,
+        "decisions": 20,
+        "dispatched": 20,
+        "landed": 17,
+        "failed_after_dispatch": 3
+      },
+      "per_task": {
+        "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+          "proposals": 13,
+          "decisions": 13,
+          "dispatched": 13,
+          "landed": 12,
+          "failed_after_dispatch": 1,
+          "policy_sha256": "f395f236caba8d4f317289c9d93d4000baf41e396fd1f84e5439da7ff0b600d2",
+          "native": {
+            "dispatched_office_tool": 13,
+            "office_tool_native_process_returncode_0": 12,
+            "office_tool_native_tool_returncode_0": 13,
+            "office_tool_native_process_returncode_-11": 1
+          },
+          "blocked_atoms_by_reason": {},
+          "blocked_decisions_by_shape": {}
+        },
+        "37608790-6147-45d0-9f20-1137bb35703d": {
+          "proposals": 4,
+          "decisions": 4,
+          "dispatched": 4,
+          "landed": 2,
+          "failed_after_dispatch": 2,
+          "policy_sha256": "a1659669f61dd16da7630edb880b774d112bea09c16e4059b263903babc93dc6",
+          "native": {
+            "dispatched_office_tool": 4,
+            "office_tool_native_process_returncode_0": 4,
+            "office_tool_native_tool_returncode_1": 2,
+            "office_tool_native_tool_returncode_0": 2
+          },
+          "blocked_atoms_by_reason": {},
+          "blocked_decisions_by_shape": {}
+        },
+        "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+          "proposals": 2,
+          "decisions": 2,
+          "dispatched": 2,
+          "landed": 2,
+          "failed_after_dispatch": 0,
+          "policy_sha256": "0738e3ac3753f3e4a2e0e0e78ef561c957c323f5017bff56d17c50a16e8e3ba8",
+          "native": {
+            "dispatched_office_tool": 2,
+            "office_tool_native_process_returncode_0": 2,
+            "office_tool_native_tool_returncode_0": 2
+          },
+          "blocked_atoms_by_reason": {},
+          "blocked_decisions_by_shape": {},
+          "all_decision_outcomes": {
+            "accepted_stop": 3
+          }
+        },
+        "c59742c0-4323-4b9d-8a02-723c251deaa0": {
+          "proposals": 1,
+          "decisions": 1,
+          "dispatched": 1,
+          "landed": 1,
+          "failed_after_dispatch": 0,
+          "policy_sha256": "f0c621cd8ce7ec17043a738ba872174b73bb3195a029d84476aeef60a18b74ae",
+          "native": {
+            "dispatched_office_tool": 1,
+            "office_tool_native_process_returncode_0": 1,
+            "office_tool_native_tool_returncode_0": 1
+          },
+          "blocked_atoms_by_reason": {},
+          "blocked_decisions_by_shape": {}
+        }
+      }
+    },
+    "ab2": {
+      "totals": {
+        "proposals": 49,
+        "decisions": 30,
+        "blocked_atoms": 42,
+        "blocked_decisions": 23,
+        "dispatched": 7,
+        "landed": 6,
+        "failed_after_dispatch": 1
+      },
+      "per_task": {
+        "8472fece-c7dd-4241-8d65-9b3cd1a0b568": {
+          "proposals": 6,
+          "decisions": 6,
+          "blocked_atoms": 2,
+          "blocked_decisions": 2,
+          "dispatched": 4,
+          "landed": 4,
+          "failed_after_dispatch": 0,
+          "policy_sha256": "50bad058a8c1ae35d7c65297fb2d1a4914aaf0ffe42abb12587fa64b168c3735",
+          "native": {
+            "dispatched_office_tool": 4,
+            "office_tool_native_process_returncode_0": 4,
+            "office_tool_native_tool_returncode_0": 4
+          },
+          "blocked_atoms_by_reason": {
+            "v2_action_count_or_mixed_tool": 2
+          },
+          "blocked_decisions_by_shape": {
+            "1_office_in_5_actions": 1,
+            "1_office_in_3_actions": 1
+          }
+        },
+        "37608790-6147-45d0-9f20-1137bb35703d": {
+          "proposals": 2,
+          "decisions": 2,
+          "dispatched": 2,
+          "landed": 1,
+          "failed_after_dispatch": 1,
+          "policy_sha256": "588b3140afd5427f19e6cc7c273ed11a072951f3de4668647e949ce78d8062f0",
+          "native": {
+            "dispatched_office_tool": 2,
+            "office_tool_native_process_returncode_0": 2,
+            "office_tool_native_tool_returncode_1": 1,
+            "office_tool_native_tool_returncode_0": 1
+          },
+          "blocked_atoms_by_reason": {},
+          "blocked_decisions_by_shape": {}
+        },
+        "841b50aa-df53-47bd-a73a-22d3a9f73160": {
+          "proposals": 38,
+          "decisions": 19,
+          "blocked_atoms": 38,
+          "blocked_decisions": 19,
+          "dispatched": 0,
+          "landed": 0,
+          "failed_after_dispatch": 0,
+          "policy_sha256": "b8b72e9d5d8ba1886addc964e8b4d03f2c62782439c369003429de1b5f55082e",
+          "native": {},
+          "blocked_atoms_by_reason": {
+            "v2_action_count_or_mixed_tool": 38
+          },
+          "blocked_decisions_by_shape": {
+            "2_office_in_2_actions": 19
+          },
+          "all_decision_outcomes": {
+            "v2_action_count_or_mixed_tool_stop": 19,
+            "incomplete_generation_length": 6
+          }
+        },
+        "77b8ab4d-994f-43ac-8930-8ca087d7c4b4": {
+          "proposals": 2,
+          "decisions": 2,
+          "blocked_atoms": 2,
+          "blocked_decisions": 2,
+          "dispatched": 0,
+          "landed": 0,
+          "failed_after_dispatch": 0,
+          "policy_sha256": "5b6cc6fb22c15b00baee89c7ccd48465af35591acaee4f836842a9af65e2542f",
+          "native": {},
+          "blocked_atoms_by_reason": {
+            "invalid_tool_signature": 2
+          },
+          "blocked_decisions_by_shape": {
+            "1_office_in_1_actions": 2
+          }
+        },
+        "c59742c0-4323-4b9d-8a02-723c251deaa0": {
+          "proposals": 1,
+          "decisions": 1,
+          "dispatched": 1,
+          "landed": 1,
+          "failed_after_dispatch": 0,
+          "policy_sha256": "ffac844cdc6286195f4303d8e854ea2430435ac08feeb4f361b982fcc91ccc0d",
+          "native": {
+            "dispatched_office_tool": 1,
+            "office_tool_native_process_returncode_0": 1,
+            "office_tool_native_tool_returncode_0": 1
+          },
+          "blocked_atoms_by_reason": {},
+          "blocked_decisions_by_shape": {}
+        }
+      }
+    }
+  },
+  "observations": [
+    "Ab1 的 Office 使用频次和理由多样性回升。Office 落地从 C-v2 的 0 回到 17 次，ACT 理由从 40 回到 148 种，零分 FINISH 从 15/16 降到 4/11。与 Offline SFT-v2 相比，保留了 5 道满分题，丢失 Chrome af630914，新增 VS Code 9d425400。",
+    "Ab2 只保住 Calc 37608790 和 OS e0df059f。相对 Offline SFT-v2，没有新增满分题，丢失 23393935、510f64c8、841b50aa、af630914。相邻重复率降到 32.6%，但可见进展率只有 7.4%。49 次 Office 提议中有 42 次在执行前被拦下。",
+    "Ab1 同时清除了 Tier 2 并缩短训练，Ab2 又同时改变理由、学习率、步数、dropout 和权重衰减。这一轮只能比较组合效果，无法单独估计各因素的因果贡献。固定的 20 题用于筛选，不据此外推 80 题表现。"
+  ],
+  "definitions": {
+    "writer_excluded_from_credit_only": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+    "step_time": "Canonical attempt wall time including environment overhead / canonical student decisions",
+    "task_time": "Total wall time including retries / fixed number of tasks",
+    "uniqueness": "Distinct accepted thought strings by mode per group",
+    "finish_zero": "Canonical FINISH on native score 0 only",
+    "full_mas": "Returned native commands, not student validation or confirmed execution"
+  }
+}
